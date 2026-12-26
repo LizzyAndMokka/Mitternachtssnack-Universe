@@ -1594,7 +1594,7 @@ function begin(e){endless=e;if(told)return fortune();told=true;st='story';show(T
 const ENDLESS=()=>TXT`Lauf mit ${M()} so weit, wie deine Leben reichen! Sammle Sushi in beliebiger Reihenfolge, die Uhr steht still. Alle ${SHOP} Punkte öffnet der Kühlschrank.`;
 const RULES=$('oP').textContent;
 // Bei jeder Aktualisierung der Seite Version und Datum anpassen; gezählt wird in Hundertsteln: 2.06, 2.07, 2.08 …
-const VERSION='2.26',UPDATED='27.12.2026';
+const VERSION='2.27',UPDATED='27.12.2026';
 $('ver').textContent=`Version ${VERSION} · ${UPDATED}`;
 const STORY=TXT`Mokka ist die rundeste Katze der Straße und hat nachts immer Hunger. Eines Abends fand sie in der Küche eine winzige Maus, die in einer leeren Teetasse fror. Statt sie zu jagen, rollte Mokka sich um sie herum, bis ihr warm war. Seitdem sind Mokka und Krümel unzertrennlich und suchen jede Nacht zusammen einen Mitternachtssnack. Nur die Küche schläft leider nie: Überall rollt, saugt und kleckert es!`;
 function intro(){st='intro';button('gear','gear',false,TXT('Optionen'));show(TXT('Mitternachtssnack'),'',TXT('Spiel starten'));const s=document.createElement('small');s.className='by';s.textContent='by Lizzy';$('oH').append(' ',s);signet()}
@@ -2323,15 +2323,20 @@ function wardrobe(){
 function worn(){for(const b of $('pick').querySelectorAll('button'))b.setAttribute('aria-pressed',look[+b.dataset.w]===+b.dataset.i);$('pn0').textContent=`${N()} (${CATS[look[0]][0]})`;$('pn1').textContent=`${M()} (${MICE[look[1]][0]})`;$('pn2').textContent=FLAVORS[look[2]][0];logo();drawFace()}
 // Kopfzeile und Tasten duerfen breiter sein als das Spielfeld, sonst brechen sie um und kosten Platz
 function size(w){const e=document.documentElement,h=w*V/C;e.style.setProperty('--w',Math.max(w+16,Math.min(e.clientWidth-32,660))+'px');e.style.setProperty('--h',h+'px');e.classList.toggle('low',h<330);e.classList.toggle('flat',h<430);e.classList.toggle('mid',h<500)}
+// Platz nachmessen: manche Handys melden beim Öffnen der App erst eine zu kleine Höhe, und Schriften laden später nach. Mitten im Spiel zählt nur die Bildschirmgröße.
+let fitted=[];
+const room=()=>[innerWidth,innerHeight,['header','#hud','#goal','#pad'].map(q=>document.querySelector(q).offsetHeight).join()];
+setInterval(()=>{const a=room();if(fitted.length&&a.some((v,i)=>v!==fitted[i]&&(i<2||st!=='play')))fit()},400);
 function fit(pass=0){
+ const box=document.querySelector('main');box.style.minHeight='0'; // sonst zählt die krumme Bildschirmhöhe (z. B. 817,5) als Überlauf und das Feld schrumpft
  cv.style.width=cv.style.height='0px'; // sonst bläht das alte Spielfeld die gemessene Breite auf
- const rest=[...document.querySelector('main').children].reduce((n,e)=>n+(e.id==='stage'?0:e.offsetHeight),0),d=devicePixelRatio||1,free=innerHeight-rest-102,
- most=Math.min(document.documentElement.clientWidth-48,Math.max(260,Math.min(free*C/V,640))),
+ const rest=[...box.children].reduce((n,e)=>n+(e.id==='stage'?0:e.offsetHeight),0),d=devicePixelRatio||1,free=innerHeight-rest-102,
+ most=Math.min(document.documentElement.clientWidth-24,Math.max(260,Math.min(free*C/V,640))),
  w=Math.max(1,Math.floor(most*d/(C*T)))*C*T/d; // ganze Vielfache, damit alle Pixel gleich groß sind
  cv.style.width=w+'px';cv.style.height=w*V/C+'px';
  size(w);if(!pass)return fit(1);
- for(let k=Math.round(w*d/(C*T))-1;k>0&&k*C*T/d>=200&&document.querySelector('main').scrollHeight>innerHeight;k--){const v=k*C*T/d;cv.style.width=v+'px';cv.style.height=v*V/C+'px';size(v)}
- draw();
+ for(let k=Math.round(w*d/(C*T))-1;k>0&&k*C*T/d>=200&&box.scrollHeight>innerHeight;k--){const v=k*C*T/d;cv.style.width=v+'px';cv.style.height=v*V/C+'px';size(v)}
+ box.style.minHeight='';fitted=room();draw();
 }
 
 /* Steuerung */
