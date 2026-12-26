@@ -56,7 +56,7 @@ $('inst').onclick=async()=>{const f=frage;frage=null;$('inst').hidden=true;await
 addEventListener('appinstalled',()=>$('inst').hidden=true);
 if(!app&&(/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))$('ios').hidden=false;
 // Sprache: Deutsch steht im HTML, Englisch hier. Das Kartenduell liest und schreibt dieselbe Einstellung
-const EN={titel:'Midnight Snack',bild:'Mokka and Krümel sitting on a shelf in front of the moon',snack:'Sneak through the kitchen with Mokka and collect sushi. (In German)',duell:'Card Duel',karten:'Collect cards and beat every opponent.',inst:'Install as an app',ios:'To get the app on iPhone or iPad: tap “Share” in Safari, then “Add to Home Screen”.'},DE={};
+const EN={titel:'Midnight Snack',bild:'Mokka and Crumb sitting on a shelf in front of the moon',snack:'Sneak through the kitchen with Mokka and collect sushi.',duell:'Card Duel',karten:'Collect cards and beat every opponent.',inst:'Install as an app',ios:'To get the app on iPhone or iPad: tap “Share” in Safari, then “Add to Home Screen”.'},DE={};
 const teile=[...document.querySelectorAll('[data-t]')],setze=(e,t)=>e.alt!==undefined?e.alt=t:e.textContent=t;
 teile.forEach(e=>DE[e.dataset.t]=e.alt??e.textContent);
 let la='de';

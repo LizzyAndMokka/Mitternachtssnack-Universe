@@ -16,6 +16,8 @@ Dort lassen sich die Spiele auch als App installieren und dann ohne Internet spi
 - **Android und Computer:** auf „Als App installieren“ tippen
 - **iPhone und iPad:** in Safari auf „Teilen“ und dann auf „Zum Home-Bildschirm“
 
+Über die Fahne lässt sich alles zwischen Deutsch und Englisch umschalten.
+
 ### Ohne Website
 
 Oben auf „Code“ und dann „Download ZIP“ tippen, entpacken und im Ordner des Spiels die Datei `index.html` im Browser öffnen. Es muss nichts installiert werden. Beim Kartenduell müssen alle Dateien im selben Ordner bleiben.

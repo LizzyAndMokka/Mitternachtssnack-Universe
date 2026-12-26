@@ -254,7 +254,9 @@ footer{color:var(--soft);font-size:18px}
 #pick canvas{width:min(80%,40px);height:auto}
 #gear{position:absolute;top:8px;right:8px;width:44px;padding:0 0 4px;display:grid;place-items:center}
 #gear canvas{width:26px;height:26px}
-#gear[hidden],#opts[hidden],#tones[hidden]{display:none}
+#flag{position:absolute;top:8px;left:8px;width:44px;padding:0 0 4px;display:grid;place-items:center}
+#flag img{display:block;width:30px;height:18px;image-rendering:pixelated;box-shadow:0 0 0 2px #0006}
+#gear[hidden],#flag[hidden],#opts[hidden],#tones[hidden]{display:none}
 #tones{display:grid;grid-template-columns:1fr 1fr;gap:5px;width:min(100%,340px);cursor:default}
 #tones button{display:flex;align-items:center;justify-content:center;gap:9px;padding:4px 8px 7px;font-size:clamp(16px,calc(var(--h,500px)*.04),20px)}
 #tones button::after{content:attr(data-t)}
@@ -331,12 +333,95 @@ footer{color:var(--soft);font-size:18px}
 <div id="goal"><span><span id="gL">Nächstes Ziel:</span><canvas id="gI" aria-hidden="true"></canvas><b id="gN" aria-live="polite"></b></span><span id="gS" role="img" aria-label="Reihenfolge"></span></div>
 <div id="stage"><canvas id="c" width="144" height="176" aria-label="Spielfeld: Küche bei Nacht"></canvas>
 <div id="say" hidden></div>
-<div id="over"><canvas id="face" width="27" height="16" aria-hidden="true"></canvas><h2 id="oH">Mokka hat Hunger</h2><p id="oP">Sammle drei Sushi in der angezeigten Reihenfolge, bring Krümel zur Erdnuss und spring ganz oben ins Körbchen. Lass dich nicht erwischen und fall nirgends rein! Den Rest findest du selbst heraus.</p><div id="hurt" hidden></div><div id="stats" tabindex="0" role="region" aria-label="Statistik aller Level" hidden></div><div id="pick" hidden></div><div id="entry" hidden><label for="name">Dein Name für die Bestenliste</label><input id="name" maxlength="12" autocomplete="off" spellcheck="false" enterkeyhint="done"></div><div id="opts" role="group" aria-label="Schwierigkeit" hidden></div><button id="gear" type="button" hidden></button><div id="cards" hidden></div><canvas id="wheel" width="100" height="106" aria-hidden="true" hidden></canvas><canvas id="tub" width="104" height="84" tabindex="0" role="img" aria-label="Katzenpflege: mit gedrückter Maus, Finger, Pfeiltasten oder Leertaste schrubben und föhnen" hidden></canvas><canvas id="fete" width="112" height="90" role="img" aria-label="Viele Mäuse laufen jubelnd um deine Helden herum und werfen Erdnüsse und Rosen" hidden></canvas><div id="shop" role="group" aria-label="Kühlschrankladen" hidden><div id="sign"><canvas id="keeper" aria-hidden="true"></canvas><span>Eddis kaltes Lädchen</span></div><div id="shelf"></div><button id="buy" type="button">Kaufen</button></div><div id="album" role="group" aria-label="Sammelalbum" hidden><div id="leaf"><button id="back" type="button" aria-label="Vorige Seite">‹</button><span id="leafName" aria-live="polite"></span><button id="forth" type="button" aria-label="Nächste Seite">›</button></div><div id="stickers"></div></div><ol id="list" hidden></ol><div id="tones" role="group" aria-label="Ton" hidden><button id="music" type="button" data-t="Musik"></button><button id="mute" type="button" data-t="Geräusche"></button></div><button class="go" id="go">Losschleichen</button><div id="more"><button id="nope" type="button" hidden>Lieber nicht</button><button id="toEndless" hidden>Endlosspiel</button><button id="toList" hidden>Bestenliste</button><button id="toAlbum" type="button" hidden>Album</button></div><small id="ver" hidden></small></div></div>
+<div id="over"><canvas id="face" width="27" height="16" aria-hidden="true"></canvas><h2 id="oH">Mokka hat Hunger</h2><p id="oP">Sammle drei Sushi in der angezeigten Reihenfolge, bring Krümel zur Erdnuss und spring ganz oben ins Körbchen. Lass dich nicht erwischen und fall nirgends rein! Den Rest findest du selbst heraus.</p><div id="hurt" hidden></div><div id="stats" tabindex="0" role="region" aria-label="Statistik aller Level" hidden></div><div id="pick" hidden></div><div id="entry" hidden><label for="name">Dein Name für die Bestenliste</label><input id="name" maxlength="12" autocomplete="off" spellcheck="false" enterkeyhint="done"></div><div id="opts" role="group" aria-label="Schwierigkeit" hidden></div><button id="gear" type="button" hidden></button><button id="flag" type="button" hidden><img width="30" height="18" alt=""></button><div id="cards" hidden></div><canvas id="wheel" width="100" height="106" aria-hidden="true" hidden></canvas><canvas id="tub" width="104" height="84" tabindex="0" role="img" aria-label="Katzenpflege: mit gedrückter Maus, Finger, Pfeiltasten oder Leertaste schrubben und föhnen" hidden></canvas><canvas id="fete" width="112" height="90" role="img" aria-label="Viele Mäuse laufen jubelnd um deine Helden herum und werfen Erdnüsse und Rosen" hidden></canvas><div id="shop" role="group" aria-label="Kühlschrankladen" hidden><div id="sign"><canvas id="keeper" aria-hidden="true"></canvas><span>Eddis kaltes Lädchen</span></div><div id="shelf"></div><button id="buy" type="button">Kaufen</button></div><div id="album" role="group" aria-label="Sammelalbum" hidden><div id="leaf"><button id="back" type="button" aria-label="Vorige Seite">‹</button><span id="leafName" aria-live="polite"></span><button id="forth" type="button" aria-label="Nächste Seite">›</button></div><div id="stickers"></div></div><ol id="list" hidden></ol><div id="tones" role="group" aria-label="Ton" hidden><button id="music" type="button" data-t="Musik"></button><button id="mute" type="button" data-t="Geräusche"></button></div><button class="go" id="go">Losschleichen</button><div id="more"><button id="nope" type="button" hidden>Lieber nicht</button><button id="toEndless" hidden>Endlosspiel</button><button id="toList" hidden>Bestenliste</button><button id="toAlbum" type="button" hidden>Album</button></div><small id="ver" hidden></small></div></div>
 <div id="pad"></div>
 <footer><span>Pfeiltasten oder WASD: hüpfen</span><span>Leertaste: Miau, alles erstarrt kurz</span><span>P: Pause</span></footer>
 </main>
 <script>
 {
+/* Sprachen: Deutsch steht direkt im Spiel, hier liegt die englische Fassung. TXT`Noch ${n} Käse!` sucht „Noch {0} Käse!“ und setzt n in die Übersetzung ein.
+   Fehlt ein Eintrag, bleibt der deutsche Text stehen. Umgeschaltet wird mit der Fahne auf dem Startbild, danach lädt die Seite neu. Startseite und Kartenduell nutzen dieselbe Einstellung */
+const EN={
+'Küche':'Kitchen','Pinsel':'Paintbrush','Saugroboter':'Robot Vacuum','Nudelholz':'Rolling Pin','Teewagen':'Tea Trolley','Besen':'Broom','Spielzeugzug':'Toy Train','Ei':'Egg','Wollknäuel':'Ball of Yarn','Verheddert':'Tangled up','Aufziehente':'Wind-up Duck','Walnuss':'Walnut','Dose':'Tin Can','Hummel':'Bumblebee','Fußball':'Football','Rasenmäher':'Lawnmower','Schubkarre':'Wheelbarrow',
+'Kartoffel':'Potato','Spinne':'Spider','Schlitten':'Sled','Wäschekorb':'Laundry Basket','Halskrause':'Cone of Shame','Verbandsrolle':'Bandage Roll','Spritze':'Syringe','Transportbox':'Pet Carrier','Bach':'Brook','Rohrbruch':'Burst Pipe','Milch':'Milk','Kakao':'Cocoa','Spülwasser':'Dishwater','Tomatensuppe':'Tomato Soup','Mausefalle':'Mousetrap','Endlos':'Endless','Käse':'Cheese',
+'Mauseloch':'Mousehole','Erdnuss':'Peanut','Das neunte Leben':'The Ninth Life','Der leere Napf':'The Empty Bowl','Der Besen':'The Broom','Letzte Chance':'Last Chance','Weiter':'Continue','Glück gehabt!':'Lucky you!','Pech gehabt!':'Bad luck!','Dein Schicksal ist besiegelt.':'Your fate is sealed.','Schicksal annehmen':'Accept fate','Hurra!':'Hooray!','Tarotkarte':'Tarot Card',
+'Eine Ziehung mehr für den Notfall.':'One more draw for emergencies.','Nudelsieb':'Colander',', neuer Rekord!':', a new record!','Eintragen':'Save','Namenlos':'Nameless','Bestenliste':'High Scores','Zurück':'Back','Krümel':'Crumb','Losschleichen':'Sneak out',' und ':' and ','Wie alles begann':'How It All Began','Optionen':'Options','Mitternachtssnack':'Midnight Snack','Fertig':'Done',
+'Mjam!':'Yum!','Nacht':'Night','Lakritz':'Licorice','Flocke':'Snowflake','Nelke':'Clove','Mohn':'Poppy','Himbeere':'Raspberry','Fuchs':'Fox','Safran':'Saffron','Waschbär':'Raccoon','Pfeffer':'Pepper','Hase':'Hare','Klee':'Clover','Igel':'Hedgehog','Kümmel':'Caraway','Küken':'Chick','Dotter':'Yolk','Eichhörnchen':'Squirrel','Hasel':'Hazel',
+'Schnurrt fast wie eine Katze, kuschelt aber schlechter.':'Purrs almost like a cat, but is worse at cuddling.','Rollt nachts allein durch die Küche. Niemand weiß, warum.':'Rolls through the kitchen alone at night. Nobody knows why.','Serviert Tee, nimmt aber keine Bestellungen an.':'Serves tea, but takes no orders.','Fegt alles weg, auch Katzen.':'Sweeps everything away, even cats.',
+'Pünktlicher als jeder andere Zug.':'More punctual than any other train.','Bitte nicht schütteln.':'Please do not shake.','Der größte Feind ordentlicher Pfoten.':'The worst enemy of tidy paws.','Einmal aufgezogen, nie wieder still.':'Once wound up, never quiet again.','Malt gern, trifft aber selten das Papier.':'Loves to paint, but rarely hits the paper.',
+'Verschüttet, aber mit Keksen.':'Spilled, but with cookies.','Marshmallows tragen Katzen. Kurz.':'Marshmallows can carry cats. Briefly.','Hier wollte jemand abwaschen.':'Somebody meant to do the dishes.','Macht Mäuse fruchtig.':'Makes mice fruity.','Harte Schale, wenig Rücksicht.':'Hard shell, few manners.','Inhalt unbekannt, Schwung beachtlich.':'Contents unknown, momentum remarkable.',
+'Mit Crackern zum Draufhüpfen.':'With crackers to hop on.','Der Käse ist es nicht wert.':'The cheese is not worth it.','Acht Stück, und alle für eine kleine Maus.':'Eight pieces, all for one little mouse.','Rund, flauschig, leicht reizbar.':'Round, fluffy, easily annoyed.','Ein Platz für Katzen mit gutem Gleichgewicht.':'A spot for cats with good balance.',
+'Friseur ohne Termin.':'A barber without appointments.','Voller Blumen und Blätter.':'Full of flowers and leaves.','Gänseblümchen sind gute Boote.':'Daisies make good boats.','Aus ihr wird schnell Brei.':'Quickly turns into mash.','Strickt schneller als jede Oma.':'Knits faster than any grandma.','Bringt Pakete, bremst nie.':'Brings parcels, never brakes.',
+'Weich, warm und ein gutes Versteck.':'Soft, warm and a good hiding place.','Der Klempner kommt morgen. Vielleicht.':'The plumber comes tomorrow. Maybe.','Steht niemandem.':'Suits nobody.','Wickelt gründlicher als nötig.':'Wraps more thoroughly than needed.','Nur ein kleiner Piks, sagen sie.':'Just a little prick, they say.',
+'Darin wohnt jemand mit gelben Augen.':'Somebody with yellow eyes lives in there.','Pflaster schwimmen erstaunlich gut.':'Plasters float surprisingly well.','Supersushi':'Super Sushi','Selten, rund und einfach super.':'Rare, round and simply super.','Ohne sie geht die Maus nicht schlafen.':'The mouse won’t go to bed without it.','Teetasse':'Teacup',
+'Hier hat alles angefangen.':'This is where it all began.','Die richtige Karte gezogen!':'Drew the right card!','Die beste Abkürzung im Haus.':'The best shortcut in the house.','Paket':'Parcel','Vom Schlitten gefallen, also deins.':'Fell off the sled, so it’s yours.','Der Helm für kluge Katzen.':'The helmet for clever cats.','Sushibuffet':'Sushi Buffet',
+'So viele Teller, so wenig Bauch.':'So many plates, so little belly.','Stromausfall':'Power Cut','Katzen sehen im Dunkeln. Mäuse rennen.':'Cats see in the dark. Mice run.','Erdbeben':'Earthquake','Wer hat da so laut geschnarcht?':'Who was snoring that loudly?','Erdnussdieb':'Peanut Thief','Sieht niedlich aus. Ist es auch.':'Looks cute. Is cute.','Weiße Pfote':'White Paw',
+'Eine Nacht ohne ein einziges Missgeschick.':'A night without a single mishap.','Verkauft im Kühlschrank und friert nie.':'Runs a shop in the fridge and never feels cold.','Mäusefeier':'Mouse Party','Die ganze Straße hat gejubelt.':'The whole street cheered.','Küche und Vorrat':'Kitchen & Pantry','Unterwegs':'Out and About','Freunde':'Friends','Fundstücke':'Finds','Weiterspielen':'Keep playing',
+'Katze':'Cat','Maus':'Mouse','Wiese':'Meadow','Keller':'Cellar','Tierarztpraxis':'Vet’s Office','zurück in die Küche':'back to the kitchen','auf die Wiese':'out to the meadow','in den Keller':'down to the cellar','in die Tierarztpraxis':'to the vet’s office','Morgen geht es {0}{1}':'Tomorrow we go {0}{1}',', dort ist jetzt mehr los.':', where things are busier now.',
+'Morgen neu: {0}.':'New tomorrow: {0}.','Morgen wird es noch wilder.':'Tomorrow gets even wilder.','Startort':'Starting place',' ab Nacht {0}':' from night {0}','Stromausfall!':'Power cut!','Erdbeben!':'Earthquake!','Angepinselt':'Painted','Weggesaugt':'Vacuumed up','Plattgerollt':'Rolled flat','Abserviert':'Served up','Weggefegt':'Swept away','Abgefahren':'Railroaded','Angeditscht':'Egged',
+'Weggequakt':'Quacked away','Ausgepresst':'Squeezed','Geknackt':'Cracked','Eingedost':'Canned','Angebrummt':'Buzzed','Abgeschossen':'Kicked out','Abgemäht':'Mowed down','Umgekarrt':'Carted off','Zerstampft':'Mashed','Eingesponnen':'Webbed','Umgerodelt':'Sledded over','Eingewickelt':'Wrapped up','Eingetrichtert':'Coned','Einbandagiert':'Bandaged','Gepikst':'Jabbed','Eingepackt':'Boxed up',
+'Weggespült':'Washed away','Vollgelaufen':'Flooded','Eingeschäumt':'Lathered','Eingetunkt':'Dunked','Verkakaot':'Cocoa-coated','Abgespült':'Rinsed','Eingesuppt':'Souped','Zugeschnappt':'Snapped','Zeit abgelaufen':'Time ran out','Verschlafen':'Overslept','himmelblau':'sky blue','grasgrün':'grass green','knallpink':'hot pink','lila':'purple','türkis':'turquoise',
+'Platsch! {0} ist jetzt {1}':'Splash! {0} is now {1}',' wurde weggeschleudert!':' was flung away!','Da ist {0} ja wieder!':'There’s {0} again!',' hält sich gut fest!':' is holding on tight!',' klammert sich fest!':' is clinging on!',' frisst die Erdnuss weg!':' is eating the peanut!','Huch, da kommt ':'Uh-oh, here comes ','Weiter oben liegt eine neue Erdnuss!':'There’s a new peanut further up!',
+' will erst die Erdnuss!':' wants the peanut first!','Ab durchs Mauseloch! {0} Punkte':'Through the mousehole! {0} points',' flitzt mit der Nuss ins Körbchen!':' dashes to the basket with the nut!',' flitzt ins Körbchen!':' dashes to the basket!','Erdnuss geklaut: {0}×':'Peanut stolen: {0}×','Beklaut ×{0}':'Robbed ×{0}','Missgeschicke: {0} (−{1} Sekunden)':'Mishaps: {0} (−{1} seconds)',
+'Kein Missgeschick!':'No mishaps!',' · Nass: −{0} Punkte':' · Wet: −{0} points','Leben verloren: {0}{1}':'Lives lost: {0}{1}','Kein Leben verloren: {0} Punkte extra!':'No lives lost: {0} bonus points!',' · Optionen: −{0} Punkte':' · Options: −{0} points',' · Mutprobe: +{0} Punkte':' · Dare: +{0} points','Gesamt':'Total','Kühlschrank':'Fridge','Sonder':'Bonus','Nacht ':'Night ',
+'Deine Runde':'Your Run',' Am häufigsten: {0} ({1}×).':' Most often: {0} ({1}×).','Erdnuss geklaut: {0}×.':'Peanut stolen: {0}×.','{0} Leben verloren.{1} {2}':'Lives lost: {0}.{1} {2}','Nie beklaut!':'Never robbed!','Zur Bestenliste':'To the high scores',
+'<thead><tr><th scope="col">Level</th><th scope="col">Leben</th><th scope="col">Zeit</th><th scope="col">Punkte</th></tr></thead><tbody></tbody>':'<thead><tr><th scope="col">Level</th><th scope="col">Lives</th><th scope="col">Time</th><th scope="col">Points</th></tr></thead><tbody></tbody>','Neu: ':'New: ','Sushibuffet! Iss nur {0} und Supersushi':'Sushi buffet! Eat only {0} and Super Sushi',
+' hat dich eingeholt!':' caught up with you!',' wartet weiter oben auf dich!':' is waiting for you further up!','Igitt, kein {0}! {1} Punkte weg':'Yuck, not {0}! {1} points lost','Igitt! {0} Punkte weg':'Yuck! {0} points lost','Supersushi! {0} Punkte':'Super Sushi! {0} points','Lecker! {0} Punkte':'Tasty! {0} points','Nur {0} schmeckt!':'Only {0} tastes good!','Pappsatt!':'Stuffed!',
+' für feinsten Geschmack':' for excellent taste','{0} Leckerbissen, {1} Fehlgriffe. {2} Punkte Bonus{3}. {4}':'Treats: {0}, wrong picks: {1}. {2} bonus points{3}. {4}','Hier steht eine Teetasse!':'There’s a teacup here!','Hier liegt ein Supersushi!':'There’s a Super Sushi here!','Hier ist ein Mauseloch!':'There’s a mousehole here!','Hier liegt eine Tarotkarte!':'There’s a tarot card here!',
+'! Jetzt als Startort frei':'! Now unlocked as a start','Nur {0} und Supersushi':'Only {0} and Super Sushi','Nur ':'Only ','Immer weiter':'Keep going','Körbchen':'Basket','Der Marshmallow sinkt!':'The marshmallow is sinking!','Knusper! {0} Punkte':'Crunch! {0} points','Verheddert!':'Tangled up!','Wieder frei!':'Free again!','Pst, versteckt!':'Shh, hidden!','Einbandagiert!':'Bandaged!',
+'Eingetrichtert! Kaum Sicht':'Coned! Can barely see','Eingepackt!':'Boxed up!','Eingesponnen! Schnell tippen!':'Webbed! Tap fast!','Losgerissen!':'Broke free!','Ausgebrochen!':'Broke out!','Angebrummt! Auauau!':'Buzzed! Ow ow ow!','Gepikst! IIIIIH!':'Jabbed! EEEEEK!','Abgemäht! Alles kahl!':'Mowed! Totally bald!','Umgekarrt! Überall Laub!':'Carted off! Leaves everywhere!',
+'Umgerodelt! Da liegt ein Paket!':'Sledded over! There’s a parcel!','Zerstampft! Kartoffelbrei!':'Mashed! Mashed potato!','Halskrause abgestreift!':'Slipped off the cone!','Das Fell ist nachgewachsen!':'The fur has grown back!','Paket! {0} Punkte':'Parcel! {0} points',' isst lieber hier oben!':' prefers to eat up here!','Eine Erdnuss!':'A peanut!','Satt! Ab ins Körbchen':'Full! Off to the basket',
+' ist satt!':' is full!','Eine Teetasse für {0}!':'A teacup for {0}!','Schön warm! 400 Punkte':'Nice and warm! 400 points','Schön warm! Ein Leben mehr':'Nice and warm! One more life','Gleich wieder da!':'Back in a moment!',' wärmt sich auf':' is warming up',' isst noch':' is still eating','Das Mauseloch ist in der Mitte':'The mousehole is in the middle','Noch {0} Käse!':'{0} cheese to go!',
+'Das Körbchen steht in der Mitte':'The basket is in the middle','Noch {0} Sushi!':'{0} sushi to go!','Erst {0} einsammeln!':'Pick up {0} first!',' braucht noch die Erdnuss!':' still needs the peanut!','Ausgefiept!':'All squeaked out!','Heiser! Sushi hilft':'Hoarse! Sushi helps','FIEP!':'SQUEAK!','MIAU!':'MEOW!','Klong! Das Nudelsieb rettet dich':'Clang! The colander saves you',
+' 5 Sekunden weg':' 5 seconds lost','{0} {1} Punkte weg':'{0} {1} points lost','Verdeckte Karte {0}':'Face-down card {0}','{0} Zieh eine Karte. Eine schenkt dir ein Leben, zwei besiegeln dein Schicksal.':'{0} Draw a card. One grants you a life, two seal your fate.','Du bekommst ein Leben zurück und schleichst weiter!':'You get a life back and sneak on!','Weiterschleichen':'Sneak on',
+'Ein Leben! Jetzt aber vorsichtig':'One life! Careful now','Ein Leben mehr!':'One more life!','Du startest mit acht Leben.':'You start with eight lives.','Wackelige Küche!':'Wobbly kitchen!','Öfter Erdbeben, schon ab Nacht 1.':'More earthquakes, right from night 1.','Gutes Omen!':'Good omen!','Du darfst einmal mehr Tarotkarten ziehen.':'You may draw tarot cards one more time.',
+'Gut behütet!':'Good headgear!','Du startest mit einem Nudelsieb als Helm. Es fängt ein Missgeschick ab.':'You start with a colander as a helmet. It absorbs one mishap.','Kräftige Stimme!':'Strong voice!','Jede Nacht ein Miau mehr.':'One more meow every night.','Wackelkontakt!':'Loose connection!','Der Strom fällt viel öfter aus.':'The power goes out much more often.','Goldregen!':'Golden rain!',
+'Du startest mit 500 Punkten.':'You start with 500 points.','Nussalarm!':'Nut alert!','Fremde Mäuse klauen viel öfter die Erdnuss.':'Strange mice steal the peanut much more often.','Teestunde!':'Teatime!','Jede Nacht steht eine Teetasse bereit.':'A teacup is waiting every night.','Heiser!':'Hoarse!','Jede Nacht startest du ohne Miau.':'You start every night without a meow.',
+'Lange Nacht!':'Long night!','Du hast jede Nacht 15 Sekunden mehr.':'You get 15 more seconds every night.','Kurze Nacht!':'Short night!','Du hast jede Nacht 15 Sekunden weniger.':'You get 15 fewer seconds every night.','Leibspeise!':'Favorite dish!','Dein Lieblingssushi taucht viel öfter auf.':'Your favorite sushi shows up much more often.','Durcheinander!':'What a mess!',
+'Ab Nacht 2 liegt das Sushi öfter kreuz und quer.':'From night 2, the sushi is scattered about more often.','Die Erde bebt viel öfter.':'The earth shakes much more often.','Du startest mit fünf Miau.':'You start with five meows.','Teetassen stehen viel öfter herum.':'Teacups turn up much more often.','Du startest ohne Miau.':'You start without a meow.',
+'Alles rollt etwas langsamer.':'Everything rolls a bit slower.','Alles rollt etwas schneller.':'Everything rolls a bit faster.','Es liegt weniger Sushi herum.':'There’s less sushi lying around.','Glücksrad':'Lucky Wheel','Du darfst einmal drehen. Es gilt für das ganze Spiel!':'You get one spin. It counts for the whole game!','Drehen':'Spin','Dein Dreh gilt noch. ':'Your spin still counts. ',
+'Es dreht sich …':'Round it goes …','Die Erde bebt ab jetzt öfter.':'The earth shakes more often from now on.','Alle Miau sind weg.':'All your meows are gone.','Mutprobe für +{0}\u00a0% Punkte: {1}':'Dare for +{0}% points: {1}','Du trägst schon eins, dafür gibt es 400 Punkte.':'You’re already wearing one, so you get 400 points.',
+'Das Nudelsieb fängt ein Missgeschick ab.':'The colander absorbs one mishap.','Mehr als 9 Leben gehen nicht, dafür gibt es 400 Punkte.':'You can’t have more than 9 lives, so you get 400 points.','Du bekommst sofort ein Leben dazu.':'You get one more life right away.','Du bekommst sofort 500 Punkte.':'You get 500 points right away.','Fünf Miau mehr!':'Five more meows!','Trau ich mich!':'I dare!',
+'Badezeit!':'Bath time!','{0} ist ganz {1}. Schrubb die Farbe ab!':'{0} is all {1}. Scrub the paint off!','Noch {0} % Farbe':'{0}% paint left','Blitzblank!':'Squeaky clean!','{0} glänzt wieder wie neu.':'{0} is shining like new.','Föhnzeit!':'Blow-dry time!','{0} ist klatschnass. Puste das Fell trocken!':'{0} is soaking wet. Blow the fur dry!',
+'Autsch, zu heiß! Halt den Föhn in Bewegung.':'Ouch, too hot! Keep the dryer moving.','Noch {0} % nass':'{0}% wet','Plüschalarm!':'Fluff alert!','{0} ist trocken und flauschig wie nie.':'{0} is dry and fluffier than ever.','{0} Punkte! Die Mäuse der ganzen Straße feiern {1} und {2}.':'{0} points! Every mouse on the street cheers for {1} and {2}.','Extraleben':'Extra Life',
+'Sofort ein Leben mehr.':'One more life right away.','Noch einmal drehen, auf eigene Gefahr!':'Spin again, at your own risk!','Halsbonbons':'Throat Drops','Sofort drei Miau mehr.':'Three more meows right away.','Nächste Nacht drei Miau mehr.':'Three more meows next night.','Tiefkühlzeit':'Deep Freeze','Gleich erstarrt alles für acht Sekunden.':'Everything is about to freeze for eight seconds.',
+'Nächste Nacht 15 Sekunden mehr.':'15 more seconds next night.','Als Helm fängt es ein Missgeschick ab.':'As a helmet, it absorbs one mishap.','Teebeutel':'Tea Bag','Bald steht sicher eine Teetasse da.':'A teacup is sure to appear soon.','Nächste Nacht steht sicher eine Teetasse da.':'A teacup is sure to appear next night.','Schleicht bis Spielende statt {0}.':'Replaces {0} for this game.',
+'Bis Spielende statt {0} dabei.':'Replaces {0} for this game.','Katzenfarben':'Cat Colors','Für immer frei, wählbar ab dem nächsten Spiel.':'Yours forever, from your next game on.','Mausfarben':'Mouse Colors',' Körbchen':' Basket','Macht die Pausen gemütlicher.':'Makes breaks cozier.','Zum Einkuscheln am Ende jeder Nacht.':'For snuggling up at the end of every night.','{0} (Katze)':'{0} (cat)',
+'{0} (Maus)':'{0} (mouse)','Zum Sushibuffet':'To the sushi buffet','Sonderlevel starten':'Start bonus level','Nächste Nacht':'Next night','Was ist da los?':'What’s going on?','Ab in die Wanne':'Into the tub','Föhn holen':'Get the hair dryer','Zum Kühlschrank':'To the fridge','Kühlschrankladen':'Fridge Shop','Danke für den Einkauf! Noch {0} Punkte.':'Thanks for shopping! {0} points left.',
+'Du hast {0} Punkte. Such dir eine Sache aus!':'You have {0} points. Pick one thing!','nicht mehr da':'gone','weg':'gone',' Punkte':' points','Nur eine Sache pro Besuch':'One item per visit','Ware antippen':'Tap an item','Schon 9 Leben':'Already 9 lives','Schon auf dem Kopf':'Already on your head','Alle Farben frei':'All colors unlocked','Verkauft':'Sold',
+'Dir fehlen {0} Punkte':'You’re {0} points short','Kaufen für {0}':'Buy for {0}','Eine Dauerwirkung ersetzt die bisherige.':'A lasting effect replaces the current one.','{0} ist frei! Wählbar beim nächsten Spiel.':'{0} is unlocked! Available in your next game.','{0} gekauft! Noch {1} Punkte.':'Bought: {0}! {1} points left.',
+'Sieben Leben in einer Nacht. Das muss man erst mal schaffen.':'Seven lives in one night. That takes some doing.','Erste Nacht, schon fertig. Sehr effizient!':'First night, already done. Very efficient!','{0} sucht ab morgen eine neue Katze.':'{0} is looking for a new cat from tomorrow.','Glückwunsch, das war der leichte Teil.':'Congratulations, that was the easy part.',
+'Die Sushis bedanken sich. Sie leben noch, {0} eher nicht.':'The sushi say thank you. They survived, {0} not so much.','Vielleicht wäre Trockenfutter doch eine Option?':'Maybe dry food is an option after all?','Die Küche gewinnt. Sie hat sich nicht mal angestrengt.':'The kitchen wins. It wasn’t even trying.',
+'Ein Goldfisch wäre weiter gekommen. Zu Fuß.':'A goldfish would have got further. On foot.','. Rekord: ':'. Record: ',' Abzug durch Optionen: {0}.':' Deducted for options: {0}.',' Mutprobe: +{0}.':' Dare: +{0}.','{0} {1} Reihen und {2} Punkte{3}{4}{5}':'{0} {1} rows and {2} points{3}{4}{5}',' Abzug zuletzt: {0}.':' Last deduction: {0}.','{0} {1}{2} Punkte{3}{4}{5}':'{0} {1}{2} points{3}{4}{5}',
+'Alter Rekord':'Old record','Ab ins Bett':'Off to bed','Zur Statistik':'To the stats','einfacher Modus':'easy mode','ohne Katastrophen':'no disasters','Mutprobe':'dare',' Reihen':' rows','Endlosspiel':'Endless Game','Noch keine Einträge.':'No entries yet.','Noch eine Runde':'Play again','Liste der Nächte':'Nights list','Endlos-Liste':'Endless list',' hat Hunger':' is hungry',
+' Start: {0}.':' Start: {0}.','Drei Sushi der Reihe nach, die Erdnuss für {0}, dann ab ins Körbchen!{1}':'Three sushi in order, the peanut for {0}, then off to the basket!{1}','gewaschen':'washed','geföhnt':'blow-dried','{0} wurde {1}!':'{0} got {1}!',
+'Lauf mit {0} so weit, wie deine Leben reichen! Sammle Sushi in beliebiger Reihenfolge, die Uhr steht still. Alle {1} Punkte öffnet der Kühlschrank.':'Run with {0} as far as your lives will take you! Collect sushi in any order, there’s no clock. The fridge opens every {1} points.',
+'Mokka ist die rundeste Katze der Straße und hat nachts immer Hunger. Eines Abends fand sie in der Küche eine winzige Maus, die in einer leeren Teetasse fror. Statt sie zu jagen, rollte Mokka sich um sie herum, bis ihr warm war. Seitdem sind Mokka und Krümel unzertrennlich und suchen jede Nacht zusammen einen Mitternachtssnack. Nur die Küche schläft leider nie: Überall rollt, saugt und kleckert es!':'Mokka is the roundest cat on the street and always hungry at night. One evening she found a tiny mouse in the kitchen, shivering in an empty teacup. Instead of chasing her, Mokka curled up around her until she was warm. Ever since, Mokka and Crumb have been inseparable, and every night they look for a midnight snack together. If only the kitchen ever slept: something is always rolling, humming or spilling!',
+'Spiel starten':'Start game','Mehr Farben gibt es im Kühlschrank.':'Find more colors in the fridge.','Einfacher Modus':'Easy Mode','Langsamer, mehr Zeit, ':'Slower, more time, ','−50 % Punkte':'−50% points','Ohne Katastrophen':'No Disasters','Kein Dunkel, kein Beben, ':'No dark, no quakes, ','−20 % Punkte':'−20% points','Kurze Pause':'Short Break','. Glücksrad: {0}':'. Lucky wheel: {0}',
+'{0} putzt sich die Pfoten. Tarot-Ziehungen übrig: {1}{2}':'{0} is having a quick wash. Tarot draws left: {1}{2}','Huiii!':'Wheee!','Käse! Noch {0}':'Cheese! {0} to go','Alles! Ab ins Mauseloch':'That’s all! Into the mousehole','Erdnuss! 5 Sekunden mehr':'Peanut! 5 more seconds','Tarotkarte! Eine Ziehung mehr':'Tarot card! One more draw',
+'Supersushi! 300 Punkte und ein Miau':'Super Sushi! 300 points and a meow','Supersushi! 300 Punkte':'Super Sushi! 300 points','Joker! {0} erledigt':'Joker! {0} done','Lieblingssorte! {0} extra':'Favorite kind! {0} extra','Erst {0}!':'{0} first!','Mjam! Jetzt {0}':'Yum! Now {0}','Jetzt {0} einsammeln!':'Now pick up {0}!','Alle! Ab ins Körbchen':'All done! Off to the basket',
+'Jetzt noch die Erdnuss!':'Now the peanut!','Nacht {0} geschafft':'Night {0} complete','{0} Punkte Bonus. {1}':'{0} bonus points. {1}','Jetzt ist ':'Now it’s ',' dran: Hol 8 Stück Käse und meide die Fallen. Erdnüsse bringen Zeit.':'’s turn: grab 8 pieces of cheese and avoid the traps. Peanuts give you time.',' ist klatschnass. ':' is soaking wet. ',
+'{0}Jetzt wird geschlemmt: Nimm nur Teller mit {1} oder Supersushi!':'{0}Time to feast: take only plates with {1} or Super Sushi!',' ist ratzekahl. ':' is completely bald. ','Käse komplett':'All the cheese','Zeit ist um':'Time’s up',' und ein Extraleben':' and an extra life','{0} leckt {1} wieder sauber.':'{0} licks {1} clean again.',
+'{0} Ab jetzt rollt alles schneller.':'{0} Everything rolls faster from now on.','{0} von {1} Käse, {2} von {3} Erdnüssen. {4} Punkte Bonus{5}. {6}':'{0} of {1} cheese, {2} of {3} peanuts. {4} bonus points{5}. {6}','Siam':'Siamese','Karotte':'Carrot','Schnee':'Snow','Schoko':'Chocolate','Grau':'Gray','Zimt':'Cinnamon','Rettich':'Radish','Paprika':'Bell Pepper','Pilze':'Mushroom','Rosé':'Rose',
+'Rotes':'Red','Blaues':'Blue','Grünes':'Green','Lila':'Purple','Goldenes':'Golden','Das ist dir in Küche oder Vorratskammer noch nicht begegnet.':'You haven’t met this in the kitchen or pantry yet.','Das wartet {0}.':'This is waiting {0}.','auf der Wiese':'in the meadow','im Keller':'in the cellar','in der Tierarztpraxis':'at the vet’s office',
+'Diese Sorte hast du noch nicht gegessen.':'You haven’t eaten this kind yet.','{0} mit {1}':'{0} with {1}','Diese Katze schleicht noch nicht mit dir.':'This cat doesn’t sneak with you yet.','Diese Maus hast du noch nicht getroffen.':'You haven’t met this mouse yet.','Diese Figur gibt es im Kühlschrank.':'You can find this character in the fridge.','Katze, Farbe {0}':'Cat, color: {0}',
+'Maus, Farbe {0}':'Mouse, color: {0}','Das hast du noch nicht erlebt.':'You haven’t experienced this yet.','Neu im Album: {0}':'New in the album: {0}','Sammelalbum':'Sticker Album',', neu':', new','Noch nicht entdeckt':'Not discovered yet','Seite komplett! Tipp auf einen Sticker.':'Page complete! Tap a sticker.',
+'{0} von {1} Stickern gefunden. Tipp auf ein Bild!':'{0} of {1} stickers found. Tap a picture!','Reihe':'Row','Erst Käse, dann Mauseloch':'Cheese first, then the mousehole','Reihenfolge: ':'Order: ',', Erdnuss, Körbchen':', peanut, basket','Lieblings-Sushi':'Favorite sushi','Farbe von ':'Color of ','{0}, Farbe {1}':'{0}, color: {1}','Gibt es im Kühlschrankladen':'Sold in the fridge shop',
+', noch gesperrt':', still locked','Links':'Left','Hoch':'Up','Runter':'Down','Rechts':'Right','<button class="go" data-d="miau">Miau!</button>':'<button class="go" data-d="miau">Meow!</button>','Musik ausschalten':'Turn music off','Musik einschalten':'Turn music on','Geräusche einschalten':'Turn sounds on','Geräusche ausschalten':'Turn sounds off',
+'Das Spiel wurde aktualisiert. Du startest an einer neuen Stelle.':'The game was updated. You start in a new spot.','Das Spiel wurde aktualisiert. Diese Nacht beginnt von vorn.':'The game was updated. This night starts over.','Leben':'Lives','Nuss':'Nut','Miau':'Meow','Zeit':'Time','Punkte':'Points','Nächstes Ziel:':'Next goal:','Reihenfolge':'Order',
+'Spielfeld: Küche bei Nacht':'Playing field: the kitchen at night','Mokka hat Hunger':'Mokka is hungry',
+'Sammle drei Sushi in der angezeigten Reihenfolge, bring Krümel zur Erdnuss und spring ganz oben ins Körbchen. Lass dich nicht erwischen und fall nirgends rein! Den Rest findest du selbst heraus.':'Collect three sushi in the order shown, take Crumb to the peanut and jump into the basket at the very top. Don’t get caught and don’t fall into anything! You’ll figure out the rest yourself.',
+'Statistik aller Level':'Statistics for all levels','Dein Name für die Bestenliste':'Your name for the high scores','Schwierigkeit':'Difficulty','Katzenpflege: mit gedrückter Maus, Finger, Pfeiltasten oder Leertaste schrubben und föhnen':'Cat care: scrub and blow-dry by dragging, or with the arrow keys or space bar',
+'Viele Mäuse laufen jubelnd um deine Helden herum und werfen Erdnüsse und Rosen':'Lots of cheering mice run around your heroes, throwing peanuts and roses','Eddis kaltes Lädchen':'Eddi’s Cool Shop','Kaufen':'Buy','Vorige Seite':'Previous page','Nächste Seite':'Next page','Ton':'Sound','Musik':'Music','Geräusche':'Sounds','Lieber nicht':'Better not',
+'Pfeiltasten oder WASD: hüpfen':'Arrow keys or WASD: hop','Leertaste: Miau, alles erstarrt kurz':'Space bar: meow, everything freezes briefly','P: Pause':'P: pause','Mitternachtssnack by Lizzy':'Midnight Snack by Lizzy','Mitternachts\u00adsnack ':'Midnight Snack ',
+};
+let english=false;try{english=localStorage.getItem('mokka-sprache')==='en'}catch(e){}
+const TXT=(s,...v)=>{const k=s.raw?s.map((a,i)=>a+(i<v.length?`{${i}}`:'')).join(''):s,t=english&&EN[k]||k;return s.raw?t.replace(/\{(\d+)\}/g,(m,i)=>v[i]):t};
+if(english){
+ document.documentElement.lang='en';document.title=TXT(document.title);
+ const w=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT);while(w.nextNode()){const n=w.currentNode;if(n.data.trim())n.data=EN[n.data]||TXT(n.data.trim())}
+ for(const a of['title','aria-label','data-t'])for(const e of document.querySelectorAll(`main [${a}]`))e.setAttribute(a,TXT(e.getAttribute(a)));
+}
 const $=i=>document.getElementById(i),C=9,V=11,TIME=60,cv=$('c');
 let x=cv.getContext('2d'); // Ziel zum Zeichnen; für die Icons der Statistik kurz umgelenkt
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -368,21 +453,21 @@ const ROOMS=[
  {fl:[[0,'#74412f','#824c39','#945c47'],[1,'#5f3b43','#6d464f','#7f5761'],[2,'#4b4a3a','#575645','#686756']],rug:[['#2c6f86','#b4dfe6','#4a91a8',1],['#7a5aa0','#dcc8ee','#9878bd',3],['#e0b04a','#fff0c0','#c08f30',0]]}
 ];
 // Schauplätze reihum: ein Kapitel aus NIGHTS Nächten je Ort, im Endlosspiel STAY Abschnitte. ones, twos: Hindernisse mit einem und zwei Feldern, wet: Flüssigkeit; Böden zusätzlich 3=Gras 4=Beton, Teppiche 4=Blumen 5=Bretter
-const PLACES=[{name:'Küche',to:'zurück in die Küche',rooms:ROOMS},
- {name:'Wiese',to:'auf die Wiese',ones:['bee','ball'],twos:['mower','barrow'],wet:'brook',rooms:[
+const PLACES=[{name:TXT('Küche'),to:TXT('zurück in die Küche'),rooms:ROOMS},
+ {name:TXT('Wiese'),to:TXT('auf die Wiese'),ones:['bee','ball'],twos:['mower','barrow'],wet:'brook',rooms:[
   {fl:[[3,'#2f6b3c','#377846','#57a05c'],[3,'#2a6048','#326d52','#4f9672'],[3,'#476b2c','#527834','#7ba24c']],rug:[['#7fae4a','#cfe08a','#ffffff',4],['#c9574a','#ffe9d0','#e98a72',2],['#8fb85a','#dcea9c','#f59ac0',4]]},
   {fl:[[3,'#2b5f52','#336c5d','#549783'],[3,'#3c6b2f','#467838','#6da253']],rug:[['#6fa348','#c6da80','#ffd84f',4],['#4a7fb8','#e6f2ff','#82aedb',0],['#d9a441','#fff0c4','#f0c874',1]]}]},
- {name:'Keller',to:'in den Keller',ones:['spud','spider'],twos:['sled','basket'],wet:'leak',rooms:[
+ {name:TXT('Keller'),to:TXT('in den Keller'),ones:['spud','spider'],twos:['sled','basket'],wet:'leak',rooms:[
   {fl:[[4,'#3b3f4a','#474c58','#5c6270'],[4,'#443c3a','#514846','#685d59'],[4,'#34434a','#3f5058','#546771']],rug:[['#9a6a3c','#c9965c','#6f4826',5],['#7d5a3a','#b08656','#583c24',5],['#6a7f4a','#c3d49a','#8aa163',1]]},
   {fl:[[4,'#40394c','#4c4459','#625873'],[1,'#3a3f45','#444a51','#444a51']],rug:[['#a87a4a','#d6a96e','#7a5430',5],['#8c4a42','#d9a08e','#ab6a5c',3],['#8a6238','#bd8c56','#61421f',5]]}]},
- {name:'Tierarztpraxis',to:'in die Tierarztpraxis',ones:['cone','gauze'],twos:['jab','crate'],wet:'wash',rooms:[
+ {name:TXT('Tierarztpraxis'),to:TXT('in die Tierarztpraxis'),ones:['cone','gauze'],twos:['jab','crate'],wet:'wash',rooms:[
   {fl:[[0,'#7fa9a8','#93bab8','#b5d6d3'],[1,'#8aa6bd','#9cb6cb','#9cb6cb'],[0,'#8f9fb0','#a1b0bf','#c0ccd8']],rug:[['#3f8f86','#d6f3ec','#64b0a6',1],['#4f78b0','#dbe8fa','#7a9fd0',2],['#c46a86','#fbdde6','#de93aa',0]]},
   {fl:[[1,'#83ab97','#96bba8','#96bba8'],[0,'#a39bb8','#b3acc6','#cfc9dd']],rug:[['#5a6fa8','#dfe5fa','#8496c9',3],['#4a9a6a','#d8f2df','#74b98d',2],['#d08a4a','#ffe6c8','#e6ab74',1]]}]}];
 let site=0; // Schauplatz der laufenden Nacht
 const NIGHTS=5,STAY=6,placeAt=n=>Math.floor(n/NIGHTS)%PLACES.length,firstTour=n=>n<NIGHTS*PLACES.length;
 // Neue Hindernisse in Nacht n, nur beim ersten Besuch eines Ortes
 const newly=n=>{const o=PLACES[placeAt(n)],k=n%NIGHTS;return firstTour(n)?((placeAt(n)?[[o.ones[0],o.twos[0],o.wet],[o.ones[1]],[o.twos[1]]]:DEBUT)[k]||[]).map(k=>CAUSE[k][0]).join(', '):''};
-const morrow=()=>{const n=lv+1,p=PLACES[placeAt(n)],neu=newly(n);return n%NIGHTS===0?`Morgen geht es ${p.to}${placeAt(n)?'!':', dort ist jetzt mehr los.'}`:neu?`Morgen neu: ${neu}.`:'Morgen wird es noch wilder.'};
+const morrow=()=>{const n=lv+1,p=PLACES[placeAt(n)],neu=newly(n);return n%NIGHTS===0?TXT`Morgen geht es ${p.to}${placeAt(n)?'!':TXT(', dort ist jetzt mehr los.')}`:neu?TXT`Morgen neu: ${neu}.`:TXT('Morgen wird es noch wilder.')};
 // Startorte: reach = weitester Ort, den man je erreicht hat, origin = für das nächste Spiel gewählter Ort
 let reach=0,origin=0;
 try{reach=Math.max(0,Math.min(PLACES.length-1,Math.floor(+localStorage.getItem('mokka-orte'))||0))}catch(e){}
@@ -390,8 +475,8 @@ function unlock(p){if(p<=reach)return false;reach=p;try{localStorage.setItem('mo
 try{origin=Math.max(0,Math.min(reach,Math.floor(+localStorage.getItem('mokka-start'))||0))}catch(e){}
 // Knopf in den Optionen: jedes Tippen zeigt den nächsten Ort. Freie werden sofort gewählt, gesperrte nennen nur die Nacht, ab der sie frei sind
 function depart(){
- const b=document.createElement('button'),s=document.createElement('span'),n=document.createElement('b');b.type='button';b.id='from';s.textContent='Startort';b.append(s,n);
- let at=origin;const label=()=>{const shut=at>reach;n.textContent=PLACES[at].name+(shut?` ab Nacht ${at*NIGHTS+1}`:' ›');n.className=shut?'shut':''};label();
+ const b=document.createElement('button'),s=document.createElement('span'),n=document.createElement('b');b.type='button';b.id='from';s.textContent=TXT('Startort');b.append(s,n);
+ let at=origin;const label=()=>{const shut=at>reach;n.textContent=PLACES[at].name+(shut?TXT` ab Nacht ${at*NIGHTS+1}`:' ›');n.className=shut?'shut':''};label();
  b.onclick=e=>{e.stopPropagation();at=(at+1)%PLACES.length;label();if(at>reach)return tone(260,200,.1);origin=at;try{localStorage.setItem('mokka-start',origin)}catch(x){}tone(500,750,.08)};return b;
 }
 // Hindernisse eines Schauplatzes einsetzen; beim ersten Besuch kommen die dritte und vierte Art erst in Nacht 2 und 3 dazu. Nur Saugroboter drehen um, weil nur sie vorher blinken
@@ -440,8 +525,8 @@ function levy(){const n=Math.max(0,score-from);toll=n-Math.round(n*RATE());settl
 // Unter freiem Himmel kann kein Strom ausfallen
 const meadow=()=>endless?placeAt(lanes[cat.r]?.level||0)===1:site===1;
 /* Zufällige Ereignisse */
-function blackout(){dark=0;say('Stromausfall!');bolt();noise(.09,.3,1400);tone(420,38,1,'sawtooth',.08,.05);tone(210,30,1.1,'triangle',.12,.05)}
-function tremor(){quake=0;say('Erdbeben!');noise(1.9,.6,130);noise(.5,.5,240,.7);for(let i=0;i<11;i++)tone(38+Math.random()*26,30,.2,'sawtooth',.09,i*.15);tone(150,45,.35,'triangle',.2,.7)}
+function blackout(){dark=0;say(TXT('Stromausfall!'));bolt();noise(.09,.3,1400);tone(420,38,1,'sawtooth',.08,.05);tone(210,30,1.1,'triangle',.12,.05)}
+function tremor(){quake=0;say(TXT('Erdbeben!'));noise(1.9,.6,130);noise(.5,.5,240,.7);for(let i=0;i<11;i++)tone(38+Math.random()*26,30,.2,'sawtooth',.09,i*.15);tone(150,45,.35,'triangle',.2,.7)}
 // Das Beben wirft Mokka ein paar Reihen zurück: auf einen Teppich in der Nähe, sonst auf die nächste trockene Reihe. Kurz geschützt, kein Lebensverlust
 function toss(){
  if(cat.r<1||cat.r>=R-1||nut.t>=0||cup?.t>=0)return;
@@ -459,16 +544,16 @@ function events(dt){
 
 /* Statistik: h zählt die Missgeschicke der laufenden Nacht nach Ursache, log sammelt alle Level dieser Runde */
 // Ursache: [Name, Ausruf im Spiel und in der Statistik, Breite in Feldern]; ohne Breite wird ein eigenes Bild gezeichnet
-const CAUSE={q:['Pinsel','Angepinselt',2],v:['Saugroboter','Weggesaugt',1],p:['Nudelholz','Plattgerollt',2],c:['Teewagen','Abserviert',2],b:['Besen','Weggefegt',2],z:['Spielzeugzug','Abgefahren',2],e:['Ei','Angeditscht',1],w:['Wollknäuel','Verheddert',1],d:['Aufziehente','Weggequakt',1],o:['Orange','Ausgepresst',1],n:['Walnuss','Geknackt',1],u:['Dose','Eingedost',2],
- bee:['Hummel','Angebrummt',1],ball:['Fußball','Abgeschossen',1],mower:['Rasenmäher','Abgemäht',2],barrow:['Schubkarre','Umgekarrt',2],spud:['Kartoffel','Zerstampft',1],spider:['Spinne','Eingesponnen',1],sled:['Schlitten','Umgerodelt',2],basket:['Wäschekorb','Eingewickelt',2],
- cone:['Halskrause','Eingetrichtert',1],gauze:['Verbandsrolle','Einbandagiert',1],jab:['Spritze','Gepikst',2],crate:['Transportbox','Eingepackt',2],brook:['Bach','Weggespült'],leak:['Rohrbruch','Vollgelaufen'],wash:['Shampoo','Eingeschäumt'],
- milk:['Milch','Eingetunkt'],cocoa:['Kakao','Verkakaot'],suds:['Spülwasser','Abgespült'],soup:['Tomatensuppe','Eingesuppt'],trap:['Mausefalle','Zugeschnappt'],sun:['Zeit abgelaufen','Verschlafen']};
+const CAUSE={q:[TXT('Pinsel'),TXT('Angepinselt'),2],v:[TXT('Saugroboter'),TXT('Weggesaugt'),1],p:[TXT('Nudelholz'),TXT('Plattgerollt'),2],c:[TXT('Teewagen'),TXT('Abserviert'),2],b:[TXT('Besen'),TXT('Weggefegt'),2],z:[TXT('Spielzeugzug'),TXT('Abgefahren'),2],e:[TXT('Ei'),TXT('Angeditscht'),1],w:[TXT('Wollknäuel'),TXT('Verheddert'),1],d:[TXT('Aufziehente'),TXT('Weggequakt'),1],o:['Orange',TXT('Ausgepresst'),1],n:[TXT('Walnuss'),TXT('Geknackt'),1],u:[TXT('Dose'),TXT('Eingedost'),2],
+ bee:[TXT('Hummel'),TXT('Angebrummt'),1],ball:[TXT('Fußball'),TXT('Abgeschossen'),1],mower:[TXT('Rasenmäher'),TXT('Abgemäht'),2],barrow:[TXT('Schubkarre'),TXT('Umgekarrt'),2],spud:[TXT('Kartoffel'),TXT('Zerstampft'),1],spider:[TXT('Spinne'),TXT('Eingesponnen'),1],sled:[TXT('Schlitten'),TXT('Umgerodelt'),2],basket:[TXT('Wäschekorb'),TXT('Eingewickelt'),2],
+ cone:[TXT('Halskrause'),TXT('Eingetrichtert'),1],gauze:[TXT('Verbandsrolle'),TXT('Einbandagiert'),1],jab:[TXT('Spritze'),TXT('Gepikst'),2],crate:[TXT('Transportbox'),TXT('Eingepackt'),2],brook:[TXT('Bach'),TXT('Weggespült')],leak:[TXT('Rohrbruch'),TXT('Vollgelaufen')],wash:['Shampoo',TXT('Eingeschäumt')],
+ milk:[TXT('Milch'),TXT('Eingetunkt')],cocoa:[TXT('Kakao'),TXT('Verkakaot')],suds:[TXT('Spülwasser'),TXT('Abgespült')],soup:[TXT('Tomatensuppe'),TXT('Eingesuppt')],trap:[TXT('Mausefalle'),TXT('Zugeschnappt')],sun:[TXT('Zeit abgelaufen'),TXT('Verschlafen')]};
 const WET={brook:'#3a86b8',leak:'#3f6f70',wash:'#b79be0',milk:'#f8efdc',cocoa:'#6e4231',suds:'#5fb0c6',soup:'#c9432f'};
 // Nass bis zum Ende der Nacht: soak = letzte Flüssigkeit, drops = Tropfspur am Boden, fine = abgezogene Punkte. DRIP: [Tropfen, dunkler Rand]
 const DRIP={brook:['#8fd0f5','#2f74a8'],leak:['#9cc9c4','#3f6f70'],wash:['#e6d6ff','#8a6cc0'],milk:['#ffffff','#a9bdd6'],cocoa:['#8a5238','#4a281c'],suds:['#a5e6fa','#3f93bd']},SPLASH=50,CLEAN=300;
 let soak='',drops=[],dripT=0,fine=0;
 // Pinsel hinterlassen Farbkleckse (blots: r Reihe, x Feld, i Farbe, t Alter). Wer hineintritt, behält die Farbe bis zum Ende der Nacht (tint, -1 = eigene Farbe). PAINTS: [Name, Fell, Schatten, Abzeichen]
-const PAINTS=[['himmelblau','#6cc4f5','#3f8fd6','#1f4f8f'],['grasgrün','#8edb6a','#55a544','#24622f'],['knallpink','#ff86bd','#d94f8f','#8a1f56'],['lila','#bd8cf5','#8a57cc','#4b2688'],['türkis','#5fe0cc','#2fa898','#12605c']],DRY=5;
+const PAINTS=[[TXT('himmelblau'),'#6cc4f5','#3f8fd6','#1f4f8f'],[TXT('grasgrün'),'#8edb6a','#55a544','#24622f'],[TXT('knallpink'),'#ff86bd','#d94f8f','#8a1f56'],[TXT('lila'),'#bd8cf5','#8a57cc','#4b2688'],[TXT('türkis'),'#5fe0cc','#2fa898','#12605c']],DRY=5;
 let blots=[],tint=-1;
 // Orangen im Käse-Level: Saft färbt die Maus bis zum Ende des Levels orange (zest) und bleibt als Fleck am Boden (stains: r Reihe, x Feld)
 let zest=false,stains=[];
@@ -483,7 +568,7 @@ function paintwork(dt){
  if(cat.h<.9||cat.r<1)return;
  const b=blots.find(b=>b.r===cat.r&&Math.abs(b.x-cat.x)<.55);if(!b)return;
  blots.splice(blots.indexOf(b),1);if(tint===b.i)return;
- dye(b.i);say(`Platsch! ${N()} ist jetzt ${PAINTS[b.i][0]}`);msgT=2.2;noise(.14,.25,700);tone(300,900,.14,'sine',.12);tone(900,1400,.12,'triangle',.08,.12);
+ dye(b.i);say(TXT`Platsch! ${N()} ist jetzt ${PAINTS[b.i][0]}`);msgT=2.2;noise(.14,.25,700);tone(300,900,.14,'sine',.12);tone(900,1400,.12,'triangle',.08,.12);
 }
 // Flucht: beim Stromausfall rennt die Maus allein ins Körbchen und wartet dort. away = Sekunden seit dem Schreck, flee = Startpunkt und ob sie die Erdnuss mitnimmt
 let away=-1,flee=null;
@@ -497,17 +582,17 @@ function fling(){
  lanes.forEach((l,r)=>{if(l?.k==='f'&&r!==cat.r&&!(endless&&(r<cat.r-6||r>cat.r+3)))for(let c=1;c<C-1;c++)if(!things.some(k=>k.r===r&&Math.abs(k.c-c)<1.5))spots.push({r,c})});
  const rows=[...new Set(spots.map(s=>s.r))],r=rows[Math.floor(Math.random()*rows.length)],s=mix(spots.filter(s=>s.r===r))[0];if(!s)return;
  lost={...s,a:away>=0?4.1:cat.fx,b:away>=0?0:cat.fr-.4,t:0};away=-1;
- say(M()+' wurde weggeschleudert!');msgT=2.4;tone(900,2600,.35,'square',.05);tone(2600,700,.5,'square',.04,.35);tone(200,90,.12,'triangle',.14,FLY);
+ say(M()+TXT(' wurde weggeschleudert!'));msgT=2.4;tone(900,2600,.35,'square',.05);tone(2600,700,.5,'square',.04,.35);tone(200,90,.12,'triangle',.14,FLY);
 }
 function pickup(dt){
  if(!lost)return;lost.t+=dt;
  if(lost.t<FLY||cat.h<1||cat.r!==lost.r||Math.abs(cat.x-lost.c)>1)return;
- const calmly=lost.wait;pal.x=lost.c;pal.r=lost.r;pal.flip=0;lost=null;scared=!calmly;cling=0;mount();score+=100;say(calmly?`Da ist ${M()} ja wieder!`:M()+' hält sich gut fest!');[784,988,1319].forEach((f,k)=>tone(f,f*1.02,.14,'triangle',.1,k*.08));
+ const calmly=lost.wait;pal.x=lost.c;pal.r=lost.r;pal.flip=0;lost=null;scared=!calmly;cling=0;mount();score+=100;say(calmly?TXT`Da ist ${M()} ja wieder!`:M()+TXT(' hält sich gut fest!'));[784,988,1319].forEach((f,k)=>tone(f,f*1.02,.14,'triangle',.1,k*.08));
 }
 const FRIGHT=.45,dash=()=>.6+flee.r*.075;
 function bolt(){
  if(bonus||lost||scared||away>=0||nut.t>=0||cup?.t>=0)return;
- if(endless){scared=true;cling=0;mount();thenSay=M()+' klammert sich fest!';tone(1500,2700,.09,'square',.05,.12);return} // hier gibt es kein Körbchen als Zuflucht
+ if(endless){scared=true;cling=0;mount();thenSay=M()+TXT(' klammert sich fest!');tone(1500,2700,.09,'square',.05,.12);return} // hier gibt es kein Körbchen als Zuflucht
  flee={x:pal.ride?cat.x:pal.x,r:pal.ride?cat.r-.4:pal.r,nut:!nut.done};away=0;
  tone(1500,2700,.09,'square',.05,.12);tone(2700,1900,.16,'square',.05,.22);
  for(let i=0;i<9;i++)tone(900+i%2*250,700,.03,'triangle',.05,FRIGHT+i*.09);
@@ -522,7 +607,7 @@ function steal(dt){
   const f=thief;f.t+=dt;
   if(f.p==='in'){
    if(nut.done||nut.t>=0){f.p='out';f.a=Math.min(1,f.t/SNEAK);f.t=0;return} // zu spät gekommen
-   if(f.t>=SNEAK){f.p='eat';f.t=0;f.a=1;say(f.name+' frisst die Erdnuss weg!');msgT=2;tone(1500,900,.16,'square',.05)}
+   if(f.t>=SNEAK){f.p='eat';f.t=0;f.a=1;say(f.name+TXT(' frisst die Erdnuss weg!'));msgT=2;tone(1500,900,.16,'square',.05)}
   }else if(f.p==='eat'){
    if(Math.floor(f.t/.3)!==Math.floor((f.t-dt)/.3))tone(260,170,.05,'square',.03);
    if(f.t>=MUNCH||nut.done){f.p='out';f.t=0;if(!nut.done)regrow()}
@@ -533,7 +618,7 @@ function steal(dt){
  if(raid<0||spent<raid||nut.done||nut.t>=0||lost||away>=0||dark>=0||quake>=0||cup?.t>=0||d<2||y<0||y>(V-1)*16||!later().length)return;
  raid=-1;const i=mix(MICE.map((_,i)=>i).filter(i=>i!==look[1]))[0];
  thief={p:'in',t:0,a:0,s:nut.c<4?-1:1,r:nut.r,c:nut.c,name:MICE[i][2],pics:paint('mouse',{...PAL,...MICE[i][1]})};
- say('Huch, da kommt '+thief.name+'!');for(let k=0;k<5;k++)tone(760+k%2*200,600,.03,'triangle',.05,k*.12);
+ say(TXT('Huch, da kommt ')+thief.name+'!');for(let k=0;k<5;k++)tone(760+k%2*200,600,.03,'triangle',.05,k*.12);
 }
 // Plätze für die Ersatznuss: ein anderer Teppich, mindestens FAR Reihen vor der Katze, am liebsten noch hinter der gestohlenen Nuss. Gibt es keinen, kommt der Dieb gar nicht erst
 const FAR=4;
@@ -546,21 +631,21 @@ function regrow(){
  const {r,c}=mix(later())[0]??{r:nut.r,c:nut.c};
  stolen++;nut={r,c,x:c,t:-1,done:false};
  for(let i=0;i<9;i++)puffs.push({x:c,r,a:i*.7,t:0});
- say('Weiter oben liegt eine neue Erdnuss!');msgT=2.2;tone(700,1400,.12,'triangle',.1);tone(1400,1900,.12,'triangle',.08,.12);
+ say(TXT('Weiter oben liegt eine neue Erdnuss!'));msgT=2.2;tone(700,1400,.12,'triangle',.1);tone(1400,1900,.12,'triangle',.08,.12);
 }
 // Mauseloch am Teppichrand: ist die Erdnuss gefressen und die Katze daneben, schlüpft die Maus hindurch und kommt im Körbchen heraus
 let den=null;
 const DIVE=.45,POP=1.2,HOLE=100;
 function burrow(){
  if(!den||away>=0||lost||scared||quake>=0||nut.t>=0||cup?.t>=0||cat.h<1||cat.r!==den.r||Math.abs(cat.x-den.c)>1)return;
- if(!nut.done&&!endless){if(!den.hint){den.hint=true;say(M()+' will erst die Erdnuss!')}return}
+ if(!nut.done&&!endless){if(!den.hint){den.hint=true;say(M()+TXT(' will erst die Erdnuss!'))}return}
  flee={x:pal.ride?cat.x:pal.x,r:pal.ride?cat.r-.4:pal.r,nut:false,den};away=0;
- collect('den');score+=HOLE;say(`Ab durchs Mauseloch! ${HOLE} Punkte`);msgT=2.2;
+ collect('den');score+=HOLE;say(TXT`Ab durchs Mauseloch! ${HOLE} Punkte`);msgT=2.2;
  for(let i=0;i<4;i++)tone(900+i%2*250,700,.03,'triangle',.05,i*.1);tone(1100,260,.3,'sine',.09,DIVE);tone(320,1300,.22,'sine',.09,POP);tone(1500,2100,.09,'triangle',.08,POP+.22);
 }
 function scurry(dt){
  if(away<0)return;const was=away;away+=dt;if(flee.den){if(endless&&away>=POP)emerge();return}
- if(was<FRIGHT&&away>=FRIGHT){if(flee.nut)nut.done=true;say(flee.nut?M()+' flitzt mit der Nuss ins Körbchen!':M()+' flitzt ins Körbchen!');msgT=2.4}
+ if(was<FRIGHT&&away>=FRIGHT){if(flee.nut)nut.done=true;say(flee.nut?M()+TXT(' flitzt mit der Nuss ins Körbchen!'):M()+TXT(' flitzt ins Körbchen!'));msgT=2.4}
 }
 let log=[],hits={},spent=0,from=0;
 let stolen=0; // so oft wurde in dieser Nacht die Erdnuss geklaut
@@ -579,14 +664,14 @@ function causeIcon(k){
 function chips(h,theft=0){
  const box=document.createElement('div');box.className='chips';
  for(const[k,n]of Object.entries(h).sort((a,b)=>b[1]-a[1])){if(!CAUSE[k])continue;const s=document.createElement('span');s.title=`${CAUSE[k][0]}: ${n}×`;s.setAttribute('role','img');s.setAttribute('aria-label',s.title);s.append(causeIcon(k),`${CAUSE[k][1]} ×${n}`);box.append(s)}
- if(theft){const s=document.createElement('span'),c=document.createElement('canvas');icon(c,'nut');s.title=`Erdnuss geklaut: ${theft}×`;s.setAttribute('role','img');s.setAttribute('aria-label',s.title);s.append(c,`Beklaut ×${theft}`);box.append(s)}
+ if(theft){const s=document.createElement('span'),c=document.createElement('canvas');icon(c,'nut');s.title=TXT`Erdnuss geklaut: ${theft}×`;s.setAttribute('role','img');s.setAttribute('aria-label',s.title);s.append(c,TXT`Beklaut ×${theft}`);box.append(s)}
  return box;
 }
 function nightStats(){
  const n=count(hits),s=document.createElement('span');
- s.textContent=bonus||buffet?n?`Missgeschicke: ${n} (−${n*5} Sekunden)`:'Kein Missgeschick!':n?`Leben verloren: ${n}${fine?` · Nass: −${fine} Punkte`:''}`:`Kein Leben verloren: ${CLEAN} Punkte extra!`;
- if(toll)s.textContent+=` · Optionen: −${toll} Punkte`;
- if(gain)s.textContent+=` · Mutprobe: +${gain} Punkte`;
+ s.textContent=bonus||buffet?n?TXT`Missgeschicke: ${n} (−${n*5} Sekunden)`:TXT('Kein Missgeschick!'):n?TXT`Leben verloren: ${n}${fine?TXT` · Nass: −${fine} Punkte`:''}`:TXT`Kein Leben verloren: ${CLEAN} Punkte extra!`;
+ if(toll)s.textContent+=TXT` · Optionen: −${toll} Punkte`;
+ if(gain)s.textContent+=TXT` · Mutprobe: +${gain} Punkte`;
  const neu=fresher();if(neu)s.textContent+=' · '+neu;
  $('hurt').replaceChildren(s,...n||stolen?[chips(hits,stolen)]:[]);
 }
@@ -596,13 +681,13 @@ function totals(){
  // Je Level nur eine kurze Zeile; die Todesarten stehen einmal zusammengezählt in der Zeile Gesamt
  const row=(name,lost,time,pts)=>{const tr=document.createElement('tr'),th=document.createElement('th');th.scope='row';th.textContent=name;tr.append(th);
   for(const v of[lost,time,pts]){const d=document.createElement('td');d.textContent=v;tr.append(d)}return tr};
- const minus=n=>n?'−'+n:'0',all=row('Gesamt',minus(count(sum)),clock(log.reduce((a,e)=>a+e.t,0)),score);all.className='sum';
+ const minus=n=>n?'−'+n:'0',all=row(TXT('Gesamt'),minus(count(sum)),clock(log.reduce((a,e)=>a+e.t,0)),score);all.className='sum';
  if(count(sum)||theft){const d=document.createElement('td');d.className='all';d.append(chips(sum,theft));all.append(d)}
- const tb=document.createElement('table');tb.innerHTML='<thead><tr><th scope="col">Level</th><th scope="col">Leben</th><th scope="col">Zeit</th><th scope="col">Punkte</th></tr></thead><tbody></tbody>';
- tb.tBodies[0].append(all,...paid?[row('Kühlschrank','–','–','−'+paid)]:[],...log.map(e=>row(e.f?'Buffet':e.b?'Sonder':e.e?'Endlos':'Nacht '+e.l,e.b?'–':minus(count(e.h)),clock(e.t),e.p)));
+ const tb=document.createElement('table');tb.innerHTML=TXT('<thead><tr><th scope="col">Level</th><th scope="col">Leben</th><th scope="col">Zeit</th><th scope="col">Punkte</th></tr></thead><tbody></tbody>');
+ tb.tBodies[0].append(all,...paid?[row(TXT('Kühlschrank'),'–','–','−'+paid)]:[],...log.map(e=>row(e.f?'Buffet':e.b?TXT('Sonder'):e.e?TXT('Endlos'):TXT('Nacht ')+e.l,e.b?'–':minus(count(e.h)),clock(e.t),e.p)));
  $('stats').replaceChildren(tb);
  const n=count(sum),worst=Object.entries(sum).sort((a,b)=>b[1]-a[1])[0];
- st='stats';show('Deine Runde',`${n} Leben verloren.${worst?` Am häufigsten: ${CAUSE[worst[0]]?.[1]} (${worst[1]}×).`:''} ${theft?`Erdnuss geklaut: ${theft}×.`:'Nie beklaut!'}`,'Zur Bestenliste');$('stats').scrollTop=0;
+ st='stats';show(TXT('Deine Runde'),TXT`${n} Leben verloren.${worst?TXT` Am häufigsten: ${CAUSE[worst[0]]?.[1]} (${worst[1]}×).`:''} ${theft?TXT`Erdnuss geklaut: ${theft}×.`:TXT('Nie beklaut!')}`,TXT('Zur Bestenliste'));$('stats').scrollTop=0;
 }
 
 /* Endlosspiel: keine Uhr, keine Reihenfolge, kein Körbchen. Vor der Katze wächst die Küche abschnittsweise nach, hinter ihr verschwindet sie */
@@ -653,19 +738,19 @@ function buildEndless(){
 function roam(dt){
  if(cat.r<(cat.h===1?AHEAD:9))extend();
  lv=Math.floor(climbed()/10);
- {const here=lanes[cat.r]?.level||0;if(here>met&&msgT<=0){const p=placeAt(here),moved=p!==placeAt(met),neu=newly(here);met=here;if(moved){unlock(p);say(PLACES[p].name+'!');msgT=2.4}else if(neu){say('Neu: '+neu);msgT=2.4}}}
- if(atBuffet()){if(spent-dined>12){say(`Sushibuffet! Iss nur ${FLAVORS[look[2]][0]} und Supersushi`);msgT=3.4}dined=spent}
+ {const here=lanes[cat.r]?.level||0;if(here>met&&msgT<=0){const p=placeAt(here),moved=p!==placeAt(met),neu=newly(here);met=here;if(moved){unlock(p);say(PLACES[p].name+'!');msgT=2.4}else if(neu){say(TXT('Neu: ')+neu);msgT=2.4}}}
+ if(atBuffet()){if(spent-dined>12){say(TXT`Sushibuffet! Iss nur ${FLAVORS[look[2]][0]} und Supersushi`);msgT=3.4}dined=spent}
  if(tint>=0||soak){if((wear+=dt)>WEAR){wear=0;soak='';drops=[];dye(-1)}}else wear=0;
  if(scared&&(cling+=dt)>CLING){cling=0;scared=false}
  if(!tame&&!plan.length&&dark<0&&quake<0){const d=luck==='dark'?.8:luck==='quake'?.2:.5;plan.push({k:Math.random()<d?'dark':'quake',at:spent+(luck==='dark'||luck==='quake'?12:22)+Math.random()*30})}
- if(lost&&lost.t>FLY&&lost.r>cat.r+7){lost=null;pal.fx=cat.x;pal.fr=cat.r;pal.ride=true;pal.h=1;say(M()+' hat dich eingeholt!')}
+ if(lost&&lost.t>FLY&&lost.r>cat.r+7){lost=null;pal.fx=cat.x;pal.fr=cat.r;pal.ride=true;pal.h=1;say(M()+TXT(' hat dich eingeholt!'))}
  // Der Laden öffnet nach je SHOP gesammelten Punkten, auch wenn man zwischendurch etwas ausgegeben hat; nie mitten in einer Aktion
  const quiet=cat.h===1&&!sweep&&!held&&!rider&&nut.t<0&&!(cup?.t>=0)&&away<0&&dark<0&&quake<0&&lanes[cat.r].k!=='m';
  if(quiet&&score+paid>=nextShop){while(nextShop<=score+paid)nextShop+=SHOP;fridge()}
 }
 // Aus dem oberen Mauseloch heraus: die Maus wartet dort, bis die Katze sie abholt
 function emerge(){
- const o=flee.den.to,c=o.c?o.c-1:1;away=-1;flee=null;lost={r:o.r,c,a:c,b:o.r,t:FLY,wait:true};say(M()+' wartet weiter oben auf dich!');msgT=2.2;
+ const o=flee.den.to,c=o.c?o.c-1:1;away=-1;flee=null;lost={r:o.r,c,a:c,b:o.r,t:FLY,wait:true};say(M()+TXT(' wartet weiter oben auf dich!'));msgT=2.2;
 }
 
 /* Spielablauf */
@@ -700,20 +785,20 @@ function refill(v){
 function nosh(l){
  if(cat.h<=.5)return;const e=slots(l).find(e=>l.load[e.i]&&Math.abs(e.a-cat.x)<.55);if(!e)return;
  const v=l.load[e.i];l.load[e.i]='';collect(v);
- if(!tasty(v)){yuck++;score-=YUCK;say(endless?`Igitt, kein ${FLAVORS[look[2]][0]}! ${YUCK} Punkte weg`:`Igitt! ${YUCK} Punkte weg`);tone(260,140,.2,'square',.05);return}
+ if(!tasty(v)){yuck++;score-=YUCK;say(endless?TXT`Igitt, kein ${FLAVORS[look[2]][0]}! ${YUCK} Punkte weg`:TXT`Igitt! ${YUCK} Punkte weg`);tone(260,140,.2,'square',.05);return}
  yum++;if(endless)feast++;
- if(v==='super'){voice(1);score+=TREAT;say(`Supersushi! ${TREAT} Punkte`);[523,659,784,988,1319].forEach((f,k)=>tone(f,f*1.01,.2,'triangle',.1,k*.07));return}
- score+=DISH;say(`Lecker! ${DISH} Punkte`);tone(660,990,.1);tone(990,1760,.14,'triangle',.12,.1);
+ if(v==='super'){voice(1);score+=TREAT;say(TXT`Supersushi! ${TREAT} Punkte`);[523,659,784,988,1319].forEach((f,k)=>tone(f,f*1.01,.2,'triangle',.1,k*.07));return}
+ score+=DISH;say(TXT`Lecker! ${DISH} Punkte`);tone(660,990,.1);tone(990,1760,.14,'triangle',.12,.1);
 }
 function buildBuffet(){
  site=0;bonus=false;buffet=true;cheese=[];nuts=[];traps=[];lay(BUFFET);yum=yuck=0;
  const rug=deck(mix([...ROOMS])[0].rug),fl=ROOMS[0].fl[1];for(const l of lanes)if(l){if(l.v)l.fl??=fl;else l.rug=rug()}
  fish=[];order=[];heart=cup=joker=den=null;nut={r:0,c:4,x:4,t:-1,done:true};got=3;time=limit=FEAST+(easy?15:0);fresh();meow=2;freeze=0;puffs=[];top=save=R-1;place();cam=camGoal();
- say(`Nur ${FLAVORS[look[2]][0]} schmeckt!`);msgT=2.6;
+ say(TXT`Nur ${FLAVORS[look[2]][0]} schmeckt!`);msgT=2.6;
 }
 function buffetEnd(){
  const b=yum*10+(yum&&!yuck?PURE:0);score+=b;st='next';winT=0;jingle(0);book();nightStats();
- show('Pappsatt!',`${yum} Leckerbissen, ${yuck} Fehlgriffe. ${b} Punkte Bonus${yum&&!yuck?' für feinsten Geschmack':''}. ${morrow()}`,ahead());
+ show(TXT('Pappsatt!'),TXT`${yum} Leckerbissen, ${yuck} Fehlgriffe. ${b} Punkte Bonus${yum&&!yuck?TXT(' für feinsten Geschmack'):''}. ${morrow()}`,ahead());
 }
 function buildBonus(){
  site=0;bonus=true;buffet=false;lay(shuffle(PANTRY,['o','n','e'],['u','z']));
@@ -753,18 +838,18 @@ function build(){
  // Die Teetasse aus der Geschichte: in der ersten Nacht immer, danach ab und zu, auf einem Teppich ohne andere Fundstücke
  const spot=mix(rugs.filter(r=>r!==nut.r&&r!==heart?.r&&!fish.some(f=>f.r===r)))[0];
  cup=spot&&(!lv||luck==='cup'||pack.tea||Math.random()<.4)?{r:spot,c:1+Math.floor(Math.random()*7),t:-1,done:false}:null;
- if(cup)say('Hier steht eine Teetasse!');
+ if(cup)say(TXT('Hier steht eine Teetasse!'));
  // Supersushi: etwa jede siebte Nacht, in einer Reihe ohne andere Fundstücke
  const lone=mix(rows.filter(r=>![nut.r,heart?.r,cup?.r].includes(r)&&!fish.some(f=>f.r===r)))[0];
  joker=lone&&Math.random()<.15?{r:lone,c:Math.floor(Math.random()*C)}:null;
- if(joker)say('Hier liegt ein Supersushi!');
+ if(joker)say(TXT('Hier liegt ein Supersushi!'));
  // Mauseloch: etwa jede dritte Nacht, am Rand eines Teppichs auf Höhe der Erdnuss oder darüber, damit es auf dem Heimweg liegt
  const stuff=[...fish,nut,heart,cup,joker].filter(Boolean),holes=rugs.filter(r=>r<=nut.r).flatMap(r=>[0,C-1].map(c=>({r,c}))).filter(h=>!stuff.some(k=>k.r===h.r&&Math.abs(k.c-h.c)<3));
  den=Math.random()<.35&&mix(holes)[0]||null;
- if(den&&!cup&&!joker)say('Hier ist ein Mauseloch!');
- if(heart)say('Hier liegt eine Tarotkarte!');
+ if(den&&!cup&&!joker)say(TXT('Hier ist ein Mauseloch!'));
+ if(heart)say(TXT('Hier liegt eine Tarotkarte!'));
  const opened=unlock(site);
- if(site&&lv%NIGHTS===0){thenSay=msgT>0?msg:'';say(PLACES[site].name+(opened?'! Jetzt als Startort frei':'!'));msgT=2.4}
+ if(site&&lv%NIGHTS===0){thenSay=msgT>0?msg:'';say(PLACES[site].name+(opened?TXT('! Jetzt als Startort frei'):'!'));msgT=2.4}
  limit+=pack.time;got=0;time=limit;fresh();meow=(luck==='meow'?2:luck==='hoarse'?0:1)+pack.meow;pack={meow:0,time:0};
  // fremde Maus, höchstens einmal pro Nacht; mit Pech am Glücksrad fast immer und schon in der ersten Nacht
  if(luck==='thief')raid=1+Math.random()*6;else if(lv&&Math.random()<.7)raid=2+Math.random()*8;
@@ -781,21 +866,21 @@ const SILL=32,camGoal=()=>Math.max(0,Math.min((R-V)*16+SILL,(cat.fr+(cat.r-cat.f
 function goal(){
  if(bonus){
   const far=k=>Math.abs(k.r-cat.r)+Math.abs(k.c-cat.x)*.5,k=cheese.reduce((a,b)=>!a||far(b)<far(a)?b:a,null);
-  return k?{r:k.r,c:k.c,icon:'cheese',name:'Käse'}:{r:0,c:4,icon:'hole',name:'Mauseloch'};
+  return k?{r:k.r,c:k.c,icon:'cheese',name:TXT('Käse')}:{r:0,c:4,icon:'hole',name:TXT('Mauseloch')};
  }
  if(buffet||atBuffet()){ // der nächste Teller, der schmeckt
   let best=null,d=99;lanes.forEach((l,r)=>{if(l?.k==='t')for(const e of slots(l))if(e.a>=0&&e.a<=C-1&&tasty(l.load[e.i])){const n=Math.abs(r-cat.r)+Math.abs(e.a-cat.x)*.5;if(n<d){d=n;best={r,c:e.a}}}});
   // abgegrast: im Endlosspiel gilt dann wieder das normale Ziel
-  if(!endless||lanes.some((l,r)=>l?.k==='t'&&Math.abs(r-cat.r)<7&&l.load.some(tasty)))return{r:endless?Math.max(1,cat.r-3):0,c:4,...best,icon:'nigiri_'+look[2],name:endless?`Nur ${FLAVORS[look[2]][0]} und Supersushi`:FLAVORS[look[2]][0]};
+  if(!endless||lanes.some((l,r)=>l?.k==='t'&&Math.abs(r-cat.r)<7&&l.load.some(tasty)))return{r:endless?Math.max(1,cat.r-3):0,c:4,...best,icon:'nigiri_'+look[2],name:endless?TXT`Nur ${FLAVORS[look[2]][0]} und Supersushi`:FLAVORS[look[2]][0]};
  }
  if(endless){ // das nächste Sushi, am liebsten weiter oben
   if(lost)return{r:lost.r,c:lost.c,icon:'mouse',name:M()};
   const far=f=>Math.abs(f.r-cat.r)*(f.r>cat.r?4:1)+Math.abs(f.c-cat.x)*.4,f=fish.reduce((a,b)=>!a||far(b)<far(a)?b:a,null);
-  return f?{r:f.r,c:f.c,icon:skin(f.kind),name:NAMES[f.kind]}:{r:Math.max(1,cat.r-9),c:4,icon:'nut',name:'Immer weiter'};
+  return f?{r:f.r,c:f.c,icon:skin(f.kind),name:NAMES[f.kind]}:{r:Math.max(1,cat.r-9),c:4,icon:'nut',name:TXT('Immer weiter')};
  }
  if(got<3){const f=fish.find(f=>f.kind===order[got]);return{r:f.r,c:f.c,icon:skin(f.kind),name:NAMES[f.kind]}}
  if(lost)return{r:lost.r,c:lost.c,icon:'mouse',name:M()};
- return nut.done?{r:0,c:4,icon:'basket',name:'Körbchen'}:{r:nut.r,c:nut.x,icon:'nut',name:'Erdnuss'};
+ return nut.done?{r:0,c:4,icon:'basket',name:TXT('Körbchen')}:{r:nut.r,c:nut.x,icon:'nut',name:TXT('Erdnuss')};
 }
 let thenSay=''; // folgt, sobald der aktuelle Text verschwunden ist
 function say(m){msg=m;msgT=1.6}
@@ -833,7 +918,7 @@ function bob(dt){
  for(const l of lanes)if(l?.sit)for(const key in l.sit){
   const o=l.sit[key],here=s&&s.l===l&&s.key===key;
   if(o.d>=0){if((o.d+=dt)>UNDER+RISE)delete l.sit[key]}
-  else if(here){const was=o.t;o.t+=dt;if(was<WOBBLE&&o.t>=WOBBLE){say('Der Marshmallow sinkt!');tone(300,160,.3,'sine',.12)}
+  else if(here){const was=o.t;o.t+=dt;if(was<WOBBLE&&o.t>=WOBBLE){say(TXT('Der Marshmallow sinkt!'));tone(300,160,.3,'sine',.12)}
    if(o.t>=HOLD){o.d=0;for(let i=0;i<3;i++)tone(240+i*90,420+i*120,.1,'sine',.1,i*.09)}}
   else if((o.t-=dt*1.5)<=0)delete l.sit[key];
  }
@@ -843,7 +928,7 @@ function nibble(l){
  if(cat.bit||cat.h<1||!bonus&&l.skin!=='milk')return; // im Käse-Level sind es Cracker
  cat.bit=true;const e=slots(l).find(e=>under(l,e));if(!e)return;
  const k=cell(l,e),n=(l.nibs??={})[k]||0;if(n>2)return;
- l.nibs[k]=n+1;score+=CRUMB;if(msgT<=0){say(`Knusper! ${CRUMB} Punkte`);msgT=1}
+ l.nibs[k]=n+1;score+=CRUMB;if(msgT<=0){say(TXT`Knusper! ${CRUMB} Punkte`);msgT=1}
  for(let i=0;i<3;i++)noise(.035,.22,2600-i*500,i*.07);
 }
 const CRUMB=20;
@@ -852,9 +937,9 @@ let knot=0;
 const KNOT=6,LEAP=()=>knot?.38:.13;
 function snag(l){
  const e=slots(l).find(({a})=>cat.x+.78>a+.1&&cat.x+.22<a+l.w-.1);if(!e)return;
- (l.gone??=[]).push(e.i);knot=KNOT;wrap='yarn';say('Verheddert!');for(let i=0;i<4;i++)tone(420+i*110,300+i*90,.1,'triangle',.1,i*.07);
+ (l.gone??=[]).push(e.i);knot=KNOT;wrap='yarn';say(TXT('Verheddert!'));for(let i=0;i<4;i++)tone(420+i*110,300+i*90,.1,'triangle',.1,i*.07);
 }
-function unravel(dt){if(knot&&(knot=Math.max(0,knot-dt))===0){if(msgT<=0)say('Wieder frei!');tone(500,1100,.15,'triangle',.1)}}
+function unravel(dt){if(knot&&(knot=Math.max(0,knot-dt))===0){if(msgT<=0)say(TXT('Wieder frei!'));tone(500,1100,.15,'triangle',.1)}}
 // Garn um den Bauch, je länger verheddert, desto weniger Schlingen, dazu ein loser Faden am Boden
 function threads(a,y){
  for(const[i,h]of[[0,12],[1,9],[2,6]])if(knot>i*KNOT/3)for(let k=0;k<14;k++){const z=y+h+Math.round(Math.sin(k*.45+i*2)*1.4);B(a+1+k,z+1,1,1,wrap==='yarn'?'#a8356b':'#b5a88e');B(a+1+k,z,1,1,wrap==='yarn'?k%4?'#e0628f':'#f7a8c4':'#fffaf0')}
@@ -867,13 +952,13 @@ let held=null,rider=null,cone=false,shaved=false,frill=0,leaves=[],pulse=0,sting
 const BOXED=3,TAPS=8,WEBBED=8,LEAFY=6,PULSE=4,STING=3,PARCEL=200,FRILL=20;
 const touched=l=>slots(l).find(({a})=>cat.x+.78>a+.1&&cat.x+.22<a+l.w-.1),take=l=>{const e=touched(l);if(e)(l.gone??=[]).push(e.i);return e};
 function hopOn(l){const e=touched(l);if(!e)return;rider={l,i:e.i,k:l.k};cat.d='down';if(!pal.ride)mount();
- if(l.k==='ball'){say('Boing! Boing!');tone(220,520,.16,'sine',.14)}else{say('Pst, versteckt!');noise(.18,.2,700);tone(500,380,.12,'triangle',.08)}}
+ if(l.k==='ball'){say('Boing! Boing!');tone(220,520,.16,'sine',.14)}else{say(TXT('Pst, versteckt!'));noise(.18,.2,700);tone(500,380,.12,'triangle',.08)}}
 const TRICK={
  ball:hopOn,basket:hopOn,
- gauze(l){snag(l);wrap='gauze';say('Einbandagiert!')},
- cone(l){if(!take(l))return;cone=true;frill=0;say('Eingetrichtert! Kaum Sicht');msgT=2.2;tone(300,900,.18,'sine',.1);noise(.08,.2,1200)},
- crate(l){if(!take(l))return;held={k:'crate',t:0};if(!pal.ride)mount();say('Eingepackt!');noise(.09,.4,500);tone(180,90,.14,'square',.08)},
- spider(l){if(!take(l))return;held={k:'web',t:0,n:TAPS};if(!pal.ride)mount();say('Eingesponnen! Schnell tippen!');msgT=2.4;for(let i=0;i<5;i++)tone(900+i*160,1000+i*160,.06,'sine',.06,i*.05)}
+ gauze(l){snag(l);wrap='gauze';say(TXT('Einbandagiert!'))},
+ cone(l){if(!take(l))return;cone=true;frill=0;say(TXT('Eingetrichtert! Kaum Sicht'));msgT=2.2;tone(300,900,.18,'sine',.1);noise(.08,.2,1200)},
+ crate(l){if(!take(l))return;held={k:'crate',t:0};if(!pal.ride)mount();say(TXT('Eingepackt!'));noise(.09,.4,500);tone(180,90,.14,'square',.08)},
+ spider(l){if(!take(l))return;held={k:'web',t:0,n:TAPS};if(!pal.ride)mount();say(TXT('Eingesponnen! Schnell tippen!'));msgT=2.4;for(let i=0;i<5;i++)tone(900+i*160,1000+i*160,.06,'sine',.06,i*.05)}
 };
 function struggle(){
  if(held.k!=='web'){tone(150,110,.06,'square',.05);return}
@@ -881,7 +966,7 @@ function struggle(){
 }
 function loose(){
  const web=held.k==='web';held=null;cat.safe=1.2;for(let i=0;i<9;i++)puffs.push({x:cat.x,r:cat.r,a:i*.7,t:0});
- say(web?'Losgerissen!':'Ausgebrochen!');web?tone(500,1300,.18,'triangle',.12):(noise(.12,.4,900),tone(240,620,.16,'square',.05));
+ say(web?TXT('Losgerissen!'):TXT('Ausgebrochen!'));web?tone(500,1300,.18,'triangle',.12):(noise(.12,.4,900),tone(240,620,.16,'square',.05));
 }
 function strain(dt){const was=held.t;held.t+=dt;
  if(held.k==='crate'&&Math.floor(held.t/.5)!==Math.floor(was/.5))noise(.05,.22,600);
@@ -889,7 +974,7 @@ function strain(dt){const was=held.t;held.t+=dt;
 // Mitfahren: die Katze folgt Ball oder Korb, auch aus dem Bild hinaus und auf der anderen Seite wieder herein
 function carry(l){const e=slots(l).find(e=>e.i===rider.i);if(!e){rider=null;return}cat.x=cat.fx=e.a+(l.w-1)/2}
 // Effekt zum verlorenen Leben
-const MOAN={bee:'Angebrummt! Auauau!',jab:'Gepikst! IIIIIH!',mower:'Abgemäht! Alles kahl!',barrow:'Umgekarrt! Überall Laub!',sled:'Umgerodelt! Da liegt ein Paket!',spud:'Zerstampft! Kartoffelbrei!'};
+const MOAN={bee:TXT('Angebrummt! Auauau!'),jab:TXT('Gepikst! IIIIIH!'),mower:TXT('Abgemäht! Alles kahl!'),barrow:TXT('Umgekarrt! Überall Laub!'),sled:TXT('Umgerodelt! Da liegt ein Paket!'),spud:TXT('Zerstampft! Kartoffelbrei!')};
 function ail(key){
  if(key==='bee'){sting=STING;[0,.32,.64].forEach(w=>{tone(980,560,.26,'sawtooth',.05,w);tone(1000,570,.26,'sine',.08,w)})}
  if(key==='jab'){pulse=PULSE;tone(900,2300,.16,'sawtooth',.07);tone(2300,1500,.55,'sawtooth',.06,.16);tone(2340,1540,.55,'square',.03,.16)}
@@ -902,9 +987,9 @@ function ailing(dt){
  const beat=n=>Math.floor(n/.55),was=pulse;pulse=Math.max(0,pulse-dt);sting=Math.max(0,sting-dt);
  if(was&&beat(was)!==beat(pulse)){tone(72,44,.13,'sine',.34);tone(62,40,.13,'sine',.26,.17)}
  for(const f of leaves)f.t+=dt;leaves=leaves.filter(f=>f.t<LEAFY);
- if(endless&&(cone||shaved)&&(frill+=dt)>FRILL){say(cone?'Halskrause abgestreift!':'Das Fell ist nachgewachsen!');cone=false;if(shaved){shaved=false;dress()}}
+ if(endless&&(cone||shaved)&&(frill+=dt)>FRILL){say(cone?TXT('Halskrause abgestreift!'):TXT('Das Fell ist nachgewachsen!'));cone=false;if(shaved){shaved=false;dress()}}
  const j=parcels.findIndex(p=>p.r===cat.r&&Math.abs(p.x-cat.x)<.6);
- if(j>=0&&cat.h>.5){collect('gift');parcels.splice(j,1);score+=PARCEL;say(`Paket! ${PARCEL} Punkte`);[660,880,1320].forEach((f,k)=>tone(f,f*1.01,.14,'triangle',.11,k*.07))}
+ if(j>=0&&cat.h>.5){collect('gift');parcels.splice(j,1);score+=PARCEL;say(TXT`Paket! ${PARCEL} Punkte`);[660,880,1320].forEach((f,k)=>tone(f,f*1.01,.14,'triangle',.11,k*.07))}
 }
 function heal(){held=rider=null;cone=false;frill=pulse=sting=0;leaves=[];mash=[];parcels=[];if(shaved){shaved=false;dress()}}
 // Ahornblatt, 13 x 13: s Stiel und Adern
@@ -945,15 +1030,15 @@ function snack(dt){
  if(nut.done)return;
  if(nut.t<0){
   if(cat.r!==nut.r||cat.h<1||Math.abs(cat.x-nut.c)>2)return;
-  if(scared){nut.t=0;cat.d='down';say(M()+' isst lieber hier oben!');tone(1300,1900,.09,'triangle',.08);return}
+  if(scared){nut.t=0;cat.d='down';say(M()+TXT(' isst lieber hier oben!'));tone(1300,1900,.09,'triangle',.08);return}
   pal.fx=pal.ride?cat.x:pal.x;pal.fr=pal.ride?cat.r-.5:pal.r;pal.ride=false;pal.h=0;pal.r=nut.r;
   const right=cat.x<=nut.c;if(cat.x===nut.c)nut.x=nut.c+.9;
   pal.x=nut.x+(right?.65:-.65);pal.flip=right?1:0;
-  nut.t=0;cat.d='down';say('Eine Erdnuss!');tone(1300,1900,.09,'triangle',.08);tone(1500,2200,.1,'triangle',.08,.12);return;
+  nut.t=0;cat.d='down';say(TXT('Eine Erdnuss!'));tone(1300,1900,.09,'triangle',.08);tone(1500,2200,.1,'triangle',.08,.12);return;
  }
  const old=nut.t;nut.t+=dt;
  if(nut.t>RUN&&Math.floor(nut.t/.3)!==Math.floor(old/.3))tone(240,150,.05,'square',.03);
- if(nut.t>RUN+EAT){collect('nut');nut.t=-1;nut.done=true;munched++;score+=150;say(got===3?'Satt! Ab ins Körbchen':M()+' ist satt!');tone(880,1320,.12)}
+ if(nut.t>RUN+EAT){collect('nut');nut.t=-1;nut.done=true;munched++;score+=150;say(got===3?TXT('Satt! Ab ins Körbchen'):M()+TXT(' ist satt!'));tone(880,1320,.12)}
 }
 // Teetasse: steht Mokka daneben, schlüpft Krümel kurz hinein und wärmt sich auf
 const WARM=1.8;
@@ -963,10 +1048,10 @@ function sip(dt){
   if(cat.r!==cup.r||cat.h<1||Math.abs(cat.x-cup.c)>1)return;
   if(cat.x===cup.c)cup.c+=cup.c<C-1?1:-1;
   pal.fx=pal.ride?cat.x:pal.x;pal.fr=pal.ride?cat.r-.5:pal.r;pal.ride=false;pal.h=0;pal.x=cup.c;pal.r=cup.r;pal.flip=cat.x<cup.c?1:0;
-  cup.t=0;cat.d=cat.x<cup.c?'right':'left';say(`Eine Teetasse für ${M()}!`);tone(1200,1800,.1,'triangle',.08);tone(2100,2090,.5,'sine',.06,.2);return;
+  cup.t=0;cat.d=cat.x<cup.c?'right':'left';say(TXT`Eine Teetasse für ${M()}!`);tone(1200,1800,.1,'triangle',.08);tone(2100,2090,.5,'sine',.06,.2);return;
  }
  cup.t+=dt;
- if(cup.t>WARM){collect('cup');cup.t=-1;cup.done=true;const full=lives>=MAXL;score+=full?400:200;if(!full)lives++;pal.fx=cup.c;pal.fr=pal.r-.3;pal.x=cup.c+(cat.x<cup.c?-.6:.6);pal.h=0;say(full?'Schön warm! 400 Punkte':'Schön warm! Ein Leben mehr');[659,784,1047].forEach((f,k)=>tone(f,f,.22,'sine',.09,k*.1))}
+ if(cup.t>WARM){collect('cup');cup.t=-1;cup.done=true;const full=lives>=MAXL;score+=full?400:200;if(!full)lives++;pal.fx=cup.c;pal.fr=pal.r-.3;pal.x=cup.c+(cat.x<cup.c?-.6:.6);pal.h=0;say(full?TXT('Schön warm! 400 Punkte'):TXT('Schön warm! Ein Leben mehr'));[659,784,1047].forEach((f,k)=>tone(f,f,.22,'sine',.09,k*.1))}
 }
 function hop(d){
  if(st==='wash')return nudge(d);
@@ -974,23 +1059,23 @@ function hop(d){
  if(held)return struggle();
  if(rider){ // hinaus geht es nur nach oben oder unten und nur, solange man im Bild ist
   if(d==='left'||d==='right')return;
-  if(cat.x<-.45||cat.x>C-.55)return say('Gleich wieder da!')}
- if(cup?.t>=0)return say(M()+' wärmt sich auf');
- if(nut.t>=0)return say(M()+' isst noch');
+  if(cat.x<-.45||cat.x>C-.55)return say(TXT('Gleich wieder da!'))}
+ if(cup?.t>=0)return say(M()+TXT(' wärmt sich auf'));
+ if(nut.t>=0)return say(M()+TXT(' isst noch'));
  cat.d=d;
  // big: vom Ball aus geht es über die nächste Reihe hinweg
  let nx=cat.x,nr=cat.r;
  if(d==='up')nr--;if(d==='down')nr++;const big=rider?.k==='ball'&&nr+(nr-cat.r)>0&&nr+(nr-cat.r)<R;if(big)nr+=nr-cat.r;if(d==='left')nx--;if(d==='right')nx++;
  if(nr>=R)return;
  if(nr===0&&bonus){
-  if(Math.abs(nx-4)>.75)return say('Das Mauseloch ist in der Mitte');
-  if(cheese.length){tone(200,140,.15);return say(`Noch ${cheese.length} Käse!`)}
+  if(Math.abs(nx-4)>.75)return say(TXT('Das Mauseloch ist in der Mitte'));
+  if(cheese.length){tone(200,140,.15);return say(TXT`Noch ${cheese.length} Käse!`)}
   nx=4;
  }else if(nr===0){
-  if(Math.abs(nx-4)>.75)return say('Das Körbchen steht in der Mitte');
-  if(got<3){tone(200,140,.15);return say(`Noch ${3-got} Sushi!`)}
-  if(lost){tone(200,140,.15);return say(`Erst ${M()} einsammeln!`)}
-  if(!nut.done){tone(200,140,.15);return say(M()+' braucht noch die Erdnuss!')}
+  if(Math.abs(nx-4)>.75)return say(TXT('Das Körbchen steht in der Mitte'));
+  if(got<3){tone(200,140,.15);return say(TXT`Noch ${3-got} Sushi!`)}
+  if(lost){tone(200,140,.15);return say(TXT`Erst ${M()} einsammeln!`)}
+  if(!nut.done){tone(200,140,.15);return say(M()+TXT(' braucht noch die Erdnuss!'))}
   nx=4;
  }else if(lanes[nr].k!=='m')nx=Math.round(nx);
  nx=Math.max(0,Math.min(C-1,nx));
@@ -1004,37 +1089,37 @@ function doMeow(){
  if(st==='wash')return dab();
  if(st!=='play'||heist())return;
  if(held?.k==='web')return struggle();
- if(!meow)return say(bonus?'Ausgefiept!':'Heiser! Sushi hilft');
+ if(!meow)return say(bonus?TXT('Ausgefiept!'):TXT('Heiser! Sushi hilft'));
  meow--;freeze=Math.max(freeze,2);
- if(bonus){say('FIEP!');tone(1500,2300,.1,'square',.05);tone(2300,1700,.14,'square',.05,.11);return}
- say('MIAU!');tone(620,900,.16,'sawtooth',.07);tone(900,430,.34,'sawtooth',.07,.16);
+ if(bonus){say(TXT('FIEP!'));tone(1500,2300,.1,'square',.05);tone(2300,1700,.14,'square',.05,.11);return}
+ say(TXT('MIAU!'));tone(620,900,.16,'sawtooth',.07);tone(900,430,.34,'sawtooth',.07,.16);
 }
 function lose(key){
  const why=CAUSE[key][1]+'!';collect(key);
  if(helm&&!bonus&&!buffet&&key!=='sun'){ // das Nudelsieb aus dem Kühlschrankladen geht statt eines Lebens drauf
   helm=false;for(let i=0;i<9;i++)puffs.push({x:cat.x,r:cat.r,a:i*.7,t:0});
-  say('Klong! Das Nudelsieb rettet dich');place();cat.safe=1.6;msgT=2.2;for(const[f,w]of[[1900,0],[1240,.05],[2600,.09]])tone(f,f*.97,.4,'triangle',.09,w);return;
+  say(TXT('Klong! Das Nudelsieb rettet dich'));place();cat.safe=1.6;msgT=2.2;for(const[f,w]of[[1900,0],[1240,.05],[2600,.09]])tone(f,f*.97,.4,'triangle',.09,w);return;
  }
  hits[key]=(hits[key]||0)+1;
  if(bonus||buffet){ // im Sonderlevel kostet ein Missgeschick nur Zeit
   time=Math.max(.01,time-5);tone(700,180,.25,'square',.05);
   for(let i=0;i<9;i++)puffs.push({x:cat.x,r:cat.r,a:i*.7,t:0});
-  say(why+' 5 Sekunden weg');place();cat.safe=1.2;return;
+  say(why+TXT(' 5 Sekunden weg'));place();cat.safe=1.2;return;
  }
  lives--;tone(420,90,.4,'square',.07);ail(key);
  let cost=0;if(DRIP[key]){soak=key;cost=Math.max(0,Math.min(score,SPLASH));score-=cost;fine+=cost;noise(.35,.25,900);tone(900,300,.12,'sine',.1,.1);tone(1200,500,.1,'sine',.08,.24)}
  for(let i=0;i<9;i++)puffs.push({x:cat.x,r:cat.r,a:i*.7,t:0});
  if(lives<1)return omens<1||!lv?end(why):tarot(why); // in der ersten Nacht keine Karten, sondern gleich der Spott
- say(cost?`${why} ${cost} Punkte weg`:MOAN[key]||why);if(MOAN[key])msgT=2.2;place();cat.safe=1.2;
+ say(cost?TXT`${why} ${cost} Punkte weg`:MOAN[key]||why);if(MOAN[key])msgT=2.2;place();cat.safe=1.2;
 }
 // omens: so viele Ziehungen sind noch übrig, eine zu Beginn, weitere durch aufgesammelte Tarotkarten
 // Letzte Chance ab der zweiten Nacht: von drei verdeckten Tarotkarten schenkt eine ein Leben, die beiden anderen besiegeln das Schicksal
-const TAROT={life:'Das neunte Leben',bowl:'Der leere Napf',broom:'Der Besen'};
+const TAROT={life:TXT('Das neunte Leben'),bowl:TXT('Der leere Napf'),broom:TXT('Der Besen')};
 let omens=1,deal=[],drawn=-1,doom='',dealtAt=0;
 function tarot(why){
  omens--;doom=why;deal=mix(Object.keys(TAROT));drawn=-1;dealtAt=performance.now();st='tarot';
- $('cards').replaceChildren(...deal.map((_,i)=>{const b=document.createElement('button'),c=document.createElement('canvas');b.type='button';b.append(c,document.createElement('span'));b.setAttribute('aria-label',`Verdeckte Karte ${i+1}`);card(c,'');b.onclick=e=>{e.stopPropagation();choose(i)};return b}));
- show('Letzte Chance',`${why} Zieh eine Karte. Eine schenkt dir ein Leben, zwei besiegeln dein Schicksal.`,'Weiter');
+ $('cards').replaceChildren(...deal.map((_,i)=>{const b=document.createElement('button'),c=document.createElement('canvas');b.type='button';b.append(c,document.createElement('span'));b.setAttribute('aria-label',TXT`Verdeckte Karte ${i+1}`);card(c,'');b.onclick=e=>{e.stopPropagation();choose(i)};return b}));
+ show(TXT('Letzte Chance'),TXT`${why} Zieh eine Karte. Eine schenkt dir ein Leben, zwei besiegeln dein Schicksal.`,TXT('Weiter'));
  $('cards').children[1].focus({preventScroll:true});
  [220,262,311,370].forEach((f,k)=>tone(f,f*1.01,.9,'sine',.08,.35+k*.22));tone(110,108,1.8,'triangle',.1,.35);
 }
@@ -1047,9 +1132,9 @@ function choose(i){
  drawn=i;const won=deal[i]==='life';for(const b of $('cards').children)b.disabled=true;
  turn(i);tone(500,900,.08,'triangle',.08);
  const cs=[0,1,2].filter(k=>k!==i),me=deal;setTimeout(()=>{if(st==='tarot'&&deal===me)cs.forEach(turn)},900);
- $('oH').textContent=won?'Glück gehabt!':'Pech gehabt!';
- $('oP').textContent=`${TAROT[deal[i]]}: ${won?'Du bekommst ein Leben zurück und schleichst weiter!':'Dein Schicksal ist besiegelt.'}`;
- $('go').textContent=won?'Weiterschleichen':'Schicksal annehmen';$('go').style.visibility='';$('go').focus({preventScroll:true});shownAt=performance.now();
+ $('oH').textContent=won?TXT('Glück gehabt!'):TXT('Pech gehabt!');
+ $('oP').textContent=`${TAROT[deal[i]]}: ${won?TXT('Du bekommst ein Leben zurück und schleichst weiter!'):TXT('Dein Schicksal ist besiegelt.')}`;
+ $('go').textContent=won?TXT('Weiterschleichen'):TXT('Schicksal annehmen');$('go').style.visibility='';$('go').focus({preventScroll:true});shownAt=performance.now();
  if(won)[523,659,784,1047,1319].forEach((f,k)=>tone(f,f*1.01,.24,'triangle',.11,.2+k*.09));
  else{[311,294,277,233].forEach((f,k)=>tone(f,f*.99,.4,'triangle',.11,.2+k*.28));tone(70,40,1.2,'sawtooth',.06,1.2)}
 }
@@ -1057,7 +1142,7 @@ function choose(i){
 function fulfil(){
  if(drawn<0)return;
  if(deal[drawn]!=='life')return end(doom);
- collect('ninth');lives=1;place();cat.safe=2;st='play';say('Ein Leben! Jetzt aber vorsichtig');$('over').hidden=true;$('go').blur();
+ collect('ninth');lives=1;place();cat.safe=2;st='play';say(TXT('Ein Leben! Jetzt aber vorsichtig'));$('over').hidden=true;$('go').blur();
 }
 // Karten in 30 x 46 Pixeln, eigene Motive; ohne Namen die Rückseite
 function card(c,k){
@@ -1086,30 +1171,30 @@ function card(c,k){
 }
 // Glücksrad: einmal pro Spiel vor dem Start, die Wirkung gilt bis zum Spielende. Reihenfolge wie auf dem Rad. Felder aus DARE sind Mutproben, die man ablehnen darf
 const LUCK=[
- ['life','Ein Leben mehr!','Du startest mit acht Leben.'],
- ['quake','Wackelige Küche!','Öfter Erdbeben, schon ab Nacht 1.'],
- ['omen','Gutes Omen!','Du darfst einmal mehr Tarotkarten ziehen.'],
- ['helm','Gut behütet!','Du startest mit einem Nudelsieb als Helm. Es fängt ein Missgeschick ab.'],
- ['meow','Kräftige Stimme!','Jede Nacht ein Miau mehr.'],
- ['dark','Wackelkontakt!','Der Strom fällt viel öfter aus.'],
- ['plus','Goldregen!','Du startest mit 500 Punkten.'],
- ['thief','Nussalarm!','Fremde Mäuse klauen viel öfter die Erdnuss.'],
- ['cup','Teestunde!','Jede Nacht steht eine Teetasse bereit.'],
- ['hoarse','Heiser!','Jede Nacht startest du ohne Miau.'],
- ['slow','Lange Nacht!','Du hast jede Nacht 15 Sekunden mehr.'],
- ['hurry','Kurze Nacht!','Du hast jede Nacht 15 Sekunden weniger.'],
- ['fav','Leibspeise!','Dein Lieblingssushi taucht viel öfter auf.'],
- ['muddle','Durcheinander!','Ab Nacht 2 liegt das Sushi öfter kreuz und quer.']
+ ['life',TXT('Ein Leben mehr!'),TXT('Du startest mit acht Leben.')],
+ ['quake',TXT('Wackelige Küche!'),TXT('Öfter Erdbeben, schon ab Nacht 1.')],
+ ['omen',TXT('Gutes Omen!'),TXT('Du darfst einmal mehr Tarotkarten ziehen.')],
+ ['helm',TXT('Gut behütet!'),TXT('Du startest mit einem Nudelsieb als Helm. Es fängt ein Missgeschick ab.')],
+ ['meow',TXT('Kräftige Stimme!'),TXT('Jede Nacht ein Miau mehr.')],
+ ['dark',TXT('Wackelkontakt!'),TXT('Der Strom fällt viel öfter aus.')],
+ ['plus',TXT('Goldregen!'),TXT('Du startest mit 500 Punkten.')],
+ ['thief',TXT('Nussalarm!'),TXT('Fremde Mäuse klauen viel öfter die Erdnuss.')],
+ ['cup',TXT('Teestunde!'),TXT('Jede Nacht steht eine Teetasse bereit.')],
+ ['hoarse',TXT('Heiser!'),TXT('Jede Nacht startest du ohne Miau.')],
+ ['slow',TXT('Lange Nacht!'),TXT('Du hast jede Nacht 15 Sekunden mehr.')],
+ ['hurry',TXT('Kurze Nacht!'),TXT('Du hast jede Nacht 15 Sekunden weniger.')],
+ ['fav',TXT('Leibspeise!'),TXT('Dein Lieblingssushi taucht viel öfter auf.')],
+ ['muddle',TXT('Durcheinander!'),TXT('Ab Nacht 2 liegt das Sushi öfter kreuz und quer.')]
 ],SPIN=3800,SLICE=Math.PI*2/LUCK.length;
 // Im Endlosspiel wirken manche Felder anders, weil es dort weder Uhr noch Nächte gibt
-const TWIST={quake:'Die Erde bebt viel öfter.',meow:'Du startest mit fünf Miau.',cup:'Teetassen stehen viel öfter herum.',hoarse:'Du startest ohne Miau.',slow:'Alles rollt etwas langsamer.',hurry:'Alles rollt etwas schneller.',muddle:'Es liegt weniger Sushi herum.'};
+const TWIST={quake:TXT('Die Erde bebt viel öfter.'),meow:TXT('Du startest mit fünf Miau.'),cup:TXT('Teetassen stehen viel öfter herum.'),hoarse:TXT('Du startest ohne Miau.'),slow:TXT('Alles rollt etwas langsamer.'),hurry:TXT('Alles rollt etwas schneller.'),muddle:TXT('Es liegt weniger Sushi herum.')};
 let luck='',spin=null; // spin: Beginn at, Feld i, Endwinkel to, zuletzt überstrichenes Feld tick, fertig done
 let offer=''; // Mutprobe, über die gerade entschieden wird
 // Der Dreh bleibt gespeichert, bis ein Level geschafft oder das Spiel vorbei ist; ein Neustart bringt also kein neues Ergebnis
 function fortune(){
  luck=offer='';dared=false;gain=owed=since=0;spin=null;st='wheel';let i=-1;try{i=LUCK.findIndex(e=>e[0]===localStorage.getItem('mokka-rad'))}catch(e){}
- show('Glücksrad','Du darfst einmal drehen. Es gilt für das ganze Spiel!','Drehen');
- if(i>=0&&!(tame&&['dark','quake'].includes(LUCK[i][0]))){spin={at:0,i,to:Math.PI*12-i*SLICE,tick:0,done:true};landed('Dein Dreh gilt noch. ')}
+ show(TXT('Glücksrad'),TXT('Du darfst einmal drehen. Es gilt für das ganze Spiel!'),TXT('Drehen'));
+ if(i>=0&&!(tame&&['dark','quake'].includes(LUCK[i][0]))){spin={at:0,i,to:Math.PI*12-i*SLICE,tick:0,done:true};landed(TXT('Dein Dreh gilt noch. '))}
  roulette();
 }
 function daring(){settle();luck=offer;offer='';dared=true;if(encore&&endless&&luck==='hoarse')meow=0}
@@ -1117,20 +1202,20 @@ function whirl(){
  if(spin)return;
  const open=LUCK.map((_,i)=>i).filter(i=>!tame||!['dark','quake'].includes(LUCK[i][0])),i=open[Math.floor(Math.random()*open.length)]; // ohne Katastrophen bleibt das Rad nie auf ihnen stehen
  spin={at:performance.now(),i,to:Math.PI*12-i*SLICE+(Math.random()-.5)*SLICE*.7,tick:0,done:false};
- $('oP').textContent='Es dreht sich …';$('go').style.visibility='hidden';
+ $('oP').textContent=TXT('Es dreht sich …');$('go').style.visibility='hidden';
 }
 function landed(again=''){
  spin.done=true;const key=LUCK[spin.i][0],good=!DARE[key];let info=endless&&TWIST[key]||LUCK[spin.i][2];
  if(!encore)try{localStorage.setItem('mokka-rad',key)}catch(e){}
- if(!good){offer=key;if(encore&&key==='quake')info='Die Erde bebt ab jetzt öfter.';if(encore&&endless&&key==='hoarse')info='Alle Miau sind weg.';info=`Mutprobe für +${DARE[key]}\u00a0% Punkte: ${info}`}
+ if(!good){offer=key;if(encore&&key==='quake')info=TXT('Die Erde bebt ab jetzt öfter.');if(encore&&endless&&key==='hoarse')info=TXT('Alle Miau sind weg.');info=TXT`Mutprobe für +${DARE[key]}\u00a0% Punkte: ${info}`}
  else if(!encore)luck=key;
- else if(key==='helm'){info=helm?'Du trägst schon eins, dafür gibt es 400 Punkte.':'Das Nudelsieb fängt ein Missgeschick ab.';if(helm)score+=400;helm=true}
- else if(key==='life'){const full=lives>=MAXL;if(full)score+=400;else lives++;info=full?'Mehr als 9 Leben gehen nicht, dafür gibt es 400 Punkte.':'Du bekommst sofort ein Leben dazu.'}
+ else if(key==='helm'){info=helm?TXT('Du trägst schon eins, dafür gibt es 400 Punkte.'):TXT('Das Nudelsieb fängt ein Missgeschick ab.');if(helm)score+=400;helm=true}
+ else if(key==='life'){const full=lives>=MAXL;if(full)score+=400;else lives++;info=full?TXT('Mehr als 9 Leben gehen nicht, dafür gibt es 400 Punkte.'):TXT('Du bekommst sofort ein Leben dazu.')}
  else if(key==='omen')omens++;
- else if(key==='plus'){score+=500;info='Du bekommst sofort 500 Punkte.'}
- else{settle();luck=key;if(endless&&key==='meow'){meow+=5;info='Fünf Miau mehr!'}}
+ else if(key==='plus'){score+=500;info=TXT('Du bekommst sofort 500 Punkte.')}
+ else{settle();luck=key;if(endless&&key==='meow'){meow+=5;info=TXT('Fünf Miau mehr!')}}
  $('oH').textContent=LUCK[spin.i][1];$('oP').textContent=again+info;
- $('go').textContent=good?'Weiter':'Trau ich mich!';$('nope').hidden=good;$('go').style.visibility='';$('go').focus({preventScroll:true});shownAt=performance.now();
+ $('go').textContent=good?TXT('Weiter'):TXT('Trau ich mich!');$('nope').hidden=good;$('go').style.visibility='';$('go').focus({preventScroll:true});shownAt=performance.now();
  if(good)[523,659,784,1047].forEach((f,k)=>tone(f,f*1.01,.22,'triangle',.11,k*.09));else[311,277,233].forEach((f,k)=>tone(f,f*.98,.32,'triangle',.11,k*.2));
 }
 const TOKEN={
@@ -1170,7 +1255,7 @@ const TX=12,TY=4,ROWS=13; // Lage der vierfach vergrößerten Katze; ab Zeile RO
 function bath(){
  const src=shape('down').split('|'),dirt=src.map((l,j)=>[...l].map(q=>j<ROWS&&'csd'.includes(q)?1:0));
  tub={dirt,all:dirt.flat().filter(Boolean).length,i:tint,x:14,y:3,foam:[],done:-1,left:1,squeak:0,hold:false};
- st='wash';show('Badezeit!',`${N()} ist ganz ${PAINTS[tint][0]}. Schrubb die Farbe ab!`,'Weiter');$('tub').focus({preventScroll:true});scrubbing();
+ st='wash';show(TXT('Badezeit!'),TXT`${N()} ist ganz ${PAINTS[tint][0]}. Schrubb die Farbe ab!`,TXT('Weiter'));$('tub').focus({preventScroll:true});scrubbing();
  noise(.5,.2,900);tone(260,520,.2,'sine',.1);
 }
 // Schwamm bewegen; schrubbt auf dem ganzen Weg, damit schnelle Striche nichts auslassen
@@ -1185,10 +1270,10 @@ function scrub(nx,ny){
  if(hit&&t-tub.squeak>.13){tub.squeak=t;tone(900+Math.random()*500,1500+Math.random()*400,.07,'sine',.05);noise(.05,.06,3000)}
  const left=tub.left=tub.dirt.flat().reduce((a,b)=>a+b,0)/tub.all;
  if(left<.07)return rinsed();
- $('oP').textContent=`Noch ${Math.ceil(left*100)} % Farbe`;
+ $('oP').textContent=TXT`Noch ${Math.ceil(left*100)} % Farbe`;
 }
 function rinsed(){
- tub.done=t;dye(-1);shownAt=performance.now();$('oH').textContent='Blitzblank!';$('oP').textContent=`${N()} glänzt wieder wie neu.`;
+ tub.done=t;dye(-1);shownAt=performance.now();$('oH').textContent=TXT('Blitzblank!');$('oP').textContent=TXT`${N()} glänzt wieder wie neu.`;
  $('go').textContent=ahead();$('go').style.visibility='';$('go').focus({preventScroll:true});
  [659,784,988,1319].forEach((f,k)=>tone(f,f*1.01,.2,'triangle',.11,k*.08));noise(.4,.15,1200);
 }
@@ -1207,7 +1292,7 @@ const DY=16,HOT=1.7;
 function blowdry(){
  const src=shape('down').split('|'),dirt=src.map(l=>[...l].map(q=>q!=='.'&&'csd'.includes(q)?1:0)),now=performance.now();
  tub={dry:soak,dirt,all:dirt.flat().filter(Boolean).length,x:15,y:3,done:-1,left:1,hold:false,auto:0,ax:15,ay:3,heat:0,ouch:0,last:now,hum:0};
- st='wash';show('Föhnzeit!',`${N()} ist klatschnass. Puste das Fell trocken!`,'Weiter');$('tub').focus({preventScroll:true});scrubbing();
+ st='wash';show(TXT('Föhnzeit!'),TXT`${N()} ist klatschnass. Puste das Fell trocken!`,TXT('Weiter'));$('tub').focus({preventScroll:true});scrubbing();
  tone(120,340,.4,'sawtooth',.04);
 }
 function aim(a,b,ms=0){
@@ -1224,11 +1309,11 @@ function blow(){
  if(now-tub.hum>170){tub.hum=now;noise(.22,.05,1500);tone(170,175,.2,'sawtooth',.012)}
  tub.left=tub.dirt.flat().reduce((a,b)=>a+b,0)/tub.all;
  if(tub.left<.06){fluffed();return false}
- if((tub.heat+=dt)>HOT){tub.heat=0;tub.ouch=now+900;$('oP').textContent='Autsch, zu heiß! Halt den Föhn in Bewegung.';tone(900,1500,.12,'sawtooth',.06);noise(.3,.15,4000,.08);return false}
- $('oP').textContent=`Noch ${Math.ceil(tub.left*100)} % nass`;return true;
+ if((tub.heat+=dt)>HOT){tub.heat=0;tub.ouch=now+900;$('oP').textContent=TXT('Autsch, zu heiß! Halt den Föhn in Bewegung.');tone(900,1500,.12,'sawtooth',.06);noise(.3,.15,4000,.08);return false}
+ $('oP').textContent=TXT`Noch ${Math.ceil(tub.left*100)} % nass`;return true;
 }
 function fluffed(){
- tub.done=t;soak='';drops=[];shownAt=performance.now();$('oH').textContent='Plüschalarm!';$('oP').textContent=`${N()} ist trocken und flauschig wie nie.`;
+ tub.done=t;soak='';drops=[];shownAt=performance.now();$('oH').textContent=TXT('Plüschalarm!');$('oP').textContent=TXT`${N()} ist trocken und flauschig wie nie.`;
  $('go').textContent=ahead();$('go').style.visibility='';$('go').focus({preventScroll:true});
  tone(220,880,.25,'sine',.14);[784,988,1175,1568].forEach((f,k)=>tone(f,f*1.01,.22,'triangle',.11,.2+k*.08));
 }
@@ -1303,7 +1388,7 @@ const FAME=5000,FAME2=8000,FLIGHT=650; // FAME2 gilt im Endlosspiel nach dem Gam
 let feted=false,fete=null;
 function party(){
  collect('party');feted=true;st='party';fete={at:performance.now(),last:0,crowd:MICE.map(m=>paint('mouse',{...PAL,...m[1]})),gifts:[]};
- show('Hurra!',`${endless?score+paid:score} Punkte! Die Mäuse der ganzen Straße feiern ${N()} und ${M()}.`,ahead());parade();
+ show(TXT('Hurra!'),TXT`${endless?score+paid:score} Punkte! Die Mäuse der ganzen Straße feiern ${N()} und ${M()}.`,ahead());parade();
  if(ac)mNext=ac.currentTime+4.5;
  [[523,0],[523,.14],[659,.28],[784,.42],[659,.6],[784,.74],[1047,.9]].forEach(([f,w])=>{tone(f,f,.2,'square',.04,w);tone(f/2,f/2,.24,'triangle',.1,w)});
  for(let i=0;i<34;i++){const f=1300+Math.random()*1300;tone(f,f*(1.2+Math.random()*.4),.09,'triangle',.035,.3+i*.12+Math.random()*.08)}
@@ -1341,26 +1426,26 @@ const present=(m,at)=>{const q=Math.random()*Math.PI*2,r=.75+Math.random()*.5;re
 const SHOP=3000;
 let stock=null,picked='',pack={meow:0,time:0},helm=false,paid=0,encore=false;
 const WARES={
- life:[800,()=>'Extraleben',()=>'Sofort ein Leben mehr.'],
- omen:[500,()=>'Tarotkarte',()=>'Eine Ziehung mehr für den Notfall.'],
- wheel:[400,()=>'Glücksrad',()=>'Noch einmal drehen, auf eigene Gefahr!'],
- meow:[250,()=>'Halsbonbons',()=>endless?'Sofort drei Miau mehr.':'Nächste Nacht drei Miau mehr.'],
- time:[350,()=>'Tiefkühlzeit',()=>endless?'Gleich erstarrt alles für acht Sekunden.':'Nächste Nacht 15 Sekunden mehr.'],
- helm:[600,()=>'Nudelsieb',()=>'Als Helm fängt es ein Missgeschick ab.'],
- tea:[200,()=>'Teebeutel',()=>endless?'Bald steht sicher eine Teetasse da.':'Nächste Nacht steht sicher eine Teetasse da.'],
- hero:[600,()=>heroName(stock.hero),()=>`Schleicht bis Spielende statt ${N()}.`],
- friend:[400,()=>friendName(stock.friend),()=>`Bis Spielende statt ${M()} dabei.`],
- fell:[1000,()=>tierName(CATS,stock.fell,'Katzenfarben'),()=>'Für immer frei, wählbar ab dem nächsten Spiel.'],
- maus:[700,()=>tierName(MICE,stock.maus,'Mausfarben'),()=>'Für immer frei, wählbar ab dem nächsten Spiel.'],
- nest:[300,()=>NESTS[stock.nest][0]+' Körbchen',()=>endless?'Macht die Pausen gemütlicher.':'Zum Einkuscheln am Ende jeder Nacht.']
+ life:[800,()=>TXT('Extraleben'),()=>TXT('Sofort ein Leben mehr.')],
+ omen:[500,()=>TXT('Tarotkarte'),()=>TXT('Eine Ziehung mehr für den Notfall.')],
+ wheel:[400,()=>TXT('Glücksrad'),()=>TXT('Noch einmal drehen, auf eigene Gefahr!')],
+ meow:[250,()=>TXT('Halsbonbons'),()=>endless?TXT('Sofort drei Miau mehr.'):TXT('Nächste Nacht drei Miau mehr.')],
+ time:[350,()=>TXT('Tiefkühlzeit'),()=>endless?TXT('Gleich erstarrt alles für acht Sekunden.'):TXT('Nächste Nacht 15 Sekunden mehr.')],
+ helm:[600,()=>TXT('Nudelsieb'),()=>TXT('Als Helm fängt es ein Missgeschick ab.')],
+ tea:[200,()=>TXT('Teebeutel'),()=>endless?TXT('Bald steht sicher eine Teetasse da.'):TXT('Nächste Nacht steht sicher eine Teetasse da.')],
+ hero:[600,()=>heroName(stock.hero),()=>TXT`Schleicht bis Spielende statt ${N()}.`],
+ friend:[400,()=>friendName(stock.friend),()=>TXT`Bis Spielende statt ${M()} dabei.`],
+ fell:[1000,()=>tierName(CATS,stock.fell,TXT('Katzenfarben')),()=>TXT('Für immer frei, wählbar ab dem nächsten Spiel.')],
+ maus:[700,()=>tierName(MICE,stock.maus,TXT('Mausfarben')),()=>TXT('Für immer frei, wählbar ab dem nächsten Spiel.')],
+ nest:[300,()=>NESTS[stock.nest][0]+TXT(' Körbchen'),()=>endless?TXT('Macht die Pausen gemütlicher.'):TXT('Zum Einkuscheln am Ende jeder Nacht.')]
 };
-const heroName=i=>i?`${HEROES[i].n} (${HEROES[i].k})`:`${CATS[look[0]][2]} (Katze)`,friendName=i=>i?`${FRIENDS[i].n} (${FRIENDS[i].k})`:`${MICE[look[1]][2]} (Maus)`;
+const heroName=i=>i?`${HEROES[i].n} (${HEROES[i].k})`:TXT`${CATS[look[0]][2]} (Katze)`,friendName=i=>i?`${FRIENDS[i].n} (${FRIENDS[i].k})`:TXT`${MICE[look[1]][2]} (Maus)`;
 const tierName=(list,i,rest)=>i===undefined?rest:`${list[i][2]} (${list[i][0]})`;
 // Beschriftung des Knopfs: was nach diesem Bild kommt
 // Waschen und Föhnen: in der ersten Nacht, in der die Katze bunt oder nass ankommt, danach nur noch jedes dritte Mal. messy zählt solche Nächte, care = heute dran
 let messy=0,care=false;
-const nextUp=()=>endless?'Weiterschleichen':!bonus&&!buffet&&(lv+1)%5===3?'Zum Sushibuffet':!bonus&&(lv+1)%5===0?'Sonderlevel starten':'Nächste Nacht';
-const ahead=()=>endless?st==='party'?'Weiter':nextUp():st==='next'&&!feted&&score>=bar(FAME)?'Was ist da los?':care&&tint>=0?'Ab in die Wanne':care&&soak?'Föhn holen':score>=bar(SHOP)?'Zum Kühlschrank':nextUp();
+const nextUp=()=>endless?TXT('Weiterschleichen'):!bonus&&!buffet&&(lv+1)%5===3?TXT('Zum Sushibuffet'):!bonus&&(lv+1)%5===0?TXT('Sonderlevel starten'):TXT('Nächste Nacht');
+const ahead=()=>endless?st==='party'?TXT('Weiter'):nextUp():st==='next'&&!feted&&score>=bar(FAME)?TXT('Was ist da los?'):care&&tint>=0?TXT('Ab in die Wanne'):care&&soak?TXT('Föhn holen'):score>=bar(SHOP)?TXT('Zum Kühlschrank'):nextUp();
 const soldOut=k=>stock.sold.includes(k)||(k==='fell'||k==='maus')&&stock[k]===undefined||k==='life'&&lives>=MAXL||k==='helm'&&helm;
 function fridge(){
  const other=(list,now)=>mix(list.map((_,i)=>i).filter(i=>i!==now))[0];
@@ -1369,28 +1454,28 @@ function fridge(){
  tone(180,240,.18,'triangle',.12);noise(.35,.12,700,.05);[1047,1319,1568].forEach((f,k)=>tone(f,f,.3,'sine',.07,.2+k*.1));
 }
 function serve(){
- st='shop';show('Kühlschrankladen',stock.sold.length?`Danke für den Einkauf! Noch ${score} Punkte.`:`Du hast ${score} Punkte. Such dir eine Sache aus!`,nextUp());
+ st='shop';show(TXT('Kühlschrankladen'),stock.sold.length?TXT`Danke für den Einkauf! Noch ${score} Punkte.`:TXT`Du hast ${score} Punkte. Such dir eine Sache aus!`,nextUp());
  const k=$('keeper');icon(k,'eddi');shelves();
 }
 function shelves(){
  $('shelf').replaceChildren(...Object.keys(WARES).map(k=>{
   const[price,name]=WARES[k],b=document.createElement('button'),c=document.createElement('canvas'),out=soldOut(k);
-  c.width=c.height=20;ware(k,c.getContext('2d'));b.type='button';b.dataset.k=k;b.append(c,out?'weg':String(price));b.disabled=stock.sold.length>0;
-  b.className=out?'sold':price>score?'dear':'';b.setAttribute('aria-pressed',k===picked);b.title=name();b.setAttribute('aria-label',`${name()}, ${out?'nicht mehr da':price+' Punkte'}`);return b}));
+  c.width=c.height=20;ware(k,c.getContext('2d'));b.type='button';b.dataset.k=k;b.append(c,out?TXT('weg'):String(price));b.disabled=stock.sold.length>0;
+  b.className=out?'sold':price>score?'dear':'';b.setAttribute('aria-pressed',k===picked);b.title=name();b.setAttribute('aria-label',`${name()}, ${out?TXT('nicht mehr da'):price+TXT(' Punkte')}`);return b}));
  const b=$('buy'),p=picked&&WARES[picked];b.disabled=stock.sold.length>0||!p||soldOut(picked)||p[0]>score;
- b.textContent=stock.sold.length?'Nur eine Sache pro Besuch':!p?'Ware antippen':soldOut(picked)?picked==='life'&&lives>=MAXL?'Schon 9 Leben':picked==='helm'?'Schon auf dem Kopf':picked in stock&&stock[picked]===undefined?'Alle Farben frei':'Verkauft':p[0]>score?`Dir fehlen ${p[0]-score} Punkte`:`Kaufen für ${p[0]}`;
+ b.textContent=stock.sold.length?TXT('Nur eine Sache pro Besuch'):!p?TXT('Ware antippen'):soldOut(picked)?picked==='life'&&lives>=MAXL?TXT('Schon 9 Leben'):picked==='helm'?TXT('Schon auf dem Kopf'):picked in stock&&stock[picked]===undefined?TXT('Alle Farben frei'):TXT('Verkauft'):p[0]>score?TXT`Dir fehlen ${p[0]-score} Punkte`:TXT`Kaufen für ${p[0]}`;
 }
 function browse(k){picked=k;$('oP').textContent=`${WARES[k][1]()}: ${WARES[k][2]()}`;shelves();$('shelf').querySelector(`[data-k=${k}]`).focus({preventScroll:true});tone(700,950,.07,'triangle',.08)}
 function purchase(){
  const k=picked;if(st!=='shop'||!k||stock.sold.length||soldOut(k)||WARES[k][0]>score)return;
  const price=WARES[k][0],name=WARES[k][1]();score-=price;paid+=price;stock.sold.push(k);
  [988,1319].forEach((f,i)=>tone(f,f,.16,'square',.05,i*.08));
- if(k==='wheel'){encore=true;spin=null;st='wheel';show('Glücksrad','Eine Dauerwirkung ersetzt die bisherige.','Drehen');return roulette()}
+ if(k==='wheel'){encore=true;spin=null;st='wheel';show(TXT('Glücksrad'),TXT('Eine Dauerwirkung ersetzt die bisherige.'),TXT('Drehen'));return roulette()}
  if(k==='life')lives++;else if(k==='omen')omens++;else if(k==='meow')endless?meow+=3:pack.meow+=3;else if(k==='time')endless?freeze=8:pack.time+=15;else if(k==='helm')helm=true;
  else if(k==='tea')pack.tea=1;
  else if(k==='nest'||k==='hero'||k==='friend'){if(k==='nest')nest=stock.nest;else if(k==='hero')hero=stock.hero;else friend=stock.friend;dress()}
  else{owned[k==='fell'?0:1].push(stock[k]);collect((k==='fell'?'cat':'mouse')+stock[k]);try{localStorage.setItem('mokka-frei',owned.map(a=>a.join('.')).join('|'))}catch(e){}}
- $('oP').textContent=k==='fell'||k==='maus'?`${name} ist frei! Wählbar beim nächsten Spiel.`:`${name} gekauft! Noch ${score} Punkte.`;shelves();$('go').focus({preventScroll:true});
+ $('oP').textContent=k==='fell'||k==='maus'?TXT`${name} ist frei! Wählbar beim nächsten Spiel.`:TXT`${name} gekauft! Noch ${score} Punkte.`;shelves();$('go').focus({preventScroll:true});
 }
 // Zurück zu den eigenen Tieren und dem roten Körbchen ohne Einkäufe, wenn eine neue Runde beginnt; freigeschaltete Farben bleiben
 function plain(){messy=0;feted=false;hero=friend=nest=paid=0;helm=encore=false;pack={meow:0,time:0};dress()}
@@ -1415,58 +1500,58 @@ $('shelf').onclick=e=>{const b=e.target.closest('button');if(b)browse(b.dataset.
 $('buy').onclick=purchase;$('shop').addEventListener('click',e=>e.stopPropagation());
 // Spott für alle, die schon in der ersten Nacht alle Leben verlieren
 const SNARK=[
- ()=>'Sieben Leben in einer Nacht. Das muss man erst mal schaffen.',
- ()=>'Erste Nacht, schon fertig. Sehr effizient!',
- ()=>`${M()} sucht ab morgen eine neue Katze.`,
- ()=>'Glückwunsch, das war der leichte Teil.',
- ()=>`Die Sushis bedanken sich. Sie leben noch, ${N()} eher nicht.`,
- ()=>'Vielleicht wäre Trockenfutter doch eine Option?',
- ()=>'Die Küche gewinnt. Sie hat sich nicht mal angestrengt.',
- ()=>'Ein Goldfisch wäre weiter gekommen. Zu Fuß.'
+ ()=>TXT('Sieben Leben in einer Nacht. Das muss man erst mal schaffen.'),
+ ()=>TXT('Erste Nacht, schon fertig. Sehr effizient!'),
+ ()=>TXT`${M()} sucht ab morgen eine neue Katze.`,
+ ()=>TXT('Glückwunsch, das war der leichte Teil.'),
+ ()=>TXT`Die Sushis bedanken sich. Sie leben noch, ${N()} eher nicht.`,
+ ()=>TXT('Vielleicht wäre Trockenfutter doch eine Option?'),
+ ()=>TXT('Die Küche gewinnt. Sie hat sich nicht mal angestrengt.'),
+ ()=>TXT('Ein Goldfisch wäre weiter gekommen. Zu Fuß.')
 ];
 let coda=''; // Schlusstext, der im Endlosspiel erst nach der Mäusefeier erscheint
 function end(why){
  book();
- if(endless){const old=Math.max(0,...tables[1].map(e=>e.s));coda=`${why} ${climbed()} Reihen und ${score} Punkte${score>old?', neuer Rekord!':'. Rekord: '+old+'.'}${toll?` Abzug durch Optionen: ${toll}.`:''}${gain?` Mutprobe: +${gain}.`:''}`;
+ if(endless){const old=Math.max(0,...tables[1].map(e=>e.s));coda=TXT`${why} ${climbed()} Reihen und ${score} Punkte${score>old?TXT(', neuer Rekord!'):TXT('. Rekord: ')+old+'.'}${toll?TXT` Abzug durch Optionen: ${toll}.`:''}${gain?TXT` Mutprobe: +${gain}.`:''}`;
   return!feted&&score+paid>=bar(FAME2)?party():finish(coda)} // gefeiert wird erst nach dem Spielende, damit nichts den Lauf unterbricht
  const rec=score>best;if(rec){best=score;try{localStorage.setItem('mokka-best',best)}catch(e){}}
- finish(`${why} ${lv||bonus?'':mix([...SNARK])[0]()+' '}${score} Punkte${rec?', neuer Rekord!':'. Rekord: '+best+'.'}${toll?` Abzug zuletzt: ${toll}.`:''}${gain?` Mutprobe: +${gain}.`:''}`);
+ finish(TXT`${why} ${lv||bonus?'':mix([...SNARK])[0]()+' '}${score} Punkte${rec?TXT(', neuer Rekord!'):TXT('. Rekord: ')+best+'.'}${toll?TXT` Abzug zuletzt: ${toll}.`:''}${gain?TXT` Mutprobe: +${gain}.`:''}`);
 }
 // Bestenlisten [Nächte, Endlosspiel]: je die zehn besten Runden, gespeichert in diesem Browser. n Name, s Punkte, l Nacht oder geschaffte Reihen
 const LISTS=['mokka-liste','mokka-liste-endlos'];
 let tables=[[],[]],mine=null,shown=0;
 LISTS.forEach((key,i)=>{try{const a=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(a))tables[i]=a.filter(e=>e&&Number.isFinite(e.s)).slice(0,10)}catch(e){}});
-if(!tables[0].length&&best)tables[0]=[{n:'Alter Rekord',s:best,l:0}];
+if(!tables[0].length&&best)tables[0]=[{n:TXT('Alter Rekord'),s:best,l:0}];
 const ranks=()=>{const a=tables[+endless];return score>0&&(a.length<10||score>a[a.length-1].s)};
 let overText='';
 function finish(text){
  const neu=fresher();if(neu)text+=` ${neu}.`;
  overText=text;st='over';const ok=ranks();
  if(ok)try{$('name').value=localStorage.getItem('mokka-name')||''}catch(e){}
- show('Ab ins Bett',text,ok?'Eintragen':'Zur Statistik');
+ show(TXT('Ab ins Bett'),text,ok?TXT('Eintragen'):TXT('Zur Statistik'));
  if(ok&&matchMedia('(pointer:fine)').matches)$('name').select();
 }
 function enter(){
  mine=null;
  if(!$('entry').hidden){
-  const typed=$('name').value.trim().slice(0,12);mine={n:typed||'Namenlos',s:score,l:endless?climbed():lv+1,o:easy+2*tame+4*dared};
+  const typed=$('name').value.trim().slice(0,12);mine={n:typed||TXT('Namenlos'),s:score,l:endless?climbed():lv+1,o:easy+2*tame+4*dared};
   const i=+endless;tables[i]=[...tables[i],mine].sort((a,b)=>b.s-a.s).slice(0,10);
   try{localStorage.setItem(LISTS[i],JSON.stringify(tables[i]));if(typed)localStorage.setItem('mokka-name',typed)}catch(e){}
  }
  totals();
 }
 // Zeichen in der Bestenliste, o zählt sie zusammen: 1 einfacher Modus, 2 ohne Katastrophen, 4 Mutprobe
-const MARKS=[['snail','einfacher Modus'],['brolly','ohne Katastrophen'],['flame','Mutprobe']];
+const MARKS=[['snail',TXT('einfacher Modus')],['brolly',TXT('ohne Katastrophen')],['flame',TXT('Mutprobe')]];
 function mark(i){const c=document.createElement('canvas');icon(c,MARKS[i][0]);c.setAttribute('role','img');c.setAttribute('aria-label',MARKS[i][1]);c.title=MARKS[i][1];return c}
 let peek=false; // Bestenliste vom Startbildschirm aus geöffnet: der Knopf führt dorthin zurück
 function board(){
  const table=tables[shown];
  $('list').replaceChildren(...table.map((e,i)=>{const li=document.createElement('li');if(e===mine)li.className='me';
-  for(const v of[i+1+'.',e.n,e.l?shown?e.l+' Reihen':'Nacht '+e.l:'',e.s]){const s=document.createElement('span');s.textContent=v;li.append(s)}for(const k of[2,1,0])if(e.o>>k&1)li.children[2].prepend(mark(k));return li}));
- st='scores';show(shown?'Endlosspiel':'Bestenliste',table.length?'':'Noch keine Einträge.',peek?'Zurück':'Noch eine Runde');$('toList').hidden=false;$('toList').textContent=shown?'Liste der Nächte':'Endlos-Liste';
+  for(const v of[i+1+'.',e.n,e.l?shown?e.l+TXT(' Reihen'):TXT('Nacht ')+e.l:'',e.s]){const s=document.createElement('span');s.textContent=v;li.append(s)}for(const k of[2,1,0])if(e.o>>k&1)li.children[2].prepend(mark(k));return li}));
+ st='scores';show(shown?TXT('Endlosspiel'):TXT('Bestenliste'),table.length?'':TXT('Noch keine Einträge.'),peek?TXT('Zurück'):TXT('Noch eine Runde'));$('toList').hidden=false;$('toList').textContent=shown?TXT('Liste der Nächte'):TXT('Endlos-Liste');
  const used=[0,1,2].filter(k=>table.some(e=>e.o>>k&1));if(used.length)$('oP').replaceChildren(...used.flatMap((k,i)=>[i?' · ':'',mark(k),MARKS[k][1]]));
 }
-function show(h,p,b){shownAt=performance.now();$('nope').hidden=true;for(const[k,v]of[['win','next'],['intro','intro'],['story','story'],['scores','scores'],['stats','stats'],['paused','pause'],['pick','pick'],['tarot','tarot'],['wheel','wheel'],['wash','wash'],['shop','shop'],['album','album'],['party','party']])$('over').classList.toggle(k,st===v);$('hurt').hidden=st!=='next';$('album').hidden=st!=='album';$('toAlbum').hidden=st!=='intro';$('toAlbum').className=unseen.size?'fresh':'';$('cards').hidden=st!=='tarot';$('wheel').hidden=st!=='wheel';$('tub').hidden=st!=='wash';$('shop').hidden=st!=='shop';$('fete').hidden=st!=='party';$('go').style.visibility=st==='tarot'||st==='wash'?'hidden':'';$('ver').hidden=$('toList').hidden=$('toEndless').hidden=$('gear').hidden=st!=='intro';$('opts').hidden=st!=='pick';$('tones').hidden=st!=='pick'&&st!=='pause';if(st==='intro')$('toList').textContent='Bestenliste';$('stats').hidden=st!=='stats';$('pick').hidden=st!=='pick';$('entry').hidden=!(st==='over'&&ranks());$('list').hidden=st!=='scores';$('over').scrollTop=0;$('oH').textContent=h;$('oP').textContent=p;$('go').textContent=b;$('over').hidden=false;$('go').focus({preventScroll:true});drawFace()}
+function show(h,p,b){shownAt=performance.now();$('nope').hidden=true;for(const[k,v]of[['win','next'],['intro','intro'],['story','story'],['scores','scores'],['stats','stats'],['paused','pause'],['pick','pick'],['tarot','tarot'],['wheel','wheel'],['wash','wash'],['shop','shop'],['album','album'],['party','party']])$('over').classList.toggle(k,st===v);$('hurt').hidden=st!=='next';$('album').hidden=st!=='album';$('toAlbum').hidden=st!=='intro';$('toAlbum').className=unseen.size?'fresh':'';$('cards').hidden=st!=='tarot';$('wheel').hidden=st!=='wheel';$('tub').hidden=st!=='wash';$('shop').hidden=st!=='shop';$('fete').hidden=st!=='party';$('go').style.visibility=st==='tarot'||st==='wash'?'hidden':'';$('ver').hidden=$('toList').hidden=$('toEndless').hidden=$('gear').hidden=$('flag').hidden=st!=='intro';$('opts').hidden=st!=='pick';$('tones').hidden=st!=='pick'&&st!=='pause';if(st==='intro')$('toList').textContent=TXT('Bestenliste');$('stats').hidden=st!=='stats';$('pick').hidden=st!=='pick';$('entry').hidden=!(st==='over'&&ranks());$('list').hidden=st!=='scores';$('over').scrollTop=0;$('oH').textContent=h;$('oP').textContent=p;$('go').textContent=b;$('over').hidden=false;$('go').focus({preventScroll:true});drawFace()}
 // Browser erlauben Ton erst nach der ersten Berührung oder Taste
 function wake(){try{ac??=new AudioContext();ac.resume()}catch(e){}}
 function start(){
@@ -1487,42 +1572,42 @@ function start(){
  if(st==='wheel'&&offer)daring();
  if(st==='wheel'&&encore&&spin?.done){encore=false;picked='';return serve()}
  if(st==='pick'||st==='album')return intro();
- if(st==='wheel'){if(!spin?.done)return whirl();st='menu';return show(N()+' hat Hunger',endless?ENDLESS():reach?`Drei Sushi der Reihe nach, die Erdnuss für ${M()}, dann ab ins Körbchen!${origin?` Start: ${PLACES[origin].name}.`:''}`:RULES.replace('Krümel',M()),'Losschleichen')}
+ if(st==='wheel'){if(!spin?.done)return whirl();st='menu';return show(N()+TXT(' hat Hunger'),endless?ENDLESS():reach?TXT`Drei Sushi der Reihe nach, die Erdnuss für ${M()}, dann ab ins Körbchen!${origin?TXT` Start: ${PLACES[origin].name}.`:''}`:RULES.replace(TXT('Krümel'),M()),TXT('Losschleichen'))}
  if(st==='scores'&&peek){peek=false;return intro()}
  if(st==='scores'){plain();endless=false;luck='';lv=0;lives=7;score=0;build();return intro()}
  if(st==='pause')st='play';
  else{
   // Fällt das Minispiel aus, sagt ein kurzer Text zu Beginn des nächsten Levels, was mit der Katze passiert ist
-  const did=st==='menu'||care?[]:[tint>=0&&'gewaschen',soak&&'geföhnt'].filter(Boolean);msgT=0;thenSay='';
+  const did=st==='menu'||care?[]:[tint>=0&&TXT('gewaschen'),soak&&TXT('geföhnt')].filter(Boolean);msgT=0;thenSay='';
   if(st==='menu'){plain();omens=luck==='omen'?2:1;lv=endless?0:origin*NIGHTS;lives=luck==='life'?8:7;score=luck==='plus'?500:0;helm=luck==='helm';log=[];nextShop=SHOP;endless?buildEndless():build()}
   else if(!bonus&&!buffet&&(lv+1)%5===3)buildBuffet();
   else if(!bonus&&(lv+1)%LEVELS.length===0)buildBonus();
   else{lv++;build()}
-  if(did.length){if(msgT>0)thenSay=msg;say(`${N()} wurde ${did.join(' und ')}!`);msgT=2.4}
+  if(did.length){if(msgT>0)thenSay=msg;say(TXT`${N()} wurde ${did.join(TXT(' und '))}!`);msgT=2.4}
   st='play';
  }
  $('over').hidden=true;$('go').blur();
 }
 // Startbild: Spiel mit Nächten oder Endlosspiel; die Geschichte kommt nur beim ersten Mal
 let told=false;
-function begin(e){endless=e;if(told)return fortune();told=true;st='story';show('Wie alles begann',STORY,'Weiter')}
-const ENDLESS=()=>`Lauf mit ${M()} so weit, wie deine Leben reichen! Sammle Sushi in beliebiger Reihenfolge, die Uhr steht still. Alle ${SHOP} Punkte öffnet der Kühlschrank.`;
+function begin(e){endless=e;if(told)return fortune();told=true;st='story';show(TXT('Wie alles begann'),STORY,TXT('Weiter'))}
+const ENDLESS=()=>TXT`Lauf mit ${M()} so weit, wie deine Leben reichen! Sammle Sushi in beliebiger Reihenfolge, die Uhr steht still. Alle ${SHOP} Punkte öffnet der Kühlschrank.`;
 const RULES=$('oP').textContent;
 // Bei jeder Aktualisierung der Seite Version und Datum anpassen; gezählt wird in Hundertsteln: 2.06, 2.07, 2.08 …
-const VERSION='2.24',UPDATED='25.12.2026';
+const VERSION='2.25',UPDATED='26.12.2026';
 $('ver').textContent=`Version ${VERSION} · ${UPDATED}`;
-const STORY=`Mokka ist die rundeste Katze der Straße und hat nachts immer Hunger. Eines Abends fand sie in der Küche eine winzige Maus, die in einer leeren Teetasse fror. Statt sie zu jagen, rollte Mokka sich um sie herum, bis ihr warm war. Seitdem sind Mokka und Krümel unzertrennlich und suchen jede Nacht zusammen einen Mitternachtssnack. Nur die Küche schläft leider nie: Überall rollt, saugt und kleckert es!`;
-function intro(){st='intro';button('gear','gear',false,'Optionen');show('Mitternachtssnack','','Spiel starten');const s=document.createElement('small');s.className='by';s.textContent='by Lizzy';$('oH').append(' ',s);signet()}
+const STORY=TXT`Mokka ist die rundeste Katze der Straße und hat nachts immer Hunger. Eines Abends fand sie in der Küche eine winzige Maus, die in einer leeren Teetasse fror. Statt sie zu jagen, rollte Mokka sich um sie herum, bis ihr warm war. Seitdem sind Mokka und Krümel unzertrennlich und suchen jede Nacht zusammen einen Mitternachtssnack. Nur die Küche schläft leider nie: Überall rollt, saugt und kleckert es!`;
+function intro(){st='intro';button('gear','gear',false,TXT('Optionen'));show(TXT('Mitternachtssnack'),'',TXT('Spiel starten'));const s=document.createElement('small');s.className='by';s.textContent='by Lizzy';$('oH').append(' ',s);signet()}
 // Die gewählte Maus oder Tauschfigur sitzt neben „by Lizzy“, immer in ihrer eigenen Farbe
 function signet(){const p=paint('mouse',fleece(),figure('mouse'))[1];for(const c of document.querySelectorAll('.by canvas')){c.width=p.width;c.height=p.height;c.getContext('2d').drawImage(p,0,0)}}
 // Optionen: Farben, einfacher Modus und Katastrophen, erreichbar über das Zahnrad im Hauptmenü
-function pick(){st='pick';wardrobe();choices();show('Optionen',owned[0].length<CATS.length||owned[1].length<MICE.length?'Mehr Farben gibt es im Kühlschrank.':'','Fertig')}
+function pick(){st='pick';wardrobe();choices();show(TXT('Optionen'),owned[0].length<CATS.length||owned[1].length<MICE.length?TXT('Mehr Farben gibt es im Kühlschrank.'):'',TXT('Fertig'))}
 function choices(){
- $('opts').replaceChildren(...[['Einfacher Modus','Langsamer, mehr Zeit, ','−50 % Punkte',()=>easy,()=>easy=!easy],['Ohne Katastrophen','Kein Dunkel, kein Beben, ','−20 % Punkte',()=>tame,()=>tame=!tame]].map(([name,info,cost,on,flip])=>{
+ $('opts').replaceChildren(...[[TXT('Einfacher Modus'),TXT('Langsamer, mehr Zeit, '),TXT('−50 % Punkte'),()=>easy,()=>easy=!easy],[TXT('Ohne Katastrophen'),TXT('Kein Dunkel, kein Beben, '),TXT('−20 % Punkte'),()=>tame,()=>tame=!tame]].map(([name,info,cost,on,flip])=>{
   const b=document.createElement('button'),n=document.createElement('span'),s=document.createElement('small');b.type='button';b.setAttribute('role','switch');b.setAttribute('aria-checked',on());n.textContent=name;const long=document.createElement('em');long.textContent=info;s.append(long,cost);b.append(document.createElement('i'),n,s);
   b.onclick=e=>{e.stopPropagation();flip();b.setAttribute('aria-checked',on());try{localStorage.setItem('mokka-optionen',`${+easy}${+tame}`)}catch(x){}tone(on()?700:500,on()?1050:350,.1)};return b}),depart());
 }
-function pause(){if(st==='play'){st='pause';show('Kurze Pause',`${N()} putzt sich die Pfoten. Tarot-Ziehungen übrig: ${omens}${luck?`. Glücksrad: ${LUCK.find(e=>e[0]===luck)[1]}`:''}`,'Weiterschleichen')}else if(st==='pause')start()}
+function pause(){if(st==='play'){st='pause';show(TXT('Kurze Pause'),TXT`${N()} putzt sich die Pfoten. Tarot-Ziehungen übrig: ${omens}${luck?TXT`. Glücksrad: ${LUCK.find(e=>e[0]===luck)[1]}`:''}`,TXT('Weiterschleichen'))}else if(st==='pause')start()}
 function step(dt){
  t+=dt;winT+=dt;msgT-=dt;cam=calm?camGoal():cam+(camGoal()-cam)*Math.min(1,dt*9);puffs.forEach(p=>p.t+=dt);puffs=puffs.filter(p=>p.t<.6);
  if(st!=='play')return;
@@ -1555,44 +1640,44 @@ function step(dt){
  else if(l.v&&cat.h>.5&&!cat.safe&&items(l).some(a=>cat.x+.78>a+.1&&cat.x+.22<a+l.w-.1))
   {if(TRICK[l.k])return TRICK[l.k](l);if(l.k==='spud')squash(l);if(l.k==='sled')unload(l);
    if(l.k==='e')crack(l);if(l.k==='u')kick(l);if(l.k==='o')squirt();
-   if(l.k==='b'){sweep={t:0,s:Math.sign(l.v*l.dir*pace('b',l.q))||1};say('Huiii!');tone(500,1300,.3,'sine',.1);return}
+   if(l.k==='b'){sweep={t:0,s:Math.sign(l.v*l.dir*pace('b',l.q))||1};say(TXT('Huiii!'));tone(500,1300,.3,'sine',.1);return}
    if(l.k==='w')snag(l);else return lose(l.k)}
  if(bonus&&cat.h>.5&&!cat.safe){const c=canHit(l);if(c){kick(l,c);return lose('u')}}
  if(!bonus)paintwork(dt);
  if(bonus&&cat.h>.5){
   if(!cat.safe&&traps.some(k=>k.r===cat.r&&Math.abs(k.c-cat.x)<.6))return lose('trap');
   const j=cheese.findIndex(k=>k.r===cat.r&&Math.abs(k.c-cat.x)<.6);
-  if(j>=0){collect('cheese');cheese.splice(j,1);score+=100;say(cheese.length?`Käse! Noch ${cheese.length}`:'Alles! Ab ins Mauseloch');tone(1100,1600,.08);tone(1600,2100,.1,'triangle',.1,.08)}
+  if(j>=0){collect('cheese');cheese.splice(j,1);score+=100;say(cheese.length?TXT`Käse! Noch ${cheese.length}`:TXT('Alles! Ab ins Mauseloch'));tone(1100,1600,.08);tone(1600,2100,.1,'triangle',.1,.08)}
  }
  if(bonus&&cat.h>.5){
   const j=nuts.findIndex(k=>k.r===cat.r&&Math.abs(k.c-cat.x)<.6);
-  if(j>=0){nuts.splice(j,1);score+=50;time=Math.min(limit,time+5);say('Erdnuss! 5 Sekunden mehr');tone(1300,1900,.09,'triangle',.09);tone(1500,2200,.1,'triangle',.09,.1)}
+  if(j>=0){nuts.splice(j,1);score+=50;time=Math.min(limit,time+5);say(TXT('Erdnuss! 5 Sekunden mehr'));tone(1300,1900,.09,'triangle',.09);tone(1500,2200,.1,'triangle',.09,.1)}
  }
  if(heart&&heart.r===cat.r&&Math.abs(heart.c-cat.x)<.6&&cat.h>.5){
-  collect('tarot');heart=null;omens++;say('Tarotkarte! Eine Ziehung mehr');msgT=2.2;
+  collect('tarot');heart=null;omens++;say(TXT('Tarotkarte! Eine Ziehung mehr'));msgT=2.2;
   [370,466,554,740,932].forEach((f,k)=>tone(f,f*1.01,.35,'sine',.1,k*.1));
  }
  if(joker&&joker.r===cat.r&&Math.abs(joker.c-cat.x)<.6&&cat.h>.5&&nut.t<0){ // zählt als das nächste fällige Sushi, egal wo das liegt
   collect('super');joker=null;score+=300;
-  if(endless){say(meow<MAXM?'Supersushi! 300 Punkte und ein Miau':'Supersushi! 300 Punkte');voice(1)}
-  else if(got<3){fish.splice(fish.findIndex(f=>f.kind===order[got]),1);say(`Joker! ${NAMES[order[got]]} erledigt`);got++;voice(1)}else say('Supersushi! 300 Punkte');
+  if(endless){say(meow<MAXM?TXT('Supersushi! 300 Punkte und ein Miau'):TXT('Supersushi! 300 Punkte'));voice(1)}
+  else if(got<3){fish.splice(fish.findIndex(f=>f.kind===order[got]),1);say(TXT`Joker! ${NAMES[order[got]]} erledigt`);got++;voice(1)}else say(TXT('Supersushi! 300 Punkte'));
   [523,659,784,988,1319].forEach((f,k)=>tone(f,f*1.01,.2,'triangle',.1,k*.07));
  }
  const i=fish.findIndex(f=>f.r===cat.r&&Math.abs(f.c-cat.x)<.6);
  if(i>=0&&cat.h>.5&&endless){
-  const fav=taste[fish[i].kind]===look[2];collect(skin(fish[i].kind));fish.splice(i,1);feast++;voice(1);score+=100+(fav?FAV:0);say(fav?`Lieblingssorte! ${FAV} extra`:'Mjam!');tone(660,990,.1);tone(990,fav?1760:1320,.14,'triangle',.12,.1);
+  const fav=taste[fish[i].kind]===look[2];collect(skin(fish[i].kind));fish.splice(i,1);feast++;voice(1);score+=100+(fav?FAV:0);say(fav?TXT`Lieblingssorte! ${FAV} extra`:TXT('Mjam!'));tone(660,990,.1);tone(990,fav?1760:1320,.14,'triangle',.12,.1);
  }else if(i>=0&&cat.h>.5&&nut.t<0){
-  if(fish[i].kind!==order[got]){if(msgT<.2){say(`Erst ${NAMES[order[got]]}!`);tone(200,140,.12)}return}
-  const fav=taste[fish[i].kind]===look[2];collect(skin(fish[i].kind));fish.splice(i,1);got++;voice(1);score+=100;say(got<3?`Mjam! Jetzt ${NAMES[order[got]]}`:lost?`Jetzt ${M()} einsammeln!`:nut.done?'Alle! Ab ins Körbchen':'Jetzt noch die Erdnuss!');tone(660,990,.1);tone(990,1320,.14,'triangle',.12,.1);
-  if(fav){score+=FAV;say(`Lieblingssorte! ${FAV} extra`);tone(1320,1760,.12,'triangle',.1,.24);tone(1760,2350,.16,'triangle',.08,.36)}}
+  if(fish[i].kind!==order[got]){if(msgT<.2){say(TXT`Erst ${NAMES[order[got]]}!`);tone(200,140,.12)}return}
+  const fav=taste[fish[i].kind]===look[2];collect(skin(fish[i].kind));fish.splice(i,1);got++;voice(1);score+=100;say(got<3?TXT`Mjam! Jetzt ${NAMES[order[got]]}`:lost?TXT`Jetzt ${M()} einsammeln!`:nut.done?TXT('Alle! Ab ins Körbchen'):TXT('Jetzt noch die Erdnuss!'));tone(660,990,.1);tone(990,1320,.14,'triangle',.12,.1);
+  if(fav){score+=FAV;say(TXT`Lieblingssorte! ${FAV} extra`);tone(1320,1760,.12,'triangle',.1,.24);tone(1760,2350,.16,'triangle',.08,.36)}}
 }
 function win(){
  const b=500+Math.ceil(time)*5,extra=(lv+1)%5===0;if(!count(hits))collect('clean');care=(tint>=0||!!soak)&&messy++%3===0;score+=b+(count(hits)?0:CLEAN);st='next';winT=0;soak?sadJingle():jingle(0);book();nightStats();
- show(`Nacht ${lv+1} geschafft`,`${b} Punkte Bonus. ${extra?'Jetzt ist '+M()+' dran: Hol 8 Stück Käse und meide die Fallen. Erdnüsse bringen Zeit.':(lv+1)%5===3?`${soak?N()+' ist klatschnass. ':''}Jetzt wird geschlemmt: Nimm nur Teller mit ${FLAVORS[look[2]][0]} oder Supersushi!`:`${soak?N()+' ist klatschnass. ':shaved?N()+' ist ratzekahl. ':''}${morrow()}`}`,ahead());
+ show(TXT`Nacht ${lv+1} geschafft`,TXT`${b} Punkte Bonus. ${extra?TXT('Jetzt ist ')+M()+TXT(' dran: Hol 8 Stück Käse und meide die Fallen. Erdnüsse bringen Zeit.'):(lv+1)%5===3?TXT`${soak?N()+TXT(' ist klatschnass. '):''}Jetzt wird geschlemmt: Nimm nur Teller mit ${FLAVORS[look[2]][0]} oder Supersushi!`:`${soak?N()+TXT(' ist klatschnass. '):shaved?N()+TXT(' ist ratzekahl. '):''}${morrow()}`}`,ahead());
 }
 function bonusEnd(all){
  const n=CHEESE-cheese.length,b=n*50+(all?Math.ceil(time)*10:0);score+=b;const life=all&&lives<MAXL;if(life)lives++;st='next';winT=zest?0:1.4;jingle(1.4);book();nightStats();
- show(all?'Käse komplett':'Zeit ist um',`${n} von ${CHEESE} Käse, ${NUTS-nuts.length} von ${NUTS} Erdnüssen. ${b} Punkte Bonus${life?' und ein Extraleben':''}. ${zest?`${N()} leckt ${M()} wieder sauber.`:`${morrow()} Ab jetzt rollt alles schneller.`}`,ahead());
+ show(all?TXT('Käse komplett'):TXT('Zeit ist um'),TXT`${n} von ${CHEESE} Käse, ${NUTS-nuts.length} von ${NUTS} Erdnüssen. ${b} Punkte Bonus${life?TXT(' und ein Extraleben'):''}. ${zest?TXT`${N()} leckt ${M()} wieder sauber.`:TXT`${morrow()} Ab jetzt rollt alles schneller.`}`,ahead());
 }
 // Auswertung nach dem Käse-Level, 48 x 34: Die Katze leckt die orange Maus von oben nach unten sauber
 const LICK=4.5;
@@ -1651,38 +1736,38 @@ setInterval(music,80);
 /* Zeichnen: alles in echten Pixeln, ein Feld = 16 x 16 */
 const T=16,PAL={c:'#f3dfbd',s:'#d3a97c',d:'#4b2e2a',b:'#7fd4f7',k:'#1b1520',p:'#ee9d94',r:'#ff6b4a',g:'#aeb4c4',y:'#ffd35c',w:'#fffaf0',n:'#16302a',a:'#6fae3f',e:'#c5e07a',q:'#d9cbb4',t:'#3d6e5d',v:'#ff8a4a',o:'#f0c477',O:'#8a5426',h:'#fff0c8',Y:'#e0a52e',T:'#d9973f',S:'#a9682a',L:'#f3c475',1:'#f0802e',2:'#ffd94a',3:'#d9342f',4:'#8a5a3a',u:'#2d2354'};
 // Wählbare Farben: [Farbe, Farbwerte, Name des Tiers]. Mokka: c Fell, s Schatten, d Abzeichen, b Augen, r Halstuch. Krümel: g Fell, p Ohren, y Halstuch
-const CATS=[['Siam',{},'Mokka'],['Nacht',{c:'#5a5078',s:'#433a5c',d:'#241e36',b:'#ffd35c',r:'#4fc3b0'},'Lakritz'],['Karotte',{c:'#f2a552',s:'#cc7a2e',d:'#8a4420',b:'#c8ec9a',r:'#3f8fd6'},'Mango'],['Schnee',{c:'#ffffff',s:'#c9d3e4',d:'#8d86a3',b:'#bfe9ff',r:'#e0567f'},'Flocke'],['Schoko',{c:'#b07a52',s:'#865634',d:'#3c2118',b:'#9be0c0',r:'#ffd35c'},'Praline']];
-const MICE=[['Grau',{},'Krümel'],['Zimt',{g:'#d19a6c',p:'#f7c0aa',y:'#4fc3b0'},'Nelke'],['Schnee',{g:'#f6f2ee',w:'#dcd6e4',y:'#ff6b4a'},'Mochi'],['Nacht',{g:'#66668c',p:'#d68fb0',y:'#c5e07a'},'Mohn'],['Rosé',{g:'#ecb4c2',p:'#c97b8f',y:'#5fb4ea'},'Himbeere']];
+const CATS=[[TXT('Siam'),{},'Mokka'],[TXT('Nacht'),{c:'#5a5078',s:'#433a5c',d:'#241e36',b:'#ffd35c',r:'#4fc3b0'},TXT('Lakritz')],[TXT('Karotte'),{c:'#f2a552',s:'#cc7a2e',d:'#8a4420',b:'#c8ec9a',r:'#3f8fd6'},'Mango'],[TXT('Schnee'),{c:'#ffffff',s:'#c9d3e4',d:'#8d86a3',b:'#bfe9ff',r:'#e0567f'},TXT('Flocke')],[TXT('Schoko'),{c:'#b07a52',s:'#865634',d:'#3c2118',b:'#9be0c0',r:'#ffd35c'},'Praline']];
+const MICE=[[TXT('Grau'),{},TXT('Krümel')],[TXT('Zimt'),{g:'#d19a6c',p:'#f7c0aa',y:'#4fc3b0'},TXT('Nelke')],[TXT('Schnee'),{g:'#f6f2ee',w:'#dcd6e4',y:'#ff6b4a'},'Mochi'],[TXT('Nacht'),{g:'#66668c',p:'#d68fb0',y:'#c5e07a'},TXT('Mohn')],[TXT('Rosé'),{g:'#ecb4c2',p:'#c97b8f',y:'#5fb4ea'},TXT('Himbeere')]];
 // Geschmackssorten: [Name, Farben (a außen, e hell, v Akzent), Belag des Nigiri]
 const FLAVORS=[
  ['Avocado',{},'...aaaaaaaa...|..aeeaeeaeea..|.aeeaennaeeaa.|.aaaaannaaaaa.'],
- ['Karotte',{a:'#e0671f',e:'#ffab5c',v:'#c2521a'},'...aeaeaeae...|..aeaeaeaeae..|.aeaeannaeaea.|.eaeaennaeaea.'],
- ['Rettich',{a:'#dcae22',e:'#ffe883',v:'#fff3b8'},'...aaaaaaaa...|..eeeeaeeeee..|.eeeeennaeeee.|.aaaaannaaaaa.'],
- ['Paprika',{a:'#cc2b2b',e:'#ff8677',v:'#8f1d24'},'...aaaaaaaa...|..aaeeeeaaaa..|.aaeaannaaaaa.|.aaaaannaaaaa.'],
- ['Pilze',{a:'#76492c',e:'#dcb98f',v:'#a87850'},'...aaa..aaa...|..aaaaaaaaaa..|.aaeeannaeeaa.|.weeewnnweeew.']
+ [TXT('Karotte'),{a:'#e0671f',e:'#ffab5c',v:'#c2521a'},'...aeaeaeae...|..aeaeaeaeae..|.aeaeannaeaea.|.eaeaennaeaea.'],
+ [TXT('Rettich'),{a:'#dcae22',e:'#ffe883',v:'#fff3b8'},'...aaaaaaaa...|..eeeeaeeeee..|.eeeeennaeeee.|.aaaaannaaaaa.'],
+ [TXT('Paprika'),{a:'#cc2b2b',e:'#ff8677',v:'#8f1d24'},'...aaaaaaaa...|..aaeeeeaaaa..|.aaeaannaaaaa.|.aaaaannaaaaa.'],
+ [TXT('Pilze'),{a:'#76492c',e:'#dcb98f',v:'#a87850'},'...aaa..aaa...|..aaaaaaaaaa..|.aaeeannaeeaa.|.weeewnnweeew.']
 ];
 // Figuren und Körbchen aus dem Kühlschrankladen, gelten bis zum Ende der Runde; Nummer 0 = die selbst gewählten Tiere. k Tierart, n Name, pal Farben, s Bilder
 // Die Augen sitzen bei allen auf denselben Pixeln wie bei der Katze, damit Baden, Föhnen und Schlafen mit jeder Figur klappt
 const SCARF='..rrrrrrrrrrrr..|',LEGS='....ddd..ddd....',ROW='..cccccccccccc..|',REAR=ROW+ROW+ROW+ROW+'..cccccccccccs..|...ccccccccss...|'+SCARF+'..cccccrrccccs..|';
 const HEROES=[null,
- {k:'Fuchs',n:'Safran',pal:{c:'#ea7b35',s:'#b9521f',d:'#4a2a26',b:'#ffe08a',r:'#3f8fd6'},s:{
+ {k:TXT('Fuchs'),n:TXT('Safran'),pal:{c:'#ea7b35',s:'#b9521f',d:'#4a2a26',b:'#ffe08a',r:'#3f8fd6'},s:{
   down:'................|..dd........dd..|..dcd......dcd..|..dccd....dccd..|'+ROW+ROW+ROW+'..wccbbccbbccw..|..wwcbkcckbcww..|..wwwwckkcwwww..|...wwwwwwwwww...|'+SCARF+'wwcccrrccccccs..|cc.cccwwwwcccs..|cc.scccwwcccss..|'+LEGS,
   up:'................|..dd........dd..|..ddd......ddd..|..cddccccccddc..|'+ROW+REAR+'..ccccsccscccs..|..sccccwwcccss..|....dddwwddd....',
   right:'................|......dd....dd..|......dcd..dcd..|.....cdccccdcc..|.....ccccccccc..|.ww..cccccccccc.|www..ccccccccccc|ccc..cwwwcbbccbb|ccc..cwwwcbkccbk|.ccc.ccwwwwwwwkk|..ccccrrrrrrrrr.|..cccccccccrrc..|..ccccccccccccc.|..ccccccccccccs.|..scccwwwwccccs.|...ddd....ddd...'}},
- {k:'Waschbär',n:'Pfeffer',pal:{c:'#9aa0ae',s:'#6f7688',d:'#33323f',b:'#ffe08a',r:'#7cc04a'},s:{
+ {k:TXT('Waschbär'),n:TXT('Pfeffer'),pal:{c:'#9aa0ae',s:'#6f7688',d:'#33323f',b:'#ffe08a',r:'#7cc04a'},s:{
   down:'................|..dd........dd..|..dwd......dwd..|..dwwdccccdwwd..|..dccccccccccd..|..cwwwccccwwwc..|..wwddddddddww..|..wddbbddbbddw..|..wddbkwwkbddw..|..cwwwwkkwwwwc..|...cwwwwwwwwc...|'+SCARF+'ddcccrrccccccs..|ss.cccwwwwcccs..|dd.scccwwcccss..|'+LEGS,
   up:'................|..dd........dd..|..ddd......ddd..|..ddddccccdddd..|..dccccccccccd..|'+REAR+'..ccccddddcccs..|..sccccssccccs..|....dddddddd....',
   right:'................|......dd....dd..|......dwd..dwd..|.....cddccccdd..|.....ccccccccc..|dd...cccccwwwww.|ss...cccdddddddd|dd...cccddbbddbb|ss...cccddbkwwbk|ddd..ccwwwwwwwkk|..dcccrrrrrrrrr.|..cccccccccrrc..|..ccccccccccccc.|..ccccccccccccs.|..scccccccccccs.|...ddd....ddd...'}},
- {k:'Hase',n:'Klee',pal:{c:'#ead9c2',s:'#b99c82',d:'#8a6a55',b:'#8fd07a',r:'#8a6fd0'},s:{
+ {k:TXT('Hase'),n:TXT('Klee'),pal:{c:'#ead9c2',s:'#b99c82',d:'#8a6a55',b:'#8fd07a',r:'#8a6fd0'},s:{
   down:'...dd......dd...|...dpd....dpd...|...cpc....cpc...|...cpccccccpc...|'+ROW+ROW+ROW+'..cccbbccbbccc..|..cccbkcckbccc..|..ccwwwppwwwcc..|...ccwwwwwwcc...|'+SCARF+'.ccccrrccccccs..|ww.cccwwwwcccs..|.w.scccwwcccss..|'+LEGS,
   up:'...dd......dd...|...ddd....ddd...|...ccc....ccc...|...cccccccccc...|'+ROW+REAR+'..ccccwwwwcccs..|..sccccwwcccss..|'+LEGS,
   right:'......dd...dd...|......dpd..dpd..|......cpc..cpc..|.....ccpccccpc..|.....cccccccccc.|.....cccccccccc.|.....ccccccccccc|.....cccccbbccbb|.....cccccbkccbk|.....cccccwwwwpp|..ccccrrrrrrrrr.|wwcccccccccrrc..|wwccccccccccccc.|..ccccccccccccs.|..scccccccccccs.|...ddd....ddd...'}}];
 const FRIENDS=[null,
- {k:'Igel',n:'Kümmel',pal:{g:'#f0cfa4',p:'#c98a6a',y:'#ff6b4a',d:'#6b4a34',s:'#b98a5c'},s:{mouse:'..d.d.d...|.ddsdsdd..|dsddddddd.|ddsdggkgk.|dsddgggggk|ddsyyyyyy.|dsddgwwww.|.dddgwwww.|..pp..pp..',nap:'..d.d.d.d..|.dsddsddsd.|ddddddddddd|.dgggggggd.|.gkkgggkkg.|.ggggkgggg.|..yyyyyyy..'}},
- {k:'Küken',n:'Dotter',pal:{g:'#ffdf6e',p:'#f0802e',y:'#3fa796',w:'#fff6cf'},s:{mouse:'....gg....|..gggggg..|..ggggggg.|..ggkggkg.|..gggppgg.|g.yyyyyyy.|ggggggwwg.|.gggggww..|...p..p...',nap:'.....g.....|...ggggg...|..ggggggg..|.ggggggggg.|.gkkgggkkg.|.ggggpgggg.|..yyyyyyy..'}},
- {k:'Eichhörnchen',n:'Hasel',pal:{g:'#cf6d3e',p:'#8a3f22',y:'#7fd4f7'},s:{mouse:'pp..p..p..|ppp.gg.gg.|gpp.ggggg.|gpp.gkggk.|ggp.ggwpw.|gg.yyyyyy.|ggggggwwg.|.gggggww..|...pp.pp..',nap:'..p.....p..|..gg...gg..|..ggggggg..|.ggggggggg.|.gkkgggkkg.|.gggwpwggg.|..yyyyyyy..'}}];
+ {k:TXT('Igel'),n:TXT('Kümmel'),pal:{g:'#f0cfa4',p:'#c98a6a',y:'#ff6b4a',d:'#6b4a34',s:'#b98a5c'},s:{mouse:'..d.d.d...|.ddsdsdd..|dsddddddd.|ddsdggkgk.|dsddgggggk|ddsyyyyyy.|dsddgwwww.|.dddgwwww.|..pp..pp..',nap:'..d.d.d.d..|.dsddsddsd.|ddddddddddd|.dgggggggd.|.gkkgggkkg.|.ggggkgggg.|..yyyyyyy..'}},
+ {k:TXT('Küken'),n:TXT('Dotter'),pal:{g:'#ffdf6e',p:'#f0802e',y:'#3fa796',w:'#fff6cf'},s:{mouse:'....gg....|..gggggg..|..ggggggg.|..ggkggkg.|..gggppgg.|g.yyyyyyy.|ggggggwwg.|.gggggww..|...p..p...',nap:'.....g.....|...ggggg...|..ggggggg..|.ggggggggg.|.gkkgggkkg.|.ggggpgggg.|..yyyyyyy..'}},
+ {k:TXT('Eichhörnchen'),n:TXT('Hasel'),pal:{g:'#cf6d3e',p:'#8a3f22',y:'#7fd4f7'},s:{mouse:'pp..p..p..|ppp.gg.gg.|gpp.ggggg.|gpp.gkggk.|ggp.ggwpw.|gg.yyyyyy.|ggggggwwg.|.gggggww..|...pp.pp..',nap:'..p.....p..|..gg...gg..|..ggggggg..|.ggggggggg.|.gkkgggkkg.|.gggwpwggg.|..yyyyyyy..'}}];
 // Körbchen: [Farbe, Rand, Korb, Kissen, Kissen hell, Schatten]
-const NESTS=[['Rotes','#5c3420','#a34a38','#ff6b4a','#ffb39e','#7c3428'],['Blaues','#1b3a68','#3a6fb0','#7fc0f5','#d5edff','#24487a'],['Grünes','#28482a','#4d8a4a','#9bdb72','#e0f8c8','#315a30'],['Lila','#3b2560','#7a52b8','#c79cf7','#eee0ff','#4d3080'],['Goldenes','#6b4a12','#c08a24','#ffd35c','#fff3c0','#8a6018']];
+const NESTS=[[TXT('Rotes'),'#5c3420','#a34a38','#ff6b4a','#ffb39e','#7c3428'],[TXT('Blaues'),'#1b3a68','#3a6fb0','#7fc0f5','#d5edff','#24487a'],[TXT('Grünes'),'#28482a','#4d8a4a','#9bdb72','#e0f8c8','#315a30'],[TXT('Lila'),'#3b2560','#7a52b8','#c79cf7','#eee0ff','#4d3080'],[TXT('Goldenes'),'#6b4a12','#c08a24','#ffd35c','#fff3c0','#8a6018']];
 let hero=0,friend=0,nest=0;
 let look=[0,0,0];
 // Freigeschaltete Farben [Katzen, Mäuse]; am Anfang nur Mokka und Krümel, weitere gibt es im Kühlschrankladen. Bleibt in diesem Browser gespeichert
@@ -1695,18 +1780,18 @@ const N=()=>hero?HEROES[hero].n:CATS[look[0]][2],M=()=>friend?FRIENDS[friend].n:
 try{const a=(localStorage.getItem('mokka-farben')||'').split(',').map(Number);if(CATS[a[0]]&&MICE[a[1]])look=[owned[0].includes(a[0])?a[0]:0,owned[1].includes(a[1])?a[1]:0,FLAVORS[a[2]]?a[2]:0]}catch(e){}
 // Sammelalbum: found = gefundene Sticker, unseen = davon noch nicht im Album angesehen, novel = seit der letzten Auswertung dazugekommen. Bleibt in diesem Browser gespeichert
 // Sticker: [Schlüssel, Name, Text]. Hindernisse heißen wie in CAUSE, Sushi wie ihre Bilder (Form_Sorte)
-const FACTS={v:'Schnurrt fast wie eine Katze, kuschelt aber schlechter.',p:'Rollt nachts allein durch die Küche. Niemand weiß, warum.',c:'Serviert Tee, nimmt aber keine Bestellungen an.',b:'Fegt alles weg, auch Katzen.',z:'Pünktlicher als jeder andere Zug.',e:'Bitte nicht schütteln.',w:'Der größte Feind ordentlicher Pfoten.',d:'Einmal aufgezogen, nie wieder still.',q:'Malt gern, trifft aber selten das Papier.',
- milk:'Verschüttet, aber mit Keksen.',cocoa:'Marshmallows tragen Katzen. Kurz.',suds:'Hier wollte jemand abwaschen.',o:'Macht Mäuse fruchtig.',n:'Harte Schale, wenig Rücksicht.',u:'Inhalt unbekannt, Schwung beachtlich.',soup:'Mit Crackern zum Draufhüpfen.',trap:'Der Käse ist es nicht wert.',cheese:'Acht Stück, und alle für eine kleine Maus.',
- bee:'Rund, flauschig, leicht reizbar.',ball:'Ein Platz für Katzen mit gutem Gleichgewicht.',mower:'Friseur ohne Termin.',barrow:'Voller Blumen und Blätter.',brook:'Gänseblümchen sind gute Boote.',spud:'Aus ihr wird schnell Brei.',spider:'Strickt schneller als jede Oma.',sled:'Bringt Pakete, bremst nie.',basket:'Weich, warm und ein gutes Versteck.',leak:'Der Klempner kommt morgen. Vielleicht.',
- cone:'Steht niemandem.',gauze:'Wickelt gründlicher als nötig.',jab:'Nur ein kleiner Piks, sagen sie.',crate:'Darin wohnt jemand mit gelben Augen.',wash:'Pflaster schwimmen erstaunlich gut.'};
-const TREASURE=[['super','Supersushi','Selten, rund und einfach super.'],['nut','Erdnuss','Ohne sie geht die Maus nicht schlafen.'],['cup','Teetasse','Hier hat alles angefangen.'],['tarot','Tarotkarte','Eine Ziehung mehr für den Notfall.'],['ninth','Das neunte Leben','Die richtige Karte gezogen!'],['den','Mauseloch','Die beste Abkürzung im Haus.'],['gift','Paket','Vom Schlitten gefallen, also deins.'],['helm','Nudelsieb','Der Helm für kluge Katzen.'],['feast','Sushibuffet','So viele Teller, so wenig Bauch.'],['dark','Stromausfall','Katzen sehen im Dunkeln. Mäuse rennen.'],['quake','Erdbeben','Wer hat da so laut geschnarcht?'],['thief','Erdnussdieb','Sieht niedlich aus. Ist es auch.'],['clean','Weiße Pfote','Eine Nacht ohne ein einziges Missgeschick.'],['eddi','Eddi','Verkauft im Kühlschrank und friert nie.'],['party','Mäusefeier','Die ganze Straße hat gejubelt.']];
-const thing=k=>[k,CAUSE[k]?.[0]??'Käse',FACTS[k]];
+const FACTS={v:TXT('Schnurrt fast wie eine Katze, kuschelt aber schlechter.'),p:TXT('Rollt nachts allein durch die Küche. Niemand weiß, warum.'),c:TXT('Serviert Tee, nimmt aber keine Bestellungen an.'),b:TXT('Fegt alles weg, auch Katzen.'),z:TXT('Pünktlicher als jeder andere Zug.'),e:TXT('Bitte nicht schütteln.'),w:TXT('Der größte Feind ordentlicher Pfoten.'),d:TXT('Einmal aufgezogen, nie wieder still.'),q:TXT('Malt gern, trifft aber selten das Papier.'),
+ milk:TXT('Verschüttet, aber mit Keksen.'),cocoa:TXT('Marshmallows tragen Katzen. Kurz.'),suds:TXT('Hier wollte jemand abwaschen.'),o:TXT('Macht Mäuse fruchtig.'),n:TXT('Harte Schale, wenig Rücksicht.'),u:TXT('Inhalt unbekannt, Schwung beachtlich.'),soup:TXT('Mit Crackern zum Draufhüpfen.'),trap:TXT('Der Käse ist es nicht wert.'),cheese:TXT('Acht Stück, und alle für eine kleine Maus.'),
+ bee:TXT('Rund, flauschig, leicht reizbar.'),ball:TXT('Ein Platz für Katzen mit gutem Gleichgewicht.'),mower:TXT('Friseur ohne Termin.'),barrow:TXT('Voller Blumen und Blätter.'),brook:TXT('Gänseblümchen sind gute Boote.'),spud:TXT('Aus ihr wird schnell Brei.'),spider:TXT('Strickt schneller als jede Oma.'),sled:TXT('Bringt Pakete, bremst nie.'),basket:TXT('Weich, warm und ein gutes Versteck.'),leak:TXT('Der Klempner kommt morgen. Vielleicht.'),
+ cone:TXT('Steht niemandem.'),gauze:TXT('Wickelt gründlicher als nötig.'),jab:TXT('Nur ein kleiner Piks, sagen sie.'),crate:TXT('Darin wohnt jemand mit gelben Augen.'),wash:TXT('Pflaster schwimmen erstaunlich gut.')};
+const TREASURE=[['super',TXT('Supersushi'),TXT('Selten, rund und einfach super.')],['nut',TXT('Erdnuss'),TXT('Ohne sie geht die Maus nicht schlafen.')],['cup',TXT('Teetasse'),TXT('Hier hat alles angefangen.')],['tarot',TXT('Tarotkarte'),TXT('Eine Ziehung mehr für den Notfall.')],['ninth',TXT('Das neunte Leben'),TXT('Die richtige Karte gezogen!')],['den',TXT('Mauseloch'),TXT('Die beste Abkürzung im Haus.')],['gift',TXT('Paket'),TXT('Vom Schlitten gefallen, also deins.')],['helm',TXT('Nudelsieb'),TXT('Der Helm für kluge Katzen.')],['feast',TXT('Sushibuffet'),TXT('So viele Teller, so wenig Bauch.')],['dark',TXT('Stromausfall'),TXT('Katzen sehen im Dunkeln. Mäuse rennen.')],['quake',TXT('Erdbeben'),TXT('Wer hat da so laut geschnarcht?')],['thief',TXT('Erdnussdieb'),TXT('Sieht niedlich aus. Ist es auch.')],['clean',TXT('Weiße Pfote'),TXT('Eine Nacht ohne ein einziges Missgeschick.')],['eddi','Eddi',TXT('Verkauft im Kühlschrank und friert nie.')],['party',TXT('Mäusefeier'),TXT('Die ganze Straße hat gejubelt.')]];
+const thing=k=>[k,CAUSE[k]?.[0]??TXT('Käse'),FACTS[k]];
 const ALBUM=[
- {n:'Küche und Vorrat',hint:'Das ist dir in Küche oder Vorratskammer noch nicht begegnet.',s:['v','p','c','b','z','e','w','d','q','milk','cocoa','suds','o','n','u','soup','trap','cheese'].map(thing)},
- {n:'Unterwegs',hint:i=>`Das wartet ${['auf der Wiese','im Keller','in der Tierarztpraxis'][Math.floor(i/5)]}.`,s:PLACES.slice(1).flatMap(p=>[...p.ones,...p.twos,p.wet]).map(thing)},
- {n:'Sushi',hint:'Diese Sorte hast du noch nicht gegessen.',s:Object.keys(NAMES).flatMap(k=>FLAVORS.map((f,i)=>[`${k}_${i}`,`${NAMES[k]} mit ${f[0]}`,'Mjam!']))},
- {n:'Freunde',hint:i=>i<5?'Diese Katze schleicht noch nicht mit dir.':i<10?'Diese Maus hast du noch nicht getroffen.':'Diese Figur gibt es im Kühlschrank.',s:[...CATS.map((c,i)=>['cat'+i,c[2],`Katze, Farbe ${c[0]}`]),...MICE.map((m,i)=>['mouse'+i,m[2],`Maus, Farbe ${m[0]}`]),...HEROES.slice(1).map((h,i)=>['hero'+(i+1),h.n,h.k]),...FRIENDS.slice(1).map((f,i)=>['friend'+(i+1),f.n,f.k])]},
- {n:'Fundstücke',hint:'Das hast du noch nicht erlebt.',s:TREASURE}
+ {n:TXT('Küche und Vorrat'),hint:TXT('Das ist dir in Küche oder Vorratskammer noch nicht begegnet.'),s:['v','p','c','b','z','e','w','d','q','milk','cocoa','suds','o','n','u','soup','trap','cheese'].map(thing)},
+ {n:TXT('Unterwegs'),hint:i=>TXT`Das wartet ${[TXT('auf der Wiese'),TXT('im Keller'),TXT('in der Tierarztpraxis')][Math.floor(i/5)]}.`,s:PLACES.slice(1).flatMap(p=>[...p.ones,...p.twos,p.wet]).map(thing)},
+ {n:'Sushi',hint:TXT('Diese Sorte hast du noch nicht gegessen.'),s:Object.keys(NAMES).flatMap(k=>FLAVORS.map((f,i)=>[`${k}_${i}`,TXT`${NAMES[k]} mit ${f[0]}`,TXT('Mjam!')]))},
+ {n:TXT('Freunde'),hint:i=>i<5?TXT('Diese Katze schleicht noch nicht mit dir.'):i<10?TXT('Diese Maus hast du noch nicht getroffen.'):TXT('Diese Figur gibt es im Kühlschrank.'),s:[...CATS.map((c,i)=>['cat'+i,c[2],TXT`Katze, Farbe ${c[0]}`]),...MICE.map((m,i)=>['mouse'+i,m[2],TXT`Maus, Farbe ${m[0]}`]),...HEROES.slice(1).map((h,i)=>['hero'+(i+1),h.n,h.k]),...FRIENDS.slice(1).map((f,i)=>['friend'+(i+1),f.n,f.k])]},
+ {n:TXT('Fundstücke'),hint:TXT('Das hast du noch nicht erlebt.'),s:TREASURE}
 ];
 const STICKERS=new Set(ALBUM.flatMap(p=>p.s.map(s=>s[0])));
 let found=new Set(),unseen=new Set(),novel=0,leaf=0,chosen='';
@@ -1718,7 +1803,7 @@ function collect(k){
 }
 function keepAlbum(){try{localStorage.setItem('mokka-album',[...found]+'|'+[...unseen])}catch(e){}}
 // Text für die Auswertung; danach wird neu gezählt
-function fresher(){const n=novel;novel=0;return n?`Neu im Album: ${n}`:''}
+function fresher(){const n=novel;novel=0;return n?TXT`Neu im Album: ${n}`:''}
 // Was gerade im Spiel zu sehen ist, wird in jedem Schritt eingetragen
 function jot(){
  collect(hero?'hero'+hero:'cat'+look[0]);collect(friend?'friend'+friend:'mouse'+look[1]);
@@ -1747,13 +1832,13 @@ function sticker(k){
  if(!found.has(k)){g.globalCompositeOperation='source-in';B(0,0,c.width,c.height,'#b89a63',g)}
  return c;
 }
-function openAlbum(){st='album';show('Sammelalbum','','Zurück');page(0)}
+function openAlbum(){st='album';show(TXT('Sammelalbum'),'',TXT('Zurück'));page(0)}
 function page(d){
  leaf=(leaf+d+ALBUM.length)%ALBUM.length;chosen='';const p=ALBUM[leaf],n=p.s.filter(s=>found.has(s[0])).length,b=document.createElement('b');
  b.textContent=`${n}/${p.s.length}`;$('leafName').replaceChildren(p.n+' ',b);$('album').classList.toggle('full',n===p.s.length);
  $('stickers').style.gridTemplateRows=`repeat(${Math.ceil(p.s.length/5)},minmax(0,1fr))`;
- $('stickers').replaceChildren(...p.s.map(([k,name],i)=>{const e=document.createElement('button'),got=found.has(k);e.type='button';e.dataset.i=i;e.className=(got?'got':'')+(unseen.has(k)?' new':'');e.setAttribute('aria-pressed',false);e.setAttribute('aria-label',got?name+(unseen.has(k)?', neu':''):'Noch nicht entdeckt');e.append(sticker(k));return e}));
- $('oP').textContent=n===p.s.length?'Seite komplett! Tipp auf einen Sticker.':`${found.size} von ${STICKERS.size} Stickern gefunden. Tipp auf ein Bild!`;
+ $('stickers').replaceChildren(...p.s.map(([k,name],i)=>{const e=document.createElement('button'),got=found.has(k);e.type='button';e.dataset.i=i;e.className=(got?'got':'')+(unseen.has(k)?' new':'');e.setAttribute('aria-pressed',false);e.setAttribute('aria-label',got?name+(unseen.has(k)?TXT(', neu'):''):TXT('Noch nicht entdeckt'));e.append(sticker(k));return e}));
+ $('oP').textContent=n===p.s.length?TXT('Seite komplett! Tipp auf einen Sticker.'):TXT`${found.size} von ${STICKERS.size} Stickern gefunden. Tipp auf ein Bild!`;
  let old=false;for(const[k]of p.s)old=unseen.delete(k)||old;if(old)keepAlbum();
 }
 function peel(i){
@@ -2183,18 +2268,18 @@ function draw(){
   else arrow(to.r?to.r*T-1+hopY:T+7+hopY,to.r?1:-1);
  }
  x.setTransform(1,0,0,1,0,0);
- const treat=atBuffet()&&to.name.startsWith('Nur '),key=buffet?'B'+to.icon:endless?'E'+to.name+to.icon:[got,nut.done,!!lost,order.map(skin),bonus,bonus&&!cheese.length].join();
+ const treat=atBuffet()&&to.name.startsWith(TXT('Nur ')),key=buffet?'B'+to.icon:endless?'E'+to.name+to.icon:[got,nut.done,!!lost,order.map(skin),bonus,bonus&&!cheese.length].join();
  if(key!==goalKey){goalKey=key;$('gN').textContent=to.name;icon($('gI'),to.icon);
-  const sc=$('hS').parentNode;sc.title=bonus?'Käse':'Sushi';sc.children[1].textContent=sc.title;icon(sc.firstChild,bonus?'cheese':'nigiri');
-  $('hT').parentNode.hidden=endless;$('gS').hidden=endless&&!treat;{const s=$('hL').parentNode;s.title=s.children[1].textContent=endless?'Reihe':'Nacht'}
+  const sc=$('hS').parentNode;sc.title=bonus?TXT('Käse'):'Sushi';sc.children[1].textContent=sc.title;icon(sc.firstChild,bonus?'cheese':'nigiri');
+  $('hT').parentNode.hidden=endless;$('gS').hidden=endless&&!treat;{const s=$('hL').parentNode;s.title=s.children[1].textContent=endless?TXT('Reihe'):TXT('Nacht')}
   $('hN').parentNode.hidden=buffet;
-  if(treat){const c=document.createElement('canvas');icon(c,'super');c.className='now';$('gS').replaceChildren(c);$('gS').setAttribute('aria-label','Supersushi')}
+  if(treat){const c=document.createElement('canvas');icon(c,'super');c.className='now';$('gS').replaceChildren(c);$('gS').setAttribute('aria-label',TXT('Supersushi'))}
   else if(endless||buffet)$('gS').replaceChildren();
-  else if(bonus){$('gS').replaceChildren(...['cheese','hole'].map((n,i)=>{const c=document.createElement('canvas');icon(c,n);c.className=i===(cheese.length?0:1)?'now':i?'':'done';return c}));$('gS').setAttribute('aria-label','Erst Käse, dann Mauseloch')}
+  else if(bonus){$('gS').replaceChildren(...['cheese','hole'].map((n,i)=>{const c=document.createElement('canvas');icon(c,n);c.className=i===(cheese.length?0:1)?'now':i?'':'done';return c}));$('gS').setAttribute('aria-label',TXT('Erst Käse, dann Mauseloch'))}
   else{
   const now=got<3?got:lost?3:nut.done?4:3;$('gS').replaceChildren(...[...order.map(skin),...lost?['mouse']:[],'nut','basket'].map((n,i)=>{const c=document.createElement('canvas');icon(c,n);c.className=i===now?'now':(i<now||n==='nut'&&nut.done)?'done':'';return c}));
-  $('gS').setAttribute('aria-label','Reihenfolge: '+order.map(n=>NAMES[n]).join(', ')+(lost?', '+M():'')+', Erdnuss, Körbchen')}}
- button('pause',st==='pause'?'play':'pause',false,st==='pause'?'Weiterspielen':'Pause');$('pause').style.visibility=st==='play'||st==='pause'?'':'hidden';
+  $('gS').setAttribute('aria-label',TXT('Reihenfolge: ')+order.map(n=>NAMES[n]).join(', ')+(lost?', '+M():'')+TXT(', Erdnuss, Körbchen'))}}
+ button('pause',st==='pause'?'play':'pause',false,st==='pause'?TXT('Weiterspielen'):'Pause');$('pause').style.visibility=st==='play'||st==='pause'?'':'hidden';
  const on=msgT>0&&st==='play',sy=$('say');sy.hidden=!on;
  if(on){if(sy.textContent!==msg)sy.textContent=msg;const k=cv.clientWidth/(C*T),h=sy.offsetWidth/2+4;
   sy.style.left=Math.max(h,Math.min(cv.clientWidth-h,(cx+8)*k))+'px';sy.style.top=Math.max(4,Math.min(cv.clientHeight-sy.offsetHeight-6,(cy-cy0+18)*k))+'px'}
@@ -2226,12 +2311,12 @@ function drawFace(){const f=$('face'),win=st==='next',c=f.getContext('2d');
  catPic(c,0,0,'down',st==='over');pic('mouse',17,7,1,c);if(st==='pick')pic('nigiri',29,7,0,c)}
 // Auswahl am Start: je eine Reihe für Katze, Maus und Sushi-Sorte
 function wardrobe(){
- $('pick').innerHTML=[['Katze',CATS],['Maus',MICE],['Lieblings-Sushi',FLAVORS]].map(([n,list],w)=>`<section aria-label="${w<2?'Farbe von ':''}${n}"><p>${n}: <b id="pn${w}"></b></p><div>${list.map(([m,,name],i)=>`<button id="pk${w}${i}" data-w="${w}" data-i="${i}" aria-label="${w<2?`${name}, Farbe ${m}`:m}" title="${w<2?`${name} (${m})`:m}"><canvas></canvas></button>`).join('')}</div></section>`).join('');
+ $('pick').innerHTML=[[TXT('Katze'),CATS],[TXT('Maus'),MICE],[TXT('Lieblings-Sushi'),FLAVORS]].map(([n,list],w)=>`<section aria-label="${w<2?TXT('Farbe von '):''}${n}"><p>${n}: <b id="pn${w}"></b></p><div>${list.map(([m,,name],i)=>`<button id="pk${w}${i}" data-w="${w}" data-i="${i}" aria-label="${w<2?TXT`${name}, Farbe ${m}`:m}" title="${w<2?`${name} (${m})`:m}"><canvas></canvas></button>`).join('')}</div></section>`).join('');
  for(const b of $('pick').querySelectorAll('button')){const w=+b.dataset.w,p=w===2?sushi('nigiri',b.dataset.i)[0]:paint(w?'mouse':'down',{...PAL,...(w?MICE:CATS)[b.dataset.i][1]})[w],c=b.firstChild;c.width=16;c.height=w?10:16;c.getContext('2d').drawImage(p,[0,3,1][w],0);
   if(w<2&&!owned[w].includes(+b.dataset.i)){ // noch gesperrt: Schattenriss mit Schloss
    const g=c.getContext('2d'),y=w?2:5;g.globalCompositeOperation='source-in';B(0,0,16,16,'#0a252a',g);g.globalCompositeOperation='source-over';
    B(6,y,4,1,'#e0b44c',g);B(5,y+1,1,2,'#e0b44c',g);B(10,y+1,1,2,'#e0b44c',g);B(4,y+3,8,4,'#ffd35c',g);B(7,y+4,2,2,'#1b1520',g);
-   b.disabled=true;b.title='Gibt es im Kühlschrankladen';b.setAttribute('aria-label',b.getAttribute('aria-label')+', noch gesperrt')}}
+   b.disabled=true;b.title=TXT('Gibt es im Kühlschrankladen');b.setAttribute('aria-label',b.getAttribute('aria-label')+TXT(', noch gesperrt'))}}
  $('pick').onclick=e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;look[+b.dataset.w]=+b.dataset.i;try{localStorage.setItem('mokka-farben',look.join())}catch(x){}dress();worn();const f=[620,1300,900][b.dataset.w];tone(f,f*1.35,.1)};
  worn();
 }
@@ -2265,7 +2350,7 @@ for(const e of['pointerdown','keydown'])addEventListener(e,wake,{capture:true});
 let sx,sy;
 cv.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointerup',e=>{const a=e.clientX-sx,b=e.clientY-sy;hop(Math.hypot(a,b)<18?'up':Math.abs(a)>Math.abs(b)?a>0?'right':'left':b>0?'down':'up')});
-$('pad').innerHTML=[['left','Links',-90],['up','Hoch',0],['down','Runter',180],['right','Rechts',90]].map(([d,n,g])=>`<button data-d="${d}" aria-label="${n}"><svg viewBox="0 0 24 24"><path d="M12 4 21 18H3z" fill="currentColor" transform="rotate(${g} 12 12)"/></svg></button>`).join('')+'<button class="go" data-d="miau">Miau!</button>';
+$('pad').innerHTML=[['left',TXT('Links'),-90],['up',TXT('Hoch'),0],['down',TXT('Runter'),180],['right',TXT('Rechts'),90]].map(([d,n,g])=>`<button data-d="${d}" aria-label="${n}"><svg viewBox="0 0 24 24"><path d="M12 4 21 18H3z" fill="currentColor" transform="rotate(${g} 12 12)"/></svg></button>`).join('')+TXT('<button class="go" data-d="miau">Miau!</button>');
 $('pad').addEventListener('pointerdown',e=>{const d=e.target.closest('button')?.dataset.d;if(d){e.preventDefault();d==='miau'?doMeow():hop(d)}});
 $('pad').addEventListener('click',e=>{const d=e.target.closest('button')?.dataset.d;if(d&&e.detail===0)d==='miau'?doMeow():hop(d)});
 // Kurz nach dem Einblenden nicht reagieren, damit hektisches Tippen die Szene nicht überspringt
@@ -2274,13 +2359,15 @@ $('toList').onclick=e=>{e.stopPropagation();wake();if(st==='scores')shown=1-show
 $('nope').onclick=e=>{e.stopPropagation();if(st!=='wheel'||!offer||performance.now()-shownAt<700)return;offer='';start()};
 $('toAlbum').onclick=e=>{e.stopPropagation();wake();openAlbum()};
 $('album').onclick=e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;if(b.id)page(b.id==='back'?-1:1);else peel(+b.dataset.i)};
+{const f=$('flag'),to=english?'Auf Deutsch umschalten':'Switch to English';f.lang=english?'de':'en';f.title=to;f.setAttribute('aria-label',to);f.firstChild.src=english?'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAJCAYAAADtj3ZXAAAANUlEQVR4AcSPsQ0AMAzCEFsP6MIDvb1P5LXkBxiC5BGBKaldiCBZuc6FS7YcKIPvN1z2bg8AAAD//2X08i0AAAAGSURBVAMAq7o7m7+uK1gAAAAASUVORK5CYII=':'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAJCAYAAADtj3ZXAAAAkUlEQVR4AYTP0QkCMRCE4ZBWPPFRS9CSbERLsgUfFe3l5DuYI4QcBobszv6zsPW1O8550/k2k54f6fmkJrN6+D7LezoV7/O4+jaVOV6u7i/3omBIBVC3io/Dy9WYjBbeqsPJVZtGasOjOW+52bZebbifpV9uBtrk/6dw680M2wSZ/l7xcfj1ZgY4gHqkzPEW/AAAAP//uMgJHQAAAAZJREFUAwA1nYSMP73aGgAAAABJRU5ErkJggg==';
+ f.onclick=e=>{e.stopPropagation();try{localStorage.setItem('mokka-sprache',english?'de':'en')}catch(x){}location.reload()}}
 $('gear').onclick=e=>{e.stopPropagation();wake();pick()};
 $('toEndless').onclick=e=>{e.stopPropagation();wake();begin(true)};
 $('over').onclick=e=>{if(!['pick','album','over','stats','scores','tarot','wheel','wash','shop','party'].includes(st)||e.target.closest('#go'))advance()}; // Klicks auf den Knopf landen ebenfalls hier
 $('pause').onclick=e=>{pause();if(st==='play')e.currentTarget.blur()};
-const mu=()=>button('music','music',!musicOn,musicOn?'Musik ausschalten':'Musik einschalten');
+const mu=()=>button('music','music',!musicOn,musicOn?TXT('Musik ausschalten'):TXT('Musik einschalten'));
 $('music').onclick=e=>{e.stopPropagation();musicOn=!musicOn;mu();e.currentTarget.blur();try{localStorage.setItem('mokka-musik',musicOn?'1':'0')}catch(e){}};
-const mt=()=>button('mute','sound',muted,muted?'Geräusche einschalten':'Geräusche ausschalten');
+const mt=()=>button('mute','sound',muted,muted?TXT('Geräusche einschalten'):TXT('Geräusche ausschalten'));
 $('tones').onclick=e=>e.stopPropagation(); // daneben getippt soll nicht gleich weiterspielen
 $('mute').onclick=e=>{e.stopPropagation();muted=!muted;mt();e.currentTarget.blur();try{localStorage.setItem('mokka-mute',muted?'1':'0')}catch(e){}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&st==='play')pause()});
@@ -2292,7 +2379,7 @@ function boot(d={}){
  endless=!!d.endless;nextShop=d.nextShop||SHOP;if(Array.isArray(d.log))log=d.log;
  if(d.shop){[hero,friend,nest,paid]=d.shop.who;pack=d.shop.pack;helm=d.shop.helm;feted=!!d.shop.feted;messy=d.shop.messy||0;dress()}omens=d.omens??1;luck=LUCK.some(e=>e[0]===d.luck)?d.luck:'';dared=!!DARE[luck];
  mt();mu();wardrobe();document.querySelectorAll('#hud canvas').forEach(c=>icon(c,c.dataset.i));if(d.lives>0){lv=d.lv;lives=d.lives;score=d.score}
- endless&&d.lives>0?buildEndless():build();if(d.lives>0){st='pause';show('Kurze Pause',endless?'Das Spiel wurde aktualisiert. Du startest an einer neuen Stelle.':'Das Spiel wurde aktualisiert. Diese Nacht beginnt von vorn.','Weiterschleichen')}
+ endless&&d.lives>0?buildEndless():build();if(d.lives>0){st='pause';show(TXT('Kurze Pause'),endless?TXT('Das Spiel wurde aktualisiert. Du startest an einer neuen Stelle.'):TXT('Das Spiel wurde aktualisiert. Diese Nacht beginnt von vorn.'),TXT('Weiterschleichen'))}
  else if(d.over){lv=d.lv;score=d.score;finish(d.over);$('name').value=d.name||''}
  else intro();
  fit();drawFace();requestAnimationFrame(loop);
