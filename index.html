@@ -17,7 +17,7 @@
 :root{color-scheme:dark;--bg:#0f3238;--deep:#0a252a;--mid:#1d4c53;--ink:#fdf1da;--soft:#a9cfcb;--red:#b9503a;--gold:#ffd35c;--rug:#2f6d7a}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));color:var(--ink);font:22px/1.2 VT323,ui-monospace,monospace;background:var(--bg) conic-gradient(#123a41 25%,#0f3238 0 50%,#123a41 0 75%,#0f3238 0) 0 0/64px 64px}
+body{position:relative;margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));color:var(--ink);font:22px/1.2 VT323,ui-monospace,monospace;background:var(--bg) conic-gradient(#123a41 25%,#0f3238 0 50%,#123a41 0 75%,#0f3238 0) 0 0/64px 64px}
 main{width:min(100%,560px);display:grid;gap:14px;text-align:center}
 img{image-rendering:pixelated;display:block;height:auto}
 .szene{width:min(84%,432px,60vh);margin:auto}
@@ -31,19 +31,22 @@ nav img{width:72px}
 nav b{display:block;font:700 clamp(17px,5.5vw,28px)/1.1 'Pixelify Sans',VT323,monospace}
 button{justify-self:center;min-height:48px;padding:8px 20px;border:0;border-bottom:4px solid #b98d25;background:var(--gold);color:#2b1a12;font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
+.fahne{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));min-height:0;width:52px;height:48px;padding:0;display:grid;place-items:center;background:#1d4c53;border-color:#0a252a}
+.fahne img{width:30px;height:18px;box-shadow:0 0 0 2px #0006}
 .tipp{margin:0;color:var(--soft);font-size:20px}
 </style>
 </head>
 <body>
+<button class="fahne" id="lang" lang="en" aria-label="Switch to English"><img src="app/fahne-en.png" width="30" height="18" alt=""></button>
 <main>
-<img class="szene" src="app/szene.png" width="432" height="252" alt="Mokka und Krümel sitzen vor dem Mond auf einem Regal">
-<div><h1>Mitternachtssnack</h1><p class="by">by Lizzy</p></div>
+<img class="szene" data-t="bild" src="app/szene.png" width="432" height="252" alt="Mokka und Krümel sitzen vor dem Mond auf einem Regal">
+<div><h1 data-t="titel">Mitternachtssnack</h1><p class="by">by Lizzy</p></div>
 <nav>
-<a href="mitternachtssnack/"><img src="app/sushi.png" width="72" height="60" alt=""><span><b>Mitternachtssnack</b>Schleich mit Mokka durch die Küche und sammle Sushi.</span></a>
-<a href="kartenduell/"><img src="app/karten.png" width="72" height="59" alt=""><span><b>Kartenduell</b>Sammle Karten und besiege alle Gegner.</span></a>
+<a href="mitternachtssnack/"><img src="app/sushi.png" width="72" height="60" alt=""><span><b data-t="titel">Mitternachtssnack</b><span data-t="snack">Schleich mit Mokka durch die Küche und sammle Sushi.</span></span></a>
+<a href="kartenduell/"><img src="app/karten.png" width="72" height="59" alt=""><span><b data-t="duell">Kartenduell</b><span data-t="karten">Sammle Karten und besiege alle Gegner.</span></span></a>
 </nav>
-<button id="inst" hidden>Als App installieren</button>
-<p class="tipp" id="ios" hidden>Als App aufs iPhone oder iPad: in Safari auf „Teilen“ tippen, dann auf „Zum Home-Bildschirm“.</p>
+<button id="inst" data-t="inst" hidden>Als App installieren</button>
+<p class="tipp" id="ios" data-t="ios" hidden>Als App aufs iPhone oder iPad: in Safari auf „Teilen“ tippen, dann auf „Zum Home-Bildschirm“.</p>
 </main>
 <script>
 // Installieren: Android und Computer melden sich selbst, auf iPhone und iPad geht es nur über das Teilen-Menü
@@ -52,6 +55,15 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();frage=e;$('inst').
 $('inst').onclick=async()=>{const f=frage;frage=null;$('inst').hidden=true;await f?.prompt()};
 addEventListener('appinstalled',()=>$('inst').hidden=true);
 if(!app&&(/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))$('ios').hidden=false;
+// Sprache: Deutsch steht im HTML, Englisch hier. Das Kartenduell liest und schreibt dieselbe Einstellung
+const EN={titel:'Midnight Snack',bild:'Mokka and Krümel sitting on a shelf in front of the moon',snack:'Sneak through the kitchen with Mokka and collect sushi. (In German)',duell:'Card Duel',karten:'Collect cards and beat every opponent.',inst:'Install as an app',ios:'To get the app on iPhone or iPad: tap “Share” in Safari, then “Add to Home Screen”.'},DE={};
+const teile=[...document.querySelectorAll('[data-t]')],setze=(e,t)=>e.alt!==undefined?e.alt=t:e.textContent=t;
+teile.forEach(e=>DE[e.dataset.t]=e.alt??e.textContent);
+let la='de';
+function sprache(l){la=l;const en=l==='en';document.documentElement.lang=l;document.title=(en?EN:DE).titel+' by Lizzy';teile.forEach(e=>setze(e,(en?EN:DE)[e.dataset.t]));const f=$('lang');f.lang=en?'de':'en';f.ariaLabel=en?'Auf Deutsch umschalten':'Switch to English';f.firstChild.src=`app/fahne-${en?'de':'en'}.png`}
+const lies=()=>{let l;try{l=localStorage.getItem('mokka-sprache')}catch(e){}sprache(l==='en'?'en':'de')};lies();
+addEventListener('pageshow',lies);
+$('lang').onclick=()=>{const l=la==='en'?'de':'en';try{localStorage.setItem('mokka-sprache',l)}catch(e){}sprache(l)};
 if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>

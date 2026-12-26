@@ -7,13 +7,16 @@ const pics={},cans={};
 
 /* Spielstand in diesem Browser. c Sammlung, d Deck, n Erdnüsse, p Booster, rs Siege je Runde und Gegner, r gewählte Runde, o Tauschangebote, ox seit dem letzten Duell getauscht, snd Ton an, mu Musik an, g laufendes Duell, e laufende Endlosnacht, hi Bestenliste, nm Name, m und m2 Mokkas Talente, f Glitzerkarten (1 = eingeschaltet, 0 = gefunden, aber aus), b gekaufte Rückseiten (1 = einfach, 2 = Glitzer an, 3 = Glitzer gekauft, aber aus), bk benutzte Rückseite, fo gekaufte Farben, fc eigene Katze, fm eigene Maus, ds drei Decks (d ist immer das benutzte mit der Nummer di), dn ihre Namen, dq Tagesaufgaben, ap abgeholte Albumseiten, tp Pokale, pr entdeckte Paare, qz gelöste Rätsel, du laufendes Duell zu zweit, an wer das nächste Duell anfängt (0 = du), az dasselbe für zu zweit, la Sprache (de oder en), st Geschichte schon erzählt, pw Waldbooster, wa Waldtierchen schon angekündigt, at wo Mokka auf dem Weg der Kampagne steht, uh Siege gegen Wacholder im Wald, t letzte Chance bereit (1) oder verbraucht (0) */
 // Bei jeder Änderung hochzählen
-const VERSION='1.52',STAND='26.12.2026';
+const VERSION='1.53',STAND='26.12.2026';
 const SAVE='mokka-karten';
 let S={c:{},d:[...START],n:0,p:2,rs:[[0,0,0,0,0]],r:0,o:[],snd:true,seen:false,g:null,m:null,m2:null,f:{},b:{mokka:1},bk:'mokka',t:1,e:null,hi:[],nm:'',ox:0,mu:1,fo:{},fc:'cat0',fm:'mouse0',ds:[[],[],[]],di:0,dn:['Deck 1','Deck 2','Deck 3'],dq:null,ap:{},tp:{},pr:{},qz:{},du:null,an:0,az:0,la:'de',st:0,pw:0,wa:0,uh:0,at:null,ca:0,ws:[[0,0,0,0,0]],wr:0,wt:null};
 for(const k of START)S.c[k]=(S.c[k]||0)+1;
 const BLANK=JSON.stringify(S);
 try{const a=JSON.parse(localStorage.getItem(SAVE));if(a&&a.c){S={...S,...a};S.d=S.d.filter(k=>D[k]);if(a.w&&!a.rs)S.rs=[a.w];delete S.w;if(S.rs.length<5&&S.rs[S.rs.length-1][4])S.rs.push([0,0,0,0,0]);while(S.rs.length>5&&!S.rs.at(-1).some(n=>n)&&!(S.g&&S.g.q>=S.rs.length-1))S.rs.pop();if(!S.rs[S.r])S.r=S.rs.length-1;if(!S.ws[S.wr])S.wr=S.ws.length-1;if(!a.ws&&S.g?.f===5){S.g.f=9;S.g.q=0;S.ca=1}}}catch(e){}
 S.ds=S.ds.map(d=>d.filter(k=>D[k]));
+// Auf der Website liegen beide Spiele nebeneinander, und die Startseite merkt sich die gewählte Sprache für alle
+const SITE=location.pathname.includes('/kartenduell/'),TONGUE='mokka-sprache';
+if(SITE)try{const l=localStorage.getItem(TONGUE);if(l==='en'||l==='de')S.la=l}catch(e){}
 const save=()=>{S.ds[S.di]=S.d;try{localStorage.setItem(SAVE,JSON.stringify(S))}catch(e){}};
 // Mokkas Talente: eins am Anfang, ein zweites nach dem ersten Sieg über Eddi; sie gelten dauerhaft
 const TALENT={life:['Dickes Fell','Du startest jedes Duell mit 2 Leben mehr.','ninth'],skip:['Geduldige Pfote','Wenn du aussetzt, hast du im nächsten Zug ein Häppchen mehr.','nigiri_0'],pack:['Glücksnase','In manchen Boostern steckt eine sechste Karte.','gift']},LUCKY=.2;
@@ -333,7 +336,7 @@ const RULEBOOK=[
  ['Paare und Eigenheiten','hero2',['Manche Karten sind ein Paar. Liegen beide offen nebeneinander, bekommen sie einmalig einen Bonus. Welche zusammengehören, steht bei der Karte.','Jeder Gegner hat eine Eigenheit, die alle paar Züge wirkt. Tipp im Duell oben auf sein Bild, dann erfährst du mehr.']]];
 let leaf=0;
 /* Wie alles begann: Die Geschichte stammt aus dem ersten Spiel, das letzte Bild führt zum Kartenduell. Sie kommt einmal beim Start und steht danach im Farbenmenü */
-const FIRST='https://claude.ai/artifact/VoWSEDWDGUWV5vFtDigYZY',firstGame=()=>`<a class="btn" href="${FIRST}">${img('super')}<span>${T`Zum ersten Spiel`}</span></a>`;
+const FIRST=SITE?'../mitternachtssnack/'+(location.protocol==='file:'?'index.html':''):'https://claude.ai/artifact/VoWSEDWDGUWV5vFtDigYZY',firstGame=()=>`<a class="btn" href="${FIRST}">${img('super')}<span>${T`Zum ersten Spiel`}</span></a>`;
 const TALE=['Mokka ist die rundeste Katze der Straße und hat nachts immer Hunger.',
  'Eines Abends saß in der Küche eine winzige Maus. Sie hockte in einer leeren Teetasse und fror.',
  'Statt sie zu jagen, rollte Mokka sich um sie herum, bis ihr warm war. So wurden Mokka und Krümel Freundinnen.',
@@ -525,7 +528,7 @@ const ACT={
  wipe(){if(!$('dlg').open)return;close();wipe()},
  // Nach der Geschichte kommen beim allerersten Start die Regeln und dann die Talente
  story,told(){close();if(S.st)return;S.st=1;save();welcome()},
- lang(){S.la=toggle();save();speech();tone(500,800,.1);render()},
+ lang(){S.la=toggle();save();if(SITE)try{localStorage.setItem(TONGUE,S.la)}catch(e){}speech();tone(500,800,.1);render()},
  swap(i){i=+i;if(!swapSel||i===K.locked(G.p[0]))return;swapSel.has(i)?swapSel.delete(i):swapSel.add(i);tone(swapSel.has(i)?520:700,swapSel.has(i)?360:950,.06);opening()},swapyes:swapYes,
  log(){showLog()},piles(){showPiles()},
  claim(i){const t=S.dq.l[i];if(!t||!taskDone(t))return;t.got=1;S.n+=TASKPAY;const all=S.dq.l.every(t=>t.got);const p=all?sparkle():null;save();render();if(!p)return tune([659,784,988]);twinkle();dialog(`${card(p.k,{cls:'big',foil:true,n:p.neu?T('neu'):''})}<h2>${T`Alle Aufgaben geschafft!`}</h2><p>${T`Du bekommst „${name(p.k)}“ als Glitzerkarte.`}</p><button class="go" data-a="close">${T`Fertig`}</button>`)},
