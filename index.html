@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mitternachtssnack by Lizzy</title>
+<meta name="description" content="Zwei kleine Pixelspiele mit Mokka und Krümel: Mitternachtssnack und das Kartenduell.">
+<meta property="og:title" content="Mitternachtssnack by Lizzy">
+<meta property="og:description" content="Zwei kleine Pixelspiele mit Mokka und Krümel.">
+<meta property="og:image" content="https://lizzyandmokka.github.io/Mitternachtssnack-Universe/mitternachtssnack/vorschau.png">
+<meta name="theme-color" content="#0a252a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="app/symbol-192.png">
+<link rel="apple-touch-icon" href="app/symbol-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=VT323&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0f3238;--deep:#0a252a;--mid:#1d4c53;--ink:#fdf1da;--soft:#a9cfcb;--red:#b9503a;--gold:#ffd35c;--rug:#2f6d7a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));color:var(--ink);font:22px/1.2 VT323,ui-monospace,monospace;background:var(--bg) conic-gradient(#123a41 25%,#0f3238 0 50%,#123a41 0 75%,#0f3238 0) 0 0/64px 64px}
+main{width:min(100%,560px);display:grid;gap:14px;text-align:center}
+img{image-rendering:pixelated;display:block;height:auto}
+.szene{width:min(84%,432px,60vh);margin:auto}
+h1{margin:0;font:700 clamp(24px,8.6vw,52px)/1 'Pixelify Sans',VT323,monospace}
+.by{margin:0;color:var(--gold);font-size:26px}
+nav{display:grid;gap:14px}
+nav a{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center;text-align:left;padding:14px;color:var(--ink);text-decoration:none;background:var(--rug);border-block:4px dashed #9fd0cf}
+nav a+a{background:var(--red);border-color:#f2cf94}
+nav a:hover{filter:brightness(1.1)}
+nav img{width:72px}
+nav b{display:block;font:700 clamp(17px,5.5vw,28px)/1.1 'Pixelify Sans',VT323,monospace}
+button{justify-self:center;min-height:48px;padding:8px 20px;border:0;border-bottom:4px solid #b98d25;background:var(--gold);color:#2b1a12;font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.tipp{margin:0;color:var(--soft);font-size:20px}
+</style>
+</head>
+<body>
+<main>
+<img class="szene" src="app/szene.png" width="432" height="252" alt="Mokka und Krümel sitzen vor dem Mond auf einem Regal">
+<div><h1>Mitternachtssnack</h1><p class="by">by Lizzy</p></div>
+<nav>
+<a href="mitternachtssnack/"><img src="app/sushi.png" width="72" height="60" alt=""><span><b>Mitternachtssnack</b>Schleich mit Mokka durch die Küche und sammle Sushi.</span></a>
+<a href="kartenduell/"><img src="app/karten.png" width="72" height="59" alt=""><span><b>Kartenduell</b>Sammle Karten und besiege alle Gegner.</span></a>
+</nav>
+<button id="inst" hidden>Als App installieren</button>
+<p class="tipp" id="ios" hidden>Als App aufs iPhone oder iPad: in Safari auf „Teilen“ tippen, dann auf „Zum Home-Bildschirm“.</p>
+</main>
+<script>
+// Installieren: Android und Computer melden sich selbst, auf iPhone und iPad geht es nur über das Teilen-Menü
+const $=i=>document.getElementById(i),app=matchMedia('(display-mode: standalone)').matches||navigator.standalone;let frage;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();frage=e;$('inst').hidden=false});
+$('inst').onclick=async()=>{const f=frage;frage=null;$('inst').hidden=true;await f?.prompt()};
+addEventListener('appinstalled',()=>$('inst').hidden=true);
+if(!app&&(/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))$('ios').hidden=false;
+if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+// Macht die Seite installierbar und ohne Internet spielbar.
+// Mit Internet kommt immer die neueste Fassung, ohne die zuletzt geladene. Neue Spieldateien hier in LISTE eintragen.
+const LAGER='mitternachtssnack-1',LISTE=['./','manifest.webmanifest','app/szene.png','app/sushi.png','app/karten.png','app/symbol-180.png','app/symbol-192.png','app/symbol-512.png',
+ 'mitternachtssnack/','kartenduell/',...['bilder','wald','motive','sprache','karten','musik','spiel'].map(n=>`kartenduell/${n}.js`)];
+addEventListener('install',e=>{skipWaiting();e.waitUntil(caches.open(LAGER).then(c=>c.addAll(LISTE.map(u=>new Request(u,{cache:'reload'})))))});
+addEventListener('activate',e=>e.waitUntil(clients.claim()));
+addEventListener('fetch',e=>{
+ const r=e.request,u=new URL(r.url),eigen=u.origin===location.origin;
+ if(r.method!=='GET'||!eigen&&!/^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname))return;
+ e.respondWith((async()=>{
+  const c=await caches.open(LAGER),alt=await c.match(r,{ignoreSearch:eigen});
+  if(alt&&!eigen)return alt;
+  const neu=fetch(r,eigen?{cache:'no-cache'}:{}).then(a=>{if(a.ok||a.type==='opaque')e.waitUntil(c.put(r,a.clone()).catch(()=>{}));return a});
+  if(!alt)return neu;
+  // Bei sehr langsamem Netz nach vier Sekunden die gespeicherte Fassung
+  return Promise.race([neu.catch(()=>alt),new Promise(f=>setTimeout(f,4000,alt))]);
+ })());
+});
