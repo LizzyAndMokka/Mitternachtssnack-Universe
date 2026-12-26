@@ -27,6 +27,22 @@ const SONGS={
  eddi:{bpm:150,bar:6,lead:'bell',back:'soft',arp:'..1.2.',bass:[[0,0,2]],drums:'k.h.h.',
   a:{chords:'Bm Bm G F#7 Bm Em F#7 Bm',tune:'F#5:4 D5:2|B4:4 C#5:2|D5:4 G5:2|F#5:2 E5:2 A#4:2|B4:2 D5:2 F#5:2|G5:4 E5:2|C#5:2 E5:2 A#5:2|B5:6'},
   b:{chords:'G D Em Bm G Em F#7 F#7',tune:'B5:4 G5:2|A5:4 F#5:2|G5:2 E5:2 B4:2|D5:4 F#5:2|B5:2 D6:2 B5:2|G5:2 B5:2 E6:2|C#6:2 A#5:2 F#5:2|E5:2 C#5:2 A#4:2'}},
+ // Müsli: kaut und wackelt mit den Backen
+ hamster:{bpm:116,gain:1.4,bar:8,swing:.25,lead:'reed',back:'pluck',arp:'.1.2.1.2',bass:[[0,0,1],[3,0,.8],[4,2,1]],drums:'k.h.s.hh',
+  a:{chords:'F Dm A# C F Dm C F',tune:'C5:1 r:1 C5:1 D5:1 F5:2 A5:2|D5:1 r:1 D5:1 F5:1 A5:2 F5:2|A#5:2 A5:1 G5:1 F5:2 D5:2|E5:2 G5:2 C5:2 r:2|C5:1 r:1 C5:1 D5:1 F5:2 A5:2|D6:2 C6:1 A5:1 F5:2 D5:2|E5:1 F5:1 G5:1 A#5:1 G5:2 E5:2|F5:3 C5:1 F5:2 r:2'},
+  b:{chords:'A# F Gm C A# F C F',tune:'D6:2 A#5:2 F5:2 A#5:2|C6:2 A5:2 F5:4|G5:1 r:1 A#5:1 r:1 D6:2 A#5:2|C6:3 A#5:1 G5:2 E5:2|D6:1 D6:1 r:2 A#5:1 A#5:1 r:2|C6:1 C6:1 r:2 A5:1 A5:1 r:2|G5:2 A#5:2 E5:2 G5:2|F5:4 r:4'}},
+ // Rosine: gräbt tief und gemütlich
+ mole:{bpm:92,bar:8,lead:'reed',back:'soft',arp:'0.1.2.1.',bass:[[0,0,2],[3,0,1],[4,2,2],[7,1,1]],drums:'k...s...',
+  a:{chords:'Gm Cm Gm D7 Gm D# Cm D7',tune:'G4:2 A#4:2 D5:3 C5:1|D#5:2 D5:2 C5:4|A#4:2 D5:2 G5:3 F5:1|F#5:2 D5:2 A4:4|G4:2 A#4:2 D5:2 G5:2|G5:2 D#5:2 A#4:4|C5:2 D#5:2 D5:2 C5:2|A4:2 F#4:2 D5:4'},
+  b:{chords:'D# A# Cm Gm D# A# D7 Gm',tune:'G5:3 F5:1 D#5:4|F5:2 D5:2 A#4:4|D#5:2 D5:1 C5:1 G5:4|D5:3 C5:1 A#4:4|A#5:2 G5:2 D#5:2 G5:2|F5:2 A#5:2 D5:4|C5:1 D5:1 F#5:2 A5:2 F#5:2|G5:6 r:2'}},
+ // Salbei: das Rudel trabt, dazwischen ein Heulen
+ wolf:{bpm:134,bar:8,lead:'brass',back:'pluck',arp:'0.12.012',bass:[[0,0,1],[2,0,.8],[3,0,.8],[4,2,1],[6,0,.8]],drums:'k.hks.h.',
+  a:{chords:'Em Em C D Em G Am B7',tune:'E5:2 G5:2 B5:4|A5:1 G5:1 F#5:1 G5:1 E5:4|C5:2 E5:2 G5:3 E5:1|F#5:2 A5:2 D5:4|E5:2 G5:2 B5:2 E6:2|D6:2 B5:2 G5:4|C6:2 B5:1 A5:1 E5:2 A5:2|B5:4 F#5:2 D#5:2'},
+  b:{chords:'Am Em C B7 Am C B7 Em',tune:'E6:6 C6:2|B5:6 G5:2|G5:3 A5:1 G5:2 E5:2|F#5:4 B4:4|A5:2 C6:2 E6:4|G5:2 C6:2 E6:4|D#6:2 B5:2 A5:2 F#5:2|E5:6 r:2'}},
+ // Ingwer: schleicht, wartet, springt
+ lynx:{bpm:122,gain:1.4,bar:8,swing:.2,lead:'pluck',back:'soft',arp:'...1..2.',bass:[[0,0,1],[3,1,1],[6,2,1]],drums:'k..h.kh.',
+  a:{chords:'Cm Cm Fm G7 Cm G# Fm G7',tune:'r:1 G5:1 r:1 D#5:1 C5:2 r:2|r:1 G5:1 r:1 G#5:1 G5:2 D#5:2|F5:1 G#5:1 C6:2 r:2 G#5:2|G5:2 F5:1 D5:1 B4:2 r:2|r:1 G5:1 r:1 D#5:1 C5:2 G5:2|C6:2 G#5:2 D#5:2 r:2|F5:1 r:1 G#5:1 r:1 F5:2 C5:2|D5:2 B4:2 G4:2 r:2'},
+  b:{chords:'G# D# Fm Cm G# D# G7 Cm',tune:'C6:3 A#5:1 G#5:4|A#5:3 G5:1 D#5:4|G#5:1 r:1 F5:1 r:1 C5:4|G5:3 F5:1 D#5:2 C5:2|D#6:2 C6:2 G#5:4|D6:2 A#5:2 G5:4|F5:1 G5:1 B5:2 D6:2 B5:2|C6:4 r:4'}},
  // Wacholder: ruft durch den nächtlichen Wald
  uhu:{bpm:98,bar:8,lead:'flute',back:'pluck',arp:'.1.2.3.2',bass:[[0,0,3],[4,1,2]],drums:'k..hk.h.',
   a:{chords:'Dm Gm Dm A7 Dm A# Gm A7',tune:'D5:3 F5:1 A5:2 F5:2|A#5:3 A5:1 G5:4|F5:3 E5:1 D5:4|E5:2 C#5:2 A4:4|D5:1 r:1 D5:1 r:1 A5:4|A#5:2 A5:1 G5:1 F5:2 D5:2|G5:3 F5:1 D5:2 A#4:2|A4:2 C#5:2 E5:4'},

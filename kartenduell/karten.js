@@ -35,13 +35,13 @@ const flips=k=>D[k][8]||[],group=k=>D[k][7]||'';
 const FORM={nigiri:[1,[['a',2]]],temaki:[1,[['h',3]]],maki:[1,[['a',1],['h',1]]],insideout:[2,[['a',2],['h',2]]],inari:[1,[['sh']]]};
 const SORT=[[0,['heal',1]],[1,['a',1]],[0,['face',1]],[1,['hit',2]],[1,['draw',1]]];
 for(const f in FORM)SORT.forEach(([c,o],i)=>D[f+'_'+i]=['O',FORM[f][0]+c,0,0,f==='insideout'||i===4?2:1,'',o[0]==='a'&&FORM[f][1][0][0]==='a'?[['a',FORM[f][1][0][1]+1],...FORM[f][1].slice(1)]:[...FORM[f][1],o]]);
-const KW={roll:['Rollt drüber','Überschüssiger Schaden trifft den Gegner.'],slip:['Huscht vorbei','Greift immer direkt den Gegner an.'],wander:['Wandert','Zieht nach dem Angriff auf einen freien Nachbarplatz.'],tangle:['Verheddert','Wer den Treffer überlebt, setzt seinen nächsten Angriff aus.'],shield:['Schild','Fängt den ersten Treffer ganz ab.'],spiky:['Stachelig','Wer hier angreift, verliert 1 Leben.'],cuddle:['Kuschelt','Katzen direkt daneben haben +1 Angriff.'],rudel:['Rudel','+1 Angriff für jedes andere offene Waldtier bei dir.'],hoard:['Hamstert','Bis zu 2 übrige Häppchen behältst du für deinen nächsten Zug.'],lurk:['Nachtaktiv','Wird die Karte nach dem verdeckten Legen aufgedeckt, bekommt sie +1 Angriff und +2 Leben.'],wood:['Waldtier','Zählt für alle Karten, die Waldtiere brauchen.']};
+const KW={roll:['Rollt drüber','Überschüssiger Schaden trifft den Gegner.'],slip:['Huscht vorbei','Greift immer direkt den Gegner an.'],wander:['Wandert','Zieht nach dem Angriff auf einen freien Nachbarplatz.'],tangle:['Verheddert','Wer den Treffer überlebt, setzt seinen nächsten Angriff aus.'],shield:['Schild','Fängt den ersten Treffer ganz ab.'],spiky:['Stachelig','Wer hier angreift, verliert 1 Leben.'],cuddle:['Kuschelt','Katzen direkt daneben haben +1 Angriff.'],rudel:['Rudel','+1 Angriff für jedes andere offene Waldtier bei dir.'],hoard:['Hamstert','Bis zu 2 übrige Häppchen behältst du für deinen nächsten Zug.'],lurk:['Nachtaktiv','Verdeckt gelegt, bekommt sie beim Aufdecken +1 Angriff und +2 Leben.'],wood:['Waldtier','Zählt für alle Karten, die Waldtiere brauchen.']};
 // Sonderregeln: Ab Runde 2 und ab dem sechsten Gegner der Endlosnacht hat etwa jedes zweite Duell (ODDS) eine zufällige. Sie gelten im ganzen Duell für beide Seiten: [Name, Erklärung]
 const RULES={two:['Volle Näpfe','Jeder zieht pro Zug zwei Karten.'],slow:['Müde Pfoten','Figuren greifen einen Zug später an.'],turn:['Neugierige Nasen','Gegner umdrehen für 2 Häppchen.'],feast:['Mitternachtsbuffet','Ein Häppchen mehr pro Zug.'],moon:['Vollmond','Alle Figuren haben +1 Angriff.']},LAWS=Object.keys(RULES),ODDS=.5;
 // Besondere Teppiche: In etwa jedem zweiten Duell (RUGODDS) liegen welche aus, mal auf beiden Seiten, mal nur auf einer (BOTH). Art und Platz werden je Seite einzeln ausgelost: p.rug = {k Art, i Platz, used schon verbraucht}
 const RUGS={claw:['Kratzteppich','Die Figur darauf hat +1 Angriff.'],fluff:['Flauschteppich','Eine Figur, die hier gelegt wird, bekommt +2 Leben.'],blanket:['Kuscheldecke','Die erste Figur, die hier gelegt wird, bekommt einen Schild.'],crumb:['Krümelteppich','Wer hier eine Figur legt, bekommt 1 Häppchen zurück.'],sun:['Sonnenfleck','Liegt hier zu Beginn deines Zuges eine offene Figur, bekommst du 1 Leben.'],find:['Fundstück','Für die erste Figur, die hier gelegt wird, gibt es eine Karte.'],slide:['Rutschiger Läufer','Nach dem Angriff rutscht die Figur auf den Nachbarplatz, wenn er frei ist.'],wet:['Nasser Teppich','Die Figur darauf hat 1 Angriff weniger.'],fly:['Fliegender Teppich','Die Figur darauf huscht vorbei und trifft direkt den Gegner.']},RUGODDS=.5,BOTH=.6;
 // Eigenheiten der Gegner: wirken zu Beginn jedes dritten eigenen Zuges (QUIRKY) oder seltener. [Name, Erklärung, Abstand]. s.p[1].quirk = Schlüssel des Gegners
-const QUIRKS={friend2:['Krümelspur','Jeden dritten Zug verliert Dotter einen Krümel. Du hast dann ein Häppchen mehr.'],hero3:['Hakenschlag','Jeden vierten Zug zieht Klee eine Karte mehr.',4],hero2:['Langfinger','Jeden vierten Zug stibitzt Pfeffer dir ein Häppchen für deinen nächsten Zug.',4],hero1:['Vollgas','Jeden dritten Zug bekommt eine Figur von Safran +1 Angriff.'],eddi:['Eiszeit','Jeden vierten Zug friert Eddi einen deiner Teppiche für eine Runde ein. Dort greift niemand an, und du kannst nichts hinlegen.',4],uhu:['Lautloser Flug','Jeden vierten Zug dreht Wacholder eine deiner offenen Figuren um.',4]},QUIRKY=3;
+const QUIRKS={friend2:['Krümelspur','Jeden dritten Zug verliert Dotter einen Krümel. Du hast dann ein Häppchen mehr.'],hero3:['Hakenschlag','Jeden vierten Zug zieht Klee eine Karte mehr.',4],hero2:['Langfinger','Jeden vierten Zug stibitzt Pfeffer dir ein Häppchen für deinen nächsten Zug.',4],hero1:['Vollgas','Jeden dritten Zug bekommt eine Figur von Safran +1 Angriff.'],eddi:['Eiszeit','Jeden vierten Zug friert Eddi einen deiner Teppiche für eine Runde ein. Dort greift niemand an, und du kannst nichts hinlegen.',4],uhu:['Lautloser Flug','Jeden vierten Zug dreht Wacholder eine deiner offenen Figuren um.',4],hamster:['Hamsterbacken','Jeden dritten Zug holt Müsli einen Vorrat aus den Backen und hat ein Häppchen mehr.'],mole:['Buddeln','Jeden dritten Zug buddelt Rosine eine Karte vom eigenen Friedhof wieder aus.'],wolf:['Rudelruf','Jeden vierten Zug bekommen alle offenen Figuren von Salbei +1 Leben.',4],lynx:['Auf der Lauer','Jeden vierten Zug erschreckt Ingwer eine deiner offenen Figuren. Sie hat dann 1 Angriff weniger.',4]},QUIRKY=3;
 // Kartenpaare: Liegen beide offen nebeneinander, bekommen beide einmalig den Bonus. [Karte, Karte, Name, Wirkung, Wert]
 const PAIRS=[['cat0','mouse0','Beste Freundinnen','h',1],['cat2','mouse2','Nachtisch','h',1],['p','e','Kuchenteig','a',1],['v','b','Großputz','a',1],['d','ball','Spielzeugkiste','h',1],['bee','barrow','Blumenwiese','a',1],['spider','w','Strickstunde','h',1],['jab','crate','Beim Tierarzt','sh',1],['hero1','u','Rollbahn','a',1],['hero3','friend3','Wettlauf','a',1],['hero2','mouse3','Diebesbande','a',1],['friend1','friend2','Kindergarten','h',1],['eddi','sled','Schlittenfahrt','sh',1],['wolf','deer','Waldfrieden','h',1],['bear','bee','Honigtopf','a',1],['owl','bat','Nachtschicht','a',1]];
 const BONUS={a:'+1 Angriff',h:'+1 Leben',sh:'einen Schild'},pairOf=k=>PAIRS.filter(p=>p[0]===k||p[1]===k);
@@ -136,6 +136,10 @@ function whim(s,w){const p=s.p[w],o=s.p[1-w];delete o.ice;if(!p.quirk||Math.ceil
  else if(p.quirk==='hero1'){const l=[0,1,2].filter(j=>open(p,j));if(!l.length)return;i=l[Math.random()*l.length|0];p.board[i].a++}
  else if(p.quirk==='eddi'){const l=[0,1,2].filter(j=>open(o,j)),m=l.length?l:[0,1,2];i=o.ice=m[Math.random()*m.length|0]}
  else if(p.quirk==='uhu'){const l=[0,1,2].filter(j=>open(o,j));if(!l.length)return;i=l[Math.random()*l.length|0];o.board[i].down=o.board[i].done=true}
+ else if(p.quirk==='hamster')p.plus=(p.plus||0)+1;
+ else if(p.quirk==='mole'){const l=(p.grave||[]).map((k,j)=>D[k]?j:-1).filter(j=>j>=0);if(!l.length||p.hand.length>=HAND)return;p.hand.push(p.grave.splice(l[Math.random()*l.length|0],1)[0])}
+ else if(p.quirk==='wolf'){const l=[0,1,2].filter(j=>open(p,j));if(!l.length)return;for(const j of l){p.board[j].h++;p.board[j].mh++}}
+ else if(p.quirk==='lynx'){const l=[0,1,2].filter(j=>open(o,j)&&o.board[j].a>0);if(!l.length)return;i=l[Math.random()*l.length|0];o.board[i].a--}
  ev(s,'whim',w,i,p.quirk)}
 function begin(s){const p=s.p[s.who];s.n++;whim(s,s.who);p.max=Math.min(MAXE,p.max+1);p.e=p.max+(s.rule==='feast'?1:0);if(p.less){p.e=Math.max(0,p.e-p.less);p.less=0;ev(s,'less',s.who)}if(p.plus){p.e+=p.plus;ev(s,'plus',s.who,-1,p.plus);p.plus=0}draw(s,s.who,s.rule==='two'?2:1);const r=Math.ceil(s.n/2);if(r>=DAWN)face(s,s.who,r-DAWN+1);if(p.rug?.k==='sun'&&open(p,p.rug.i)&&over(s)<0)heal(s,s.who,1);reveal(s,s.who)}
 // Greift gerade niemand an? Dann heißt der Zug Aussetzen; mit dem Talent skip gibt das ein Häppchen für den nächsten Zug
@@ -181,14 +185,19 @@ const FOES=[
 const STRONG=['cat0','jab','friend1','hero2','cat3','hero1','crate','eddi','z','cat4','mower','super'];
 // Glitzernde Figuren eines Gegners, nur fürs Auge: stufe zählt ab Dotter in Runde 1 (0) durch. Safran hat eine, Eddi zwei, danach werden es immer mehr
 const glow=(d,stufe)=>[...new Set(d)].filter(k=>D[k][0]==='F').sort((a,b)=>D[b][4]-D[a][4]||D[b][1]-D[a][1]).slice(0,Math.max(0,stufe-2));
-// Wacholder, der Uhu: Gegner Nummer 5 außerhalb der Runden, spielt mit Waldkarten. q = Siege gegen ihn, mit jedem wird er stärker (bis TOP)
-const WARDEN={k:'uhu',n:'Wacholder',say:'Huhu! Wer raschelt da im Laub?',life:22,dizzy:.12,win:60,d:list('lynx*2 owl*2 badger*2 bat*2 newmoon*2 wolf*2 bear boar*2 amanita*2 howl jab trap')},TOP=10;
+const WARDEN={k:'uhu',n:'Wacholder',say:'Huhu! Wer raschelt da im Laub?',life:24,dizzy:.1,win:110,d:list('lynx*2 owl*2 badger*2 bat*2 newmoon*2 wolf*2 bear boar*2 amanita*2 howl jab trap')};
+// Die zweite Kampagne: Gegner 5 bis 9 im Wald. Die ersten vier spielen je eine Kartengruppe der Waldtierchen, Wacholder von allen etwas
+const WOODS=[
+ {k:'hamster',n:'Müsli',say:'Mmpf! Mit vollem Mund spielt man besser.',life:18,dizzy:.3,win:60,d:list('ant*2 hamster*2 beaver*2 jay larder*2 acorn e*2 mouse0*2 friend3*2 milk*2 cheese v')},
+ {k:'mole',n:'Rosine',say:'Wer trampelt da auf meinem Dach herum?',life:19,dizzy:.26,win:70,d:list('mole*2 leaves*2 bolete*2 moss*2 amanita oak ant*2 deer*2 badger*2 marten*2 e d')},
+ {k:'wolf',n:'Salbei',say:'Das Rudel ist schon da. Hörst du es?',life:21,dizzy:.22,win:80,d:list('wolf*2 marten*2 deer*2 boar*2 howl*2 bear friend3*2 hero3 friend1 milk*2 jab*2 trap')},
+ {k:'lynx',n:'Ingwer',say:'Ich sitze schon die ganze Zeit hinter dir.',life:20,dizzy:.2,win:90,d:list('lynx*2 firefly*2 bat*2 badger*2 owl newmoon*2 marten*2 deer wolf*2 jab*2 trap amanita')},WARDEN];
+const WSTRONG=['wolf','badger','owl','lynx','boar','bear','amanita','howl','beaver','hero1','jab','acorn'];
 function boss(i,q=0){
- if(i===5){const t=Math.min(TOP,q);return{...WARDEN,d:[...WARDEN.d],foil:glow(WARDEN.d,3+t),odds:ODDS,life:WARDEN.life+t*2,win:WARDEN.win+t*5,dizzy:WARDEN.dizzy*.8**t,head:0}}
- const f=FOES[i],d=[...f.d],n=Math.min(8,q*2);
- for(let j=0,at=i*2,swapped=0;swapped<n&&j<40;j++){const k=STRONG[(at+j)%STRONG.length];if(d.filter(x=>x===k).length>1)continue;
-  const weak=d.map((x,o)=>[D[x][4]*3+D[x][1],o]).filter(([,o])=>!STRONG.includes(d[o])).sort((a,b)=>a[0]-b[0]);if(weak.length<4)break;d[weak[swapped%3+(weak.length>8?2:0)][1]]=k;swapped++}
- return{...f,d,foil:glow(d,i+q*5),odds:q?ODDS:0,life:f.life+q*3,dizzy:f.dizzy*.75**q,win:Math.round(f.win*(1+q*.5)),head:q>4?1:0};
+ const wood=i>4,f=wood?WOODS[i-=5]:FOES[i],best=wood?WSTRONG:STRONG,d=[...f.d],n=Math.min(8,q*2);
+ for(let j=0,at=i*2,swapped=0;swapped<n&&j<40;j++){const k=best[(at+j)%best.length];if(d.filter(x=>x===k).length>1)continue;
+  const weak=d.map((x,o)=>[D[x][4]*3+D[x][1],o]).filter(([,o])=>!best.includes(d[o])).sort((a,b)=>a[0]-b[0]);if(weak.length<4)break;d[weak[swapped%3+(weak.length>8?2:0)][1]]=k;swapped++}
+ return{...f,d,lv:q,foil:glow(d,i+q*5+(wood?2:0)),odds:q||wood?ODDS:0,life:f.life+q*3,dizzy:f.dizzy*.75**q,win:Math.round(f.win*(1+q*.5)),head:q>4?1:0};
 }
 // Endlosnacht: Gegner Nummer n; die ersten fünf der Reihe nach, danach gemischt und je fünf eine Runde stärker. Alle haben etwas weniger Leben als sonst
 const SNACK=5,night=(n,order)=>{const b=boss(n<5?n:order[n%5],Math.floor(n/5));return{...b,foil:glow(b.d,n),odds:n<5?0:ODDS,life:Math.round(b.life*.75),win:12+n*3}};
@@ -237,7 +246,7 @@ const RIDDLES=[
  [6,7,'suds trap o ball','u mouse4 -','cat0 d -']
 ];
 function riddle(r){const row=t=>t.split(' ').map(x=>{if(x==='-')return null;const[k,a,h]=x.split(':'),f={...make(k),n:0,t:0};if(a!==undefined)f.a=+a;if(h!==undefined){f.h=+h;f.mh=Math.max(f.mh,f.h)}return f});return{who:0,n:9,p:[{life:20,max:r[0],e:r[0],deck:[],hand:r[2].split(' '),board:row(r[3])},{life:r[1],max:5,e:0,deck:[],hand:[],board:row(r[4])}]}}
-const K={WARDEN,WOOD,group,redraw,unwanted,locked,strew,QUIRKS,PAIRS,BONUS,pairOf,pairUp,RIDDLES,riddle,RUGS,lay,RULES,poke,tired,open,foldable,fill,boss,night,meet,SNACK,D,KW,FOES,START,HAND,DECK,LANES,DAWN,text,atk,spots,play,strike,drift,begin,idle,rest,over,duel,clone,think,mix,cost};
-T.list(KW,RULES,RUGS,QUIRKS,PAIRS,BONUS,FOES,WARDEN);
+const K={WARDEN,WOODS,WOOD,group,redraw,unwanted,locked,strew,QUIRKS,PAIRS,BONUS,pairOf,pairUp,RIDDLES,riddle,RUGS,lay,RULES,poke,tired,open,foldable,fill,boss,night,meet,SNACK,D,KW,FOES,START,HAND,DECK,LANES,DAWN,text,atk,spots,play,strike,drift,begin,idle,rest,over,duel,clone,think,mix,cost};
+T.list(KW,RULES,RUGS,QUIRKS,PAIRS,BONUS,FOES,WOODS);
 if(typeof module!=='undefined')module.exports=K;else window.K=K;
 }

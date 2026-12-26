@@ -20,5 +20,6 @@ Spielstände liegen nur im Browser und sind hier nicht gesichert.
 - `spiel.js`: Bedienung, Spielstand, Booster und Sprüche
 - `bilder.js`: die Pixelbilder
 - `wald.js`: Bilder und Texte der Waldtierchen, des zweiten Kartensets
+- `motive.js`: neu gezeichnete Kartenmotive, sie ersetzen einzelne Bilder aus `bilder.js` und `wald.js`
 - `musik.js`: die Musik für Menüs und Duelle
 - `sprache.js`: die englische Übersetzung
