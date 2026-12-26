@@ -19,28 +19,42 @@ const D={
  den:['O',2,0,0,2,'',[['give','slip'],['a',1]]],gift:['Z',3,0,0,2,'',[['draw',2],['nrg',1]]],helm:['O',1,0,0,1,'',[['sh']]],feast:['Z',5,0,0,3,'',[['allbuff',2]]],dark:['Z',3,0,0,2,'',[['tgall']]],
  quake:['Z',4,0,0,3,'',[['quake',4]]],thief:['Z',2,0,0,2,'',[['steal',1]]],clean:['Z',4,0,0,3,'',[['allsh'],['heal',3]]],eddi:['F',3,2,4,3,'',[['draw',1]]],party:['Z',4,0,0,3,'',[['party',2]]]
 };
+// Zweites Set, die Waldtierchen: vier Gruppen, die in sich zusammenarbeiten. Siebtes Feld ist die Gruppe, achtes die Wirkung, die nur beim Aufdecken kommt. Diese Karten gibt es nur im Waldbooster
+// rudel: stärker mit anderen Waldtieren, vorrat: hebt Häppchen auf, nacht: will verdeckt gelegt werden, pilz: nutzt den Friedhof
+const WOOD={
+ marten:['F',1,1,2,1,'wood rudel',[],'rudel'],deer:['F',2,2,2,1,'wood',[['kh',1]],'rudel'],wolf:['F',3,2,4,2,'wood rudel',[],'rudel'],boar:['F',4,3,4,2,'wood',[['kina',1]],'rudel'],howl:['Z',3,0,0,2,'',[['kin',1],['draw',1]],'rudel'],bear:['F',5,3,6,3,'wood rudel roll',[],'rudel'],
+ ant:['F',1,1,2,1,'wood hoard',[],'vorrat'],hamster:['F',2,2,4,1,'wood hoard',[],'vorrat'],beaver:['F',3,3,4,1,'wood hoard',[],'vorrat'],jay:['F',3,3,2,2,'wood hoard slip',[],'vorrat'],larder:['Z',1,0,0,2,'',[['stash',2]],'vorrat'],acorn:['O',0,0,0,3,'',[['feed',1]],'vorrat'],
+ firefly:['F',1,1,1,1,'wood lurk',[],'nacht',[['nrg',1]]],bat:['F',2,2,1,1,'wood slip lurk',[],'nacht'],badger:['F',3,3,4,1,'wood lurk',[],'nacht',[['heal',2]]],owl:['F',3,3,3,2,'wood lurk',[],'nacht',[['draw',1]]],lynx:['F',4,4,3,3,'wood lurk',[],'nacht',[['hit',3]]],newmoon:['Z',2,0,0,2,'',[['wake'],['draw',1]],'nacht'],
+ bolete:['Z',1,0,0,1,'',[['gheal',3]],'pilz'],leaves:['Z',1,0,0,1,'',[['mill',3],['draw',1]],'pilz'],amanita:['X',2,0,0,2,'',[['ghit',2]],'pilz'],moss:['Z',1,0,0,2,'',[['dig',1],['heal',2]],'pilz'],mole:['F',3,3,3,2,'wood',[['dig',1]],'pilz'],oak:['F',4,2,5,3,'',[['gbuff',1]],'pilz']
+};
+Object.assign(D,WOOD);
+// Auch diese Karten aus dem ersten Set sind Waldtiere
+for(const k of['hero1','hero2','hero3','friend1','friend3'])D[k][5]=(D[k][5]+' wood').trim();
+const flips=k=>D[k][8]||[],group=k=>D[k][7]||'';
 // Sushi: die Form bestimmt die Grundwirkung, die Sorte den Bonus
 const FORM={nigiri:[1,[['a',2]]],temaki:[1,[['h',3]]],maki:[1,[['a',1],['h',1]]],insideout:[2,[['a',2],['h',2]]],inari:[1,[['sh']]]};
 const SORT=[[0,['heal',1]],[1,['a',1]],[0,['face',1]],[1,['hit',2]],[1,['draw',1]]];
 for(const f in FORM)SORT.forEach(([c,o],i)=>D[f+'_'+i]=['O',FORM[f][0]+c,0,0,f==='insideout'||i===4?2:1,'',o[0]==='a'&&FORM[f][1][0][0]==='a'?[['a',FORM[f][1][0][1]+1],...FORM[f][1].slice(1)]:[...FORM[f][1],o]]);
-const KW={roll:['Rollt drüber','Überschüssiger Schaden trifft den Gegner.'],slip:['Huscht vorbei','Greift immer direkt den Gegner an.'],wander:['Wandert','Zieht nach dem Angriff auf einen freien Nachbarplatz.'],tangle:['Verheddert','Wer den Treffer überlebt, setzt seinen nächsten Angriff aus.'],shield:['Schild','Fängt den ersten Treffer ganz ab.'],spiky:['Stachelig','Wer hier angreift, verliert 1 Leben.'],cuddle:['Kuschelt','Katzen direkt daneben haben +1 Angriff.']};
+const KW={roll:['Rollt drüber','Überschüssiger Schaden trifft den Gegner.'],slip:['Huscht vorbei','Greift immer direkt den Gegner an.'],wander:['Wandert','Zieht nach dem Angriff auf einen freien Nachbarplatz.'],tangle:['Verheddert','Wer den Treffer überlebt, setzt seinen nächsten Angriff aus.'],shield:['Schild','Fängt den ersten Treffer ganz ab.'],spiky:['Stachelig','Wer hier angreift, verliert 1 Leben.'],cuddle:['Kuschelt','Katzen direkt daneben haben +1 Angriff.'],rudel:['Rudel','+1 Angriff für jedes andere offene Waldtier bei dir.'],hoard:['Hamstert','Bis zu 2 übrige Häppchen behältst du für deinen nächsten Zug.'],lurk:['Nachtaktiv','Wird die Karte nach dem verdeckten Legen aufgedeckt, bekommt sie +1 Angriff und +2 Leben.'],wood:['Waldtier','Zählt für alle Karten, die Waldtiere brauchen.']};
 // Sonderregeln: Ab Runde 2 und ab dem sechsten Gegner der Endlosnacht hat etwa jedes zweite Duell (ODDS) eine zufällige. Sie gelten im ganzen Duell für beide Seiten: [Name, Erklärung]
 const RULES={two:['Volle Näpfe','Jeder zieht pro Zug zwei Karten.'],slow:['Müde Pfoten','Figuren greifen einen Zug später an.'],turn:['Neugierige Nasen','Gegner umdrehen für 2 Häppchen.'],feast:['Mitternachtsbuffet','Ein Häppchen mehr pro Zug.'],moon:['Vollmond','Alle Figuren haben +1 Angriff.']},LAWS=Object.keys(RULES),ODDS=.5;
 // Besondere Teppiche: In etwa jedem zweiten Duell (RUGODDS) liegen welche aus, mal auf beiden Seiten, mal nur auf einer (BOTH). Art und Platz werden je Seite einzeln ausgelost: p.rug = {k Art, i Platz, used schon verbraucht}
 const RUGS={claw:['Kratzteppich','Die Figur darauf hat +1 Angriff.'],fluff:['Flauschteppich','Eine Figur, die hier gelegt wird, bekommt +2 Leben.'],blanket:['Kuscheldecke','Die erste Figur, die hier gelegt wird, bekommt einen Schild.'],crumb:['Krümelteppich','Wer hier eine Figur legt, bekommt 1 Häppchen zurück.'],sun:['Sonnenfleck','Liegt hier zu Beginn deines Zuges eine offene Figur, bekommst du 1 Leben.'],find:['Fundstück','Für die erste Figur, die hier gelegt wird, gibt es eine Karte.'],slide:['Rutschiger Läufer','Nach dem Angriff rutscht die Figur auf den Nachbarplatz, wenn er frei ist.'],wet:['Nasser Teppich','Die Figur darauf hat 1 Angriff weniger.'],fly:['Fliegender Teppich','Die Figur darauf huscht vorbei und trifft direkt den Gegner.']},RUGODDS=.5,BOTH=.6;
 // Eigenheiten der Gegner: wirken zu Beginn jedes dritten eigenen Zuges (QUIRKY) oder seltener. [Name, Erklärung, Abstand]. s.p[1].quirk = Schlüssel des Gegners
-const QUIRKS={friend2:['Krümelspur','Jeden dritten Zug verliert Dotter einen Krümel. Du hast dann ein Häppchen mehr.'],hero3:['Hakenschlag','Jeden vierten Zug zieht Klee eine Karte mehr.',4],hero2:['Langfinger','Jeden vierten Zug stibitzt Pfeffer dir ein Häppchen für deinen nächsten Zug.',4],hero1:['Vollgas','Jeden dritten Zug bekommt eine Figur von Safran +1 Angriff.'],eddi:['Eiszeit','Jeden vierten Zug friert Eddi einen deiner Teppiche für eine Runde ein. Dort greift niemand an, und du kannst nichts hinlegen.',4]},QUIRKY=3;
+const QUIRKS={friend2:['Krümelspur','Jeden dritten Zug verliert Dotter einen Krümel. Du hast dann ein Häppchen mehr.'],hero3:['Hakenschlag','Jeden vierten Zug zieht Klee eine Karte mehr.',4],hero2:['Langfinger','Jeden vierten Zug stibitzt Pfeffer dir ein Häppchen für deinen nächsten Zug.',4],hero1:['Vollgas','Jeden dritten Zug bekommt eine Figur von Safran +1 Angriff.'],eddi:['Eiszeit','Jeden vierten Zug friert Eddi einen deiner Teppiche für eine Runde ein. Dort greift niemand an, und du kannst nichts hinlegen.',4],uhu:['Lautloser Flug','Jeden vierten Zug dreht Wacholder eine deiner offenen Figuren um.',4]},QUIRKY=3;
 // Kartenpaare: Liegen beide offen nebeneinander, bekommen beide einmalig den Bonus. [Karte, Karte, Name, Wirkung, Wert]
-const PAIRS=[['cat0','mouse0','Beste Freunde','h',1],['cat2','mouse2','Nachtisch','h',1],['p','e','Kuchenteig','a',1],['v','b','Großputz','a',1],['d','ball','Spielzeugkiste','h',1],['bee','barrow','Blumenwiese','a',1],['spider','w','Strickstunde','h',1],['jab','crate','Beim Tierarzt','sh',1],['hero1','u','Rollbahn','a',1],['hero3','friend3','Wettlauf','a',1],['hero2','mouse3','Diebesbande','a',1],['friend1','friend2','Kindergarten','h',1],['eddi','sled','Schlittenfahrt','sh',1]];
+const PAIRS=[['cat0','mouse0','Beste Freundinnen','h',1],['cat2','mouse2','Nachtisch','h',1],['p','e','Kuchenteig','a',1],['v','b','Großputz','a',1],['d','ball','Spielzeugkiste','h',1],['bee','barrow','Blumenwiese','a',1],['spider','w','Strickstunde','h',1],['jab','crate','Beim Tierarzt','sh',1],['hero1','u','Rollbahn','a',1],['hero3','friend3','Wettlauf','a',1],['hero2','mouse3','Diebesbande','a',1],['friend1','friend2','Kindergarten','h',1],['eddi','sled','Schlittenfahrt','sh',1],['wolf','deer','Waldfrieden','h',1],['bear','bee','Honigtopf','a',1],['owl','bat','Nachtschicht','a',1]];
 const BONUS={a:'+1 Angriff',h:'+1 Leben',sh:'einen Schild'},pairOf=k=>PAIRS.filter(p=>p[0]===k||p[1]===k);
 const cat=k=>/^cat/.test(k),HAND=7,DECK=20,LANES=3,MAXE=8,DAWN=11;
 const pl=(n,a,b)=>n===1?a:b.replace('#',n);
 function text(k){
  const[t,,,,,kw,ops=[]]=D[k],who=t==='F'?T('die Figur gegenüber'):T('eine gegnerische Figur'),opp=t==='O'?T('die Figur gegenüber'):who;
  const FX={hit:n=>T`${n} Schaden für ${opp}.`,face:n=>T`${n} Schaden für den Gegner.`,heal:n=>T`Du bekommst ${n} Leben.`,draw:n=>pl(n,T('Zieh eine Karte.'),T('Zieh # Karten.')),nrg:n=>T`+${n} Häppchen in diesem Zug.`,all:n=>T`${n} Schaden für alle gegnerischen Figuren.`,quake:n=>T`${n} Schaden für alle Figuren, auch deine.`,
-  a:n=>T`+${n} Angriff.`,h:n=>T`+${n} Leben für die Figur.`,sh:()=>T('Gibt einen Schild, der einen Treffer abfängt.'),tgall:()=>T('Alle gegnerischen Figuren setzen ihren nächsten Angriff aus.'),bounce:()=>T`Schickt ${opp} zurück auf die Hand.`,weak:n=>T`Die Figur gegenüber verliert ${n} Angriff.`,steal:n=>T('Stiehl eine zufällige Handkarte.'),allbuff:n=>T`Alle deine Figuren: +${n} Angriff und +${n} Leben.`,allsh:()=>T('Alle deine Figuren bekommen einen Schild.'),party:n=>T`${n} Schaden für den Gegner je eigener Figur.`,give:()=>T('Die Figur huscht ab jetzt vorbei und trifft direkt den Gegner.'),cure:()=>T('Heilt alle deine Figuren ganz.')};
- const o=ops.map(([op,n])=>FX[op](n)).join(' ');
- return[...(kw||'').split(' ').filter(Boolean).map(w=>`${KW[w][0]}: ${KW[w][1]}`),o&&(t==='F'?T('Beim Ausspielen: '):'')+o].filter(Boolean).join(' ')||T('Keine Besonderheiten, aber zuverlässig.');
+  a:n=>T`+${n} Angriff.`,h:n=>T`+${n} Leben für die Figur.`,sh:()=>T('Gibt einen Schild, der einen Treffer abfängt.'),tgall:()=>T('Alle gegnerischen Figuren setzen ihren nächsten Angriff aus.'),bounce:()=>T`Schickt ${opp} zurück auf die Hand.`,weak:n=>T`Die Figur gegenüber verliert ${n} Angriff.`,steal:n=>T('Stiehl eine zufällige Handkarte.'),allbuff:n=>T`Alle deine Figuren: +${n} Angriff und +${n} Leben.`,allsh:()=>T('Alle deine Figuren bekommen einen Schild.'),party:n=>T`${n} Schaden für den Gegner je eigener Figur.`,give:()=>T('Die Figur huscht ab jetzt vorbei und trifft direkt den Gegner.'),cure:()=>T('Heilt alle deine Figuren ganz.'),
+  kh:n=>T`+${n} Leben für jedes andere offene Waldtier bei dir.`,kina:n=>T`Deine anderen Waldtiere bekommen +${n} Angriff.`,kin:n=>T`Alle deine Waldtiere: +${n} Angriff und +${n} Leben.`,stash:n=>T`Im nächsten Zug hast du ${n} Häppchen mehr.`,feed:()=>T('Verbraucht alle Häppchen, die du noch hast. Für jedes bekommt die Figur +1 Angriff und +1 Leben.'),wake:()=>T('Deckt deine verdeckten Figuren sofort und kostenlos auf.'),
+  gheal:n=>T`Du bekommst ${n} Leben und 1 dazu für je zwei Karten auf deinem Friedhof.`,ghit:n=>T`${n} Schaden für ${opp} und 1 dazu für je zwei Karten auf deinem Friedhof.`,gbuff:()=>T('+1 Angriff und +1 Leben für je drei Karten auf deinem Friedhof.'),dig:()=>T('Hol eine zufällige Karte von deinem Friedhof auf die Hand.'),mill:n=>T`Die obersten ${n} Karten deines Stapels kommen auf deinen Friedhof.`};
+ const o=ops.map(([op,n])=>FX[op](n)).join(' '),d=flips(k).map(([op,n])=>FX[op](n)).join(' ');
+ return[...(kw||'').split(' ').filter(Boolean).map(w=>`${KW[w][0]}: ${KW[w][1]}`),o&&(t==='F'?T('Beim Ausspielen: '):'')+o,d&&T('Beim Aufdecken: ')+d].filter(Boolean).join(' ')||T('Keine Besonderheiten, aber zuverlässig.');
 }
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const has=(f,w)=>f.kw.includes(w);
@@ -49,7 +63,7 @@ function make(k){const[,,a,h,,kw]=D[k],w=(kw||'').split(' ').filter(Boolean);ret
 const open=(p,i)=>p.board[i]&&!p.board[i].down?p.board[i]:null;
 // Liegt auf Platz i der Teppich k?
 const on=(p,i,k)=>p.rug?.i===i&&p.rug.k===k;
-function atk(p,i){const f=p.board[i];return Math.max(0,f.a+(p.moon||0)+(on(p,i,'claw')?1:on(p,i,'wet')?-1:0)+(cat(f.k)?[i-1,i+1].filter(j=>open(p,j)&&has(p.board[j],'cuddle')).length:0))}
+function atk(p,i){const f=p.board[i];return Math.max(0,f.a+(p.moon||0)+(on(p,i,'claw')?1:on(p,i,'wet')?-1:0)+(cat(f.k)?[i-1,i+1].filter(j=>open(p,j)&&has(p.board[j],'cuddle')).length:0)+(has(f,'rudel')?[0,1,2].filter(j=>j!==i&&open(p,j)&&has(p.board[j],'wood')).length:0))}
 // Friedhof: besiegte und ersetzte Figuren und alles, was nur einmal wirkt. Verdeckt Ersetztes bleibt geheim (?)
 const bury=(p,k)=>(p.grave??=[]).push(k);
 const ev=(s,...e)=>s.ev&&s.ev.push(e);
@@ -57,6 +71,7 @@ function hurt(s,w,i,n){const f=open(s.p[w],i);if(!f||n<1)return 0;if(f.sh){f.sh=
 function face(s,w,n){if(n>0){s.p[w].life-=n;ev(s,'face',w,-1,n)}}
 function heal(s,w,n){s.p[w].life+=n;ev(s,'heal',w,-1,n)} // ohne Obergrenze: Leben dürfen über den Startwert steigen
 function draw(s,w,n){const p=s.p[w];while(n-->0&&p.deck.length&&p.hand.length<HAND)p.hand.push(p.deck.pop())}
+const woods=(p,not)=>[0,1,2].filter(j=>j!==not&&open(p,j)&&has(p.board[j],'wood')).map(j=>p.board[j]),graves=p=>(p.grave||[]).length;
 function fx(s,w,i,ops=[]){
  const me=s.p[w],op=s.p[1-w],all=[0,1,2],ups=p=>all.map(j=>open(p,j)).filter(Boolean);
  for(const[o,n]of ops){const f=open(me,i),g=open(op,i);
@@ -69,6 +84,10 @@ function fx(s,w,i,ops=[]){
   else if(o==='steal'){if(op.hand.length&&me.hand.length<HAND)me.hand.push(...op.hand.splice(Math.random()*op.hand.length|0,1))}
   else if(o==='allbuff')ups(me).forEach(q=>{q.a+=n;q.h+=n;q.mh+=n});else if(o==='allsh')ups(me).forEach(q=>q.sh=true);
   else if(o==='party')face(s,1-w,n*ups(me).length);else if(o==='give'&&f)has(f,n)||f.kw.push(n);
+  else if(o==='kh'&&f){const m=n*woods(me,i).length;f.h+=m;f.mh+=m}else if(o==='kina')woods(me,i).forEach(q=>q.a+=n);else if(o==='kin')woods(me).forEach(q=>{q.a+=n;q.h+=n;q.mh+=n});
+  else if(o==='stash')me.plus=(me.plus||0)+n;else if(o==='feed'&&f){f.a+=me.e;f.h+=me.e;f.mh+=me.e;me.e=0}else if(o==='wake')all.forEach(j=>me.board[j]?.down&&uncover(s,w,j));
+  else if(o==='gheal')heal(s,w,n+Math.floor(graves(me)/2));else if(o==='ghit')hurt(s,1-w,i,n+Math.floor(graves(me)/2));else if(o==='gbuff'&&f){const m=Math.floor(graves(me)/3);f.a+=m;f.h+=m;f.mh+=m}
+  else if(o==='mill')me.deck.splice(-n,n).forEach(k=>bury(me,k));else if(o==='dig'){const l=(me.grave||[]).map((k,j)=>k==='?'?-1:j).filter(j=>j>=0);if(l.length&&me.hand.length<HAND){const k=me.grave.splice(l[Math.random()*l.length|0],1)[0];me.hand.push(k);ev(s,'dig',w,-1,k)}}
   else if(o==='cure')ups(me).forEach(q=>q.h=Math.max(q.h,q.mh));
  }
 }
@@ -81,7 +100,7 @@ function spots(s,w,k,down){
 }
 // down legt eine Figur verdeckt: ein Häppchen günstiger, ihre Wirkung kommt erst beim Umdrehen
 // h = -2 dreht bei der Regel turn eine gegnerische Figur um; h = -1 dreht stattdessen die eigene offene Figur auf Platz i wieder um (fold) und bringt ein Häppchen
-function play(s,w,h,i,down){if(h===-1)return fold(s,w,i);if(h===-2)return prod(s,w,i);const p=s.p[w],k=p.hand[h];if(k===undefined||!spots(s,w,k,down).includes(i))return false;p.hand.splice(h,1);p.e-=cost(k,down);if(D[k][0]!=='F')bury(p,k);else if(p.board[i])bury(p,p.board[i].down?'?':p.board[i].k);if(D[k][0]==='F')p.board[i]={...make(k),n:s.n,t:s.n};if(down){p.board[i].down=true;return true}if(D[k][0]==='F')land(s,w,i);fx(s,w,i,D[k][6]);pairUp(s,w);return true}
+function play(s,w,h,i,down){if(h===-1)return fold(s,w,i);if(h===-2)return prod(s,w,i);const p=s.p[w],k=p.hand[h];if(k===undefined||!spots(s,w,k,down).includes(i))return false;p.hand.splice(h,1);p.e-=cost(k,down);if(D[k][0]==='F'&&p.board[i])bury(p,p.board[i].down?'?':p.board[i].k);if(D[k][0]==='F')p.board[i]={...make(k),n:s.n,t:s.n};if(down){p.board[i].down=true;return true}if(D[k][0]==='F')land(s,w,i);fx(s,w,i,D[k][6]);if(D[k][0]!=='F')bury(p,k);pairUp(s,w);return true}
 // Zurückdrehen geht nicht im selben Zug, in dem die Figur ausgespielt oder aufgedeckt wurde (n = Zug). done: ihre Ausspiel-Wirkung ist verbraucht
 const foldable=(s,w,i)=>{const f=open(s.p[w],i);return!!f&&f.n!==s.n};
 function fold(s,w,i){if(!foldable(s,w,i))return false;const f=s.p[w].board[i];f.down=f.done=true;s.p[w].e++;return true}
@@ -98,7 +117,9 @@ function pairUp(s,w){for(let i=0;i<LANES-1;i++){const a=open(s.p[w],i),b=open(s.
 // Müde Pfoten: in dem Zug, in dem sie gelegt wurde (t), greift eine Figur nicht an
 const tired=(s,f)=>s.rule==='slow'&&f.t===s.n;
 // Zu Beginn des eigenen Zuges: verdeckte Figuren für je ein Häppchen umdrehen, von links nach rechts. Reicht es nicht, bleibt der Rest noch liegen
-function reveal(s,w){const p=s.p[w];for(let i=0;i<LANES&&over(s)<0;i++){const f=p.board[i];if(!f?.down||p.e<1)continue;p.e--;delete f.down;f.n=s.n;ev(s,'flip',w,i,f.k);if(!f.done){land(s,w,i);fx(s,w,i,D[f.k][6])}pairUp(s,w)}}
+function reveal(s,w){const p=s.p[w];for(let i=0;i<LANES&&over(s)<0;i++){const f=p.board[i];if(!f?.down||p.e<1)continue;p.e--;uncover(s,w,i)}}
+// Aufdecken. Die Wirkungen kommen nur beim ersten Mal, bei zurückgedrehten Figuren (done) also nicht mehr
+function uncover(s,w,i){const f=s.p[w].board[i];delete f.down;f.n=s.n;ev(s,'flip',w,i,f.k);if(!f.done){f.done=true;if(has(f,'lurk')){f.a++;f.h+=2;f.mh+=2}land(s,w,i);fx(s,w,i,D[f.k][6]);fx(s,w,i,flips(f.k))}pairUp(s,w)}
 // Eine Figur greift an. Gibt false zurück, wenn nichts passiert
 function strike(s,w,i){
  const p=s.p[w],o=s.p[1-w],f=open(p,i);if(!f||tired(s,f))return false;if(p.ice===i){ev(s,'ice',w,i,0,f.k);return false}
@@ -108,14 +129,15 @@ function strike(s,w,i){
  const spiky=has(g,'spiky'),over=hurt(s,1-w,i,a);if(over>0&&has(f,'roll'))face(s,1-w,over);
  if(o.board[i]&&has(f,'tangle'))o.board[i].tg=true;if(spiky)hurt(s,w,i,1);return true;
 }
-function drift(s,w){const b=s.p[w].board,done=new Set();for(let i=0;i<LANES;i++){const f=b[i];if(!f||f.down||done.has(f)||!has(f,'wander')&&!on(s.p[w],i,'slide'))continue;const j=[i+1,i-1].find(j=>j>=0&&j<LANES&&!b[j]);if(j!==undefined){b[j]=f;b[i]=null;done.add(f)}}pairUp(s,w)}
+function drift(s,w){const b=s.p[w].board,done=new Set();for(let i=0;i<LANES;i++){const f=b[i];if(!f||f.down||done.has(f)||!has(f,'wander')&&!on(s.p[w],i,'slide'))continue;const j=[i+1,i-1].find(j=>j>=0&&j<LANES&&!b[j]);if(j!==undefined){b[j]=f;b[i]=null;done.add(f)}}pairUp(s,w);const p=s.p[w],n=Math.min(2,p.e);if(n>0&&[0,1,2].some(i=>open(p,i)&&has(b[i],'hoard'))){p.e-=n;p.plus=(p.plus||0)+n}}
 // Eigenheit des Gegners auslösen. ice = eingefrorener Platz, less = im nächsten Zug fehlende Häppchen
 function whim(s,w){const p=s.p[w],o=s.p[1-w];delete o.ice;if(!p.quirk||Math.ceil(s.n/2)%(QUIRKS[p.quirk][2]||QUIRKY))return;let i=-1;
  if(p.quirk==='friend2')o.plus=(o.plus||0)+1;else if(p.quirk==='hero3')draw(s,w,1);else if(p.quirk==='hero2')o.less=1;
  else if(p.quirk==='hero1'){const l=[0,1,2].filter(j=>open(p,j));if(!l.length)return;i=l[Math.random()*l.length|0];p.board[i].a++}
  else if(p.quirk==='eddi'){const l=[0,1,2].filter(j=>open(o,j)),m=l.length?l:[0,1,2];i=o.ice=m[Math.random()*m.length|0]}
+ else if(p.quirk==='uhu'){const l=[0,1,2].filter(j=>open(o,j));if(!l.length)return;i=l[Math.random()*l.length|0];o.board[i].down=o.board[i].done=true}
  ev(s,'whim',w,i,p.quirk)}
-function begin(s){const p=s.p[s.who];s.n++;whim(s,s.who);p.max=Math.min(MAXE,p.max+1);p.e=p.max+(s.rule==='feast'?1:0);if(p.less){p.e=Math.max(0,p.e-p.less);p.less=0;ev(s,'less',s.who)}if(p.plus){p.e+=p.plus;p.plus=0;ev(s,'plus',s.who)}draw(s,s.who,s.rule==='two'?2:1);const r=Math.ceil(s.n/2);if(r>=DAWN)face(s,s.who,r-DAWN+1);if(p.rug?.k==='sun'&&open(p,p.rug.i)&&over(s)<0)heal(s,s.who,1);reveal(s,s.who)}
+function begin(s){const p=s.p[s.who];s.n++;whim(s,s.who);p.max=Math.min(MAXE,p.max+1);p.e=p.max+(s.rule==='feast'?1:0);if(p.less){p.e=Math.max(0,p.e-p.less);p.less=0;ev(s,'less',s.who)}if(p.plus){p.e+=p.plus;ev(s,'plus',s.who,-1,p.plus);p.plus=0}draw(s,s.who,s.rule==='two'?2:1);const r=Math.ceil(s.n/2);if(r>=DAWN)face(s,s.who,r-DAWN+1);if(p.rug?.k==='sun'&&open(p,p.rug.i)&&over(s)<0)heal(s,s.who,1);reveal(s,s.who)}
 // Greift gerade niemand an? Dann heißt der Zug Aussetzen; mit dem Talent skip gibt das ein Häppchen für den nächsten Zug
 const idle=(s,w)=>![0,1,2].some(i=>open(s.p[w],i)&&s.p[w].ice!==i&&!s.p[w].board[i].tg&&!tired(s,s.p[w].board[i])&&atk(s.p[w],i)>0);
 function rest(s,w){if(!idle(s,w))return false;if(s.p[w].trait==='skip')s.p[w].plus=(s.p[w].plus||0)+1;return true}
@@ -131,16 +153,16 @@ const unwanted=p=>p.hand.map((k,i)=>cost(k)>3?i:-1).filter(i=>i>=0);
 const clone=s=>{const c=JSON.parse(JSON.stringify(s));delete c.ev;return c};
 // Bewertung: eigenen Angriff und Gegenangriff durchspielen
 function rate(s,w){
- const c=clone(s),one=v=>{for(let i=0;i<LANES;i++)strike(c,v,i);drift(c,v)},worth=p=>p.board.reduce((n,f,i)=>n+(f?.down?(f.a*1.3+f.h*.8)*VEIL-1:f?atk(p,i)*1.3+f.h*.8+(f.sh?1.5:0)+f.kw.length*.4-(f.tg?1:0):0),0);
+ const c=clone(s),one=v=>{for(let i=0;i<LANES;i++)strike(c,v,i);drift(c,v)},worth=p=>p.board.reduce((n,f,i)=>n+(f?.down?(f.a*1.3+f.h*.8)*VEIL-1+(f.done?0:lure(f.k)):f?atk(p,i)*1.3+f.h*.8+(f.sh?1.5:0)+f.kw.filter(q=>q!=='wood').length*.4-(f.tg?1:0):0),0);
  one(w);if(over(c)===w)return 1e4;one(1-w);if(over(c)===1-w)return-1e4;
- const me=c.p[w],op=c.p[1-w];return me.life*.8-op.life+worth(me)-worth(op)+me.hand.length*1.3-op.hand.length*1.1;
+ const me=c.p[w],op=c.p[1-w];return me.life*.8-op.life+worth(me)-worth(op)+me.hand.length*1.3-op.hand.length*1.1+(me.plus||0)*.9;
 }
 // Was eine verdeckte Figur dem Computer im Vergleich zu einer offenen wert ist. Verdeckt legt er nur, wofür ihm genau ein Häppchen fehlt
-const VEIL=.6;
+const VEIL=.6,lure=k=>D[k][0]!=='F'?0:((D[k][5]||'').includes('lurk')?2.6:0)+flips(k).reduce((n,[o,v])=>n+WORTH[o]*(v||1)*.8,0);
 // Bester nächster Zug der Gegenseite oder null; dizzy = Unaufmerksamkeit
 function think(s,w,dizzy=0){
  let best=null,top=rate(s,w)+.05;
- s.p[w].hand.forEach((k,h)=>{if(Math.random()<dizzy)return;const down=D[k][0]==='F'&&cost(k)===s.p[w].e+1;for(const i of spots(s,w,k,down)){const c=clone(s);play(c,w,h,i,down);const v=rate(c,w);if(v>top){top=v;best=[h,i,down]}}});
+ s.p[w].hand.forEach((k,h)=>{if(Math.random()<dizzy)return;const fig=D[k][0]==='F',e=s.p[w].e;for(const down of fig&&cost(k)===e+1?[true]:fig&&lure(k)?[false,true]:[false])for(const i of spots(s,w,k,down)){const c=clone(s);play(c,w,h,i,down);const v=rate(c,w);if(v>top){top=v;best=[h,i,down]}}});
  for(let j=0;j<LANES;j++)if(poke(s,w,j)&&Math.random()>=dizzy){const c=clone(s);prod(c,w,j);const v=rate(c,w);if(v>top){top=v;best=[-2,j]}}
  // Lohnt es sich, eine Figur umzudrehen, um sich mit dem Häppchen eine Karte leisten zu können?
  for(let j=0;j<LANES;j++)if(foldable(s,w,j)&&Math.random()>=dizzy){const b=clone(s);fold(b,w,j);b.p[w].hand.forEach((k,h)=>{if(cost(k)!==b.p[w].e)return;for(const i of spots(b,w,k)){if(i===j&&D[k][0]==='F')continue;const c=clone(b);play(c,w,h,i);const v=rate(c,w);if(v>top){top=v;best=[-1,j]}}})}
@@ -159,7 +181,10 @@ const FOES=[
 const STRONG=['cat0','jab','friend1','hero2','cat3','hero1','crate','eddi','z','cat4','mower','super'];
 // Glitzernde Figuren eines Gegners, nur fürs Auge: stufe zählt ab Dotter in Runde 1 (0) durch. Safran hat eine, Eddi zwei, danach werden es immer mehr
 const glow=(d,stufe)=>[...new Set(d)].filter(k=>D[k][0]==='F').sort((a,b)=>D[b][4]-D[a][4]||D[b][1]-D[a][1]).slice(0,Math.max(0,stufe-2));
+// Wacholder, der Uhu: Gegner Nummer 5 außerhalb der Runden, spielt mit Waldkarten. q = Siege gegen ihn, mit jedem wird er stärker (bis TOP)
+const WARDEN={k:'uhu',n:'Wacholder',say:'Huhu! Wer raschelt da im Laub?',life:22,dizzy:.12,win:60,d:list('lynx*2 owl*2 badger*2 bat*2 newmoon*2 wolf*2 bear boar*2 amanita*2 howl jab trap')},TOP=10;
 function boss(i,q=0){
+ if(i===5){const t=Math.min(TOP,q);return{...WARDEN,d:[...WARDEN.d],foil:glow(WARDEN.d,3+t),odds:ODDS,life:WARDEN.life+t*2,win:WARDEN.win+t*5,dizzy:WARDEN.dizzy*.8**t,head:0}}
  const f=FOES[i],d=[...f.d],n=Math.min(8,q*2);
  for(let j=0,at=i*2,swapped=0;swapped<n&&j<40;j++){const k=STRONG[(at+j)%STRONG.length];if(d.filter(x=>x===k).length>1)continue;
   const weak=d.map((x,o)=>[D[x][4]*3+D[x][1],o]).filter(([,o])=>!STRONG.includes(d[o])).sort((a,b)=>a[0]-b[0]);if(weak.length<4)break;d[weak[swapped%3+(weak.length>8?2:0)][1]]=k;swapped++}
@@ -172,9 +197,9 @@ function meet(deck,life,b,first){const s=duel(deck,b.d,life,b.life,Math.random()
 // Deck auffüllen: legt Karte für Karte dazu, was dem Deck gerade am meisten bringt. have(k) = Zahl der Karten in der Sammlung
 // CURVE: gewünschte Zahl je Preis (bis 1, 2, 3, 4, ab 5 Häppchen), FIGS: gewünschte Zahl an Figuren
 const CURVE=[4,6,5,4,1],FIGS=14,slotOf=k=>Math.max(0,Math.min(4,cost(k)-1));
-const WORTH={hit:1.1,face:.8,heal:.4,draw:1.7,nrg:1,all:2.2,quake:.8,a:1.2,h:.7,sh:1.6,tgall:3.5,bounce:3,weak:1.2,steal:2.4,allbuff:3,allsh:3.5,party:2.5,give:1.5,cure:1.5};
-const PERK={roll:.8,slip:1.2,wander:.2,tangle:1.2,shield:1.8,spiky:1,cuddle:.6};
-const merit=k=>{const[t,c,a,h,,kw,ops=[]]=D[k];return(t==='F'?a*1.3+h*.8:0)+(kw||'').split(' ').reduce((n,w)=>n+(PERK[w]||0),0)+ops.reduce((n,[o,v])=>n+WORTH[o]*(typeof v==='number'?v:1),0)-c*1.7};
+const WORTH={hit:1.1,face:.8,heal:.4,draw:1.7,nrg:1,all:2.2,quake:.8,a:1.2,h:.7,sh:1.6,tgall:3.5,bounce:3,weak:1.2,steal:2.4,allbuff:3,allsh:3.5,party:2.5,give:1.5,cure:1.5,kh:1,kina:1.6,kin:3,stash:1,feed:3,wake:1.5,gheal:1.2,ghit:1.7,gbuff:3.5,dig:1.5,mill:.2};
+const PERK={roll:.8,slip:1.2,wander:.2,tangle:1.2,shield:1.8,spiky:1,cuddle:.6,rudel:1.2,hoard:.8,lurk:1.2};
+const merit=k=>{const[t,c,a,h,,kw,ops=[]]=D[k];return(t==='F'?a*1.3+h*.8:0)+(kw||'').split(' ').reduce((n,w)=>n+(PERK[w]||0),0)+ops.reduce((n,[o,v])=>n+WORTH[o]*(typeof v==='number'?v:1),0)+flips(k).reduce((n,[o,v])=>n+WORTH[o]*v*.6,0)-c*1.7};
 const mouse=k=>(D[k][5]||'').includes('cuddle');
 function fill(deck,have){
  deck=[...deck];
@@ -212,7 +237,7 @@ const RIDDLES=[
  [6,7,'suds trap o ball','u mouse4 -','cat0 d -']
 ];
 function riddle(r){const row=t=>t.split(' ').map(x=>{if(x==='-')return null;const[k,a,h]=x.split(':'),f={...make(k),n:0,t:0};if(a!==undefined)f.a=+a;if(h!==undefined){f.h=+h;f.mh=Math.max(f.mh,f.h)}return f});return{who:0,n:9,p:[{life:20,max:r[0],e:r[0],deck:[],hand:r[2].split(' '),board:row(r[3])},{life:r[1],max:5,e:0,deck:[],hand:[],board:row(r[4])}]}}
-const K={redraw,unwanted,locked,strew,QUIRKS,PAIRS,BONUS,pairOf,pairUp,RIDDLES,riddle,RUGS,lay,RULES,poke,tired,open,foldable,fill,boss,night,meet,SNACK,D,KW,FOES,START,HAND,DECK,LANES,DAWN,text,atk,spots,play,strike,drift,begin,idle,rest,over,duel,clone,think,mix,cost};
-T.list(KW,RULES,RUGS,QUIRKS,PAIRS,BONUS,FOES);
+const K={WARDEN,WOOD,group,redraw,unwanted,locked,strew,QUIRKS,PAIRS,BONUS,pairOf,pairUp,RIDDLES,riddle,RUGS,lay,RULES,poke,tired,open,foldable,fill,boss,night,meet,SNACK,D,KW,FOES,START,HAND,DECK,LANES,DAWN,text,atk,spots,play,strike,drift,begin,idle,rest,over,duel,clone,think,mix,cost};
+T.list(KW,RULES,RUGS,QUIRKS,PAIRS,BONUS,FOES,WARDEN);
 if(typeof module!=='undefined')module.exports=K;else window.K=K;
 }
