@@ -35,7 +35,7 @@ nav a+a{background:var(--red);border-color:#f2cf94}
 nav a:hover{filter:brightness(1.1)}
 nav img{width:72px}
 nav b{display:block;font:700 clamp(17px,5.5vw,28px)/1.1 'Pixelify Sans',VT323,monospace}
-nav small{font:400 1em/1 VT323,monospace}
+nav small{display:inline-block;white-space:nowrap;font:400 1em/1 VT323,monospace}
 button{justify-self:center;min-height:48px;padding:8px 20px;border:0;border-bottom:4px solid #b98d25;background:var(--gold);color:#2b1a12;font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
 .fahne{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));min-height:0;width:52px;height:48px;padding:0;display:grid;place-items:center;background:#1d4c53;border-color:#0a252a}
@@ -50,7 +50,7 @@ button{justify-self:center;min-height:48px;padding:8px 20px;border:0;border-bott
 <svg viewBox="0 0 72 42" shape-rendering="crispEdges" fill="#fffaf0" aria-hidden="true"><path style="--d:0s" d="M9 7h1v1h1v1h-1v1h-1v-1h-1v-1h1z"/><path style="--d:-1.1s" d="M58 5h1v1h1v1h-1v1h-1v-1h-1v-1h1z"/><path style="--d:-2.3s" d="M63 19h1v1h1v1h-1v1h-1v-1h-1v-1h1z"/><path style="--d:-0.7s" d="M14 20h1v1h-1z"/><path style="--d:-1.9s" d="M52 2h1v1h-1z"/><path style="--d:-2.8s" d="M4 16h1v1h-1z"/><path style="--d:-0.3s" d="M67 11h1v1h-1z"/></svg></div>
 <div><h1 data-t="titel">Mitternachtssnack</h1><p class="by">by Lizzy</p><p class="wer" data-t="wer">Abenteuer mit Mokka und Krümel</p></div>
 <nav>
-<a href="mitternachtssnack/"><img src="app/sushi.png" width="72" height="60" alt=""><span><b data-t="titel">Mitternachtssnack</b><span data-t="snack">Schleich mit Mokka durch die Küche und sammle Sushi.</span></span></a>
+<a href="mitternachtssnack/"><img src="app/sushi.png" width="72" height="60" alt=""><span><b><span data-t="titel">Mitternachtssnack</span> <small>(Frogger Clone)</small></b><span data-t="snack">Schleich mit Mokka durch die Küche und sammle Sushi.</span></span></a>
 <a href="kartenduell/"><img src="app/karten.png" width="72" height="59" alt=""><span><b><span data-t="duell">Kartenduell</span> <small>(TCG)</small></b><span data-t="karten">Sammle Karten und besiege alle Gegner.</span></span></a>
 </nav>
 <button id="inst" data-t="inst" hidden>Als App installieren</button>
