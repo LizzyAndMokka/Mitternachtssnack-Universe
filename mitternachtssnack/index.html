@@ -1594,7 +1594,7 @@ function begin(e){endless=e;if(told)return fortune();told=true;st='story';show(T
 const ENDLESS=()=>TXT`Lauf mit ${M()} so weit, wie deine Leben reichen! Sammle Sushi in beliebiger Reihenfolge, die Uhr steht still. Alle ${SHOP} Punkte öffnet der Kühlschrank.`;
 const RULES=$('oP').textContent;
 // Bei jeder Aktualisierung der Seite Version und Datum anpassen; gezählt wird in Hundertsteln: 2.06, 2.07, 2.08 …
-const VERSION='2.25',UPDATED='26.12.2026';
+const VERSION='2.26',UPDATED='27.12.2026';
 $('ver').textContent=`Version ${VERSION} · ${UPDATED}`;
 const STORY=TXT`Mokka ist die rundeste Katze der Straße und hat nachts immer Hunger. Eines Abends fand sie in der Küche eine winzige Maus, die in einer leeren Teetasse fror. Statt sie zu jagen, rollte Mokka sich um sie herum, bis ihr warm war. Seitdem sind Mokka und Krümel unzertrennlich und suchen jede Nacht zusammen einen Mitternachtssnack. Nur die Küche schläft leider nie: Überall rollt, saugt und kleckert es!`;
 function intro(){st='intro';button('gear','gear',false,TXT('Optionen'));show(TXT('Mitternachtssnack'),'',TXT('Spiel starten'));const s=document.createElement('small');s.className='by';s.textContent='by Lizzy';$('oH').append(' ',s);signet()}
@@ -2359,7 +2359,7 @@ $('toList').onclick=e=>{e.stopPropagation();wake();if(st==='scores')shown=1-show
 $('nope').onclick=e=>{e.stopPropagation();if(st!=='wheel'||!offer||performance.now()-shownAt<700)return;offer='';start()};
 $('toAlbum').onclick=e=>{e.stopPropagation();wake();openAlbum()};
 $('album').onclick=e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;if(b.id)page(b.id==='back'?-1:1);else peel(+b.dataset.i)};
-{const f=$('flag'),to=english?'Auf Deutsch umschalten':'Switch to English';f.lang=english?'de':'en';f.title=to;f.setAttribute('aria-label',to);f.firstChild.src=english?'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAJCAYAAADtj3ZXAAAANUlEQVR4AcSPsQ0AMAzCEFsP6MIDvb1P5LXkBxiC5BGBKaldiCBZuc6FS7YcKIPvN1z2bg8AAAD//2X08i0AAAAGSURBVAMAq7o7m7+uK1gAAAAASUVORK5CYII=':'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAJCAYAAADtj3ZXAAAAkUlEQVR4AYTP0QkCMRCE4ZBWPPFRS9CSbERLsgUfFe3l5DuYI4QcBobszv6zsPW1O8550/k2k54f6fmkJrN6+D7LezoV7/O4+jaVOV6u7i/3omBIBVC3io/Dy9WYjBbeqsPJVZtGasOjOW+52bZebbifpV9uBtrk/6dw680M2wSZ/l7xcfj1ZgY4gHqkzPEW/AAAAP//uMgJHQAAAAZJREFUAwA1nYSMP73aGgAAAABJRU5ErkJggg==';
+{const f=$('flag'),to=english?'Auf Deutsch umschalten':'Switch to English';f.lang=english?'de':'en';f.title=to;f.setAttribute('aria-label',to);f.firstChild.src=english?'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAASCAYAAABM8m7ZAAAA2UlEQVR4nL2Tuw3CMBRFj1G2oEEiCEEDE/AZiUVgJMQGiAYQDAEtFKbJNUlIiPM9naX4nVzdZ3MZzizA+H4kzmi9S5xv+w0A13BOFrqfd8/xfgIQZE5pg0gI0B9MCfSnSqKz/jSdwBeXNCUUvUpTfcmRAphwtbXw22G6c1HUcZFQNNuxh1AYa60tMzs38fnw/WayLJxTO3FZoTB6x10JRaWtriuFsh3HlqeqUPh13KBQFL/jmJTTohEp/EvcklC4jl3S2OK0IRSJre5KCtE77lLoxPb1sF0KxQcLf23S/T+zWwAAAABJRU5ErkJggg==':'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAASCAYAAABM8m7ZAAAAwUlEQVR4nL2UMQ7CIBhGHwZn965qiIt6A+ORPInn8BRGT+CkNnVw8Rw6/UpoLaVAv4mB8HjwgSqK4s2AeT2vAOihgQDlYoPKbewCzeMCwGhIqJ0sR90EFNP5dp8ebAMZT1rnqvt0leSOze3UGQoJjEOB0WAb6BanS3q1OhYKgcZtQGltUnAKwxrYHDylXp5/44DySMrZGgh5x5FAX+pgByg7rI67Tgu688VUzKvGvzqzpR39Dyg77xufuf5CMxu6+QBcfU4jNsgSsgAAAABJRU5ErkJggg==';
  f.onclick=e=>{e.stopPropagation();try{localStorage.setItem('mokka-sprache',english?'de':'en')}catch(x){}location.reload()}}
 $('gear').onclick=e=>{e.stopPropagation();wake();pick()};
 $('toEndless').onclick=e=>{e.stopPropagation();wake();begin(true)};

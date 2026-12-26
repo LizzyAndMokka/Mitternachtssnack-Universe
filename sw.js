@@ -1,6 +1,6 @@
 // Macht die Seite installierbar und ohne Internet spielbar.
 // Mit Internet kommt immer die neueste Fassung, ohne die zuletzt geladene. Neue Spieldateien hier in LISTE eintragen.
-const LAGER='mitternachtssnack-2',LISTE=['./','manifest.webmanifest','app/szene.png','app/sushi.png','app/karten.png','app/fahne-de.png','app/fahne-en.png','app/symbol-180.png','app/symbol-192.png','app/symbol-512.png',
+const LAGER='mitternachtssnack-3',LISTE=['./','manifest.webmanifest','app/szene.png','app/sushi.png','app/karten.png','app/sprache-de.png','app/sprache-en.png','app/symbol-180.png','app/symbol-192.png','app/symbol-512.png',
  'mitternachtssnack/','kartenduell/',...['bilder','wald','motive','sprache','karten','musik','spiel'].map(n=>`kartenduell/${n}.js`)];
 addEventListener('install',e=>{skipWaiting();e.waitUntil(caches.open(LAGER).then(c=>c.addAll(LISTE.map(u=>new Request(u,{cache:'reload'})))))});
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(l=>Promise.all(l.filter(n=>n.startsWith('mitternachtssnack-')&&n!==LAGER).map(n=>caches.delete(n)))).then(()=>clients.claim())));
