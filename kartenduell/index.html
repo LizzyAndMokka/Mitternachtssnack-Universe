@@ -14,6 +14,8 @@
 :root{color-scheme:dark;--bg:#0f3238;--deep:#0a252a;--mid:#1d4c53;--ink:#fdf1da;--soft:#a9cfcb;--red:#ff6b4a;--gold:#ffd35c;--rug:#2f6d7a;--paper:#f7e9c8;--brown:#3a1f1a}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}html{overflow-x:hidden}
+/* Langes Drücken mit dem Finger öffnet kein Menü und markiert nichts, nur Eingabefelder bleiben normal */
+@media(pointer:coarse){*{-webkit-touch-callout:none;-webkit-user-drag:none}body{-webkit-user-select:none;user-select:none}input{-webkit-touch-callout:default;-webkit-user-select:text;user-select:text}}
 body{color:var(--ink);font:20px/1.15 VT323,ui-monospace,monospace;background:var(--bg) conic-gradient(#123a41 25%,#0f3238 0 50%,#123a41 0 75%,#0f3238 0) 0 0/64px 64px;overflow-x:clip}
 h1,h2,h3{font-family:"Pixelify Sans",ui-monospace,monospace;font-weight:700;line-height:1.05;margin:0}
 p{margin:0}
@@ -481,11 +483,11 @@ dialog .fl{color:var(--gold)}
 <div id="app"><main><h2>Karten werden gemischt …</h2></main></div>
 <div id="toast" popover="manual" role="status"></div>
 <dialog id="dlg" aria-live="polite"><div id="box"></div><button id="shut" data-a="shut">×</button></dialog>
-<script src="bilder.js?v=1.11.0"></script>
-<script src="wald.js?v=1.11.0"></script><script src="motive.js?v=1.11.0"></script>
-<script src="sprache.js?v=1.11.0"></script>
-<script src="karten.js?v=1.11.0"></script>
-<script src="musik.js?v=1.11.0"></script>
-<script src="spiel.js?v=1.11.0"></script>
+<script src="bilder.js?v=1.11.1"></script>
+<script src="wald.js?v=1.11.1"></script><script src="motive.js?v=1.11.1"></script>
+<script src="sprache.js?v=1.11.1"></script>
+<script src="karten.js?v=1.11.1"></script>
+<script src="musik.js?v=1.11.1"></script>
+<script src="spiel.js?v=1.11.1"></script>
 </body>
 </html>

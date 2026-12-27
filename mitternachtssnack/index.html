@@ -15,6 +15,8 @@
 :root{color-scheme:dark;--bg:#0f3238;--deep:#0a252a;--ink:#fdf1da;--soft:#a9cfcb;--red:#ff6b4a}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
+/* Langes Drücken mit dem Finger öffnet kein Menü und markiert nichts, nur Eingabefelder bleiben normal */
+@media(pointer:coarse){*{-webkit-touch-callout:none;-webkit-user-drag:none}body{-webkit-user-select:none;user-select:none}input{-webkit-touch-callout:default;-webkit-user-select:text;user-select:text}}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 21px/1.2 VT323,ui-monospace,monospace;overflow-x:clip}
 main{min-height:100%;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px 16px}
 header,footer{width:min(100%,var(--w,560px));display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
@@ -1604,7 +1606,9 @@ function begin(e){endless=e;if(told)return fortune();told=true;st='story';show(T
 const ENDLESS=()=>TXT`Lauf mit ${M()} so weit, wie deine Leben reichen! Sammle Sushi in beliebiger Reihenfolge, die Uhr steht still. Alle ${SHOP} Punkte öffnet der Kühlschrank.`;
 const RULES=$('oP').textContent;
 // Bei jeder Aktualisierung der Seite Version und Datum anpassen; gezählt wird in Hundertsteln: 2.06, 2.07, 2.08 …
-const VERSION='2.28',UPDATED='27.12.2026';
+// Langes Drücken auf dem Handy öffnet kein Menü. Rechtsklick mit der Maus und Eingabefelder bleiben, wie sie sind
+addEventListener('contextmenu',e=>{if(e.pointerType!=='mouse'&&!e.target.closest?.('input'))e.preventDefault()});
+const VERSION='2.29.0',UPDATED='27.12.2026';
 $('ver').textContent=`Version ${VERSION} · ${UPDATED}`;
 const STORY=TXT`Mokka ist die rundeste Katze der Straße und hat nachts immer Hunger. Eines Abends fand sie in der Küche eine winzige Maus, die in einer leeren Teetasse fror. Statt sie zu jagen, rollte Mokka sich um sie herum, bis ihr warm war. Seitdem sind Mokka und Krümel unzertrennlich und suchen jede Nacht zusammen einen Mitternachtssnack. Nur die Küche schläft leider nie: Überall rollt, saugt und kleckert es!`;
 function intro(){st='intro';button('gear','gear',false,TXT('Optionen'));show(TXT('Mitternachtssnack'),'',TXT('Spiel starten'));const s=document.createElement('small');s.className='by';s.textContent='by Lizzy';$('oH').append(' ',s);signet()}
