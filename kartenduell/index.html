@@ -54,6 +54,8 @@ main{flex:1;width:min(100%,992px);margin:auto;padding:16px;display:flex;flex-dir
 nav{position:sticky;bottom:0;z-index:3;display:grid;grid-template-columns:repeat(5,1fr);background:repeating-linear-gradient(#2a626e 0 4px,#2f6d7a 0 8px);border-top:4px dashed #9ed2cf;padding-bottom:env(safe-area-inset-bottom,0px)}
 nav button{background:none;box-shadow:none;min-height:52px;padding:4px;color:#e6f4ee;position:relative}
 .talent.won,.talent.won:hover{background:var(--paper);color:var(--brown)}.talent.won b{color:inherit}.talent.won{width:100%;text-align:left;cursor:pointer}.talent.won small{text-decoration:underline}
+/* Kartenzahl im Deck, bleibt beim Scrollen oben stehen */
+.mit{position:sticky;top:0;z-index:4;align-self:stretch;width:auto;margin:0 -16px;padding:4px 16px 6px;font:400 30px/1 VT323,ui-monospace,monospace;background:var(--deep);border-bottom:4px dashed #9ed2cf;display:flex;justify-content:center;align-items:baseline;gap:12px;flex-wrap:wrap}.mit.voll{color:var(--gold)}.mit small{font:400 19px VT323,ui-monospace,monospace;color:var(--soft);max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 nav button:hover{background:#3b8290}
 nav button[aria-current=page]{background:repeating-linear-gradient(#ab4936 0 4px,#b8503c 0 8px);color:#fff6e2;margin-top:-4px;border-top:4px dashed #e9c78f}
 
