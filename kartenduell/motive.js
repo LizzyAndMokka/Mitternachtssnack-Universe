@@ -111,7 +111,8 @@ const feind=(o={})=>{const c=C(84,36),x=c.getContext('2d');nacht(x,84,36);
  koerper(x,42,37,37,23,36);
  // Lichtung auf dem Kopf
  for(let y=13;y<20;y++)for(let i=0;i<84;i++){const a=(i+.5-42)/22,b=(y+.5-16.5)/2.6;if(a*a+b*b<1)R(x,MOOS[3],i,y)}
- for(const[a,b,w,h,sw,sh,f,s,k]of ring)pilz(x,a,b+1,w,h,sw,sh,f,{spitz:s,p:s?[[-2,3],[1,2],[2,4]]:zier(k)});
+ // o.t = Bild 0 bis 11 im Tanz: Die Pilze hüpfen reihum und wiegen sich dabei
+ ring.forEach(([a,b,w,h,sw,sh,f,s,k])=>{const q=o.t===undefined?0:o.t/12*Math.PI*2-a/84*Math.PI*2;pilz(x,a+(o.t===undefined?0:Math.round(Math.sin(q))),b+1-(o.t===undefined?0:Math.round(Math.abs(Math.sin(q))*3)),w,h,sw,sh,f,{spitz:s,p:s?[[-2,3],[1,2],[2,4]]:zier(k)})});
  // Gesicht: schwere, schräge Brauen, halb geschlossene Augen, hängender Mund mit zwei Hauern
  const DU='#24401f';for(const s of[-1,1]){const m=v=>s<0?41-v:42+v; // v zählt von der Mitte nach außen
   for(let v=6;v<15;v++){const o=22+Math.round((14-v)*.42)-1;for(let y=o+2;y<29;y++)if(!(y===28&&(v<7||v>13)))R(x,y===28?'#e0c46a':'#fff3b8',m(v),y);R(x,MOOS[2],m(v),o,1,1);R(x,DU,m(v),o+1,1,2)}
@@ -139,6 +140,6 @@ const klein=k=>{const c=C(24,20),x=c.getContext('2d');nacht(x,24,20,false);boden
  if(k===1)pilz(x,12,18,20,6,14,8,'braun',{g:1,gy:1,e:2});
  if(k===2)pilz(x,12,18,16,11,8,6,'lila',{spitz:1,g:1,gy:0,e:1,p:[[-3,6,2,1],[1,4,1,1],[2,8,2,1],[-1,8,1,1],[-6,9,1,1]]});return c};
 const kopf=()=>{const f=feind(),c=C(38,38);c.getContext('2d').drawImage(f,23,0,38,36,0,1,38,36);return c};
-return{alle:()=>({pilz:kopf(),'pilz-gross':feind(),'pilz-zu':zu(),'pilz-fall':zerfall(),tuepfel:klein(0),stoepsel:klein(1),schirmchen:klein(2)})}})();
+return{tanz:()=>Array.from({length:12},(_,t)=>feind({t}).toDataURL()),alle:()=>({pilz:kopf(),'pilz-gross':feind(),'pilz-zu':zu(),'pilz-fall':zerfall(),tuepfel:klein(0),stoepsel:klein(1),schirmchen:klein(2)})}})();
 
 Object.assign(BILDER,{tuepfel:['Tüpfel','Fliegenpilz. Hat die meisten Punkte und zählt gern nach.',5],stoepsel:['Stöpsel','Steinpilz. Passt in jede Lücke und geht nicht wieder raus.',5],schirmchen:['Schirmchen','Glimmerpilz. Spannt sich auf, wenn jemand friert.',5]});
