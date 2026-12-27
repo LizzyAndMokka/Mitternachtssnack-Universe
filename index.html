@@ -19,10 +19,11 @@
 :root{color-scheme:dark;--bg:#0f3238;--deep:#0a252a;--mid:#1d4c53;--ink:#fdf1da;--soft:#a9cfcb;--red:#b9503a;--gold:#ffd35c;--rug:#2f6d7a}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{position:relative;margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));color:var(--ink);font:22px/1.2 VT323,ui-monospace,monospace;background:var(--bg) conic-gradient(#123a41 25%,#0f3238 0 50%,#123a41 0 75%,#0f3238 0) 0 0/64px 64px}
-main{width:min(100%,560px);display:grid;gap:14px;text-align:center}
+body{position:relative;margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));color:var(--ink);font:22px/1.2 VT323,ui-monospace,monospace;background:var(--bg) conic-gradient(#123a41 25%,#0f3238 0 50%,#123a41 0 75%,#0f3238 0) 0 0/64px 64px}
+/* Alles passt ohne Scrollen auf den Bildschirm: Der Kartenfächer bekommt die Höhe, die übrig bleibt */
+main{width:min(100%,560px);flex:1;max-height:880px;margin:auto;display:flex;flex-direction:column;gap:clamp(7px,1.6svh,14px);text-align:center}
 img{image-rendering:pixelated;display:block;height:auto}
-.szene{position:relative;width:min(52%,250px);margin:auto}
+.szene{position:relative;flex:none;width:min(52%,250px,23svh);margin:0 auto}
 .szene img{width:100%}
 .szene svg{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;overflow:visible}
 .szene path{transform-box:fill-box;transform-origin:center;animation:funkeln 3.2s var(--d) steps(6) infinite}
@@ -39,28 +40,33 @@ img{image-rendering:pixelated;display:block;height:auto}
 h1{margin:0;font:700 clamp(20px,6.6vw,34px)/1 'Pixelify Sans',VT323,monospace}
 .wer{margin:4px 0 0;font-size:21px;line-height:1.1}
 .by{margin:0;color:var(--gold);font-size:21px;line-height:1.1}
-nav{display:grid;gap:18px}
+nav{flex:1;display:flex;flex-direction:column;gap:clamp(12px,2.2svh,18px)}
 nav a{color:var(--ink);text-decoration:none}
 nav a:hover{filter:brightness(1.07)}
 nav small{display:inline-block;white-space:nowrap;font:400 1em/1 VT323,monospace}
 .stand{display:block;font-size:18px;color:#ffe9a3}
 /* Das Kartenduell ist das Hauptspiel: großer Teppich mit den drei Startkarten, die wie im Spiel sanft schwingen */
-.gross{display:grid;justify-items:center;gap:12px;padding:16px 12px 18px;background:repeating-linear-gradient(#ab4936 0 4px,#b8503c 0 8px);border-block:5px dashed #f2cf94;box-shadow:0 6px 0 #0004}
+.gross{flex:1;display:flex;flex-direction:column;align-items:center;gap:clamp(5px,1.4svh,12px);padding:clamp(6px,1.6svh,16px) 12px clamp(9px,2svh,18px);background:repeating-linear-gradient(#ab4936 0 4px,#b8503c 0 8px);border-block:5px dashed #f2cf94;box-shadow:0 6px 0 #0004}
 .gross b{font:700 clamp(30px,10.5vw,56px)/1 'Pixelify Sans',VT323,monospace}.gross small{font-size:clamp(23px,7vw,32px)}
-.faecher{display:flex;justify-content:center;width:100%;padding:12px 0 14px}
-.faecher img{width:31%;max-width:150px;margin:0 -2.5%;animation:woge 5s ease-in-out infinite}
+.faecher{display:flex;justify-content:center;align-items:center;width:100%;flex:1 1 0;min-height:92px;container-type:size}
+.faecher img{flex:none;width:min(31cqw,150px,(100cqh - 14px)*.64);margin:0 min(-1.6cqw,-6px);animation:woge 5s ease-in-out infinite}
 .faecher img:nth-child(1){transform:rotate(-9deg) translateY(8%)}.faecher img:nth-child(2){position:relative;z-index:1;transform:translateY(-3%);animation-delay:.45s}.faecher img:nth-child(3){transform:rotate(9deg) translateY(8%);animation-delay:.9s}
 @keyframes woge{0%,56%,to{translate:0 0;rotate:0deg}22%{translate:0 -11px;rotate:1.5deg}42%{translate:0 2px;rotate:-.6deg}}
 @media(prefers-reduced-motion:reduce){.faecher img{animation:none}}
 .los{padding:10px 26px 12px;background:var(--gold);color:#2b1a12;border-bottom:5px solid #b98d25;font-size:27px;line-height:1}
 /* Das Basisspiel steht klein darunter */
-.klein{display:grid;grid-template-columns:54px 1fr;gap:14px;align-items:center;text-align:left;padding:10px 14px 12px;background:var(--mid);border-block:3px dashed #5f9a9b}
+.klein{flex:none;display:grid;grid-template-columns:54px 1fr;gap:14px;align-items:center;text-align:left;padding:clamp(5px,1.2svh,10px) 14px clamp(7px,1.4svh,12px);background:var(--mid);border-block:3px dashed #5f9a9b}
 .klein img{width:54px}.klein b{display:block;font:700 19px/1.15 'Pixelify Sans',VT323,monospace}.vor{display:block;color:var(--gold);font-size:18px;line-height:1.1}.klein .stand{color:var(--soft)}
-button{justify-self:center;min-height:48px;padding:8px 20px;border:0;border-bottom:4px solid #b98d25;background:var(--gold);color:#2b1a12;font:inherit;cursor:pointer}
+button{justify-self:center;align-self:center;min-height:48px;padding:8px 20px;border:0;border-bottom:4px solid #b98d25;background:var(--gold);color:#2b1a12;font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
 .fahne{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));min-height:0;width:52px;height:48px;padding:0;display:grid;place-items:center;background:#1d4c53;border-color:#0a252a}
 .fahne img{width:30px;height:18px;box-shadow:0 0 0 2px #0006}
-.tipp{margin:0;color:var(--soft);font-size:20px}
+.tipp{margin:0;color:var(--soft);font-size:18px;line-height:1.05}
+/* Niedrige Bildschirme: Erklärung weglassen, Schrift etwas kleiner */
+@media(max-height:750px){.satz{display:none}.los{padding:7px 24px 9px;font-size:25px}.wer,.by{font-size:19px;margin:0}.kopf{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:2px 10px}.wer{width:100%}#inst{min-height:40px;padding:2px 18px;font-size:20px}}
+@media(max-height:600px){.vor{display:none}nav{gap:10px}.faecher{min-height:78px}}
+/* Handy quer: Szene und erstes Spiel links, Kartenduell rechts */
+@media(orientation:landscape) and (max-height:520px){main{width:min(100%,820px);display:grid;grid-template:1fr auto auto auto auto 1fr/1fr 1.15fr;gap:8px 18px}nav{display:contents}main>*,.klein{grid-column:1}.szene{grid-row:2;width:min(60%,40svh)}.kopf{grid-row:3}.kopf h1{font-size:min(3.9vw,30px)}.vor{display:block}main:has(#inst:not([hidden])) .vor{display:none}.klein{grid-row:4}#inst,.tipp{grid-row:5}.gross{grid-column:2;grid-row:1/-1}.gross b{font-size:34px}.gross small{font-size:24px}.fahne{right:auto;left:max(12px,env(safe-area-inset-left))}}
 </style>
 </head>
 <body>
@@ -69,13 +75,13 @@ button{justify-self:center;min-height:48px;padding:8px 20px;border:0;border-bott
 <div class="szene"><img src="app/mond.png" width="432" height="252" alt="">
 <svg viewBox="0 0 72 42" shape-rendering="crispEdges" fill="#fffaf0" aria-hidden="true"><path style="--d:0s" d="M9 7h1v1h1v1h-1v1h-1v-1h-1v-1h1z"/><path style="--d:-1.1s" d="M58 5h1v1h1v1h-1v1h-1v-1h-1v-1h1z"/><path style="--d:-2.3s" d="M63 19h1v1h1v1h-1v1h-1v-1h-1v-1h1z"/><path style="--d:-0.7s" d="M14 20h1v1h-1z"/><path style="--d:-1.9s" d="M52 2h1v1h-1z"/><path style="--d:-2.8s" d="M4 16h1v1h-1z"/><path style="--d:-0.3s" d="M67 11h1v1h-1z"/></svg>
 <button class="tier mokka" id="mokka"><img src="app/mokka.png" width="14" height="15" alt="Mokka"></button><button class="tier kruemel" id="kruemel"><img data-t="maus" src="app/kruemel.png" width="10" height="9" alt="Krümel"></button></div>
-<div><h1 data-t="titel">Mitternachtssnack</h1><p class="by">by Lizzy</p><p class="wer" data-t="wer">Abenteuer mit Mokka und Krümel</p></div>
+<div class="kopf"><h1 data-t="titel">Mitternachtssnack</h1><p class="by">by Lizzy</p><p class="wer" data-t="wer">Abenteuer mit Mokka und Krümel</p></div>
 <nav>
-<a class="gross" href="kartenduell/"><span class="faecher" aria-hidden="true"><img data-k="1" src="app/karte1-de.png" width="450" height="630" alt=""><img data-k="2" src="app/karte2-de.png" width="450" height="630" alt=""><img data-k="3" src="app/karte3-de.png" width="450" height="630" alt=""></span><b><span data-t="duell">Kartenduell</span> <small>(TCG)</small></b><span data-t="karten">Sammle Karten, bau dein Deck und besiege alle Gegner.</span><span class="los" data-t="los">Jetzt spielen</span><span class="stand"><span data-t="stand">Aktualisiert:</span> <time id="d2">27.12.2026</time></span></a>
+<a class="gross" href="kartenduell/"><span class="faecher" aria-hidden="true"><img data-k="1" src="app/karte1-de.png" width="450" height="630" alt=""><img data-k="2" src="app/karte2-de.png" width="450" height="630" alt=""><img data-k="3" src="app/karte3-de.png" width="450" height="630" alt=""></span><b><span data-t="duell">Kartenduell</span> <small>(TCG)</small></b><span class="satz" data-t="karten">Sammle Karten, bau dein Deck und besiege alle Gegner.</span><span class="los" data-t="los">Jetzt spielen</span><span class="stand"><span data-t="stand">Aktualisiert:</span> <time id="d2">27.12.2026</time></span></a>
 <a class="klein" href="mitternachtssnack/"><img src="app/sushi.png" width="54" height="45" alt=""><span><span class="vor" data-t="vor">Womit alles begann</span><b><span data-t="titel">Mitternachtssnack</span> <small>(Frogger Clone)</small></b><span class="stand"><span data-t="stand">Aktualisiert:</span> <time id="d1">27.12.2026</time></span></span></a>
 </nav>
 <button id="inst" data-t="inst" hidden>Als App installieren</button>
-<p class="tipp" id="ios" data-t="ios" hidden>Als App aufs iPhone oder iPad: in Safari auf „Teilen“ tippen, dann auf „Zum Home-Bildschirm“.</p>
+<p class="tipp" id="ios" data-t="ios" hidden>Als App: Teilen → Zum Home-Bildschirm</p>
 </main>
 <script>
 // Installieren: Android und Computer melden sich selbst, auf iPhone und iPad geht es nur über das Teilen-Menü
@@ -90,7 +96,7 @@ function ton(a,b,d,typ,v,w=0){const n=ac.currentTime+.02+w,o=ac.createOscillator
 const RUF={mokka:h=>{ton(620*h,900*h,.16,'sawtooth',.07);ton(900*h,430*h,.34,'sawtooth',.07,.16)},kruemel:h=>{ton(1500*h,2300*h,.1,'square',.05);ton(1700*h,2500*h,.12,'square',.05,.28)}};
 for(const i in RUF)$(i).onclick=async()=>{const e=$(i);e.classList.remove('hopp');void e.offsetWidth;e.classList.add('hopp');try{ac??=new(window.AudioContext||webkitAudioContext)();if(ac.state!=='running')await ac.resume();RUF[i](.92+Math.random()*.16)}catch(x){}};
 // Sprache: Deutsch steht im HTML, Englisch hier. Das Kartenduell liest und schreibt dieselbe Einstellung
-const EN={stand:'Updated:',titel:'Midnight Snack',maus:'Crumb',vor:'Where it all began',los:'Play now',wer:'Adventures with Mokka and Crumb',duell:'Card Duel',karten:'Collect cards, build your deck and beat every opponent.',inst:'Install as an app',ios:'To get the app on iPhone or iPad: tap “Share” in Safari, then “Add to Home Screen”.'},DE={};
+const EN={stand:'Updated:',titel:'Midnight Snack',maus:'Crumb',vor:'Where it all began',los:'Play now',wer:'Adventures with Mokka and Crumb',duell:'Card Duel',karten:'Collect cards, build your deck and beat every opponent.',inst:'Install as an app',ios:'As an app: Share → Add to Home Screen'},DE={};
 const teile=[...document.querySelectorAll('[data-t]')],setze=(e,t)=>e.alt!==undefined?e.alt=t:e.textContent=t;
 teile.forEach(e=>DE[e.dataset.t]=e.alt??e.textContent);
 // Datum der letzten Aktualisierung: steht in den Spielen selbst und wird von dort geholt, im HTML steht nur der Stand für den Notfall
