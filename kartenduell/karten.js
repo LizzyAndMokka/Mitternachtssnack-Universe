@@ -28,6 +28,8 @@ const WOOD={
  bolete:['Z',1,0,0,1,'',[['gheal',3]],'pilz'],leaves:['Z',1,0,0,1,'',[['mill',3],['draw',1]],'pilz'],amanita:['X',2,0,0,2,'',[['ghit',2]],'pilz'],moss:['Z',1,0,0,2,'',[['dig',1],['heal',2]],'pilz'],mole:['F',3,3,4,2,'wood',[['dig',1]],'pilz'],oak:['F',4,2,6,3,'',[['gbuff',1]],'pilz']
 };
 Object.assign(D,WOOD);
+// Das geheime Waldtier: Belohnung für das zweite Puzzle, sonst nirgends zu bekommen
+D.stag=['F',5,3,5,3,'wood',[['kin',1]],'rudel'];
 // Auch diese Karten aus dem ersten Set sind Waldtiere
 for(const k of['hero1','hero2','hero3','friend1','friend3'])D[k][5]=(D[k][5]+' wood').trim();
 const flips=k=>D[k][8]||[],group=k=>D[k][7]||'';
@@ -254,8 +256,31 @@ const RIDDLES=[
  [4,6,'den d inari_1 mouse2','ball - eddi','d - mouse3'],
  [6,7,'suds trap o ball','u mouse4 -','cat0 d -']
 ];
+// Zweites Puzzle, die Waldrätsel: Aufbau wie RIDDLES, alle auf Lösbarkeit in genau einem Zug geprüft
+const GROVES=[
+ [6,6,'owl howl newmoon acorn trap','- - -','crate o -'],
+ [5,6,'beaver amanita howl','badger ant -','firefly hero2 -'],
+ [6,10,'marten insideout_3 wolf','hamster - wolf','mole - bat'],
+ [6,7,'bat deer jay lynx boar','- - bear','bear jay mole'],
+ [7,6,'party owl amanita temaki_1 maki_1','- - -','basket - jay'],
+ [6,7,'nigiri_3 nigiri_1 deer badger','- - -','friend1 sled firefly'],
+ [7,9,'newmoon bear badger lynx','- - -','- beaver mouse3'],
+ [6,6,'insideout_2 firefly marten','friend3 - -','friend3 oak -'],
+ [7,9,'marten super u hamster','- hero3 -','hero3 cat3 -'],
+ [5,8,'oak z ant bat inari_3','hero1 - -','ant wolf -'],
+ [7,9,'acorn nut amanita insideout_2','- e -','ant hero1 -'],
+ [7,6,'suds newmoon nigiri_1 acorn u','- - -','mole w marten'],
+ [7,7,'insideout_1 owl wolf inari_1','- marten -','- z boar'],
+ [7,8,'newmoon boar badger','- bat -','beaver mower -'],
+ [7,8,'lynx maki_3 den amanita','- ball q','friend1 cone jay'],
+ [7,7,'maki_3 brook beaver hamster','hamster - owl','c - mouse4'],
+ [6,8,'nut hamster nigiri_1 boar nigiri_3','hamster - -','friend1 b -'],
+ [7,9,'newmoon jay bear nut lynx','- oak -','- v firefly'],
+ [6,8,'howl deer amanita friend3','- hero2 hero1','- mouse4 wolf'],
+ [7,12,'bat maki_3 newmoon oak','- hero1 bear','- q basket']
+];
 function riddle(r){const row=t=>t.split(' ').map(x=>{if(x==='-')return null;const[k,a,h]=x.split(':'),f={...make(k),n:0,t:0};f.mh=--f.h;if(a!==undefined)f.a=+a;if(h!==undefined){f.h=+h;f.mh=Math.max(f.mh,f.h)}return f});return{who:0,n:9,p:[{life:20,max:r[0],e:r[0],deck:[],hand:r[2].split(' '),board:row(r[3])},{life:r[1],max:5,e:0,deck:[],hand:[],board:row(r[4])}]}}
-const K={sorted,opsOf,drawable,DECKMAX,WARDEN,WOODS,WOOD,group,redraw,unwanted,locked,strew,QUIRKS,PAIRS,BONUS,pairOf,pairUp,RIDDLES,riddle,RUGS,lay,RULES,poke,tired,open,foldable,fill,boss,night,meet,SNACK,D,KW,FOES,START,HAND,DECK,LANES,DAWN,text,atk,spots,play,strike,drift,begin,idle,rest,over,duel,clone,think,mix,cost};
+const K={sorted,opsOf,drawable,DECKMAX,WARDEN,WOODS,WOOD,group,redraw,unwanted,locked,strew,QUIRKS,PAIRS,BONUS,pairOf,pairUp,RIDDLES,GROVES,riddle,RUGS,lay,RULES,poke,tired,open,foldable,fill,boss,night,meet,SNACK,D,KW,FOES,START,HAND,DECK,LANES,DAWN,text,atk,spots,play,strike,drift,begin,idle,rest,over,duel,clone,think,mix,cost};
 T.list(KW,RULES,RUGS,QUIRKS,PAIRS,BONUS,FOES,WOODS);
 if(typeof module!=='undefined')module.exports=K;else window.K=K;
 }
