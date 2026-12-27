@@ -13,7 +13,7 @@ let zug0=null;addEventListener('touchstart',e=>{const t=e.touches[0];zug0=e.touc
 addEventListener('touchmove',e=>{if(!zug0||!e.cancelable||!document.querySelector('.duel'))return;const t=e.touches[0],x=t.clientX-zug0[0],y=t.clientY-zug0[1];if(y<=0||y<Math.abs(x))return;for(let n=e.target;n?.nodeType===1;n=n.parentNode)if(n.scrollTop>0)return;e.preventDefault()},{passive:false});
 addEventListener('contextmenu',e=>{if(e.pointerType!=='mouse'&&!e.target.closest?.('input'))e.preventDefault()});
 // Bei jeder Änderung hochzählen
-const VERSION='1.14.1',STAND='27.12.2026';
+const VERSION='1.14.2',STAND='27.12.2026';
 const SAVE='mokka-karten';
 let S={c:{},d:[...START],n:0,p:2,rs:[[0,0,0,0,0]],r:0,o:[],snd:true,seen:false,g:null,m:null,m2:null,f:{},b:{mokka:1},bk:'mokka',t:1,e:null,hi:[],nm:'',ox:0,mu:1,fo:{},fc:'cat0',fm:'mouse0',ds:[[],[],[]],di:0,dn:['Deck 1','Deck 2','Deck 3'],dq:null,ap:{},tp:{},pr:{},qz:{},du:null,an:0,az:0,la:'de',st:0,pw:0,wa:0,uh:0,at:null,ca:0,ws:[[0,0,0,0,0]],wr:0,wt:null,nw:{},ls:null,tt:0,tn:{},tg:{},nb:0,qw:{},ot:0};
 for(const k of START)S.c[k]=(S.c[k]||0)+1;
@@ -90,6 +90,8 @@ const foundTile=k=>`<button class="talent won" data-a="wear:${k}">${treasurePic(
 const hoard=()=>`<h2>${T`Nachtschätze`}</h2><p class="lead">${T`Die gibt es nur in der Endlosnacht. Die Zahl sagt, wie viele Gegner du dafür in einer Nacht schaffen musst.`} ${S.nb?T`Dein Rekord: ${S.nb}`:''}</p><div class="hoard">${TREASURE.map(([n,k])=>`<div class="tile"><button type="button" class="pet ${caught(k)?'':'shut'}" data-a="treasure:${k}" aria-label="${T`${treasureName(k)}, ${caught(k)?T('gefunden'):T`ab ${n} Gegnern in einer Nacht`}`}">${treasurePic(k)}</button>${caught(k)?'':nightTag(n)}<b>${treasureName(k).replace(/(Sternen|Katzen)(?=[a-z])/,'$1&shy;')}</b></div>`).join('')}</div>`;
 if(!PETS.cat.includes(S.fc)||!hasPet(S.fc))S.fc='cat0';if(!PETS.mouse.includes(S.fm)||!hasPet(S.fm))S.fm='mouse0';
 const myCat=()=>name(S.fc),myMouse=()=>name(S.fm);
+// Startkarten, zugleich für den Ladebildschirm in index.html gemerkt: Dort sind die Bilder noch nicht gemalt
+function faecher(){const h=card(S.fm)+card(S.fc)+card('super');try{const n=JSON.stringify([h,T('Karten werden gemischt …')]);if(localStorage['mokka-laden']!==n)localStorage['mokka-laden']=n}catch(e){}return h}
 function groom(){pics.me=pics[S.fc];cans.me=cans[S.fc];pics.pal=pics[S.fm];cans.pal=cans[S.fm]}
 const petKind=k=>k.replace(/\d/,''),petColor=k=>B[k][1].split(T('Farbe '))[1],worn=k=>k===S.fc||k===S.fm;
 // Schild über allem, was dir noch nicht gehört: Preis in Erdnüssen, golden, sobald du es dir leisten kannst. Bei den Albumrückseiten steht dort, wie voll die Seite ist
@@ -197,9 +199,11 @@ const amount=k=>`<small class="hab">${T`Du hast ${own(k)}`}</small>`;
 // Eddis Kühltruhe nimmt drei gleiche Karten einer Sorte. kinds: Sorten mit drei übrigen, die häufigste zuerst; sort blättert durch
 let sort=0;
 const lacks=k=>setOf(k).filter(k=>!own(k)),kinds=()=>KEYS.filter(k=>spare(k)>2&&lacks(k).length).sort((a,b)=>spare(b)-spare(a)),kind=()=>{const l=kinds();return l[sort%(l.length||1)]};
-function chest(){const l=kinds(),k=kind(),full=avail().every(own),by=`<div class="by">${img('eddi')}<b>${T`Eddi`}</b><small>${T`Kühltruhe`}</small></div>`,why=T('Eddi tauscht drei gleiche Karten einer Sorte gegen eine, die dir noch fehlt.')+(wild()?' '+T('Für Waldkarten gibt er nur Waldkarten.'):'');
- if(full||!k)return`<div class="trade chest">${by}<p>${why} ${full?T('Du hast schon alle!'):KEYS.some(k=>spare(k)>2)?T('Aus dem Set, von dem du drei übrig hast, besitzt du schon alle Karten.'):T('Gerade hast du von keiner Sorte drei übrig. Eine behältst du immer, und Karten im Deck sind sicher.')}</p></div>`;
- return`<div class="trade deal"><p>${why}</p>${by}<div>${T`Du gibst${card(k,{a:'look:'+k,n:'3×'})}`}${amount(k)}</div><b>→</b><div>${T`Du bekommst`}<span class="card riddle"><span class="in">?</span></span><small class="hab">&nbsp;</small></div><div class="row"><button class="go" data-a="three">${T`Drei gegen eine`}</button>${l.length>1?'<button data-a="other">'+T('Andere Sorte')+'</button>':''}</div></div>`}
+// Wer etwas anbietet, hüpft beim Antippen: Mäuse piepsen, alle anderen haben ihren eigenen Ton
+const dealer=k=>`<button class="tap" data-a="dealer:${k}" aria-label="${T`${name(k)} antippen`}">${img(k)}</button>`;
+function chest(){const l=kinds(),k=kind(),full=avail().every(own),by=`<div class="by">${dealer('eddi')}<b>${T`Eddi`}</b><small>${T`Kühltruhe`}</small></div>`,why=T('Eddi tauscht drei gleiche Karten einer Sorte gegen eine, die dir noch fehlt.')+(wild()?' '+T('Für Waldkarten gibt er nur Waldkarten.'):'');
+ if(full||!k)return`<div class="trade chest eis">${by}<p>${why} ${full?T('Du hast schon alle!'):KEYS.some(k=>spare(k)>2)?T('Aus dem Set, von dem du drei übrig hast, besitzt du schon alle Karten.'):T('Gerade hast du von keiner Sorte drei übrig. Eine behältst du immer, und Karten im Deck sind sicher.')}</p></div>`;
+ return`<div class="trade deal eis"><p>${why}</p>${by}<div>${T`Du gibst${card(k,{a:'look:'+k,n:'3×'})}`}${amount(k)}</div><b>→</b><div>${T`Du bekommst`}<span class="card riddle"><span class="in">?</span></span><small class="hab">&nbsp;</small></div><div class="row"><button class="go" data-a="three">${T`Drei gegen eine`}</button>${l.length>1?'<button data-a="other">'+T('Andere Sorte')+'</button>':''}</div></div>`}
 // Der Garten hat fünf Durchgänge. Ältere Spielstände können mehr haben, die bleiben spielbar
 const PASSES=5,mood=(i,c=camp())=>c.moods[Math.min(4,i)];
 function spin(e){if(!e||calm)return;e.classList.remove('spin');e.offsetWidth;e.classList.add('spin');tone(330,660,.5,'sine',.05);tone(660,440,.4,'sine',.04,.45)}
@@ -278,7 +282,7 @@ function cheer(c){const w=document.querySelector('.walker');if(!w||trip)return;w
 // Im Farbenmenü hüpfen die beiden oben und auch die gewählten Kacheln
 function prance(b,c){if(!b)return;b.classList.remove('hop','hip');void b.offsetWidth;b.classList.add(c);VOICE[c](.92+Math.random()*.16)}
 const VIEW={
- home:()=>`<section class="hero start">${dach()}<h2>${T`Drei Teppiche, zwanzig Karten`}</h2><div class="fan">${card(S.fm)}${card(S.fc)}${card('super')}</div>${S.g?`<button class="go" data-a="resume">${T`Duell gegen ${rivalOf(S.g.f).n} fortsetzen`}</button>`:second()?'<button class="go" data-a="choose">'+T('Zweites Talent wählen')+'</button>':S.p+S.pw?`<button class="go" data-a="tab:packs">${T`${S.p+S.pw} Booster öffnen`}</button>`:`<button class="go" data-a="fight:${nextFoe()}">${T`Gegen ${rivalOf(nextFoe()).n} spielen`}</button>`}<small class="version">Version ${VERSION} · ${STAND}</small></section>
+ home:()=>`<section class="hero start">${dach()}<h2>${T`Drei Teppiche, zwanzig Karten`}</h2><div class="fan">${faecher()}</div>${S.g?`<button class="go" data-a="resume">${T`Duell gegen ${rivalOf(S.g.f).n} fortsetzen`}</button>`:second()?'<button class="go" data-a="choose">'+T('Zweites Talent wählen')+'</button>':S.p+S.pw?`<button class="go" data-a="tab:packs">${T`${S.p+S.pw} Booster öffnen`}</button>`:`<button class="go" data-a="fight:${nextFoe()}">${T`Gegen ${rivalOf(nextFoe()).n} spielen`}</button>`}<small class="version">Version ${VERSION} · ${STAND}</small></section>
  <button class="optbar" data-a="options">${icon('gear')}<span><b>${T`Optionen`}</b><small>${T`Talente, Tiere, Ton und Regeln`}</small></span></button>${!S.m||second()?`<button class="gold" data-a="choose">${T`${S.m?T('Zweites'):T('Erstes')} Talent wählen`}</button>`:''}
  <div class="modes">${[['goals','list',T('Aufgaben'),ripe()],['riddles','puzzle',T('Rätsel'),0],['duo','pals',T('Zu zweit'),0],['cabinet','pokal',T('Vitrine')+(due().length?` (${due().length})`:''),PAGES.filter((p,i)=>pageDone(i)&&!S.ap[i]).length]].map(([k,i,n,c])=>`<button data-a="tab:${k}">${icon(i)}<span>${n}</span>${c?`<b aria-label="${T`${c} abholbereit`}">${c}</b>`:''}</button>`).join('')}</div>
  ${camps()}`,
@@ -300,8 +304,8 @@ const VIEW={
  duo:()=>{const l=lent();return`${banner('zz',T('An einem Gerät'),T('Zu zweit'))}<p class="lead mitte">${T`Ihr spielt abwechselnd an einem Gerät. Zwischen den Zügen verdeckt ein Fenster die Handkarten. Talente, Nüsse und die letzte Chance zählen hier nicht.`}</p>${[0,1].map(s=>{const o=l[lentAt[s]%l.length];return`<div class="seat">${img(SEAT[s][1])}<div><b>${SEAT[s][0]}</b><small>${T`spielt mit`}</small><span>${esc(o.n)}</span></div><button data-a="lend:${s}-1" aria-label="${T`${SEAT[s][0]}: voriges Deck`}">‹</button><button data-a="lend:${s}+1" aria-label="${T`${SEAT[s][0]}: nächstes Deck`}">›</button></div>`}).join('')}<div class="row mid">${S.du?'<button class="go" data-a="duoon">'+T('Fortsetzen')+'</button><button data-a="duonew">'+T('Neu beginnen')+'</button>':'<button class="go" data-a="duonew">'+T('Los geht’s')+'</button>'}<button data-a="tab:home">${T`Zurück`}</button></div>`},
  cabinet:()=>cabinetPage(),
  trade:()=>{offers();
-  return`<div><h2>${T`Tauschbörse`}</h2><p class="lead">${T`Die Tiere der Straße suchen Karten, die du doppelt hast. Alle 8 Stunden kommen zwei neue Angebote. Karten in deinem Deck sind sicher.`}${wild()?' '+T('Waldkarten gibt es nur gegen Waldkarten.'):''}</p>${S.o.length||S.ox?`<p class="uhr">${T`Neue Angebote in`} <b id="uhr" role="timer">${untilNew()}</b></p>`:''}</div>${S.o.length?`<div class="deals">${S.o.map((o,i)=>`<div class="trade deal"><div class="by">${img(o.by)}<b>${name(o.by)}</b><small>${B[o.by][1].split(',')[0]}</small></div><div>${T`Du gibst${card(o.give,{a:'look:'+o.give})}`}${amount(o.give)}</div><b>→</b><div>${T`Du bekommst${card(o.get,{a:'look:'+o.get,n:own(o.get)?'':T('neu')})}`}${amount(o.get)}</div><div class="row"><button class="go" data-a="deal:${i}" ${spare(o.give)?'':'disabled'}>${T`Tauschen`}</button></div></div>`).join('')}</div>`:S.ox?'<p>'+T('Für jetzt ist alles getauscht.')+'</p>':'<p>'+T('Gerade gibt es keine Angebote, weil du keine doppelten Karten übrig hast. Öffne Booster!')+'</p>'}
-  ${chest()}`}
+  return`${banner('tb',T('Karte gegen Karte'),T('Tauschbörse'))}<p class="lead mitte">${T`Die Tiere der Straße suchen Karten, die du doppelt hast. Alle 8 Stunden kommen zwei neue Angebote. Karten in deinem Deck sind sicher.`}${wild()?' '+T('Waldkarten gibt es nur gegen Waldkarten.'):''}</p><section class="brett">${S.o.length||S.ox?`<p class="uhr">${T`Neue Angebote in`} <b id="uhr" role="timer">${untilNew()}</b></p>`:''}${S.o.length?`<div class="deals">${S.o.map((o,i)=>`<div class="trade deal"><div class="by">${dealer(o.by)}<b>${name(o.by)}</b><small>${B[o.by][1].split(',')[0]}</small></div><div>${T`Du gibst${card(o.give,{a:'look:'+o.give})}`}${amount(o.give)}</div><b>→</b><div>${T`Du bekommst${card(o.get,{a:'look:'+o.get,n:own(o.get)?'':T('neu')})}`}${amount(o.get)}</div><div class="row"><button class="go" data-a="deal:${i}" ${spare(o.give)?'':'disabled'}>${T`Tauschen`}</button></div></div>`).join('')}</div>`:S.ox?'<p class="trade leer">'+T('Für jetzt ist alles getauscht.')+'</p>':'<p class="trade leer">'+T('Gerade gibt es keine Angebote, weil du keine doppelten Karten übrig hast. Öffne Booster!')+'</p>'}
+  ${chest()}</section>`}
 };
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');let newest=null;
 const nextFoe=()=>{const i=wins().findIndex(n=>!n);return camp().base+(i<0?4:i)};
@@ -732,6 +736,7 @@ const ACT={
  back:k=>behind(k),mantel(k){if(!S.b[k]||S.bk===k)return behind(k);S.bk=k;save();tone(500,800,.1);render()},peek(v){const[k,g]=v.split(':');behind(k,g==='1');document.querySelector('[data-a^="peek"]').focus()},
  buyback(v){const[k,g]=v.split(':'),[,p,q]=BACKS[k],o=S.b[k]||0,c=g==='1'?q-p:p;if(o!==+g||S.n<c||!o&&BACKS[k].length>3)return;S.n-=c;S.b[k]=g==='1'?2:1;S.bk=k;save();g==='1'?twinkle():tune([523,659,784]);render();behind(k)},
  // Gegner in der Endlosnacht hüpfen beim Antippen, jeder mit eigener Tonhöhe
+ dealer(k,e){PETS.mouse.includes(k)?prance(e.target.closest('button'),'hip'):ACT.chirp(k,e)},
  chirp(k,e){const b=e.target.closest('button'),f=[...k].reduce((n,c)=>(n*31+c.charCodeAt(0))%997,7)%9*70+420;b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');tone(f,f*1.5,.1,'square',.045);tone(f*1.2,f*1.7,.13,'square',.045,.15)},
  dreh(v,e){spin(e.target)},
  // Die Maus auf dem Dach piept, hüpft und flitzt davon. Fünfmal am Tag verliert sie dabei eine Erdnuss, eingesammelt zählt sie zu den Nüssen
@@ -935,4 +940,6 @@ function dachbilder(){const mal=(v,w,h,f)=>{const c=document.createElement('canv
  // Fenster ohne Licht und fünf Bilder einer Rauchwolke: Sie quillt auf und zerfällt
  mal('--dunkel',20,19,r=>{r('#1a2147',4,5,12,10);r('#232c5a',4,5,5,4);r('#4d5ca2',9,5,2,10);r('#4d5ca2',4,9,12,1)});
  mal('--rauch',100,16,r=>[[[10,11,2]],[[8,10,3],[12,11,2]],[[7,11,3],[11,8,4],[15,11,3]],[[5,11,3],[9,7,4],[14,9,4],[17,12,2]],[[4,10,2],[9,6,3],[15,8,3],[11,12,1]]].forEach((l,n)=>{const d=(f,a,b,q)=>{for(let y=-q;y<q;y++){const w=Math.round(Math.sqrt(q*q-(y+.5)**2));r(f,n*20+a-w,b+y,w*2)}};l.forEach(([a,b,q])=>d('#8492c4',a,b+1,q));l.forEach(([a,b,q])=>d('#b9c4ea',a,b,q));l.forEach(([a,b,q])=>{if(q>2)d('#dde4fb',a-1,b-1,q-2)})}));
+ // Stecknadel fürs Tauschbrett in drei Farben
+ [['--nadel1','#ff6b4a','#ffb09c','#b8391f'],['--nadel2','#4fb3e8','#b5e4ff','#2a6f9e'],['--nadel3','#ffd35c','#fff3c4','#b98230']].forEach(([v,f,h,d])=>mal(v,9,12,r=>{r(f,2,0,5);r(f,1,1,7,5);r(f,2,6,5);r(d,6,1,2,5);r(d,3,6,4);r(h,2,1,2,2);r('#cfd8e6',4,7,1,4);r('#7b8798',5,7,1,3)}));
  mal('--tapse',5,5,r=>{[[1,0],[1,4],[0,1],[0,3]].forEach(([a,b])=>r('#cfd8ff',4-a,b));r('#cfd8ff',0,1,2,3)})}
