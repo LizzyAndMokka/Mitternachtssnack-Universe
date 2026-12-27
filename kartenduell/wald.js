@@ -407,7 +407,7 @@ pppddddddddppp
 .p.dddddddd.p.
 nnnnnnnnnnnnnn
 .NNNNNNNNNNNN.`],
-oak:['Alte Eiche','War schon da, als der Wald noch klein war.',`
+oak:['Jahrhundertbaum','War schon da, als der Wald noch klein war.',`
 .....LLLLLL.....
 ...LLllllllLL...
 ..LlllLllllllL..

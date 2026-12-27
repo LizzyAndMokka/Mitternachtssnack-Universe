@@ -155,7 +155,7 @@ button.pet:hover{background:#d4ebe7}.pet.on{border-color:var(--gold)}.pet.show{w
 .slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.slots button{display:grid;gap:2px;line-height:1;padding:7px 4px 10px;overflow:hidden}.slots b{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.slots small{font-size:17px}.slots [aria-pressed=true]{background:var(--gold);color:#2b1a08}
 #toast{position:fixed;inset:12px auto auto 50%;translate:-50% 0;margin:0;width:max-content;max-width:calc(100% - 24px);border:4px solid #a9682a;background:var(--gold);color:#2b1a08;font:20px/1.05 VT323,monospace;padding:8px 14px 10px;text-align:center;pointer-events:none}
 .ava .kerze{position:absolute;right:-5px;bottom:0;z-index:2;width:14px;height:28px;object-fit:fill;image-rendering:pixelated;pointer-events:none}.who .ava{position:relative;padding:2px 4px 4px;min-height:40px;display:flex;align-items:center}.ava img{width:32px;height:32px;object-fit:contain}
-.wz{position:absolute;left:0;top:0;width:100%;height:74%;z-index:3;pointer-events:none;image-rendering:pixelated;animation:wzauf .35s steps(5)}@keyframes wzauf{0%{clip-path:inset(100% 0 0)}}.slot.iced::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border:5px solid #e6fbff;background:linear-gradient(125deg,#fff0 30%,#ffffffb0 31% 36%,#fff0 37% 55%,#ffffff90 56% 59%,#fff0 60%),#9fdcf59c}
+.hand .nm .langwort{font-size:.78em}@media(max-height:460px){.hand .nm .langwort{font-size:.68em;letter-spacing:-.4px}}@media(max-width:760px){.fig .kw.eng.langwort{font-size:10px;letter-spacing:-.3px}}@media(max-width:340px){.fig .kw.eng.langwort{font-size:9px;letter-spacing:-.4px}}.wz{position:absolute;left:0;top:0;width:100%;height:74%;z-index:3;pointer-events:none;image-rendering:pixelated;animation:wzauf .35s steps(5)}@keyframes wzauf{0%{clip-path:inset(100% 0 0)}}.slot.iced::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border:5px solid #e6fbff;background:linear-gradient(125deg,#fff0 30%,#ffffffb0 31% 36%,#fff0 37% 55%,#ffffff90 56% 59%,#fff0 60%),#9fdcf59c}
 .hoard{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.hoard .pet{padding:8px;height:100%}.hoard .tile b{font-size:18px;line-height:1}.hoard .price{position:static;transform:none;width:100%;box-sizing:border-box;justify-content:center;border-width:0;padding:3px 0 5px}.hoard .price .ic{width:20px!important;height:20px!important}.hoard .tile{gap:0}.hoard{max-width:640px}.hoard .mini{height:100%;width:auto;aspect-ratio:5/7;container-type:inline-size}.pet.shut .mini{filter:grayscale(1) brightness(.9);opacity:.65}
 /* Kampflog */
 .log{width:100%;max-height:min(56dvh,440px);overflow-y:auto;overscroll-behavior:contain;text-align:left;background:var(--paper);color:var(--brown);padding:8px 10px;display:grid;gap:4px;align-content:start;line-height:1.05}.log p{padding:2px 0 3px 8px;border-left:4px solid #b8503c}.log .by1{border-color:#2f6d7a}.log .turnline{border:0;padding:8px 0 1px;color:#6d5442;border-bottom:2px solid #cdb98f}.log .s0{color:#a3321c}.log .s1{color:#1c5a68}
@@ -558,11 +558,11 @@ main.laden{min-height:100vh;min-height:100dvh;box-sizing:border-box;align-items:
 <script>window.LADEN=performance.now();/* Eigene Katze und Maus statt der Grundfarben, vom letzten Besuch gemerkt */try{const[h,t]=JSON.parse(localStorage['mokka-laden']);document.querySelector('.mische').innerHTML=h;document.querySelector('.laden h2').textContent=t}catch(e){}</script>
 <div id="toast" popover="manual" role="status"></div>
 <dialog id="dlg" aria-live="polite"><div id="box"></div><button id="shut" data-a="shut">×</button></dialog>
-<script src="bilder.js?v=1.25.0"></script>
-<script src="wald.js?v=1.25.0"></script><script src="motive.js?v=1.25.0"></script>
-<script src="sprache.js?v=1.25.0"></script>
-<script src="karten.js?v=1.25.0"></script>
-<script src="musik.js?v=1.25.0"></script>
-<script src="spiel.js?v=1.25.0"></script>
+<script src="bilder.js?v=1.25.1"></script>
+<script src="wald.js?v=1.25.1"></script><script src="motive.js?v=1.25.1"></script>
+<script src="sprache.js?v=1.25.1"></script>
+<script src="karten.js?v=1.25.1"></script>
+<script src="musik.js?v=1.25.1"></script>
+<script src="spiel.js?v=1.25.1"></script>
 </body>
 </html>
