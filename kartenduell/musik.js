@@ -47,6 +47,10 @@ const SONGS={
  pilz:{bpm:84,bar:8,swing:.15,lead:'pluck',back:'soft',arp:'1..2..3.',bass:[[0,0,2],[3,0,1],[4,1,2]],drums:'k..kk.h.',
   a:{chords:'Dm Dm Gm A7 Dm F Gm A7',tune:'D5:3 F5:1 A5:2 F5:2|D5:3 F5:1 A5:4|A#5:3 A5:1 G5:2 D5:2|C#5:2 E5:2 A4:4|D5:3 F5:1 A5:2 D6:2|C6:3 A5:1 F5:4|A#5:2 G5:2 D5:2 G5:2|A5:2 E5:2 C#5:4'},
   b:{chords:'F C Dm A7 F C Gm A7',tune:'A5:1 C6:1 A5:1 F5:1 C5:4|G5:1 E5:1 G5:1 C6:1 G5:4|F5:1 A5:1 D6:2 A5:4|E5:2 G5:2 C#5:4|A5:1 C6:1 F6:2 C6:4|E6:1 C6:1 G5:2 E5:4|D6:2 A#5:2 G5:4|A5:6 r:2'}},
+ // Alte Eiche: langsam und knorrig, in der Mitte rauscht der Wind durchs Laub
+ eiche:{bpm:88,bar:8,swing:.1,lead:'flute',back:'pluck',arp:'1.2.3.2.',bass:[[0,0,3],[4,0,1],[6,1,2]],drums:'k...k.h.',
+  a:{chords:'Em Em Am B7 Em C Am B7',tune:'E5:3 B4:1 E5:2 G5:2|F#5:2 E5:2 B4:4|C5:3 E5:1 A5:2 E5:2|D#5:2 F#5:2 B4:4|E5:3 B4:1 G5:2 B5:2|C6:2 B5:2 G5:4|A5:2 E5:2 C5:2 E5:2|F#5:2 D#5:2 B4:4'},
+  b:{chords:'G D Am Em C G Am B7',tune:'B5:3 A5:1 G5:4|A5:2 F#5:2 D5:4|C5:1 E5:1 A5:1 C6:1 B5:2 A5:2|G5:4 E5:4|E5:1 G5:1 C6:2 G5:4|D5:1 G5:1 B5:2 G5:4|A5:2 C6:2 E5:4|D#5:2 F#5:2 B5:4'}},
  // Wacholder: ruft durch den nächtlichen Wald
  uhu:{bpm:98,bar:8,lead:'flute',back:'pluck',arp:'.1.2.3.2',bass:[[0,0,3],[4,1,2]],drums:'k..hk.h.',
   a:{chords:'Dm Gm Dm A7 Dm A# Gm A7',tune:'D5:3 F5:1 A5:2 F5:2|A#5:3 A5:1 G5:4|F5:3 E5:1 D5:4|E5:2 C#5:2 A4:4|D5:1 r:1 D5:1 r:1 A5:4|A#5:2 A5:1 G5:1 F5:2 D5:2|G5:3 F5:1 D5:2 A#4:2|A4:2 C#5:2 E5:4'},

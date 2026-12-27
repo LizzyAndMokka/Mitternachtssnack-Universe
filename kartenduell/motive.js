@@ -69,6 +69,11 @@ pilz(){rahmen('#b8ec6a','#1b2a4a','#3f6b3a');['#1c2a52','#20325c','#263c66'].for
  for(let j=0;j<4;j++)M('#24401f',9+j,19+Math.floor(j*.8),2,2);M('#fff3b8',10,22,4,3);M('#1b1520',12,22,2,3);M('#24401f',10,21,2);P('#24401f',13,28,6);M('#24401f',12,29);
  const H=(a,b,f,d)=>{P(f,a+1,b,3);P(f,a,b+1,5,2);P(d,a,b+2,5);P('#fffaf0',a+1,b+1);P('#fffaf0',a+3,b);P('#f7e6c4',a+1,b+3,3,2);P('#d3b58a',a+3,b+3,1,2)};
  const ro=['#d8402f','#a32a2a'],br=['#a9682a','#74431f'],li=['#8a63c9','#5d3f94'];for(const[a,b,f]of[[13,7,ro],[6,11,br],[21,11,br],[4,20,li],[23,20,li],[6,30,ro],[21,30,ro],[13,35,br]])H(a,b,...f)},
+eiche(){rahmen('#ffc65c','#1b2a4a','#a5642f');['#1c2a52','#20325c','#263c66'].forEach((f,i)=>P(f,4,4+i*13,24,13));for(const[a,b]of[[5,6],[7,36],[5,21]])M('#ffe9a3',a,b);motiv();
+ // links Sommer, rechts Herbst: ein Baum mit zwei Jahreszeiten
+ for(let y=0;y<18;y++){const b=Math.round(Math.sqrt(1-((y-8.5)/9.4)**2)*11.6);for(let i=0;i<b;i++){const n=(i*7+y*5)%11,l=y<5&&i>2||n===0;P(l?'#93c95a':n===4||y>13?'#437c3a':'#5f9f45',15-i,6+y);P(l?'#ffc65c':n===4||y>13?'#c4582a':'#e8892f',16+i,6+y)}}
+ for(let y=19;y<41;y++){const b=y<35?6:6+Math.round(Math.pow(y-34,1.25)*.8);for(let i=0;i<b;i++){P(i>b-3?'#a9794f':(i*3+Math.floor(y/3)*5)%9===0?'#643f2b':'#865a3a',15-i,y);P(i>b-3?'#643f2b':(i*3+Math.floor(y/3)*5)%9===0?'#643f2b':'#7a4f34',16+i,y)}}
+ for(let j=0;j<4;j++)M('#2e1a18',11+j,22+Math.floor(j*.8),1,2);M('#ffd35c',12,25,2,2);M('#fff8d8',13,25);for(const[a,b]of[[12,32],[13,31],[14,32],[15,31]])M('#2e1a18',a,b,1,2)},
 tarot(){lo.canvas.width=hi.canvas.width=30;grund();P('#1b1520',0,0,30,46);P('#e0b44c',1,1,28,44);P('#2d2354',2,2,26,42);P('#5a4a94',4,4,22,38);P('#2d2354',5,5,20,36);motiv();TATZ.split('|').forEach((r,j)=>[...r].forEach((q,i)=>{if(q!=='.')P({g:'#ffd35c',p:'#ee9d94',s:'#8f7fd0'}[q],5+i,5+j)}))}};
 
 // Manche Motive gehen im gewöhnlichen Regenbogen unter. Sie haben eine eigene Folge ohne die Farben des Motivs: Dotter ohne Gelb, Klee ohne Grün, Tarot ohne Rosa und Gelb, Freunde ohne warme Töne
@@ -81,7 +86,7 @@ const folie=k=>{const w=lo.canvas.width,g=neu(w*N);for(let n=0;n<N;n++){const t=
  c.fillStyle='#fff';[[w-8,7,2],[7,38,2],[7,8,1],[w-8,37,1]].forEach(([a,b,r],i)=>{r=puls(t,i,r);if(r>=0){c.fillRect(a-r,b,r*2+1,1);c.fillRect(a,b-r,1,r*2+1)}});g.drawImage(c.canvas,n*w,0)}return g.canvas};
 // Folie der normalen Glitzerkarten, im selben Stil: ein Film je Grund, einer für den Rand und einer für Lichtstreif und Funkeln über dem Motiv.
 // tief: Karten mit dunklem Grund. Für jede wurde gemessen, auf welchem Grund sich der Rand des Motivs besser abhebt
-window.GLITZER={tief:new Set('tuepfel stoepsel schirmchen p c b e w q milk suds u soup trap cheese bee brook spud sled basket cone gauze crate wash cat0 cat2 cat3 mouse0 mouse1 mouse2 mouse4 hero1 hero3 friend1 friend2 friend3 super nut cup tarot ninth den gift helm feast thief clean party deer bear hamster acorn badger owl lynx bolete amanita nigiri_0 nigiri_1 nigiri_2 nigiri_3 nigiri_4 maki_0 maki_1 maki_2 maki_3 maki_4 insideout_0 insideout_1 insideout_2 insideout_3 insideout_4 inari_0 inari_1 inari_2 inari_3 inari_4'.split(' ')),stil(){const w=30,h=29,HELL={F:'#bfdcd8',X:'#f3cdc6',O:'#dbe8b4',Z:'#dccbea',G:'#f4cf6e'},DUNKEL={F:'#23566e',X:'#7a2f4c',O:'#2f5a3a',Z:'#4a2f7a',G:'#5a2f6a'};
+window.GLITZER={tief:new Set('wurm kaefer tuepfel stoepsel schirmchen p c b e w q milk suds u soup trap cheese bee brook spud sled basket cone gauze crate wash cat0 cat2 cat3 mouse0 mouse1 mouse2 mouse4 hero1 hero3 friend1 friend2 friend3 super nut cup tarot ninth den gift helm feast thief clean party deer bear hamster acorn badger owl lynx bolete amanita nigiri_0 nigiri_1 nigiri_2 nigiri_3 nigiri_4 maki_0 maki_1 maki_2 maki_3 maki_4 insideout_0 insideout_1 insideout_2 insideout_3 insideout_4 inari_0 inari_1 inari_2 inari_3 inari_4'.split(' ')),stil(){const w=30,h=29,HELL={F:'#bfdcd8',X:'#f3cdc6',O:'#dbe8b4',Z:'#dccbea',G:'#f4cf6e'},DUNKEL={F:'#23566e',X:'#7a2f4c',O:'#2f5a3a',Z:'#4a2f7a',G:'#5a2f6a'};
  const lw=(b,z)=>{const c=document.createElement('canvas');c.width=b;c.height=z;return c.getContext('2d')},film=(b,z,f)=>{const c=lw(b*N,z);for(let n=0;n<N;n++){c.save();c.translate(n*b,0);c.beginPath();c.rect(0,0,b,z);c.clip();f(c,n/N,n);c.restore()}return`url(${c.canvas.toDataURL()})`};
  const flut=[];for(let n=0;n<N;n++){const c=lw(w,h);for(let y=0;y<h;y++)for(let i=0;i<w;i++){c.fillStyle=band(i,y,n/N,0);c.fillRect(i,y,1,1)}flut.push(c.canvas)}
  const boden=(a,t)=>{const c=lw(w,h);c.fillStyle=(t?DUNKEL:HELL)[a];c.fillRect(0,0,w,h);if(a==='G'){c.fillStyle=t?'#73408a':'#ffe9a3';for(let y=0;y<h;y++)for(let i=0;i<w;i++)if(Math.floor((Math.atan2(y-h/2,i-w/2)/Math.PI+1)*6)%2)c.fillRect(i,y,1,1)}if(!t){c.fillStyle='#4a3f8a61';c.fillRect(0,0,w,h)}return c.canvas};
@@ -149,3 +154,83 @@ const kopf=st=>{const f=feind({st}),c=C(38,38);c.getContext('2d').drawImage(f,23
 return{tanz:st=>Array.from({length:12},(_,t)=>feind({t,st}).toDataURL()),alle:()=>({...Object.fromEntries(['','-2','-3','-gl'].flatMap((n,st)=>[['pilz'+n,kopf(st)],['pilz-gross'+n,feind({st})],['pilz-fall'+n,zerfall(st)]])),'pilz-zu':zu(),'tuepfel-gl':klein(0,1),'stoepsel-gl':klein(1,1),'schirmchen-gl':klein(2,1),tuepfel:klein(0),stoepsel:klein(1),schirmchen:klein(2)})}})();
 
 Object.assign(BILDER,{tuepfel:['Tüpfel','Fliegenpilz. Hat die meisten Punkte und zählt gern nach.',5],stoepsel:['Stöpsel','Steinpilz. Passt in jede Lücke und geht nicht wieder raus.',5],schirmchen:['Schirmchen','Glimmerpilz. Spannt sich auf, wenn jemand friert.',5]});
+
+// Der zweite Erzfeind: die alte Eiche (84×36 Punkte) in Sommer, Herbst, Winter und Glitzer, dazu Aufbruch, Schloss, Wurzeln und die drei Tiere (24×20)
+window.EICHBILD=(()=>{const C=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c},R=(c,f,x,y,w=1,h=1)=>{c.fillStyle=f;c.fillRect(Math.round(x),Math.round(y),w,h)};
+// je Stufe: Rinde [hell, mittel, dunkel, Linie], Laub [hell, mittel, dunkel, tief], Boden
+const RI=[['#a9794f','#865a3a','#643f2b','#2e1a18'],['#a06d4a','#7e5138','#5c382a','#2b1817'],['#8f8a94','#6e6877','#524c5e','#231f2e'],['#a08fe0','#7b6cc4','#5b4e9e','#251f55']],
+LA=[['#93c95a','#5f9f45','#437c3a','#2d5a34'],['#ffc65c','#e8892f','#c4582a','#8c3a28'],null,null],GL=[['#ffd3e6','#ff9cc8','#c95f9b'],['#d3f5ff','#86d8f5','#4a97c9'],['#d5ffd2','#96e8a0','#4fae78'],['#fff3c4','#ffd873','#d99b3f'],['#e6dbff','#bfa6ff','#7f62cf']],
+BO=[['#2a5a3a','#1f4630'],['#6b4a2e','#4a3426'],['#e8f0ff','#a9bce0'],['#3a4a8c','#2a3670']];
+const nacht=(c,st)=>{const H=[['#1c2a52','#20325c','#263c66','#2c4870'],['#2a2450','#38295a','#4a3060','#5e3a60'],['#1b2c50','#27406a','#365684','#476c9a'],['#1f1e52','#2a2765','#383278','#4a408c']][st];for(let y=0;y<36;y++)R(c,H[Math.min(3,Math.floor(y/36*4.6))],0,y,84);
+ for(const[a,b,f]of[[4,3,'#ffe9a3'],[79,14,'#a9b7e8'],[2,17,'#a9b7e8'],[81,22,'#ffe9a3']])R(c,f,a,b);
+ for(let j=-4;j<=4;j++)for(let i=-4;i<=4;i++)if(i*i+j*j<18)R(c,(i===-1&&j===-2)||(i===2&&j===1)||(i===-2&&j===2)?'#e0c46a':'#ffe9a3',77+i,6+j)};
+const ast=(c,p,x,y,l,s,b,auf)=>{// waagerechter Ast: s Richtung, b Dicke am Stamm, auf = Steigung
+ for(let i=0;i<l;i++){const d=Math.max(1,Math.round(b*(1-i/l)+.3)),h=y-Math.round(i*auf+Math.sin(i*.55)*.9);R(c,p[1],x+s*i,h,1,d);R(c,p[0],x+s*i,h,1,1);if(d>2)R(c,p[2],x+s*i,h+d-1)}};
+const klump=(c,p,x,y,r,ry)=>{for(let j=-ry;j<=ry;j++)for(let i=-r;i<=r;i++){const d=(i*i)/(r*r)+(j*j)/(ry*ry),n=((x+i)*13+(y+j)*29+(x+i)*(y+j)*3)%7;if(d<1+(n===2?.18:0)-(n===5?.12:0)){const l=(i+j*1.8)/(r+ry);R(c,d>.8&&l>.1?p[3]||p[2]:l>.3?p[2]:l<-.45||n===0&&l<.1?p[0]:p[1],x+i,y+j)}}};
+const KRONE=[[8,9,8,5],[21,6,10,6],[63,6,10,6],[75,14,7,4],[33,4,9,5],[51,4,9,5],[42,4,10,5],[13,16,7,4],[70,11,8,5]];
+const HERBST=[[9,9,6,3],[21,5,7,4],[62,6,7,4],[34,3,6,3],[51,3,7,3],[72,13,5,3],[13,16,4,2]];
+// o.t = Bild 0 bis 11 im Tanz: Die Äste wiegen sich, das Laub hüpft
+const eiche=(st,o={})=>{const c=C(84,36),x=c.getContext('2d'),p=RI[st],w=o.t===undefined?()=>0:a=>Math.sin(o.t/12*Math.PI*2-a/84*Math.PI*2),ast0=ast,zweig=(c,p,a,b,l,s,d,auf)=>ast0(c,p,a,b,l,s,d,auf+w(a+s*l)*.09);nacht(x,st);
+ for(const[a,t]of[[1,20],[82,24]])if(st!==3)for(let y=t;y<36;y++){const b=1+Math.floor((y-t)%5*.8+(y-t)*.25);R(x,st===2?'#2a4568':'#1b2f48',a-b,y,b*2+1);if(st===2&&(y-t)%5===0)R(x,'#cfe0ff',a-b,y,b*2+1)}
+ const laub=(l,hinten)=>l.forEach(([a,b,r,q],i)=>{if((i%2===0)===hinten)klump(x,st===3?[...GL[i%5],GL[i%5][2]]:LA[st],a+Math.round(w(a)*1.4),b+Math.round(w(a+20)*1.2),r,q)});
+ if(st===0||st===3)laub(KRONE,true);if(st===1)laub(HERBST,true);
+ // Äste
+ zweig(x,p,34,13,30,-1,4,.18);zweig(x,p,49,13,31,1,4,.02);zweig(x,p,33,18,23,-1,3,.05);zweig(x,p,51,17,16,1,3,.42);zweig(x,p,36,8,13,-1,2,.5);zweig(x,p,47,8,12,1,2,.55);
+ if(st===2||st===1){zweig(x,p,20,9,6,-1,1,.9);zweig(x,p,66,11,6,1,1,1);zweig(x,p,15,17,5,-1,1,-.7);zweig(x,p,60,8,6,1,1,-.2);zweig(x,p,27,4,5,-1,1,.6);zweig(x,p,71,13,7,1,1,-.6)}
+ // Stamm mit Wurzeln
+ for(let y=1;y<36;y++){const b=y<8?5+(8-y)*.0+Math.max(0,(y-3)*.5):y<14?8+(y-8)*.5:y<26?11:11+Math.pow(y-25,1.35)*.62;for(let i=-Math.round(b);i<Math.round(b);i++){const n=((i+50)*7+Math.floor(y/4)*11)%13,l=i/b;R(x,l>.62?p[2]:l<-.72?p[0]:n===3||n===9?p[2]:n===6&&y%4<2?p[0]:p[1],42+i,y+(y<4?Math.abs(i)%3:0))}}
+ for(const[s,a,l]of[[-1,30,22],[1,54,23],[-1,33,15],[1,51,14]])for(let i=0;i<l;i++){const y=30+Math.round(i*.16+Math.sin(i*.6+l)*1.1),d=Math.max(1,Math.round(4*(1-i/l)));R(x,p[1],a+s*i,y,1,d);R(x,p[0],a+s*i,y)}
+ // Gesicht: Astlochaugen, Rindenbrauen, Nase aus einem Aststumpf, zackiger Mund
+ const L=p[3];for(const s of[-1,1]){const m=v=>s<0?41-v:42+v;for(let v=2;v<9;v++){const q=13+Math.round((8-v)*.5);R(x,p[0],m(v),q-1);R(x,L,m(v),q,1,2);if(v>2&&v<8)for(let y=q+2;y<19;y++)R(x,L,m(v),y)}
+  for(const[v,y,w]of[[4,17,2],[5,16,1],[6,17,1],[3,18,3]])for(let i=0;i<w;i++)R(x,st===2?'#a9e8ff':'#ffd35c',m(v+i),y);R(x,'#fff8d8',m(5),17)}
+ R(x,p[0],40,18,3,2);R(x,p[2],41,20,3,1);R(x,p[2],43,18,1,2);
+ for(let i=0;i<13;i++){const z=Math.abs(i-6);R(x,L,36+i,23+(z>4?1:0)+(z>5?1:0),1,3-(z>5?1:0))}for(const a of[37,40,43,46])R(x,p[0],a,23+(a===37||a===46?1:0),1,1);for(const a of[39,42,45])R(x,p[0],a,25);
+ if(st===0||st===3){laub(KRONE.slice(0,5).concat(KRONE.slice(7)).map(([a,b,r,q])=>[a+(a<42?3:-3),b-2,r-3,q-1]),false);[[36,3,8,4],[49,3,8,4],[42,2,8,4],[28,8,6,3],[57,8,6,3]].forEach(([a,b,r,q],i)=>klump(x,st===3?[...GL[(i*2+1)%5],GL[(i*2+1)%5][2]]:LA[0],a,b,r,q))};if(st===1){laub(HERBST,false);klump(x,LA[1],42,1,8,3);klump(x,LA[1],27,8,3,2)}
+ if(st===0)for(const[a,b]of[[16,13],[26,11],[60,12],[69,15]]){R(x,'#7a4a2a',a,b,2,1);R(x,'#e0b25a',a,b+1,2,2)}
+ if(st===1)for(const[a,b]of[[5,20],[24,17],[27,24],[58,20],[64,25],[78,21],[17,26],[70,19],[56,29],[11,31],[30,14]]){const q=o.t===undefined?b:10+(b-10+o.t*2)%22,u=a+Math.round(w(b*3)*2);R(x,LA[1][(a+b)%3],u,q,2,1);R(x,LA[1][2],u+1,q+1)}
+ if(st===2){// Schnee auf Ästen und Boden
+  const d=x.getImageData(0,0,84,36).data,rinde=(a,b)=>{const q=(b*84+a)*4;return p.some(f=>parseInt(f.slice(1),16)===(d[q]<<16|d[q+1]<<8|d[q+2]))};for(let a=0;a<84;a++)if(a<31||a>53)for(let b=1;b<29;b++)if(rinde(a,b)&&!rinde(a,b-1)){if((a*7)%11<9)R(x,'#f4f8ff',a,b-1);if((a*7)%11<5)R(x,'#c4d5f5',a,b)}
+  for(const[a,b]of[[6,6],[14,24],[24,2],[29,20],[57,3],[66,20],[73,25],[4,28],[80,18],[62,28],[20,13],[47,1],[35,1]])R(x,'#fff',a,b);R(x,'#f4f8ff',37,1,9,2);R(x,'#f4f8ff',39,0,5)}
+ for(let i=0;i<84;i++){R(x,BO[st][0],i,33-(i*7%5===0),1,5);R(x,BO[st][1],i,35)}
+ for(const[a,w]of[[26,5],[55,6],[17,3],[66,4]]){R(x,p[1],a,32,w,2);R(x,p[0],a,32,w)}
+ if(st===1)for(let i=0;i<84;i+=5)R(x,LA[1][i%3],i+i%4,33+i%2,2,1);
+ if(st===3)for(const[a,b]of[[18,8],[66,7],[42,3],[30,24],[54,22],[9,18],[75,17],[60,30]]){R(x,'#fff',a,b-1,1,3);R(x,'#fff',a-1,b,3,1)}
+ return c};
+// die drei Tiere, 24×20
+const erde=x=>{for(let i=0;i<24;i++){R(x,'#2a5a3a',i,17-(i*7%5===0),1,3);R(x,'#1f4630',i,19)}},himmel=x=>{for(let y=0;y<20;y++)R(x,['#1c2a52','#20325c','#263c66','#2c4870'][Math.min(3,y/20*4.6|0)],0,y,24);R(x,'#ffe9a3',3,3);R(x,'#a9b7e8',20,2);R(x,'#a9b7e8',19,8)},aug=(x,a,b)=>{R(x,'#1b1520',a,b,2,2);R(x,'#fffaf0',a,b)};
+/* frei = ohne Hintergrund, für die Glitzerkarten; k 3 = der Regenwurm unter der Erde */const tier=(k,frei)=>{const c=C(24,20),x=c.getContext('2d');if(!frei){himmel(x);erde(x)}
+ if(k===3){for(let y=11;y<18;y++){const b=Math.round(Math.sqrt(1-((y-18)/7.5)**2)*8);for(let i=-b;i<=b;i++){const n=((i+20)*7+y*5)%11;R(x,i>b*.5?'#4a2e20':n===0?'#9a6e4c':n===4?'#4a2e20':y<13||i<-b*.5?'#7a5238':'#5f3f2b',9+i,y)}}R(x,'#2e1a18',7,12,5,1);for(const[a,b]of[[1,16],[17,16],[4,9],[13,8]])R(x,'#7a5238',a,b,2,1);
+  for(let y=9;y<17;y++){const s=y<11?1:0;R(x,'#f29aa0',18+s,y,3);R(x,'#ffc4c0',18+s,y);R(x,'#cf6f7c',20+s,y);if(y===13)R(x,'#cf6f7c',18,y,3)}R(x,'#f29aa0',20,8,2)}
+if(k===0){// Regenwurm: schaut aus dem Loch, die Schwanzspitze kommt daneben wieder heraus
+  const A='#f29aa0',D='#cf6f7c',H='#ffc4c0';R(x,'#7a5238',1,17,15,2);R(x,'#5a3a2a',2,16,13,2);R(x,'#2e1a18',4,16,9,1);
+  for(let y=10;y<17;y++){const s=y>13?1:0,t=y>10&&y<14;R(x,t?'#ffd0a8':A,5+s,y,7);R(x,t?'#fff0d0':H,5+s,y,2);R(x,t?'#e0a070':D,10+s,y,2);if(y===14||y===16)R(x,D,7+s,y,4)}
+  R(x,A,4,4,9,7);R(x,A,5,3,7);R(x,H,5,3,4);R(x,H,4,4,2,3);R(x,D,12,5,1,6);R(x,D,5,10,7);aug(x,5,6);aug(x,10,6);R(x,'#7a3048',7,9,3);R(x,'#ff7f8f',4,8,1);R(x,'#ff7f8f',12,8,1);
+  R(x,'#7a5238',16,17,7,2);R(x,'#5a3a2a',17,16,5);for(let y=11;y<17;y++){const s=y<13?1:0;R(x,A,18+s,y,3);R(x,H,18+s,y);R(x,D,20+s,y);if(y===14)R(x,D,18,y,3)}R(x,A,20,10,2)}
+ if(k===1){// Tausendfüßler: lange Reihe aus Gliedern, jedes mit roten Stiefelchen
+  for(const[a,b,i]of[[20,8,0],[17,7,1],[14,6,2],[11,7,3]]){const f=i%2?['#7a4a9c','#9c68c4','#583377']:['#8f58b4','#b88ade','#643c86'];R(x,'#ffc65c',a+1,b+5,1,12-b);R(x,'#d8402f',a,16,2,2);R(x,'#ff8a6a',a,16);R(x,f[0],a-1,b,4,7);R(x,f[1],a-1,b,4,2);R(x,f[2],a-1,b+5,4,2);R(x,f[2],a+2,b+1,1,5)}
+  R(x,'#ffc65c',4,14,1,3);R(x,'#ffc65c',7,14,1,3);R(x,'#d8402f',3,16,2,2);R(x,'#d8402f',6,16,2,2);
+  R(x,'#8f58b4',1,7,10,7);R(x,'#b88ade',2,6,8,2);R(x,'#643c86',2,14,8,1);R(x,'#643c86',10,8,1,6);R(x,'#ffc65c',3,3,1,3);R(x,'#ffc65c',8,3,1,3);R(x,'#d8402f',2,2,2,1);R(x,'#d8402f',8,2,2,1);aug(x,3,9);aug(x,7,9);R(x,'#ffd9ff',5,12,2);R(x,'#f0a0a0',2,11);R(x,'#f0a0a0',9,11)}
+ if(k===2){// Nashornkäfer: glänzender Panzer, großes Horn nach oben
+  const P=['#3f7f8c','#6fc0c4','#28535f','#1b3340'];for(let y=6;y<17;y++){const b=Math.round(Math.sqrt(1-((y-12)/6.6)**2)*8);R(x,P[0],14-b,y,b*2+1);R(x,P[2],14+b-2,y,3);if(y<11)R(x,P[1],13-b+2,y,3)}R(x,P[3],15,6,1,10);R(x,P[1],17,8,2,1);
+  for(const a of[8,14,20])R(x,'#1b2430',a,17,2,2);R(x,P[2],2,10,8,7);R(x,P[0],3,10,6,5);R(x,P[1],3,10,3,1);
+  for(const[a,b,w,h]of[[3,7,5,3],[3,5,3,3],[2,3,3,3],[2,2,2,2],[3,0,2,2]])R(x,'#f0d9a0',a,b,w,h);R(x,'#c9a060',6,8,2,2);R(x,'#c9a060',5,5,1,3);R(x,'#c9a060',4,3,1,2);aug(x,3,12);aug(x,7,12);R(x,'#cfeef0',5,15,2);R(x,'#f0a0a0',2,14);R(x,'#f0a0a0',9,14)}
+ return c};
+const bruch=(st=0)=>{const c=C(84,36),x=c.getContext('2d'),p=RI[st];nacht(x,st);
+ for(let y=22;y<34;y++){const b=9+Math.max(0,y-28)*1.6;for(let i=-b|0;i<b;i++)R(x,i/b>.55?p[2]:i/b<-.7?p[0]:(i*7+y*3)%11===0?p[2]:p[1],42+i,y)}R(x,'#e8c890',34,21,16,2);R(x,'#c9a060',37,21,9,1);R(x,'#e8c890',39,20,6);
+ for(let i=0;i<84;i++){R(x,BO[st][0],i,33-(i*7%5===0),1,5);R(x,BO[st][1],i,35)}
+ for(const[a,k]of[[4,0],[30,1],[56,2]])x.drawImage(tier(k,1),a,k===1?3:15);
+ for(const[a,b]of[[2,26],[27,24],[30,30],[54,27],[80,25],[25,15],[58,14]]){R(x,p[1],a,b,3,2);R(x,p[2],a,b+1,3)}return c};
+// Verschlossen: ein dunkler Baum im Dunst mit Schloss
+const zu=()=>{const c=C(84,36),x=c.getContext('2d'),f=eiche(0).getContext('2d').getImageData(0,0,84,36).data,l=C(84,36),lx=l.getContext('2d');nacht(lx,0);const e=lx.getImageData(0,0,84,36).data;nacht(x,0);x.fillStyle='#2f427a66';x.fillRect(0,0,84,36);
+ for(let y=0;y<36;y++)for(let i=0;i<84;i++){const q=(y*84+i)*4;if(Math.abs(f[q]-e[q])+Math.abs(f[q+1]-e[q+1])+Math.abs(f[q+2]-e[q+2])>30)R(x,(i*13+y*29)%17===0?'#182552':'#111b3f',i,y)}
+ for(const s of[-1,1])for(let v=2;v<9;v++){const g=s<0?41-v:42+v;R(x,'#ffd35c',g,17+(v<4?1:0),1,v<4?1:2)}
+ for(const[a,y,w]of[[0,29,30],[8,31,46],[50,30,34],[60,28,18],[0,33,84],[20,27,12],[4,34,80]])for(let i=0;i<w;i++)R(x,y>32?'#7387b5':'#4d6296',a+i,y);R(x,'#7f93bd',0,34,84,2);
+ R(x,'#cdd6e0',39,22,6,1);R(x,'#cdd6e0',38,23,2,4);R(x,'#8f9bb0',44,23,2,4);R(x,'#a86a18',36,26,13,9);R(x,'#ffc94a',36,26,12,8);R(x,'#fff0a8',37,27,10,1);R(x,'#d9922b',36,33,12,1);R(x,'#3a1f1a',41,28,2,2);R(x,'#3a1f1a',41,30,2,2);return c};
+// Wurzeln über einer umschlungenen Figur (30×40): von unten herauf, mit freier Mitte
+const wurzeln=()=>{const c=C(30,40),x=c.getContext('2d'),p=RI[0],zug=(a,b,l,s,d)=>{for(let i=0;i<l;i++){const q=a+s*(Math.sin(i*.33)*3.2+i*.12),t=Math.max(2,Math.round(d*(1-i/l*.6)));R(x,p[3],q-1,b-i,t+2);R(x,p[1],q,b-i,t);R(x,p[0],q,b-i)}};
+ zug(3,39,33,1,5);zug(24,39,30,-1,5);zug(11,39,9,-1,4);zug(18,39,11,1,4);
+ for(const[y,a]of[[24,.9],[13,-1]])for(let i=0;i<28;i++){const q=y+Math.round(Math.sin(i*.24)*1.6+i*.13*a);R(x,p[3],1+i,q-1,1,5);R(x,p[1],1+i,q,1,3);R(x,p[0],1+i,q)}
+ for(const[a,b]of[[5,10],[25,16],[3,28],[22,32]]){R(x,'#437c3a',a,b,3,2);R(x,'#93c95a',a,b,2,1)}return c};
+const kopf=st=>{const f=eiche(st),c=C(38,38);c.getContext('2d').drawImage(f,23,0,38,36,0,1,38,36);return c};
+return{tanz:st=>Array.from({length:12},(_,t)=>eiche(st,{t}).toDataURL()),alle:()=>({...Object.fromEntries(['','-2','-3','-gl'].flatMap((n,st)=>[['eiche'+n,kopf(st)],['eiche-gross'+n,eiche(st)],['eiche-fall'+n,bruch(st)]])),'eiche-zu':zu(),wurzeln:wurzeln(),...Object.fromEntries(['wurm','fuessler','kaefer','wurm-unten'].flatMap((n,k)=>[[n,tier(k)],[n+'-gl',tier(k,1)]]))})}})();
+Object.assign(BILDER,{wurm:['Spaghetti','Regenwurm. Weiß immer, wo es am dunkelsten ist.',5],fuessler:['Brombeere','Tausendfüßler. Braucht morgens am längsten zum Stiefelanziehen.',5],kaefer:['Wasabi','Nashornkäfer. Wer ihn ärgert, hat hinterher Tränen in den Augen.',5]});
