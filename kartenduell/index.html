@@ -173,7 +173,7 @@ button.pet:hover{background:#d4ebe7}.pet.on{border-color:var(--gold)}.pet.show{w
 .who .ava{padding:2px 4px 4px;min-height:40px;display:flex;align-items:center}.ava img{width:32px;height:32px;object-fit:contain}
 .slot.iced::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border:5px solid #e6fbff;background:linear-gradient(125deg,#fff0 30%,#ffffffb0 31% 36%,#fff0 37% 55%,#ffffff90 56% 59%,#fff0 60%),#9fdcf59c}
 .b-nacht{--p:#141c4a;--q:#dfe6ff;--e:#ffd35c;background-image:radial-gradient(circle at 25% 30%,var(--q) 7%,#0000 9%),radial-gradient(circle at 75% 65%,#ffd35c 9%,#0000 11%),radial-gradient(circle at 60% 15%,#8fa6ff 5%,#0000 7%);background-size:calc(var(--u,12px)*1.6) calc(var(--u,12px)*1.6)}.b-puzzle{--p:#2b366e;--q:#4459ad;--e:#ffd35c;background-image:var(--puz);background-size:100% 100%;image-rendering:pixelated}.bk.b-puzzle img{background:none;padding:0;width:82%!important;height:66%!important;filter:drop-shadow(0 calc(var(--u,12px)*.12) 0 #0b0f2c)}.b-augen{--p:#0e0f1d;--q:#f2c14e;--e:#7a5bb5;background-image:radial-gradient(circle at 30% 50%,var(--q) 10%,#0000 12%),radial-gradient(circle at 62% 50%,var(--q) 10%,#0000 12%);background-size:calc(var(--u,12px)*1.5) calc(var(--u,12px)*1.5)}.b-augen img{box-shadow:0 calc(var(--u)*.15) var(--p),0 calc(var(--u)*-.15) var(--p)}
-.hoard{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.hoard .pet{padding:8px;height:100%}.hoard .tile b{font-size:18px;line-height:1}.hoard .price{position:static;transform:none;width:100%;box-sizing:border-box;justify-content:center;border-width:0;padding:3px 0 5px}.hoard .price .ic{width:20px!important;height:20px!important}.hoard .tile{gap:0}.hoard .mini{height:100%}.pet .bk img,.talent .bk img{width:64%;height:64%}.pet.shut .mini{filter:grayscale(1) brightness(.9);opacity:.65}
+.hoard{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.hoard .pet{padding:8px;height:100%}.hoard .tile b{font-size:18px;line-height:1}.hoard .price{position:static;transform:none;width:100%;box-sizing:border-box;justify-content:center;border-width:0;padding:3px 0 5px}.hoard .price .ic{width:20px!important;height:20px!important}.hoard .tile{gap:0}.hoard{max-width:640px}.hoard .mini{height:100%;width:auto;aspect-ratio:5/7;container-type:inline-size}.hoard .mini .bk{--u:max(9px,26cqw)}.pet .bk img,.talent .bk img{width:64%;height:64%}.pet.shut .mini{filter:grayscale(1) brightness(.9);opacity:.65}
 .b-pal{--p:#5f6479;--q:#aeb4c4;--e:#ffd35c}.b-page0{--p:#8f2f24;--q:#d9573f;--e:#ffd9a0;background-image:conic-gradient(var(--q) 25%,#0000 0 50%,var(--q) 0 75%,#0000 0)}.b-page1{--p:#3b6b2a;--q:#6fae3f;--e:#ffe07a;background-image:repeating-linear-gradient(90deg,var(--q) 0 50%,#0000 0 100%)}.b-page2{--p:#1f4a3b;--q:#3d7a5e;--e:#fffaf0;background-image:radial-gradient(circle,#0000 28%,var(--q) 30% 46%,#0000 48%)}.b-page3{--p:#8a4468;--q:#d77fa6;--e:#ffe3ee;background-image:radial-gradient(circle at 32% 38%,var(--q) 20%,#0000 22%),radial-gradient(circle at 62% 38%,var(--q) 20%,#0000 22%),conic-gradient(from 135deg at 47% 78%,#0000 0 0)}.b-page4{--p:#6b4a17;--q:#c9952e;--e:#fff0c8;background-image:linear-gradient(45deg,var(--q) 25%,#0000 0 75%,var(--q) 0)}.b-page5{--p:#1f3d24;--q:#3f7a35;--e:#d9f0a8;background-image:conic-gradient(from 150deg at 50% 10%,var(--q) 60deg,#0000 0)}
 /* Kampflog */
 .log{width:100%;max-height:min(56dvh,440px);overflow-y:auto;overscroll-behavior:contain;text-align:left;background:var(--paper);color:var(--brown);padding:8px 10px;display:grid;gap:4px;align-content:start;line-height:1.05}.log p{padding:2px 0 3px 8px;border-left:4px solid #b8503c}.log .by1{border-color:#2f6d7a}.log .turnline{border:0;padding:8px 0 1px;color:#6d5442;border-bottom:2px solid #cdb98f}.log .s0{color:#a3321c}.log .s1{color:#1c5a68}
@@ -263,7 +263,7 @@ html[lang=en] .hand:empty::before{content:"No cards in hand"}
 @keyframes pop{from{transform:scaleX(0)}60%{transform:scale(1.08)}}
 .trade{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;background:var(--deep);padding:14px;text-align:center}
 .trade .card{width:min(120px,100%);margin:6px auto}
-.trade p,.trade>.row{grid-column:1/-1;justify-content:center}
+.uhr{display:inline-block;margin:10px 0 0;padding:6px 12px 8px;background:var(--deep);border:2px dashed #5f9a9b}.uhr b{color:var(--gold);font-weight:400;font-variant-numeric:tabular-nums}.zieh{position:fixed;left:0;top:0;z-index:60;pointer-events:none;will-change:transform}.zieh .card{transform:rotate(-3deg) scale(1.08);filter:drop-shadow(0 9px 0 #0005)}.lupe{position:fixed;inset:0;z-index:70;display:grid;align-content:center;justify-items:center;gap:12px;padding:20px;pointer-events:none;background:#06181cd9;text-align:center;font-size:21px}.lupe .big{width:min(270px,64vw,38dvh)}.lupe p{margin:0;max-width:420px;padding:9px 14px 11px;background:var(--deep);border:2px dashed #5f9a9b}.lupe .fl{color:var(--gold)}.hand .weg{opacity:.28}.slot.hin,.wurf.hin .lanes{background-color:#ffd35c33;outline:4px solid #fff3c4;outline-offset:-2px}.wurf .lanes{outline:4px dashed var(--gold);outline-offset:2px}.hand .card{touch-action:pan-x;-webkit-user-select:none;user-select:none}.hand.fest .card{touch-action:none}.hab{display:block;color:var(--gold);font-size:18px;line-height:1.1}.trade p,.trade>.row{grid-column:1/-1;justify-content:center}
 .deal{grid-template-columns:minmax(66px,.75fr) minmax(0,1fr) auto minmax(0,1fr);gap:10px 8px;padding:14px 10px}
 .riddle .in{background:#1b1530;border-color:#e0b44c;color:var(--gold);display:grid;place-items:center;font:700 40cqw "Pixelify Sans",monospace}
 .chest{grid-template-columns:84px minmax(0,1fr)}.chest p{grid-column:auto;text-align:left}.by{display:grid;justify-items:center;gap:2px;line-height:1}.by img{width:min(84px,100%);aspect-ratio:1;object-fit:contain}.by b{font:700 18px "Pixelify Sans",monospace;margin-top:4px;color:var(--gold)}.by small{font-size:17px;color:var(--soft)}
@@ -477,17 +477,28 @@ dialog .fl{color:var(--gold)}
 @media(max-width:340px){.who b.long{font-size:12px}.who:has(.long){gap:4px;padding-inline:4px}.who:has(.long) .life{font-size:23px;gap:3px}.who:has(.long) .life img{width:16px}.who:has(.long) .ava img{width:26px}}
 @media(max-width:480px){.lg{display:none}nav button{font-size:18px;padding:2px}.hero::before{top:92px;right:3%;width:60px;height:60px}dialog{padding:9px;font-size:18px}dialog>div{gap:9px}dialog ol{gap:4px}.hero{padding-inline:6px}.foes button{grid-template-columns:44px 1fr auto;gap:8px;padding-inline:8px}.foes img{width:42px}}
 @media(prefers-reduced-motion:reduce){.foil .in::after,.foil .pi::after,.gl::after{display:none!important}*{animation-duration:.01s!important}.num{animation:none}}
+/* Breite Fenster und Handy quer: links das Spielfeld mit Teppichen in Kartenform, rechts Text und Hand */
+@media(min-width:640px) and (min-aspect-ratio:11/10){.duel,.duel.ruled{--sw:min(280px,(100dvh - 130px)/2.7,(100vw - 390px)/3);width:100%;min-height:330px;grid-template-columns:max(336px,calc(var(--sw)*3 + 12px)) minmax(0,340px);grid-template-rows:auto minmax(0,1fr) minmax(0,1fr) auto;justify-content:center;gap:6px 14px}.duel.ruled{grid-template-rows:auto auto minmax(0,1fr) minmax(0,1fr) auto}
+.duel>*{grid-column:1}.duel>.law{grid-column:1/-1}.lanes{grid-template-columns:repeat(3,minmax(0,var(--sw)));justify-content:center}
+.duel>.info,.duel>.hand{grid-column:2;grid-row:1/5}.ruled>.info,.ruled>.hand{grid-row:2/6}.duel>.info{--ih:clamp(92px,24dvh,160px);height:var(--ih);align-self:start;font-size:21px}
+.duel>.hand{--kw:clamp(60px,14.4dvh,102px);margin-top:calc(clamp(92px,24dvh,160px) + 6px);min-height:0;flex-wrap:wrap;align-content:flex-start;align-items:flex-start;overflow:hidden auto;scrollbar-width:thin}.hand .card{touch-action:pan-y}.hand.fest .card{touch-action:none}}
+@media(min-width:640px) and (max-height:460px){.duel,.duel.ruled{--sw:min((100dvh - 130px)/2.1,(100vw - 360px)/3)}.who{gap:5px}.who .go{min-width:0;padding-inline:10px;font-size:21px}.who>img{flex:none}}
+/* Der Kampflog ist eine Schriftrolle: Papier zwischen zwei eingerollten Enden, ohne Fensterrahmen */
+dialog.rolle{background:none;border:0;outline:none!important;padding:0 6px;overflow:hidden}.rolle #box{position:relative;gap:10px;background:linear-gradient(90deg,#d9c391 0 4px,#0000 0 calc(100% - 4px),#d9c391 0),#f7ebcd;margin:0 13px;padding:0;color:var(--brown)}
+.rolle #box::before,.rolle #box::after{content:"";display:block;height:32px;width:calc(100% + 26px);background:linear-gradient(#c9ab70,#c9ab70) 0 8px/5px 16px no-repeat,linear-gradient(#c9ab70,#c9ab70) 100% 8px/5px 16px no-repeat,linear-gradient(#8f7142,#8f7142) 10px 12px/5px 8px no-repeat,linear-gradient(#8f7142,#8f7142) calc(100% - 10px) 12px/5px 8px no-repeat,linear-gradient(#fffaf0 0 8px,#f7ebcd 8px 20px,#e2cd9d 20px 27px,#b8985e 27px) 5px 0/calc(100% - 10px) 100% no-repeat}
+.rolle #box::before{box-shadow:none;margin-bottom:2px}.rolle #box::after{margin-top:4px}.rolle #box h2{color:var(--brown);text-shadow:none;padding:0 40px}.rolle .log{background:none;width:calc(100% - 28px);max-height:min(50dvh,440px);padding:2px 0}.rolle .log .turnline{border-color:#d9c391}
+.rolle #shut,.rolle #shut:hover{top:0;margin:34px 20px -74px;background:none;box-shadow:none;color:#8c2413}
 </style>
 </head>
 <body>
 <div id="app"><main><h2>Karten werden gemischt …</h2></main></div>
 <div id="toast" popover="manual" role="status"></div>
 <dialog id="dlg" aria-live="polite"><div id="box"></div><button id="shut" data-a="shut">×</button></dialog>
-<script src="bilder.js?v=1.11.1"></script>
-<script src="wald.js?v=1.11.1"></script><script src="motive.js?v=1.11.1"></script>
-<script src="sprache.js?v=1.11.1"></script>
-<script src="karten.js?v=1.11.1"></script>
-<script src="musik.js?v=1.11.1"></script>
-<script src="spiel.js?v=1.11.1"></script>
+<script src="bilder.js?v=1.12.0"></script>
+<script src="wald.js?v=1.12.0"></script><script src="motive.js?v=1.12.0"></script>
+<script src="sprache.js?v=1.12.0"></script>
+<script src="karten.js?v=1.12.0"></script>
+<script src="musik.js?v=1.12.0"></script>
+<script src="spiel.js?v=1.12.0"></script>
 </body>
 </html>
