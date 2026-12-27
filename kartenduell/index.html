@@ -179,7 +179,7 @@ button.pet:hover{background:#d4ebe7}.pet.on{border-color:var(--gold)}.pet.show{w
 .btn{display:inline-flex;align-items:center;gap:8px}a.btn{min-height:44px;padding:6px 14px 10px;background:var(--mid);color:var(--ink);text-decoration:none;box-shadow:inset 0 -4px 0 #0003}a.btn:hover{filter:brightness(1.15)}.btn img,.book .btn img{display:block;width:28px;height:26px;object-fit:contain}.tale+.pager button:last-child:not(:disabled){background:var(--gold);color:#2b1a08}
 /* Sprache */
 .lang{display:grid;place-items:center}.lang img{width:30px;height:18px;box-shadow:0 0 0 2px #0006}
-html[lang=en] .fig.nap::after{content:"tired"}html[lang=en] .hand:empty::before{content:"No cards in hand"}
+html[lang=en] .hand:empty::before{content:"No cards in hand"}
 /* Starthand tauschen */
 .swap{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 8px;width:100%;padding-top:4px}.swap .card{width:clamp(72px,22vw,104px)}.swap .out{opacity:.45;transform:translateY(6px) rotate(-3deg);outline:4px solid var(--red)}.swap .card:disabled{opacity:.7}
 /* Kartenstapel */
@@ -291,7 +291,7 @@ html[lang=en] .fig.nap::after{content:"tired"}html[lang=en] .hand:empty::before{
 .r-wet{--t1:#3b566e;--t2:#446179}
 .r-fly{--t1:#6b4263;--t2:#774b6e}
 .rugn{position:absolute;inset:4px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#f3e2bd;font-size:16px;line-height:.95;text-align:center}.rugn img{flex:0 1 40px;min-height:16px;width:40px;object-fit:contain;image-rendering:pixelated;opacity:.8}.rugn span{flex:none}
-.rugc{position:absolute;z-index:4;top:-1px;right:0;width:28px;height:28px;padding:3px;box-sizing:border-box;background:#0a2226;border:1px solid #e9c78f;cursor:pointer}.foe .rugc{border-color:#9ed2cf}.rugc.low{top:33px}.rugc::after{content:"";position:absolute;inset:-5px -1px -9px -9px}.rugc img{display:block;width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+.rugc{position:absolute;z-index:4;top:-1px;right:0;width:28px;height:28px;padding:3px;box-sizing:border-box;background:#0a2226;border:1px solid #e9c78f;cursor:pointer}.foe .rugc{border-color:#9ed2cf}.rugc.low{top:33px}.rugc::after{content:"";position:absolute;inset:-5px -1px -9px -9px}@media(max-width:340px){.rugc{width:22px;height:22px;padding:2px}.rugc.low{top:-1px}.rugc.low4{top:20px}.fig .pi .sg{width:16px!important;height:16px!important;padding:1px!important}.fig .pi .sgs{right:0!important;gap:1px}}.rugc img{display:block;width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
 .rug.used .rugn,.rug.used .rugc img{opacity:.45}
 .swatch{width:96px;height:96px;display:grid;place-items:center;border-block:4px dashed #e9c78f;margin-inline:auto}.swatch.op{border-color:#9ed2cf}.swatch img{width:56px;height:56px;image-rendering:pixelated;opacity:.85}
 @media(max-width:340px){.rugn{font-size:14px;inset-inline:1px}}
@@ -310,15 +310,14 @@ html[lang=en] .fig.nap::after{content:"tired"}html[lang=en] .hand:empty::before{
 .veil{background:#5a4a94;color:#fff6e0;font-size:19px;line-height:1;padding:8px 10px;flex:none}.veil:hover{background:#6d5cab}
 .veiled .co{background:#5a4a94}
 .sg{--s:#4a5568;background:var(--s);image-rendering:pixelated;object-fit:contain!important}
-.s-roll{--s:#b0461f}.s-slip{--s:#23737f}.s-wander{--s:#4b7a2c}.s-tangle{--s:#7a4a96}.s-shield{--s:#2b67a8}.s-spiky{--s:#5b4632}.s-cuddle{--s:#c2405f}.s-wood{--s:#2f6b2c}.s-rudel{--s:#8a3f22}.s-hoard{--s:#8f6212}.s-lurk{--s:#43325f}
+.s-doze{--s:#26303f}.s-roll{--s:#b0461f}.s-slip{--s:#23737f}.s-wander{--s:#4b7a2c}.s-tangle{--s:#7a4a96}.s-shield{--s:#2b67a8}.s-spiky{--s:#5b4632}.s-cuddle{--s:#c2405f}.s-wood{--s:#2f6b2c}.s-rudel{--s:#8a3f22}.s-hoard{--s:#8f6212}.s-lurk{--s:#43325f}
 .sgs{position:absolute;z-index:1;display:flex;gap:2px}
-.fig .pi .sgs{left:3px;top:3px}.fig .pi .sg{flex:none;width:22px;height:22px;padding:2px;opacity:1}
+.fig .pi .sgs{left:3px;right:3px;top:3px;flex-wrap:wrap}.fig .pi .sg{flex:none;width:22px;height:22px;padding:2px;opacity:1}
 .art{position:relative}.art .sgs{right:3cqw;bottom:2cqw;gap:1.5cqw}.art .sg{width:max(15px,17cqw);height:max(15px,17cqw);padding:max(1px,2cqw)}
 p .sg{width:21px;height:21px;padding:2px;vertical-align:-5px;margin-right:5px}
 .fig .hurt{color:#ffc2b3}.fig .up{color:#ffe38a}
 .fig.sh{border-color:#eefaff;outline:3px solid #7fd4f7}
-.fig.tg .pi img{opacity:.45}
-.fig.tg::after{content:"Zzz";position:absolute;top:4px;right:6px;font-size:24px;color:var(--brown)}
+.fig.tg .pi>img{opacity:.45}
 .hop{animation:hop .3s}.foe .hop{animation-name:hopd}
 @keyframes hop{50%{transform:translateY(-34%)}}@keyframes hopd{50%{transform:translateY(34%)}}
 .num{position:absolute;left:50%;top:30%;z-index:5;translate:-50% 0;font:700 38px/1 "Pixelify Sans",monospace;color:#fff;background:#c9322a;padding:2px 9px 6px;pointer-events:none;animation:num .9s forwards;white-space:nowrap}
@@ -330,7 +329,7 @@ p .sg{width:21px;height:21px;padding:2px;vertical-align:-5px;margin-right:5px}
 .duel{position:relative}
 .duel.ruled{grid-template-rows:auto auto minmax(90px,1fr) minmax(90px,1fr) auto auto auto}.ruled .bubble{top:86px}
 .law{background:var(--gold);color:#2b1a08;text-align:center;font-size:clamp(14px,4.5vw,20px);line-height:1;padding:4px 6px 5px}.law b{font-weight:400;color:#8c2413}
-.fig.nap .pi>img{opacity:.6}.fig.nap::after{content:"müde";position:absolute;top:2px;right:4px;font-size:18px;color:var(--brown)}
+.fig.nap .pi>img{opacity:.6}
 .hero.night p b{font-weight:400;color:var(--gold)}.foes small b{font:inherit;color:var(--gold)}
 .bubble{position:absolute;left:12px;top:58px;z-index:6;max-width:min(330px,calc(100% - 24px));background:#fffaf0;color:var(--brown);font-size:21px;line-height:1.05;padding:7px 12px 9px;box-shadow:0 0 0 3px var(--brown),0 6px 0 3px #0005;pointer-events:none}
 .bubble::before{content:"";position:absolute;left:14px;top:-9px;width:12px;height:9px;background:linear-gradient(#fffaf0,#fffaf0) 3px 3px/6px 6px no-repeat,var(--brown)}
@@ -448,11 +447,11 @@ dialog .fl{color:var(--gold)}
 <div id="app"><main><h2>Karten werden gemischt …</h2></main></div>
 <div id="toast" popover="manual" role="status"></div>
 <dialog id="dlg" aria-live="polite"><div id="box"></div><button id="shut" data-a="shut">×</button></dialog>
-<script src="bilder.js?v=1.59"></script>
-<script src="wald.js?v=1.59"></script><script src="motive.js?v=1.59"></script>
-<script src="sprache.js?v=1.59"></script>
-<script src="karten.js?v=1.59"></script>
-<script src="musik.js?v=1.59"></script>
-<script src="spiel.js?v=1.59"></script>
+<script src="bilder.js?v=1.60"></script>
+<script src="wald.js?v=1.60"></script><script src="motive.js?v=1.60"></script>
+<script src="sprache.js?v=1.60"></script>
+<script src="karten.js?v=1.60"></script>
+<script src="musik.js?v=1.60"></script>
+<script src="spiel.js?v=1.60"></script>
 </body>
 </html>
