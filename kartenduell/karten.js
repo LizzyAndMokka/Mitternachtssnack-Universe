@@ -206,7 +206,7 @@ function boss(i,q=0){
  const wood=i>4,f=wood?WOODS[i-=5]:FOES[i],best=wood?WSTRONG:STRONG,d=[...f.d],n=Math.min(8,q*2);
  for(let j=0,at=i*2,swapped=0;swapped<n&&j<40;j++){const k=best[(at+j)%best.length];if(d.filter(x=>x===k).length>1)continue;
   const weak=d.map((x,o)=>[D[x][4]*3+D[x][1],o]).filter(([,o])=>!best.includes(d[o])).sort((a,b)=>a[0]-b[0]);if(weak.length<4)break;d[weak[swapped%3+(weak.length>8?2:0)][1]]=k;swapped++}
- return{...f,d,lv:q,foil:glow(d,i+q*5+(wood?2:0)),odds:q||wood?ODDS:0,life:f.life+q*3,dizzy:f.dizzy*.75**q,win:Math.round(f.win*(1+q*.5)),head:q>4?1:0};
+ return{...f,d,lv:q,foil:glow(d,i+q*5+(wood?2:0)),odds:q||wood?ODDS:0,life:f.life+q*3,dizzy:f.dizzy*.75**q,win:Math.round(f.win*(1+q*.25)/5)*5,head:q>4?1:0};
 }
 // Endlosnacht: Gegner Nummer n; die ersten fünf der Reihe nach, danach gemischt und je fünf eine Runde stärker. Alle haben etwas weniger Leben als sonst
 const SNACK=5,night=(n,order)=>{const b=boss(n<5?n:order[n%5],Math.floor(n/5));return{...b,foil:glow(b.d,n),odds:n<5?0:ODDS,life:Math.round(b.life*.75),win:12+n*3}};
