@@ -356,12 +356,20 @@ dialog ol{margin:0;padding-left:1.2em;text-align:left;display:grid;gap:8px}
 dialog .fl{color:var(--gold)}
 .big.small{width:min(170px,38vw,24dvh)}
 /* Kampagne: der Weg mit fünf Stationen. done = geschafft, now = hier steht Mokka, soon = liegt noch vor einem */
+.zu{cursor:default}.passes .ruck,.gate.ruck,.stn.ruck .nd{animation:ruck .46s}.passes .ruck img,.gate.ruck>img,.stn.ruck .mk{animation:schloss .46s;transform-origin:50% 20%}
+@keyframes ruck{15%,60%{transform:translateX(-5px) rotate(-1.2deg)}35%,80%{transform:translateX(5px) rotate(1.2deg)}}@keyframes schloss{12%,48%{transform:rotate(-24deg) scale(1.2)}30%,66%{transform:rotate(24deg) scale(1.2)}84%{transform:rotate(-10deg)}}
+.lair.beben{animation:beben 1.5s}.lair.beben .nd>img:first-child{animation:drohen 1.5s}.lair.beben .crn{animation:kippen 1.5s}.lair.beben .mk{animation:schloss .3s 5;transform-origin:50% 20%}.lair.beben .wt small{animation:mahnen 1.5s}
+.lair::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;background:#dff4ff}.wald .lair::after{background:#e9ffd0}.m4 .lair::after{background:#ff8a7a}.lair.beben::after{animation:blitz 1.5s}
+@keyframes beben{0%,to{transform:none}6%,30%,54%{transform:translate(-8px,3px) rotate(-1deg)}14%,38%,62%{transform:translate(8px,-3px) rotate(1deg)}22%,46%{transform:translate(-6px,-4px) rotate(.8deg)}72%{transform:translate(4px,2px)}84%{transform:translate(-3px,-1px)}}
+@keyframes drohen{0%,to{scale:1;translate:0}25%{scale:1.12}55%{scale:1.42;translate:0 -4px}62%{scale:1.36;translate:-3px -4px}69%{scale:1.42;translate:3px -4px}76%{scale:1.38;translate:-2px -4px}}
+@keyframes kippen{0%,to{rotate:0deg;translate:0}20%{rotate:-14deg}40%{rotate:12deg}55%,75%{rotate:-9deg;translate:0 -26px}88%{rotate:5deg;translate:0 0}}
+@keyframes blitz{0%,4%{opacity:0}7%{opacity:.7}20%{opacity:0}50%{opacity:0}54%{opacity:.5}70%{opacity:0}}@keyframes mahnen{30%,70%{color:#ffd35c;scale:1.08}}
 .way{list-style:none;margin:0 auto;padding:0;width:100%;max-width:600px;position:relative;background:linear-gradient(#17364a,#1b4538 22%,#1d3d46 55%,#1c3a68);border:9px solid var(--rug);outline:2px dashed #9ed2cf;outline-offset:-6px;box-shadow:0 7px 0 #1a434d}
 /* Fünf Durchgänge durch den Garten, jeder mit eigener Stimmung */
 .camp{line-height:1}.camp small{display:block;font:400 18px/1 inherit;color:var(--gold);margin-bottom:3px}
 .passes{display:grid;grid-template-columns:repeat(auto-fit,minmax(52px,1fr));gap:6px;max-width:600px;width:100%;margin:0 auto}.passes button{position:relative;display:grid;justify-items:center;gap:3px;min-height:62px;padding:6px 2px 9px;font-size:23px;line-height:1}.passes i{width:24px;height:24px;background:var(--mond) 0 0/100% 100%;image-rendering:pixelated}
 .passes .p1 i{filter:grayscale(.75) brightness(.95)}.passes .p2 i{filter:hue-rotate(170deg) saturate(.8)}.passes .p3 i{filter:hue-rotate(60deg) saturate(.8) brightness(.85)}.passes .p4 i{filter:hue-rotate(-38deg) saturate(2.2) brightness(.8)}
-.passes [aria-pressed=true]{background:var(--gold);color:#2b1a08}.passes button:disabled{opacity:1;background:#12272f;color:#7f9ca1;box-shadow:none;border:2px dashed #4d6d74}.passes button:disabled i{filter:brightness(0) invert(.32)}.passes img{position:absolute;right:0;top:0;width:20px;height:20px;padding:2px;box-sizing:border-box;background:#2f7d3b;border:1px solid #d9f2b0}.passes button:disabled img{background:#12272f;border-color:#6f939a}
+.passes [aria-pressed=true]{background:var(--gold);color:#2b1a08}.passes button.zu{opacity:1;background:#12272f;color:#7f9ca1;box-shadow:none;border:2px dashed #4d6d74}.passes button.zu i{filter:brightness(0) invert(.32)}.passes img{position:absolute;right:0;top:0;width:20px;height:20px;padding:2px;box-sizing:border-box;background:#2f7d3b;border:1px solid #d9f2b0}.passes button.zu img{background:#12272f;border-color:#6f939a}
 .way::before,.way::after{content:none;position:absolute;inset:0;pointer-events:none}
 .m1{background:linear-gradient(#3a4a55,#33473f 25%,#36464c 55%,#2c405a)}.m1::before{content:"";background:radial-gradient(29% 34px at 30% 50%,#dfe9ea4a,#0000),radial-gradient(24% 24px at 75% 18%,#dfe9ea40,#0000),radial-gradient(38% 26px at 60% 85%,#dfe9ea40,#0000);background-size:420px 190px;animation:fog 26s linear infinite}@keyframes fog{to{background-position:420px 0}}
 .m2{background:linear-gradient(#1a1f3d,#16302f 25%,#1a2744 55%,#191a42)}.m2::before{content:"";background:repeating-linear-gradient(105deg,#0000 0 17px,#a9c8ff24 0 18px,#0000 0 31px);background-size:100% 100%}.m2::after{content:"";background:linear-gradient(#cfdcff,#0000 60%);opacity:0;animation:blitz 9s infinite}@keyframes blitz{0%,91%,to{opacity:0}94%{opacity:.2}}
@@ -377,7 +385,7 @@ dialog .fl{color:var(--gold)}
 /* Die übrigen Kampagnen als Bilder darunter oder darüber */
 .gate,.gate:hover{position:relative;overflow:hidden;display:grid;justify-items:start;align-content:center;gap:4px;width:100%;max-width:600px;min-height:132px;margin:10px auto 0;padding:14px 16px 18px;text-align:left;line-height:1;color:#fffaf0;border:9px solid var(--rug);outline:2px dashed #9ed2cf;outline-offset:-6px;box-shadow:0 7px 0 #1a434d;background:linear-gradient(90deg,#0a1a20e0 30%,#0a1a2000 72%),var(--g0) 100% 50%/cover no-repeat;image-rendering:pixelated}
 .gate:hover{filter:brightness(1.12)}.gate.g1,.gate.g1:hover{background-image:linear-gradient(90deg,#08181ae0 30%,#08181a00 72%),var(--g1)}.gate>*{position:relative;z-index:1}.gate small{font-size:18px;color:var(--gold)}.gate b{font:700 28px/1 "Pixelify Sans",monospace;text-shadow:0 3px 0 #0008}.gate span{max-width:64%;font-size:18px;line-height:1;text-shadow:0 1px 0 #000,0 0 6px #000}.gate em{font-style:normal;margin-top:5px;padding:4px 10px 7px;background:var(--red);color:#2b0f08;box-shadow:inset 0 -3px 0 #0004;font-size:19px}
-.gate:disabled{opacity:1}.gate:disabled b{color:#b9cdd0}.gate.g1:disabled{background-image:linear-gradient(90deg,#08181af0 30%,#08181a90 80%),var(--g1)}.gate>img{position:absolute;right:12px;top:12px;width:34px;height:34px;padding:5px;box-sizing:border-box;background:#12272f;border:2px solid #6f939a}
+.gate.zu{opacity:1}.gate.zu b{color:#b9cdd0}.gate.g1.zu{background-image:linear-gradient(90deg,#08181af0 30%,#08181a90 80%),var(--g1)}.gate>img{position:absolute;right:12px;top:12px;width:34px;height:34px;padding:5px;box-sizing:border-box;background:#12272f;border:2px solid #6f939a}
 .gate.g2,.gate.g2:hover{min-height:210px;align-content:start;background-image:linear-gradient(90deg,#140d24d8 26%,#140d2400 66%),var(--g2);border-color:#3d2f5e;outline-color:#a58fd6;box-shadow:0 7px 0 #21173a}.gate.g2 small{color:#d3b8ff}.gate.g2 span{max-width:56%}
 .gate.g2::before{content:"";position:absolute;inset:0;background:var(--g2e) 100% 50%/cover no-repeat;animation:augen 6s steps(1) infinite}@keyframes augen{0%,40%{opacity:0}42%,64%{opacity:1}66%{opacity:0}68%,92%{opacity:1}94%,to{opacity:0}}.gate.boo::before{animation:none;opacity:1}.gate.boo{animation:buh .4s}@keyframes buh{25%{transform:translateX(-4px) rotate(-.6deg)}50%{transform:translateX(4px) rotate(.6deg)}75%{transform:translateX(-2px)}}
 .gate .fog{position:absolute;z-index:0;left:-60%;right:-60%;bottom:-14px;height:80px;background:radial-gradient(30% 34px at 25% 60%,#cfc4f058,#0000),radial-gradient(26% 28px at 70% 40%,#cfc4f048,#0000);background-size:50% 100%;animation:schwaden 18s linear infinite alternate}@keyframes schwaden{to{transform:translateX(24%)}}
@@ -449,11 +457,11 @@ dialog .fl{color:var(--gold)}
 <div id="app"><main><h2>Karten werden gemischt …</h2></main></div>
 <div id="toast" popover="manual" role="status"></div>
 <dialog id="dlg" aria-live="polite"><div id="box"></div><button id="shut" data-a="shut">×</button></dialog>
-<script src="bilder.js?v=1.68"></script>
-<script src="wald.js?v=1.68"></script><script src="motive.js?v=1.68"></script>
-<script src="sprache.js?v=1.68"></script>
-<script src="karten.js?v=1.68"></script>
-<script src="musik.js?v=1.68"></script>
-<script src="spiel.js?v=1.68"></script>
+<script src="bilder.js?v=1.69"></script>
+<script src="wald.js?v=1.69"></script><script src="motive.js?v=1.69"></script>
+<script src="sprache.js?v=1.69"></script>
+<script src="karten.js?v=1.69"></script>
+<script src="musik.js?v=1.69"></script>
+<script src="spiel.js?v=1.69"></script>
 </body>
 </html>
