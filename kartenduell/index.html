@@ -494,6 +494,10 @@ dialog.rolle{background:none;border:0;outline:none!important;padding:0 6px;overf
 .hero.night p{background:#182c4c;box-shadow:0 0 14px 7px #182c4c}
 @media(max-width:350px){.camp.nn small{font-size:15px;white-space:nowrap}.queue{gap:3px}.queue b{font-size:17px}.queue small{font-size:16px;white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){.queue .tap,.hero.night::before{animation:none}}
+/* Die Erdnuss, die der Maus herunterfällt */
+.start>.fund{all:unset;box-sizing:border-box;position:absolute;z-index:3;top:calc(66% + 34px);width:44px;height:40px;padding:6px 4px;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:kuller .7s ease-in}.fund img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 #0a0f2c90)}.fund b{position:absolute;left:0;right:0;top:-14px;text-align:center;font:700 24px "Pixelify Sans",monospace;color:var(--gold);text-shadow:0 2px 0 #14234f}.start>.fund.weg{animation:steig .9s forwards}.fund.weg img{visibility:hidden}
+@keyframes kuller{0%{translate:0 -62px;rotate:0deg}55%{translate:0 0;rotate:200deg}75%{translate:0 -12px;rotate:290deg}to{translate:0 0;rotate:360deg}}@keyframes steig{to{translate:0 -34px;opacity:0}}
+@media(max-width:560px){.start>.fund{top:calc(66% - 26px)}}
 /* Startbild: Hausdach bei Nacht */
 .hero.start{background:#142f55;isolation:isolate}.start>*{position:relative;z-index:1}.start .fan::before{content:none}
 .start .dach{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--st1) 0 0/390px 390px,linear-gradient(#14234f,#24466b 66%);--L:9%;--g:46px;--T:34s;--r:-104px}.dach *{image-rendering:pixelated}.dach>*{position:absolute}
@@ -505,25 +509,25 @@ dialog.rolle{background:none;border:0;outline:none!important;padding:0 6px;overf
 .dach .kamin b{position:absolute;left:18px;top:-12px;width:15px;height:15px;background:#aebbe6;opacity:0;clip-path:polygon(20% 0,80% 0,80% 20%,100% 20%,100% 80%,80% 80%,80% 100%,20% 100%,20% 80%,0 80%,0 20%,20% 20%);animation:rauch 6s linear infinite}.dach .kamin b:nth-child(2){animation-delay:2s}.dach .kamin b:nth-child(3){animation-delay:4s}
 @keyframes rauch{0%{opacity:0;translate:0 6px;scale:.6}12%{opacity:.6}60%{opacity:.35;translate:10px calc(var(--r)*.56);scale:1.3}to{opacity:0;translate:4px var(--r);scale:1.8}}
 .dach .luke{width:60px;height:57px;left:14%;top:calc(66% + 48px);background:var(--luke) 0 0/100% 100%}
-.dach .lauf{left:var(--L);right:var(--L);bottom:34%;height:calc(var(--g) + 12px);overflow:hidden;z-index:1}
-.dach .lauf span{position:absolute;bottom:0;left:0;width:var(--g);height:var(--g);translate:0 110%;animation:lauf var(--T) linear 2s infinite}.dach .lauf img{width:100%;height:100%;object-fit:contain;object-position:bottom;animation:trippel .3s steps(2) infinite}
-@keyframes lauf{0%{left:0;translate:0 110%}2%{left:0;translate:0 0}26.5%{left:calc(100% - var(--g));translate:0 0}28.5%,to{left:calc(100% - var(--g));translate:0 110%}}@keyframes trippel{50%{transform:translateY(-6px)}}
+.dach .lauf{left:var(--L);right:var(--L);bottom:34%;height:calc(var(--g)*1.6 + 8px);overflow:hidden;z-index:1}
+.start .fan{pointer-events:none}.dach .lauf button{all:unset;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent;position:absolute;bottom:0;left:0;width:var(--g);height:var(--g);translate:0 110%;animation:lauf var(--T) linear 2s infinite}.dach .lauf button::after{content:"";position:absolute;inset:-12px -12px 0}.dach .lauf .hip{animation-play-state:paused}.dach .lauf img{width:100%;height:100%;object-fit:contain;object-position:bottom;animation:trippel .3s steps(2) infinite}
+.dach .lauf button.hip img{animation:hupf .28s 2}@keyframes lauf{0%{left:0;translate:0 110%}2%{left:0;translate:0 0}26.5%{left:calc(100% - var(--g));translate:0 0}28.5%,to{left:calc(100% - var(--g));translate:0 110%}}@keyframes trippel{50%{transform:translateY(-6px)}}
 .dach .spur{left:var(--L);right:var(--L);top:66%;height:24px}.dach .spur i{position:absolute;left:calc((var(--i) + .5)*100%/26);top:4px;width:10px;height:10px;background:var(--tapse) 0 0/100% 100%;opacity:0;animation:tapse var(--T) linear calc(2.7s + var(--i)*.312s) infinite}.dach .spur i:nth-child(even){top:13px}
 @keyframes tapse{0%{opacity:0}.3%,8%{opacity:.85}26%,to{opacity:0}}
 @media(max-width:560px){.start .dach{--L:4%;--g:36px;--r:-52px}.start .fan{width:84%;justify-self:start}.start .go{font-size:21px;padding-inline:12px}.dach .mo{left:auto;right:-9%;width:46%;translate:0 20%}.dach .kamin{width:45px;height:85px;right:4.5%;top:calc(66% - 66px)}.dach .kamin b{left:15px;width:12px;height:12px}.dach .luke{display:none}.dach .spur i{width:7.5px;height:7.5px}}
 @media(max-width:345px){.start .go{font-size:18px;padding-inline:6px}}
-@media(prefers-reduced-motion:reduce){.dach *,.dach::before{animation:none!important}.dach .lauf span{left:80%;translate:0 0}}
+@media(prefers-reduced-motion:reduce){.dach *,.dach::before{animation:none!important}.dach .lauf button{left:80%;translate:0 0}}
 </style>
 </head>
 <body>
 <div id="app"><main><h2>Karten werden gemischt …</h2></main></div>
 <div id="toast" popover="manual" role="status"></div>
 <dialog id="dlg" aria-live="polite"><div id="box"></div><button id="shut" data-a="shut">×</button></dialog>
-<script src="bilder.js?v=1.12.2"></script>
-<script src="wald.js?v=1.12.2"></script><script src="motive.js?v=1.12.2"></script>
-<script src="sprache.js?v=1.12.2"></script>
-<script src="karten.js?v=1.12.2"></script>
-<script src="musik.js?v=1.12.2"></script>
-<script src="spiel.js?v=1.12.2"></script>
+<script src="bilder.js?v=1.12.3"></script>
+<script src="wald.js?v=1.12.3"></script><script src="motive.js?v=1.12.3"></script>
+<script src="sprache.js?v=1.12.3"></script>
+<script src="karten.js?v=1.12.3"></script>
+<script src="musik.js?v=1.12.3"></script>
+<script src="spiel.js?v=1.12.3"></script>
 </body>
 </html>
