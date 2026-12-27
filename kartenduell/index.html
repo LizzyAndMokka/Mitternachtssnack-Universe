@@ -87,7 +87,7 @@ nav button[aria-current=page]{background:repeating-linear-gradient(#ab4936 0 4px
 .st span{display:flex;align-items:center;gap:3cqw}
 .st img{width:max(11px,12cqw)}
 .st i{font-style:normal;font-size:max(13px,12cqw);width:100%}
-.co{position:absolute;top:-1cqw;left:-1cqw;z-index:1;min-width:24cqw;height:24cqw;display:grid;place-items:center;background:#1b1520;color:var(--gold);font-size:max(18px,21cqw);line-height:1;padding-bottom:2cqw}
+.co{position:absolute;top:-1cqw;left:-1cqw;z-index:1;min-width:24cqw;height:24cqw;display:grid;place-items:center;background:var(--paper);color:var(--brown);box-shadow:inset 0 0 0 max(2px,3cqw) var(--c);font-size:max(18px,21cqw);line-height:1;padding-bottom:2cqw}
 .n{position:absolute;top:0;right:0;background:var(--red);color:#2b0f08;font-size:18px;padding:0 6px 2px}
 .F{--c:#2f7f94;--t:#bfdcd8}.X{--c:#a8415a;--t:#f3cdc6}.O{--c:#5c8c3a;--t:#dbe8b4}.Z{--c:#7a4a96;--t:#dccbea}
 .big{width:min(250px,56vw,26dvh)}
@@ -318,7 +318,7 @@ html[lang=en] .hand:empty::before{content:"No cards in hand"}
 .fig.down .kw{text-align:center;padding-bottom:4px}
 .fig.turn{animation:pop .4s}
 .veil{background:#5a4a94;color:#fff6e0;font-size:19px;line-height:1;padding:8px 10px;flex:none}.veil img{width:18px;height:15px;object-fit:contain;image-rendering:pixelated;vertical-align:-2px}.veil:hover{background:#6d5cab}
-.veiled .co{background:#5a4a94}
+.r3 .co{box-shadow:inset 0 0 0 max(2px,3cqw) #e0b44c}.veiled .co{background:#5a4a94;color:#fff6e2;box-shadow:none}.no .co{filter:grayscale(1) brightness(.62)}
 .sg{--s:#4a5568;background:var(--s);image-rendering:pixelated;object-fit:contain!important}
 .s-doze{--s:#26303f}.s-roll{--s:#b0461f}.s-slip{--s:#23737f}.s-wander{--s:#4b7a2c}.s-tangle{--s:#7a4a96}.s-shield{--s:#2b67a8}.s-spiky{--s:#5b4632}.s-cuddle{--s:#c2405f}.s-wood{--s:#2f6b2c}.s-rudel{--s:#8a3f22}.s-hoard{--s:#8f6212}.s-lurk{--s:#43325f}
 .sgs{position:absolute;z-index:1;display:flex;gap:2px}
@@ -479,11 +479,11 @@ dialog .fl{color:var(--gold)}
 <div id="app"><main><h2>Karten werden gemischt …</h2></main></div>
 <div id="toast" popover="manual" role="status"></div>
 <dialog id="dlg" aria-live="polite"><div id="box"></div><button id="shut" data-a="shut">×</button></dialog>
-<script src="bilder.js?v=1.10.1"></script>
-<script src="wald.js?v=1.10.1"></script><script src="motive.js?v=1.10.1"></script>
-<script src="sprache.js?v=1.10.1"></script>
-<script src="karten.js?v=1.10.1"></script>
-<script src="musik.js?v=1.10.1"></script>
-<script src="spiel.js?v=1.10.1"></script>
+<script src="bilder.js?v=1.10.2"></script>
+<script src="wald.js?v=1.10.2"></script><script src="motive.js?v=1.10.2"></script>
+<script src="sprache.js?v=1.10.2"></script>
+<script src="karten.js?v=1.10.2"></script>
+<script src="musik.js?v=1.10.2"></script>
+<script src="spiel.js?v=1.10.2"></script>
 </body>
 </html>
