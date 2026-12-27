@@ -403,7 +403,21 @@ LLllllllllllLllL
 };
 for(const k in CARDS){const rows=CARDS[k][2].trim().split('\n');CARDS[k][2]=rows;const w=rows[0].length;rows.forEach((r,i)=>{if(r.length>w)console.warn('Bild zu breit:',k,i)})}
 // Wacholder, der Uhu: Gegner im Wald, keine Karte
-const FACES={uhu:`NN............NN
+const FACES={kerze:`...o...
+..oo...
+..oyo..
+.oyyo..
+.oywyo.
+..oyo..
+...d...
+.cwwwc.
+.wcwwm.
+.wcwwm.
+.wwwcm.
+.wwwwm.
+swwwwws
+.GGGGG.`.split("\n"),
+uhu:`NN............NN
 NnN..........NnN
 .NnnN......NnnN.
 .NnnnnnnnnnnnnN.
