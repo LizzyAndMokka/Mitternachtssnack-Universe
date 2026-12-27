@@ -101,7 +101,7 @@ function spots(s,w,k,down){
 }
 // down legt eine Figur verdeckt: ein Häppchen günstiger, ihre Wirkung kommt erst beim Umdrehen
 // h = -2 dreht bei der Regel turn eine gegnerische Figur um; h = -1 dreht stattdessen die eigene offene Figur auf Platz i wieder um (fold) und bringt ein Häppchen
-// h = -3 tauscht dauerhaft SWAP Häppchen pro Zug gegen eine Karte mehr pro Zug (more), einmal im Duell
+// h = -3 tauscht SWAP Häppchen gegen eine Karte mehr pro Zug (more), einmal im Duell. Der Vorrat max sinkt und wächst danach wieder bis MAXE
 const SWAP=4,dealable=(s,w)=>{const p=s.p[w];return!p.more&&p.max>SWAP&&p.e>=SWAP&&p.deck.length>0};
 function deal(s,w){if(!dealable(s,w))return false;const p=s.p[w];p.max-=SWAP;p.e-=SWAP;p.more=1;return true}
 function play(s,w,h,i,down){if(h===-3)return deal(s,w);if(h===-1)return fold(s,w,i);if(h===-2)return prod(s,w,i);const p=s.p[w],k=p.hand[h];if(k===undefined||!spots(s,w,k,down).includes(i))return false;p.hand.splice(h,1);p.e-=cost(k,down);if(D[k][0]==='F'&&p.board[i])bury(p,p.board[i].down?'?':p.board[i].k);if(D[k][0]==='F')p.board[i]={...make(k),n:s.n,t:s.n};if(down){p.board[i].down=true;return true}if(D[k][0]==='F')land(s,w,i);fx(s,w,i,D[k][6]);if(D[k][0]!=='F')bury(p,k);pairUp(s,w);return true}
@@ -145,7 +145,7 @@ function whim(s,w){const p=s.p[w],o=s.p[1-w];delete o.ice;if(!p.quirk||Math.ceil
  else if(p.quirk==='wolf'){const l=[0,1,2].filter(j=>open(p,j));if(!l.length)return;for(const j of l){p.board[j].h++;p.board[j].mh++}}
  else if(p.quirk==='lynx'){const l=[0,1,2].filter(j=>open(o,j)&&o.board[j].a>0);if(!l.length)return;i=l[Math.random()*l.length|0];o.board[i].a--}
  ev(s,'whim',w,i,p.quirk)}
-function begin(s){const p=s.p[s.who];s.n++;whim(s,s.who);p.max=Math.min(p.more?MAXE-SWAP:MAXE,p.max+1);p.e=p.max+(s.rule==='feast'?1:0);if(p.less){p.e=Math.max(0,p.e-p.less);p.less=0;ev(s,'less',s.who)}if(p.plus){p.e+=p.plus;ev(s,'plus',s.who,-1,p.plus);p.plus=0}draw(s,s.who,(s.rule==='two'?2:1)+(p.more||0));const r=Math.ceil(s.n/2);if(r>=DAWN)face(s,s.who,r-DAWN+1);if(p.rug?.k==='sun'&&open(p,p.rug.i)&&over(s)<0)heal(s,s.who,1);reveal(s,s.who)}
+function begin(s){const p=s.p[s.who];s.n++;whim(s,s.who);p.max=Math.min(MAXE,p.max+1);p.e=p.max+(s.rule==='feast'?1:0);if(p.less){p.e=Math.max(0,p.e-p.less);p.less=0;ev(s,'less',s.who)}if(p.plus){p.e+=p.plus;ev(s,'plus',s.who,-1,p.plus);p.plus=0}draw(s,s.who,(s.rule==='two'?2:1)+(p.more||0));const r=Math.ceil(s.n/2);if(r>=DAWN)face(s,s.who,r-DAWN+1);if(p.rug?.k==='sun'&&open(p,p.rug.i)&&over(s)<0)heal(s,s.who,1);reveal(s,s.who)}
 // Greift gerade niemand an? Dann heißt der Zug Aussetzen; mit dem Talent skip gibt das ein Häppchen für den nächsten Zug
 const idle=(s,w)=>![0,1,2].some(i=>open(s.p[w],i)&&s.p[w].ice!==i&&!s.p[w].board[i].tg&&!tired(s,s.p[w].board[i])&&atk(s.p[w],i)>0);
 function rest(s,w){if(!idle(s,w))return false;if(s.p[w].trait==='skip')s.p[w].plus=(s.p[w].plus||0)+1;return true}
