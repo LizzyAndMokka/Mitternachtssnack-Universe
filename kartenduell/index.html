@@ -191,7 +191,7 @@ html[lang=en] .hand:empty::before{content:"No cards in hand"}
 .indeck::after{content:attr(data-n);position:absolute;right:-3px;bottom:-9px;z-index:2;background:var(--gold);color:#2b1a08;font-size:17px;padding:0 6px 1px}
 .bar{height:14px;background:var(--deep)}.bar i{display:block;height:100%;background:var(--gold)}.bar.zwei{display:flex}.bar .wa{background:#7dbb4b}.bereiche{position:sticky;top:0;z-index:4;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:-16px -16px 0;padding:10px 16px 12px;background:var(--deep);border-bottom:4px dashed #9ed2cf}.bereiche button{display:grid;gap:2px;padding:7px 2px 9px;line-height:1}.bereiche small{font-size:16px;color:var(--gold)}.bereiche [aria-pressed=true],.kacheln [aria-pressed=true],.nur [aria-pressed=true]{background:var(--gold);color:#2b1a08}.bereiche [aria-pressed=true] small,.kacheln [aria-pressed=true] small{color:#6b4310}
 .kacheln{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.kacheln button{display:grid;justify-items:center;align-content:center;gap:3px;padding:7px 1px 9px;font-size:16px;line-height:1}.kacheln img,.kacheln .ic{width:34px;height:28px;object-fit:contain}.kacheln small{font-size:15px;color:var(--gold)}.nur{display:flex;flex-wrap:wrap;gap:6px;margin-top:-8px}.mit.fest{position:static}
-.fach{display:flex;align-items:center;gap:10px;align-self:stretch;margin:0;padding-bottom:7px;border-bottom:2px dashed #9ed2cf;font-size:22px;text-align:left}.fach span{flex:1;min-width:0}.fach img{width:30px;height:26px;object-fit:contain}.fach small{font:400 20px/1 VT323,ui-monospace,monospace;color:var(--gold)}
+.fach{display:flex;align-items:center;gap:10px;align-self:stretch;margin:0;padding-bottom:0;font-size:22px;text-align:left}/* Ab der Linie unter der Kategorie liegt ein ruhiger, einfarbiger Grund bis zum Rand */.flaeche{position:relative;isolation:isolate;flex:1;display:flex;flex-direction:column;align-items:stretch;gap:18px;margin:-10px 0 -16px;padding:18px 0 24px}.flaeche::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:#0c262d;border-top:2px dashed #9ed2cf}.flaeche>button{align-self:start}.bar.gl{background:#1d464d}.kacheln [aria-pressed=true] :is(img,.ic){filter:drop-shadow(1px 0 #6b4310) drop-shadow(-1px 0 #6b4310) drop-shadow(0 1px #6b4310) drop-shadow(0 -1px #6b4310)}.bar.gl i{background:linear-gradient(100deg,#ffb3d6,#ffe28a,#b9efb0,#a5e0ff,#cdbcff)}.matt{filter:grayscale(.85) brightness(.6)}.fach span{flex:1;min-width:0}.fach img{width:30px;height:26px;object-fit:contain}.fach small{font:400 20px/1 VT323,ui-monospace,monospace;color:var(--gold)}
 @media(max-width:345px){.kacheln{gap:4px}.kacheln button{font-size:15px}}@media(min-width:640px){.kacheln{grid-template-columns:repeat(8,minmax(0,1fr))}}
 .stand2{display:flex;flex-wrap:wrap;gap:0 18px;color:var(--gold)}.stand2 .wa{color:#a5d977}.frage{font:700 48px/1 "Pixelify Sans",monospace;color:#1b2a2e;opacity:.6}
 
@@ -530,11 +530,11 @@ main.laden{min-height:100vh;min-height:100dvh;box-sizing:border-box;align-items:
 <script>window.LADEN=performance.now();/* Eigene Katze und Maus statt der Grundfarben, vom letzten Besuch gemerkt */try{const[h,t]=JSON.parse(localStorage['mokka-laden']);document.querySelector('.mische').innerHTML=h;document.querySelector('.laden h2').textContent=t}catch(e){}</script>
 <div id="toast" popover="manual" role="status"></div>
 <dialog id="dlg" aria-live="polite"><div id="box"></div><button id="shut" data-a="shut">×</button></dialog>
-<script src="bilder.js?v=1.18.1"></script>
-<script src="wald.js?v=1.18.1"></script><script src="motive.js?v=1.18.1"></script>
-<script src="sprache.js?v=1.18.1"></script>
-<script src="karten.js?v=1.18.1"></script>
-<script src="musik.js?v=1.18.1"></script>
-<script src="spiel.js?v=1.18.1"></script>
+<script src="bilder.js?v=1.18.2"></script>
+<script src="wald.js?v=1.18.2"></script><script src="motive.js?v=1.18.2"></script>
+<script src="sprache.js?v=1.18.2"></script>
+<script src="karten.js?v=1.18.2"></script>
+<script src="musik.js?v=1.18.2"></script>
+<script src="spiel.js?v=1.18.2"></script>
 </body>
 </html>
