@@ -170,13 +170,13 @@ function duel(a,b,la=20,lb=20,rule='',first=Math.random()<.5?0:1){const s={who:f
 const locked=p=>p.fresh===2?p.hand.lastIndexOf('nut'):-1;
 function redraw(s,w,l){const p=s.p[w],out=[...new Set(l)].filter(i=>p.hand[i]!==undefined&&i!==locked(p)).slice(0,p.deck.length);if(!p.fresh)return 0;const old=out.map(i=>p.hand[i]);p.hand=p.hand.filter((k,i)=>!out.includes(i));draw(s,w,old.length);p.deck=mix([...p.deck,...old]);p.fresh=0;return old.length}
 // Was der Computer tauscht: alles, was am Anfang zu teuer ist
-const unwanted=p=>p.hand.map((k,i)=>cost(k)>3?i:-1).filter(i=>i>=0);
+const unwanted=p=>p.hand.map((k,i)=>cost(k)>(p.hand.some(x=>D[x][0]==='F'&&cost(x)<3)?3:2)?i:-1).filter(i=>i>=0);
 const clone=s=>{const c=JSON.parse(JSON.stringify(s));delete c.ev;return c};
 // Bewertung: eigenen Angriff und Gegenangriff durchspielen
 function rate(s,w){
  const c=clone(s),one=v=>{for(let i=0;i<LANES;i++)strike(c,v,i);drift(c,v)},worth=p=>p.board.reduce((n,f,i)=>n+(f?.down?(f.a*1.3+f.h*.8)*VEIL-1+(f.done?0:lure(f.k)):f?atk(p,i)*1.3+f.h*.8+(f.sh?1.5:0)+f.kw.filter(q=>q!=='wood').length*.4-(f.tg?1:0):0),0);
- one(w);if(over(c)===w)return 1e4;one(1-w);if(over(c)===1-w)return-1e4;
- const me=c.p[w],op=c.p[1-w];return me.life*.8-op.life+worth(me)-worth(op)+me.hand.length*1.3-op.hand.length*1.1+(me.plus||0)*.9+(me.guard?4:0)-(op.guard?4:0);
+ one(w);if(over(c)===w)return 1e4;one(1-w);/* Auch wenn die Niederlage droht, zählt, was sie am ehesten aufhält. Sonst wären alle Züge gleich schlecht, und der Computer täte nichts */const weg=over(c)===1-w?-1e4:0;
+ const me=c.p[w],op=c.p[1-w];return weg+me.life*.8-op.life+worth(me)-worth(op)+me.hand.length*1.3-op.hand.length*1.1+(me.plus||0)*.9+(me.guard?4:0)-(op.guard?4:0);
 }
 // Was eine verdeckte Figur dem Computer im Vergleich zu einer offenen wert ist. Verdeckt legt er nur, wofür ihm genau ein Häppchen fehlt
 const VEIL=.6,lure=k=>D[k][0]!=='F'?0:((D[k][5]||'').includes('lurk')?2.6:0)+flips(k).reduce((n,[o,v])=>n+WORTH[o]*(v||1)*.8,0);
@@ -195,28 +195,31 @@ const list=t=>t.split(' ').flatMap(x=>{const[k,n]=x.split('*');return Array(+n||
 const START=list('mouse0*2 cat0 cat2 v*2 e*2 n*2 w p*2 bee milk*2 cheese nigiri_0 temaki_0 maki_1');
 // Gegner: Kartenschlüssel, Spruch, Leben, Unaufmerksamkeit, Belohnung, Deck
 const FOES=[
- {k:'friend2',n:'Dotter',say:'Piep! Ich übe noch.',life:15,dizzy:.4,win:40,d:list('e*2 d*2 spud*2 mouse0*2 mouse1 friend2*2 basket v*2 n*2 cheese suds*2 temaki_0')},
- {k:'hero3',n:'Klee',say:'Auf der Wiese bin ich schneller.',life:16,dizzy:.35,win:50,d:list('hero3 bee*2 ball*2 mower barrow*2 brook spud*2 o*2 e*2 suds*2 nigiri_1 den cone')},
- {k:'hero2',n:'Pfeffer',say:'Was dir gehört, gehört bald mir.',life:17,dizzy:.35,win:60,d:list('hero2*2 thief*2 mouse3 e spider*2 sled w*2 p*2 gauze v milk*2 trap nut n')},
- {k:'hero1',n:'Safran',say:'Aus dem Weg, ich rolle!',life:20,dizzy:.22,win:70,d:list('hero1*2 z*2 p*2 mower*2 cat2 o*2 u*2 friend3*2 jab*2 milk nigiri_3 maki_1')},
- {k:'eddi',n:'Eddi',say:'Willkommen im Eisfach. Zieh dich warm an.',life:25,dizzy:.1,win:90,d:list('eddi*2 cat3*2 cat4 crate*2 friend1*2 dark leak soup cone*2 jab*2 hero2 super trap*2')}];
+ {k:'friend2',start:'e',n:'Dotter',say:'Piep! Ich übe noch.',life:15,dizzy:.4,win:40,d:list('e*2 d*2 spud*2 mouse0*2 mouse1 friend2*2 basket v*2 n*2 cheese suds*2 temaki_0')},
+ {k:'hero3',start:'bee e',n:'Klee',say:'Auf der Wiese bin ich schneller.',life:16,dizzy:.35,win:50,d:list('hero3 bee*2 ball*2 mower barrow*2 brook spud*2 o*2 e*2 suds*2 nigiri_1 den cone')},
+ {k:'hero2',start:'mouse3 thief',n:'Pfeffer',say:'Was dir gehört, gehört bald mir.',life:17,dizzy:.35,win:60,d:list('hero2*2 thief*2 mouse3 e spider*2 sled w*2 p*2 gauze v milk*2 trap nut n')},
+ {k:'hero1',start:'cat2 v',n:'Safran',say:'Aus dem Weg, ich rolle!',life:20,dizzy:.22,win:70,d:list('hero1*2 z*2 p*2 mower*2 cat2 o*2 u*2 friend3*2 jab*2 milk nigiri_3 maki_1')},
+ {k:'eddi',start:'mouse0 cat0 cat2',n:'Eddi',say:'Willkommen im Eisfach. Zieh dich warm an.',life:25,dizzy:.1,win:90,d:list('eddi*2 cat3*2 cat4 crate*2 friend1*2 dark leak soup cone*2 jab*2 hero2 super trap*2')}];
 // Gegner i in Runde q (0 = erste): mehr Leben, aufmerksamer, je Runde zwei schwache Karten gegen starke getauscht, ab Runde 6 ein Häppchen Vorsprung
 const STRONG=['cat0','jab','friend1','hero2','cat3','hero1','crate','eddi','z','cat4','mower','super'];
 // Glitzernde Figuren eines Gegners, nur fürs Auge: stufe zählt ab Dotter in Runde 1 (0) durch. Safran hat eine, Eddi zwei, danach werden es immer mehr
 const glow=(d,stufe)=>[...new Set(d)].filter(k=>D[k][0]==='F').sort((a,b)=>D[b][4]-D[a][4]||D[b][1]-D[a][1]).slice(0,Math.max(0,stufe-2));
-const WARDEN={k:'uhu',n:'Wacholder',say:'Huhu! Wer raschelt da im Laub?',life:24,dizzy:.1,win:110,d:list('lynx*2 owl*2 badger*2 bat*2 newmoon*2 wolf*2 bear boar*2 amanita*2 howl jab trap')};
+const WARDEN={k:'uhu',start:'bat badger',n:'Wacholder',say:'Huhu! Wer raschelt da im Laub?',life:24,dizzy:.1,win:110,d:list('lynx*2 owl*2 badger*2 bat*2 newmoon*2 wolf*2 bear boar*2 amanita*2 howl jab trap')};
 // Die zweite Kampagne: Gegner 5 bis 9 im Wald. Die ersten vier spielen je eine Kartengruppe der Waldtierchen, Wacholder von allen etwas
 const WOODS=[
- {k:'hamster',n:'Müsli',say:'Mmpf! Mit vollem Mund spielt man besser.',life:18,dizzy:.3,win:60,d:list('ant*2 hamster*2 beaver*2 jay larder*2 acorn e*2 mouse0*2 friend3*2 milk*2 cheese v')},
- {k:'mole',n:'Rosine',say:'Wer trampelt da auf meinem Dach herum?',life:19,dizzy:.26,win:70,d:list('mole*2 leaves*2 bolete*2 moss*2 amanita oak ant*2 deer*2 badger*2 marten*2 e d')},
- {k:'wolf',n:'Salbei',say:'Das Rudel ist schon da. Hörst du es?',life:21,dizzy:.22,win:80,d:list('wolf*2 marten*2 deer*2 boar*2 howl*2 bear friend3*2 hero3 friend1 milk*2 jab*2 trap')},
- {k:'lynx',n:'Ingwer',say:'Ich sitze schon die ganze Zeit hinter dir.',life:20,dizzy:.2,win:90,d:list('lynx*2 firefly*2 bat*2 badger*2 owl newmoon*2 marten*2 deer wolf*2 jab*2 trap amanita')},WARDEN];
+ {k:'hamster',start:'ant',n:'Müsli',say:'Mmpf! Mit vollem Mund spielt man besser.',life:18,dizzy:.3,win:60,d:list('ant*2 hamster*2 beaver*2 jay larder*2 acorn e*2 mouse0*2 friend3*2 milk*2 cheese v')},
+ {k:'mole',start:'mole ant',n:'Rosine',say:'Wer trampelt da auf meinem Dach herum?',life:19,dizzy:.26,win:70,d:list('mole*2 leaves*2 bolete*2 moss*2 amanita oak ant*2 deer*2 badger*2 marten*2 e d')},
+ {k:'wolf',start:'marten deer',n:'Salbei',say:'Das Rudel ist schon da. Hörst du es?',life:21,dizzy:.22,win:80,d:list('wolf*2 marten*2 deer*2 boar*2 howl*2 bear friend3*2 hero3 friend1 milk*2 jab*2 trap')},
+ {k:'lynx',start:'bat firefly',n:'Ingwer',say:'Ich sitze schon die ganze Zeit hinter dir.',life:20,dizzy:.2,win:90,d:list('lynx*2 firefly*2 bat*2 badger*2 owl newmoon*2 marten*2 deer wolf*2 jab*2 trap amanita')},WARDEN];
 const WSTRONG=['wolf','badger','owl','lynx','boar','bear','amanita','howl','beaver','hero1','jab','acorn'];
+const EARLY=4,early=k=>D[k][0]==='F'&&cost(k)<3;
 function boss(i,q=0){
  const wood=i>4,f=wood?WOODS[i-=5]:FOES[i],best=wood?WSTRONG:STRONG,d=[...f.d],n=Math.min(8,q*2);
  for(let j=0,at=i*2,swapped=0;swapped<n&&j<40;j++){const k=best[(at+j)%best.length];if(d.filter(x=>x===k).length>1)continue;
   const weak=d.map((x,o)=>[D[x][4]*3+D[x][1],o]).filter(([,o])=>!best.includes(d[o])).sort((a,b)=>a[0]-b[0]);if(weak.length<4)break;d[weak[swapped%3+(weak.length>8?2:0)][1]]=k;swapped++}
- return{...f,d,lv:q,foil:glow(d,i+q*5+(wood?2:0)),odds:q||wood?ODDS:0,life:f.life+q*3,dizzy:f.dizzy*.75**q,win:Math.round(f.win*(1+q*.25)/5)*5,head:q>4?1:0};
+ // Damit die ersten Züge nicht leer bleiben: ab Runde 2 mindestens EARLY Figuren bis 2 Häppchen, dafür gehen die teuersten Karten
+ if(q)for(let j=0;j<8&&d.filter(early).length<EARLY;j++){const k=[...f.d.filter(early),...f.start.split(' ')].find(x=>d.filter(y=>y===x).length<2);if(!k)break;d[d.map((x,o)=>[cost(x)*10+d.filter(y=>y===x).length,o]).sort((a,b)=>b[0]-a[0])[0][1]]=k}
+ return{...f,d,lv:q,foil:glow(d,i+q*5+(wood?2:0)),odds:q||wood?ODDS:0,life:f.life+q*3-(q?2:0),dizzy:f.dizzy*.75**q,win:Math.round(f.win*(1+q*.25)/5)*5,head:q>4?1:0};
 }
 // Endlosnacht: Gegner Nummer n; die ersten fünf der Reihe nach, danach gemischt und je fünf eine Runde stärker. Alle haben etwas weniger Leben als sonst
 const SNACK=5,night=(n,order)=>{const b=boss(n<5?n:order[n%5],Math.floor(n/5));return{...b,foil:glow(b.d,n),odds:n<5?0:ODDS,life:Math.round(b.life*.75),win:12+n*3}};
