@@ -7,7 +7,7 @@ const pics={},cans={};
 
 /* Spielstand in diesem Browser. c Sammlung, d Deck, n Erdnüsse, p Booster, rs Siege je Runde und Gegner, r gewählte Runde, o Tauschangebote, ox seit dem letzten Duell getauscht, snd Ton an, mu Musik an, g laufendes Duell, e laufende Endlosnacht, hi Bestenliste, nm Name, m und m2 Mokkas Talente, f Glitzerkarten (1 = eingeschaltet, 0 = gefunden, aber aus), b gekaufte Rückseiten (1 = einfach, 2 = Glitzer an, 3 = Glitzer gekauft, aber aus), bk benutzte Rückseite, fo gekaufte Farben, fc eigene Katze, fm eigene Maus, ds drei Decks (d ist immer das benutzte mit der Nummer di), dn ihre Namen, dq Tagesaufgaben, ap abgeholte Albumseiten, tp Pokale, pr entdeckte Paare, qz gelöste Rätsel, du laufendes Duell zu zweit, an wer das nächste Duell anfängt (0 = du), az dasselbe für zu zweit, la Sprache (de oder en), nw neue Karten, die noch niemand groß angesehen hat, st Geschichte schon erzählt, pw Waldbooster, wa Waldtierchen schon angekündigt, at wo Mokka auf dem Weg der Kampagne steht, uh Siege gegen Wacholder im Wald, t letzte Chance bereit (1) oder verbraucht (0) */
 // Bei jeder Änderung hochzählen
-const VERSION='1.78',STAND='27.12.2026';
+const VERSION='1.79',STAND='27.12.2026';
 const SAVE='mokka-karten';
 let S={c:{},d:[...START],n:0,p:2,rs:[[0,0,0,0,0]],r:0,o:[],snd:true,seen:false,g:null,m:null,m2:null,f:{},b:{mokka:1},bk:'mokka',t:1,e:null,hi:[],nm:'',ox:0,mu:1,fo:{},fc:'cat0',fm:'mouse0',ds:[[],[],[]],di:0,dn:['Deck 1','Deck 2','Deck 3'],dq:null,ap:{},tp:{},pr:{},qz:{},du:null,an:0,az:0,la:'de',st:0,pw:0,wa:0,uh:0,at:null,ca:0,ws:[[0,0,0,0,0]],wr:0,wt:null,nw:{},ls:null,tt:0,tn:{},tg:{},nb:0};
 for(const k of START)S.c[k]=(S.c[k]||0)+1;
@@ -190,7 +190,7 @@ const PASSES=5,mood=(i,c=camp())=>c.moods[Math.min(4,i)];
 function spin(e){if(!e||calm)return;e.classList.remove('spin');e.offsetWidth;e.classList.add('spin');tone(330,660,.5,'sine',.05);tone(660,440,.4,'sine',.04,.45)}
 // Durchgänge tragen römische Zahlen, i ab 0
 const roman=i=>['I','II','III','IV','V','VI','VII','VIII','IX','X'][i]||i+1;
-const passes=()=>{const c=camp(),l=rounds(),now=S[c.r],n=Math.max(PASSES,l.length);return`<h2 class="gr camp"><small>${T`Kampagne`}</small>${c.n}</h2><div class="passes" role="group" aria-label="${T`Durchgänge`}">${Array.from({length:n},(_,i)=>{const o=i<l.length,d=o&&l[i][4]>0;return`<button class="p${Math.min(4,i)} ${o?'':'zu'}" ${o?`data-a="pass:${i}" aria-pressed="${i===now}"`:ZU} aria-label="${T`Durchgang ${i+1} von ${n}: ${mood(i)}`}${d?', '+T`Geschafft`:o?'':', '+T('noch verschlossen')}"><b>${roman(i)}</b><i></i>${d||!o?`<img src="${pics['ic-'+(d?'check':'lock')]}" alt="">`:''}</button>`}).join('')}</div><p class="lead"><b class="fl">${T`Durchgang ${roman(now)}: ${mood(now)}`}</b></p>`};
+const passes=()=>{const c=camp(),l=rounds(),now=S[c.r],n=Math.max(PASSES,l.length);return`<h2 class="camp ${c.base?'wb':''}" data-a="wave"><small>${T`Kampagne`}</small>${c.n}</h2><div class="passes" role="group" aria-label="${T`Durchgänge`}">${Array.from({length:n},(_,i)=>{const o=i<l.length,d=o&&l[i][4]>0;return`<button class="p${Math.min(4,i)} ${o?'':'zu'}" ${o?`data-a="pass:${i}" aria-pressed="${i===now}"`:ZU} aria-label="${T`Durchgang ${i+1} von ${n}: ${mood(i)}`}${d?', '+T`Geschafft`:o?'':', '+T('noch verschlossen')}"><b>${roman(i)}</b><i></i>${d||!o?`<img src="${pics['ic-'+(d?'check':'lock')]}" alt="">`:''}</button>`}).join('')}</div><p class="lead"><b class="fl">${T`Durchgang ${roman(now)}: ${mood(now)}`}</b></p>`};
 // Die Kampagnen untereinander: Die gewählte ist aufgeklappt, die andere ein Bild zum Antippen. Der Friedhof ist nur ein Vorgeschmack
 // Verschlossenes bleibt antippbar, damit Schloss und Rahmen wackeln können
 const ZU='data-a="rattle" aria-disabled="true"';
@@ -200,8 +200,8 @@ function rattle(b){const boss=b.matches('.lair'),c=boss?'beben':'ruck';b.classLi
 // Tipp auf den Spielnamen: eine La-Ola-Welle durch die Buchstaben, dazu knabbert es
 let waving=false,munching=false;
 const bite=(v=.4)=>{crackle(3400,1100,.07,v);tone(210,120,.04,'square',.02)};
-function wave(){const h=document.querySelector('header h1');if(waving||!h)return;waving=true;const w=document.createTreeWalker(h,4),l=[];while(w.nextNode())l.push(w.currentNode);const undo=l.map((n,z)=>{const s=document.createElement('span');s.className='la';s.append(...[...n.data].map((c,i)=>{const e=document.createElement('i');e.textContent=c;e.style.animationDelay=(i+z*4)*32+'ms';return e}));n.replaceWith(s);return()=>s.replaceWith(n)});
- for(let i=0;i<7;i++)setTimeout(bite,i*125+(i%2)*25,.3);setTimeout(()=>{undo.forEach(f=>f());waving=false},1500)}
+function wave(v,e){const h=e?.target?.closest('h1,h2')||document.querySelector('header h1');if(waving||!h)return;waving=true;if(h.matches('h2'))h.style.width=h.getBoundingClientRect().width+'px';const w=document.createTreeWalker(h,4),l=[];while(w.nextNode())l.push(w.currentNode);const undo=l.map((n,z)=>{const s=document.createElement('span');s.className='la';s.append(...[...n.data].map((c,i)=>{const e=document.createElement('i');e.textContent=c;e.style.animationDelay=(i+z*4)*32+'ms';return e}));n.replaceWith(s);return()=>s.replaceWith(n)});
+ for(let i=0;i<7;i++)setTimeout(bite,i*125+(i%2)*25,.3);setTimeout(()=>{undo.forEach(f=>f());h.style.width='';waving=false},1500)}
 // Tipp auf die Erdnuss: Krümel knabbert sie wirklich auf, eine ist danach weg
 function munch(){const b=document.querySelector('.nuts');if(munching||!b)return;if(S.n<1){tone(1500,900,.16,'square',.04);return toast(T`${myMouse()} schnuppert: Hier ist keine Erdnuss mehr.`)}
  munching=true;S.n--;save();b.insertAdjacentHTML('beforeend',`<span class="knabb">${img('pal')}<i></i><i></i><i></i><i></i></span>`);b.classList.add('mampf');
