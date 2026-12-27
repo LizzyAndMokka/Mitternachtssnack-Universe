@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mitternachtssnack Kartenduell</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../app/symbol-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../app/symbol-192.png">
+<link rel="apple-touch-icon" href="../app/symbol-180.png">
 <meta name="claude:search" content="Ein kleines Sammelkartenspiel (Trading Card Game) im Browser zum Katzenspiel Mitternachtssnack. Man öffnet Booster mit seltenen Glitzerkarten, sammelt 89 Pixelkarten mit Katzen, Mäusen, Sushi und rollenden Küchengeräten, wählt ein Talent für die Katze, baut ein Deck aus 20 bis 30 Karten, tauscht Doppelte und duelliert sich auf drei Teppichen gegen fünf Gegner bis zum Pinguin Eddi, mit immer stärkeren Runden und einer Endlosnacht mit Bestenliste. Petrolblaue Nachtküche, cremefarbene Karten, Pixelschrift.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=VT323&display=swap">
 <style>
@@ -47,7 +50,12 @@ header{display:flex;align-items:center;gap:8px;padding:8px max(16px,calc(50vw - 
 header h1{flex:1;font-size:clamp(13px,3.8vw,28px)}
 header h1 small{display:block;font:400 17px/1 VT323,monospace;color:var(--gold)}
 .nuts{display:flex;align-items:center;gap:6px;color:var(--gold);font-size:24px}
-.nuts img{width:26px}
+.nuts img{width:26px}header .nuts,header .nuts:hover{position:relative;width:auto;padding:0;background:none;box-shadow:none;color:var(--gold)}header h1{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.la>i{font-style:normal;position:relative;animation:laola .46s both}@keyframes laola{0%,to{top:0}45%{top:-.42em;color:var(--gold)}}header small .la>i{animation-name:laola2}@keyframes laola2{0%,to{top:0}45%{top:-.42em;color:#fffaf0}}
+.nuts .knabb{position:absolute;left:-27px;bottom:9px;width:30px;height:28px;pointer-events:none;animation:kommen 1.95s both}.knabb img{width:30px;height:28px;object-fit:contain;object-position:50% 100%;animation:mampfen .25s .4s 4}
+@keyframes kommen{0%{opacity:0;transform:translateX(-16px)}12%,20%{opacity:1;transform:none}60%{transform:translateX(9px)}72%{transform:translate(9px,0)}80%{transform:translate(9px,-9px)}88%{opacity:1;transform:translate(9px,0)}to{opacity:0;transform:translateX(-14px)}}@keyframes mampfen{50%{transform:scale(1.1,.86)}}
+.mampf>img{animation:weg 1.95s both}@keyframes weg{0%,21%{clip-path:inset(0)}22%,34%{clip-path:inset(0 0 0 28%)}35%,47%{clip-path:inset(0 0 0 52%)}48%,60%{clip-path:inset(0 0 0 76%)}61%,84%{clip-path:inset(0 0 0 100%);transform:none}85%{clip-path:inset(0);transform:scale(0)}to{clip-path:inset(0);transform:none}}
+.knabb i{position:absolute;left:28px;bottom:10px;width:4px;height:4px;background:#d6a660;opacity:0;animation:brosel .5s .43s 3}.knabb i:nth-of-type(2){animation-delay:.5s;--x:9px;background:#f0cf94}.knabb i:nth-of-type(3){animation-delay:.6s;--x:-7px}.knabb i:nth-of-type(4){animation-delay:.68s;--x:15px;background:#a9723a}@keyframes brosel{0%{opacity:1;transform:none}to{opacity:0;transform:translate(var(--x,3px),13px)}}
 header button{width:44px;padding:0 0 4px}
 main{flex:1;width:min(100%,992px);margin:auto;padding:16px;display:flex;flex-direction:column;gap:18px}
 /* Menüband und Rahmen sind gewebt wie die Teppiche: blaue Wolle mit heller Naht, der offene Bereich ist der rote Teppich */
@@ -457,11 +465,11 @@ dialog .fl{color:var(--gold)}
 <div id="app"><main><h2>Karten werden gemischt …</h2></main></div>
 <div id="toast" popover="manual" role="status"></div>
 <dialog id="dlg" aria-live="polite"><div id="box"></div><button id="shut" data-a="shut">×</button></dialog>
-<script src="bilder.js?v=1.70"></script>
-<script src="wald.js?v=1.70"></script><script src="motive.js?v=1.70"></script>
-<script src="sprache.js?v=1.70"></script>
-<script src="karten.js?v=1.70"></script>
-<script src="musik.js?v=1.70"></script>
-<script src="spiel.js?v=1.70"></script>
+<script src="bilder.js?v=1.71"></script>
+<script src="wald.js?v=1.71"></script><script src="motive.js?v=1.71"></script>
+<script src="sprache.js?v=1.71"></script>
+<script src="karten.js?v=1.71"></script>
+<script src="musik.js?v=1.71"></script>
+<script src="spiel.js?v=1.71"></script>
 </body>
 </html>

@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mitternachtssnack by Lizzy</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../app/symbol-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../app/symbol-192.png">
+<link rel="apple-touch-icon" href="../app/symbol-180.png">
 <link rel="artifact-thumbnail" href="vorschau.png">
 <meta name="claude:search" content="Ein Geschicklichkeitsspiel im Browser: Die runde Siamkatze Mokka schleicht nachts durch die Küche, sammelt drei Sushi und springt in ihr Körbchen. Man weicht Saugrobotern, Nudelhölzern und Teewagen aus und hüpft auf Keksen über verschüttete Milch. Petrolblaue Nachtküche, Pixelfiguren, leise Musik, lange scrollende Level mit fester Sammelreihenfolge, eine kleine Maus folgt als Freund. Farben beider Tiere sind wählbar, nach je fünf Nächten spielt man die Maus in einem Sonderlevel. Mit Glücksrad, Tarotkarten und Bestenliste. Hüpfspiel, Straßenüberquerungsspiel, Katzenspiel.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@700&family=VT323&display=swap">
@@ -24,6 +27,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 h1{display:flex;align-items:center;gap:10px}
 #ver{font-size:15px;line-height:1;color:var(--soft)}
 #logo{width:60px;height:auto;flex:none}
+.la>i{font-style:normal;position:relative;animation:laola .46s both}@keyframes laola{0%,to{top:0}45%{top:-.42em;color:#ffd35c}}h1,.intro #oH{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .by{font:400 .62em/1 VT323,ui-monospace,monospace;color:#ffd35c;white-space:nowrap}
 .by canvas{display:inline-block;height:1.15em;width:auto;margin-left:.15em;vertical-align:-.12em;image-rendering:pixelated}
 header>span{display:flex;gap:8px}
@@ -1553,6 +1557,11 @@ function board(){
 }
 function show(h,p,b){shownAt=performance.now();$('nope').hidden=true;for(const[k,v]of[['win','next'],['intro','intro'],['story','story'],['scores','scores'],['stats','stats'],['paused','pause'],['pick','pick'],['tarot','tarot'],['wheel','wheel'],['wash','wash'],['shop','shop'],['album','album'],['party','party']])$('over').classList.toggle(k,st===v);$('hurt').hidden=st!=='next';$('album').hidden=st!=='album';$('toAlbum').hidden=st!=='intro';$('toAlbum').className=unseen.size?'fresh':'';$('cards').hidden=st!=='tarot';$('wheel').hidden=st!=='wheel';$('tub').hidden=st!=='wash';$('shop').hidden=st!=='shop';$('fete').hidden=st!=='party';$('go').style.visibility=st==='tarot'||st==='wash'?'hidden':'';$('ver').hidden=$('toList').hidden=$('toEndless').hidden=$('gear').hidden=$('flag').hidden=st!=='intro';$('opts').hidden=st!=='pick';$('tones').hidden=st!=='pick'&&st!=='pause';if(st==='intro')$('toList').textContent=TXT('Bestenliste');$('stats').hidden=st!=='stats';$('pick').hidden=st!=='pick';$('entry').hidden=!(st==='over'&&ranks());$('list').hidden=st!=='scores';$('over').scrollTop=0;$('oH').textContent=h;$('oP').textContent=p;$('go').textContent=b;$('over').hidden=false;$('go').focus({preventScroll:true});drawFace()}
 // Browser erlauben Ton erst nach der ersten Berührung oder Taste
+// Tipp auf den Spielnamen: eine La-Ola-Welle durch die Buchstaben, dazu knabbert es
+let waving=false;
+function wave(h){if(waving)return;waving=true;const w=document.createTreeWalker(h,4),l=[];while(w.nextNode())if(w.currentNode.data.trim())l.push(w.currentNode);let i=0;const undo=l.map(n=>{const s=document.createElement('span');s.className='la';s.append(...(n.data.match(/[^\u00ad]\u00ad?/gu)||[]).map(c=>{const e=document.createElement('i');e.textContent=c;e.style.animationDelay=i++*32+'ms';return e}));n.replaceWith(s);return()=>s.replaceWith(n)});
+ for(let j=0;j<7;j++)for(const z of[0,.05])noise(.05,z?.12:.22,z?1500:2600,j*.125+(j%2)*.025+z);setTimeout(()=>{undo.forEach(f=>f());waving=false},1500)}
+document.querySelector('h1').addEventListener('click',e=>wave(e.currentTarget));$('oH').addEventListener('click',e=>{if(st==='intro'){e.stopPropagation();wake();wave(e.currentTarget)}});
 function wake(){try{ac??=new AudioContext();ac.resume()}catch(e){}}
 function start(){
  wake();if(ac&&mNext>ac.currentTime+.4)mNext=0;
@@ -1594,7 +1603,7 @@ function begin(e){endless=e;if(told)return fortune();told=true;st='story';show(T
 const ENDLESS=()=>TXT`Lauf mit ${M()} so weit, wie deine Leben reichen! Sammle Sushi in beliebiger Reihenfolge, die Uhr steht still. Alle ${SHOP} Punkte öffnet der Kühlschrank.`;
 const RULES=$('oP').textContent;
 // Bei jeder Aktualisierung der Seite Version und Datum anpassen; gezählt wird in Hundertsteln: 2.06, 2.07, 2.08 …
-const VERSION='2.27',UPDATED='27.12.2026';
+const VERSION='2.28',UPDATED='27.12.2026';
 $('ver').textContent=`Version ${VERSION} · ${UPDATED}`;
 const STORY=TXT`Mokka ist die rundeste Katze der Straße und hat nachts immer Hunger. Eines Abends fand sie in der Küche eine winzige Maus, die in einer leeren Teetasse fror. Statt sie zu jagen, rollte Mokka sich um sie herum, bis ihr warm war. Seitdem sind Mokka und Krümel unzertrennlich und suchen jede Nacht zusammen einen Mitternachtssnack. Nur die Küche schläft leider nie: Überall rollt, saugt und kleckert es!`;
 function intro(){st='intro';button('gear','gear',false,TXT('Optionen'));show(TXT('Mitternachtssnack'),'',TXT('Spiel starten'));const s=document.createElement('small');s.className='by';s.textContent='by Lizzy';$('oH').append(' ',s);signet()}
@@ -1920,7 +1929,7 @@ function disc(a,y,rx,ry,f,c=x){for(let j=-ry;j<ry;j++){const w=Math.round(rx*Mat
 function logo(){const c=$('logo').getContext('2d');c.clearRect(0,0,30,22);disc(11,11,11,11,PAL.y,c);disc(8,7,2,2,'#f0b93f',c);disc(17,15,2,2,'#f0b93f',c);c.drawImage(pics.down0,0,0,16,13,3,8,16,13);pic('nigiri',16,13,0,c);
  // Dasselbe Logo als kleines Symbol für den Browser-Tab, wo die Seite für sich allein geöffnet ist
  const i=document.createElement('canvas'),g=i.getContext('2d');i.width=i.height=64;g.imageSmoothingEnabled=false;g.drawImage($('logo'),0,0,30,22,2,10,60,44);
- let l=document.querySelector('link[rel=icon]');if(!l){l=document.createElement('link');l.rel='icon';document.head.append(l)}l.href=i.toDataURL()}
+ let l=document.querySelector('link[rel=icon]');if(l?.getAttribute('href').startsWith('../app/'))return; /* Auf der Website bleibt das Logo im Tab */ if(!l){l=document.createElement('link');l.rel='icon';document.head.append(l)}l.href=i.toDataURL()}
 function catPic(c,a,y,d,sleep){pic(d==='left'||d==='right'?'right':d==='up'&&!sleep?'up':'down',a,y,d==='left'?1:0,c);
  if(sleep)for(const i of[5,9]){B(a+i,y+7,2,2,CP.d,c);B(a+i,y+8,2,1,CP.b,c)}}
 // Ein Z aus Pixeln
