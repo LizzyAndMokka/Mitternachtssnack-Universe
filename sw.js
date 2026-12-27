@@ -1,6 +1,6 @@
 // Macht die Seite installierbar und ohne Internet spielbar.
 // Mit Internet kommt immer die neueste Fassung, ohne die zuletzt geladene. Neue Spieldateien hier in LISTE eintragen.
-const LAGER='mitternachtssnack-3',LISTE=['./','manifest.webmanifest','app/szene.png','app/sushi.png','app/karten.png','app/sprache-de.png','app/sprache-en.png','app/symbol-180.png','app/symbol-192.png','app/symbol-512.png',
+const LAGER='mitternachtssnack-4',LISTE=['./','manifest.webmanifest','app/szene.png','app/sushi.png','app/karten.png','app/sprache-de.png','app/sprache-en.png','app/symbol-180.png','app/symbol-192.png','app/symbol-512.png',
  'mitternachtssnack/','kartenduell/',...['bilder','wald','motive','sprache','karten','musik','spiel'].map(n=>`kartenduell/${n}.js`)];
 addEventListener('install',e=>{skipWaiting();e.waitUntil(caches.open(LAGER).then(c=>c.addAll(LISTE.map(u=>new Request(u,{cache:'reload'})))))});
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(l=>Promise.all(l.filter(n=>n.startsWith('mitternachtssnack-')&&n!==LAGER).map(n=>caches.delete(n)))).then(()=>clients.claim())));
@@ -8,7 +8,14 @@ addEventListener('fetch',e=>{
  const r=e.request,u=new URL(r.url),eigen=u.origin===location.origin;
  if(r.method!=='GET'||!eigen&&!/^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname))return;
  e.respondWith((async()=>{
-  const c=await caches.open(LAGER),alt=await c.match(r,{ignoreSearch:eigen});
+  const c=await caches.open(LAGER);
+  // Dateien mit Versionsnummer (?v=) gehören fest zu ihrer Seite: genau diese Fassung oder aus dem Netz, eine andere nur ganz ohne Internet
+  if(eigen&&u.searchParams.has('v')){
+   const da=await c.match(r);if(da)return da;
+   try{const a=await fetch(r);if(a.ok){const b=a.clone();e.waitUntil((async()=>{for(const k of await c.keys(r,{ignoreSearch:true}))if(k.url!==r.url)await c.delete(k);await c.put(r,b)})())}return a}
+   catch(x){const w=await c.match(r,{ignoreSearch:true});if(w)return w;throw x}
+  }
+  const alt=await c.match(r,{ignoreSearch:eigen});
   if(alt&&!eigen)return alt;
   const neu=fetch(r,eigen?{cache:'no-cache'}:{}).then(a=>{if(a.ok||a.type==='opaque')e.waitUntil(c.put(r,a.clone()).catch(()=>{}));return a});
   if(!alt)return neu;
