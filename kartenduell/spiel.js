@@ -13,7 +13,7 @@ let zug0=null;addEventListener('touchstart',e=>{const t=e.touches[0];zug0=e.touc
 addEventListener('touchmove',e=>{if(!zug0||!e.cancelable||!document.querySelector('.duel')||e.target.closest?.('.log'))return;const t=e.touches[0],x=t.clientX-zug0[0],y=t.clientY-zug0[1];if(y<=0||y<Math.abs(x))return;for(let n=e.target;n?.nodeType===1;n=n.parentNode)if(n.scrollTop>0)return;e.preventDefault()},{passive:false});
 addEventListener('contextmenu',e=>{if(e.pointerType!=='mouse'&&!e.target.closest?.('input'))e.preventDefault()});
 // Bei jeder Änderung hochzählen
-const VERSION='1.25.2',STAND='27.12.2026';
+const VERSION='1.25.3',STAND='27.12.2026';
 const SAVE='mokka-karten';
 let S={c:{},d:[...START],n:0,p:2,rs:[[0,0,0,0,0]],r:0,o:[],snd:true,seen:false,g:null,m:null,m2:null,f:{},b:{mokka:1},bk:'mokka',t:1,e:null,hi:[],nm:'',ox:0,mu:1,fo:{},fc:'cat0',fm:'mouse0',ds:[[],[],[]],di:0,dn:['Deck 1','Deck 2','Deck 3'],dq:null,ap:{},tp:{},pr:{},qz:{},du:null,an:0,az:0,la:'de',st:0,pw:0,wa:0,uh:0,at:null,ca:0,ws:[[0,0,0,0,0]],wr:0,wt:null,nw:{},ls:null,tt:0,tn:{},tg:{},nb:0,/* fr: vor Duellen nach dem Deck fragen, fe: fehlende Karten in der Sammlung zeigen */fr:1,fe:1,/* ef: Erzfeind, w Siege, s laufendes Duell, l sein Kampflog, da schon angekündigt, z Zerfall schon erlebt (vorher wird nichts davon verraten) */ef:{w:0,s:null,l:null,da:0,z:0,/* Siege je Stufe, die vierte ist die Glitzerstufe */b:[0,0,0,0],st:0},/* ei: dasselbe für die alte Eiche */ei:{w:0,s:null,l:null,da:0,z:0,b:[0,0,0,0],st:0},qw:{},ot:0,sz:{w:0,l:0,a:0,b:0,h:0,z:0}};
 for(const k of START)S.c[k]=(S.c[k]||0)+1;
@@ -190,7 +190,7 @@ const quizzed=(m=0)=>Object.keys(m?S.qw:S.qz).length,allQuiz=(m=0)=>quizzed(m)>=
 if(!BACKS[S.bk]||!S.b[S.bk])S.bk='mokka';
 // Das Paar Nachtschicht hat seit 1.19.1 die Nummer 5
 if(S.pr[15]){S.pr[5]=1;delete S.pr[15]}
-const motif=(k,gl)=>`<span class="bk b-${k} ${gl?'gl':''}"><em class="bb" style="background-image:url(${RUECKEN(k,gl,cans,k==='mokka'?S.fc:k==='pal'?S.fm:'')})${k==='eiche'?`;animation-delay:-${Math.round(performance.now()%8400)}ms`:''}"></em></span>`;
+const motif=(k,gl)=>`<span class="bk b-${k} ${gl?'gl':''}"><em class="bb" style="background-image:url(${RUECKEN(k,gl,cans,k==='mokka'?S.fc:k==='pal'?S.fm:'')})${BOSS[k]?`;animation-delay:-${Math.round(performance.now()%8400)}ms`:''}"></em></span>`;
 // Rückseite einer Seite im Duell: w = 1 Gegner, sonst die eigene. In der obersten Runde einer Kampagne und ab dem sechsten Gegner der Endlosnacht glitzern auch die der Gegner
 const rear=w=>duo?(w?1-duo.seat:duo.seat)?motif('pal'):motif(S.bk,S.b[S.bk]===2):w?motif(F.k,run?S.e.n>4:rnd>=PASSES-1):motif(S.bk,S.b[S.bk]===2);
 const back=(a,i)=>`<button type="button" class="card back" data-a="${a}" aria-label="${T`Verdeckte Karte ${i+1}`}"><span class="in">${rear(0)}</span></button>`;

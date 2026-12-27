@@ -112,7 +112,7 @@ nav button[aria-current=page]{background:repeating-linear-gradient(#ab4936 0 4px
 .wide{grid-column:1/-1}
 /* Rückseiten: gemalt in motive.js; die Regenbogenfolie ist ein Film aus 48 Bildern */
 .back .in{border:0}
-.bk{flex:1;min-width:0;min-height:0;display:grid;place-items:center;position:relative;overflow:hidden}.bb{display:block;width:100%;height:100%;background:0 0/100% 100% no-repeat;image-rendering:pixelated}.gl .bb{background-size:4800% 100%;animation:folie 4.2s steps(48,jump-none) infinite}.bk.b-eiche .bb{background-size:9600% 100%;animation:folie 8.4s steps(96,jump-none) infinite}@keyframes folie{from{background-position-x:0}to{background-position-x:100%}}
+.bk{flex:1;min-width:0;min-height:0;display:grid;place-items:center;position:relative;overflow:hidden}.bb{display:block;width:100%;height:100%;background:0 0/100% 100% no-repeat;image-rendering:pixelated}.gl .bb{background-size:4800% 100%;animation:folie 4.2s steps(48,jump-none) infinite}.bk.b-eiche .bb,.bk.b-pilz .bb{background-size:9600% 100%;animation:folie 8.4s steps(96,jump-none) infinite}@keyframes folie{from{background-position-x:0}to{background-position-x:100%}}
 .tile{display:grid;gap:2px;justify-items:center;text-align:center;align-content:start}.tile b{font-weight:400;margin-top:6px}.tile small{font-size:17px;color:var(--gold);line-height:1}
 .pile{display:flex;align-items:center;gap:6px}.pile i{width:21px;height:29px;display:flex}
 
@@ -487,7 +487,7 @@ dialog .fl{color:var(--gold)}
 @media(max-width:480px){.who b.long{font-size:15px}.who:has(.long){gap:5px}.who:has(.long) button{padding-inline:4px}}
 @media(max-width:340px){.who b.long{font-size:12px}.who:has(.long){gap:4px;padding-inline:4px}.who:has(.long) .life{font-size:23px;gap:3px}.who:has(.long) .life img{width:16px}.who:has(.long) .ava img{width:26px}}
 @media(max-width:480px){.lg{display:none}nav button{font-size:18px;padding:2px}.hero::before{top:92px;right:3%;width:60px;height:60px}dialog{padding:9px;font-size:18px}dialog>div{gap:9px}dialog ol{gap:4px}.hero{padding-inline:6px}.foes button{grid-template-columns:44px 1fr auto;gap:8px;padding-inline:8px}.foes img{width:42px}}
-@media(prefers-reduced-motion:reduce){.foil .art,.foil .in,.foil .pi,.schein{animation:none!important}.gl .bb,.bk.b-eiche .bb{animation:none!important}*{animation-duration:.01s!important}.num{animation:none}}
+@media(prefers-reduced-motion:reduce){.foil .art,.foil .in,.foil .pi,.schein{animation:none!important}.gl .bb,.bk.b-eiche .bb,.bk.b-pilz .bb{animation:none!important}.bk.b-pilz .bb{background-position-x:80%}*{animation-duration:.01s!important}.num{animation:none}}
 /* Breite Fenster und Handy quer: links das Spielfeld mit Teppichen in Kartenform, rechts Text und Hand */
 @media(min-width:640px) and (min-aspect-ratio:11/10){.duel,.duel.ruled{--sw:min(280px,(100dvh - 130px)/2.7,(100vw - 390px)/3);width:100%;min-height:330px;grid-template-columns:max(336px,calc(var(--sw)*3 + 12px)) minmax(0,340px);grid-template-rows:auto minmax(0,1fr) minmax(0,1fr) auto;justify-content:center;gap:6px 14px}.duel.ruled{grid-template-rows:auto auto minmax(0,1fr) minmax(0,1fr) auto}
 .duel>*{grid-column:1}.duel>.law{grid-column:1/-1}.lanes{grid-template-columns:repeat(3,minmax(0,var(--sw)));justify-content:center}
@@ -558,11 +558,11 @@ main.laden{min-height:100vh;min-height:100dvh;box-sizing:border-box;align-items:
 <script>window.LADEN=performance.now();/* Eigene Katze und Maus statt der Grundfarben, vom letzten Besuch gemerkt */try{const[h,t]=JSON.parse(localStorage['mokka-laden']);document.querySelector('.mische').innerHTML=h;document.querySelector('.laden h2').textContent=t}catch(e){}</script>
 <div id="toast" popover="manual" role="status"></div>
 <dialog id="dlg" aria-live="polite"><div id="box"></div><button id="shut" data-a="shut">×</button></dialog>
-<script src="bilder.js?v=1.25.2"></script>
-<script src="wald.js?v=1.25.2"></script><script src="motive.js?v=1.25.2"></script>
-<script src="sprache.js?v=1.25.2"></script>
-<script src="karten.js?v=1.25.2"></script>
-<script src="musik.js?v=1.25.2"></script>
-<script src="spiel.js?v=1.25.2"></script>
+<script src="bilder.js?v=1.25.3"></script>
+<script src="wald.js?v=1.25.3"></script><script src="motive.js?v=1.25.3"></script>
+<script src="sprache.js?v=1.25.3"></script>
+<script src="karten.js?v=1.25.3"></script>
+<script src="musik.js?v=1.25.3"></script>
+<script src="spiel.js?v=1.25.3"></script>
 </body>
 </html>
