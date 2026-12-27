@@ -65,6 +65,10 @@ augen(){rahmen('#7a5bb5','#0e0f1d','#3a2c62');M('#1b1c33',4,4,24,38);const oh=()
  A('..xxx..|.xxxxx.|xxxkxxx|xxxkxxx|xxxkxxx|.xxkxx.|..xkx..',{x:'#f2c14e',k:'#0e0f1d'},8,19);A('..xxx..|.xxxxx.|xxxkxxx|xxxkxxx|xxxkxxx|.xxkxx.|..xkx..',{x:'#f2c14e',k:'#0e0f1d'},17,19);M('#fff0b0',10,20,2);P('#c77b9c',15,27,2);P('#7a5bb5',15,28,2);M('#6b6f9c',4,27,3);M('#6b6f9c',4,29,3);const kl=(a,b,f)=>{M(f,a,b,2);M(f,a+3,b,2)};kl(7,7,'#8edb6a');kl(9,37,'#7fd4f7');M('#ff9cc8',5,34,1);M('#ff9cc8',7,34,1)},
 pal(){rahmen('#ffd35c','#5f6479','#8a90a5');innen('#6d7389');for(let j=0;j<38;j+=4)for(let i=0;i<24;i+=4)if((i+j)/4%2)P('#787f96',5+i,5+j,2,2);motiv();for(let i=0;i<18;i++)P('#ffe08a',7+i,30-Math.floor(i/3),1,7+Math.floor(i/3));P('#e0a93c',7,37,18,2);P('#fff0b0',7,30,3);for(const[a,b,w]of[[11,32,3],[18,29,3],[21,34,2],[15,34,2]]){P('#d9a441',a,b,w,w);P('#b98230',a,b,w)}C('pal',15)},
 puzzle(){rahmen('#ffd35c','#10163c','#4459ad');['#141b46','#1b2558','#25336f','#304688'].forEach((f,i)=>P(f,4,4+i*10,24,i===3?8:10));for(let i=1;i<4;i++)for(let a=4;a<28;a+=2)P(['#141b46','#1b2558','#25336f'][i-1],a+i%2,4+i*10);motiv();[[6,7],[9,11],[5,22],[7,38],[11,40]].forEach(([a,b],i)=>M(['#ffd35c','#c5d0ee','#8fa6ff'][i%3],a,b));M('#8fa6ff',13,38);D('#ffe08a',9,3);P('#fff3c4',14,7,2);C('pfotenteil',13)},
+pilz(){rahmen('#b8ec6a','#1b2a4a','#3f6b3a');['#1c2a52','#20325c','#263c66'].forEach((f,i)=>P(f,4,4+i*13,24,13));[[6,6],[8,38],[14,5],[5,22]].forEach(([a,b],i)=>M(i%2?'#a9b7e8':'#ffe9a3',a,b));D('#2f5a34',23,11,16,13);D('#4a8038',23,10,16,12);D('#5f9a45',22,8,16,10);[[12,16],[19,18],[14,31],[20,29],[10,25]].forEach(([a,b])=>P('#83bd58',a,b,2));motiv();
+ for(let j=0;j<4;j++)M('#24401f',9+j,19+Math.floor(j*.8),2,2);M('#fff3b8',10,22,4,3);M('#1b1520',12,22,2,3);M('#24401f',10,21,2);P('#24401f',13,28,6);M('#24401f',12,29);
+ const H=(a,b,f,d)=>{P(f,a+1,b,3);P(f,a,b+1,5,2);P(d,a,b+2,5);P('#fffaf0',a+1,b+1);P('#fffaf0',a+3,b);P('#f7e6c4',a+1,b+3,3,2);P('#d3b58a',a+3,b+3,1,2)};
+ const ro=['#d8402f','#a32a2a'],br=['#a9682a','#74431f'],li=['#8a63c9','#5d3f94'];for(const[a,b,f]of[[13,7,ro],[6,11,br],[21,11,br],[4,20,li],[23,20,li],[6,30,ro],[21,30,ro],[13,35,br]])H(a,b,...f)},
 tarot(){lo.canvas.width=hi.canvas.width=30;grund();P('#1b1520',0,0,30,46);P('#e0b44c',1,1,28,44);P('#2d2354',2,2,26,42);P('#5a4a94',4,4,22,38);P('#2d2354',5,5,20,36);motiv();TATZ.split('|').forEach((r,j)=>[...r].forEach((q,i)=>{if(q!=='.')P({g:'#ffd35c',p:'#ee9d94',s:'#8f7fd0'}[q],5+i,5+j)}))}};
 
 // Manche Motive gehen im gewöhnlichen Regenbogen unter. Sie haben eine eigene Folge ohne die Farben des Motivs: Dotter ohne Gelb, Klee ohne Grün, Tarot ohne Rosa und Gelb, Freunde ohne warme Töne
@@ -77,7 +81,7 @@ const folie=k=>{const w=lo.canvas.width,g=neu(w*N);for(let n=0;n<N;n++){const t=
  c.fillStyle='#fff';[[w-8,7,2],[7,38,2],[7,8,1],[w-8,37,1]].forEach(([a,b,r],i)=>{r=puls(t,i,r);if(r>=0){c.fillRect(a-r,b,r*2+1,1);c.fillRect(a,b-r,1,r*2+1)}});g.drawImage(c.canvas,n*w,0)}return g.canvas};
 // Folie der normalen Glitzerkarten, im selben Stil: ein Film je Grund, einer für den Rand und einer für Lichtstreif und Funkeln über dem Motiv.
 // tief: Karten mit dunklem Grund. Für jede wurde gemessen, auf welchem Grund sich der Rand des Motivs besser abhebt
-window.GLITZER={tief:new Set('p c b e w q milk suds u soup trap cheese bee brook spud sled basket cone gauze crate wash cat0 cat2 cat3 mouse0 mouse1 mouse2 mouse4 hero1 hero3 friend1 friend2 friend3 super nut cup tarot ninth den gift helm feast thief clean party deer bear hamster acorn badger owl lynx bolete amanita nigiri_0 nigiri_1 nigiri_2 nigiri_3 nigiri_4 maki_0 maki_1 maki_2 maki_3 maki_4 insideout_0 insideout_1 insideout_2 insideout_3 insideout_4 inari_0 inari_1 inari_2 inari_3 inari_4'.split(' ')),stil(){const w=30,h=29,HELL={F:'#bfdcd8',X:'#f3cdc6',O:'#dbe8b4',Z:'#dccbea',G:'#f4cf6e'},DUNKEL={F:'#23566e',X:'#7a2f4c',O:'#2f5a3a',Z:'#4a2f7a',G:'#5a2f6a'};
+window.GLITZER={tief:new Set('tuepfel stoepsel schirmchen p c b e w q milk suds u soup trap cheese bee brook spud sled basket cone gauze crate wash cat0 cat2 cat3 mouse0 mouse1 mouse2 mouse4 hero1 hero3 friend1 friend2 friend3 super nut cup tarot ninth den gift helm feast thief clean party deer bear hamster acorn badger owl lynx bolete amanita nigiri_0 nigiri_1 nigiri_2 nigiri_3 nigiri_4 maki_0 maki_1 maki_2 maki_3 maki_4 insideout_0 insideout_1 insideout_2 insideout_3 insideout_4 inari_0 inari_1 inari_2 inari_3 inari_4'.split(' ')),stil(){const w=30,h=29,HELL={F:'#bfdcd8',X:'#f3cdc6',O:'#dbe8b4',Z:'#dccbea',G:'#f4cf6e'},DUNKEL={F:'#23566e',X:'#7a2f4c',O:'#2f5a3a',Z:'#4a2f7a',G:'#5a2f6a'};
  const lw=(b,z)=>{const c=document.createElement('canvas');c.width=b;c.height=z;return c.getContext('2d')},film=(b,z,f)=>{const c=lw(b*N,z);for(let n=0;n<N;n++){c.save();c.translate(n*b,0);c.beginPath();c.rect(0,0,b,z);c.clip();f(c,n/N,n);c.restore()}return`url(${c.canvas.toDataURL()})`};
  const flut=[];for(let n=0;n<N;n++){const c=lw(w,h);for(let y=0;y<h;y++)for(let i=0;i<w;i++){c.fillStyle=band(i,y,n/N,0);c.fillRect(i,y,1,1)}flut.push(c.canvas)}
  const boden=(a,t)=>{const c=lw(w,h);c.fillStyle=(t?DUNKEL:HELL)[a];c.fillRect(0,0,w,h);if(a==='G'){c.fillStyle=t?'#73408a':'#ffe9a3';for(let y=0;y<h;y++)for(let i=0;i<w;i++)if(Math.floor((Math.atan2(y-h/2,i-w/2)/Math.PI+1)*6)%2)c.fillRect(i,y,1,1)}if(!t){c.fillStyle='#4a3f8a61';c.fillRect(0,0,w,h)}return c.canvas};
@@ -88,7 +92,7 @@ return(k,gl,bilder,tier='')=>{if(!V[k])k='mokka';return fertig[k+(gl?'+':'')+tie
 
 // Der Erzfeind Pilzkreis (84×36 Punkte), verschlossen, im Zerfall und die drei Pilze als Karten (24×20). pics im Spiel: siehe ERZBILD.alle
 window.ERZBILD=(()=>{const C=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c},R=(c,f,x,y,w=1,h=1)=>{c.fillStyle=f;c.fillRect(Math.round(x),Math.round(y),w,h)};
-const F={rot:['#d8402f','#a32a2a','#f2705a','#fffaf0'],braun:['#a9682a','#74431f','#cf8f4a','#cf8f4a'],lila:['#8a63c9','#5d3f94','#b08ff0','#a9f0ea'],ocker:['#e0a92c','#a8741c','#ffe08a','#fffaf0']};
+const F={rot:['#d8402f','#a32a2a','#f2705a','#fffaf0'],braun:['#a9682a','#74431f','#cf8f4a','#cf8f4a'],lila:['#8a63c9','#5d3f94','#b08ff0','#a9f0ea'],ocker:['#e0a92c','#a8741c','#ffe08a','#fffaf0'],g0:['#ff9cc8','#c95f9b','#ffd3e6','#fffaf0'],g1:['#ffd873','#d99b3f','#fff3c4','#fffaf0'],g2:['#96e8a0','#4fae78','#d5ffd2','#fffaf0'],g3:['#86d8f5','#4a97c9','#d3f5ff','#fffaf0'],g4:['#bfa6ff','#7f62cf','#e6dbff','#fffaf0']};
 // Pilz: x Mitte, y Boden, w Hutbreite, h Huthöhe, sw/sh Stiel, spitz für einen hohen Hut
 const pilz=(c,x,y,w,h,sw,sh,art,o={})=>{const[a,d,l,p]=F[art],top=y-sh-h;x=Math.floor(x);
  for(let j=0;j<sh+1;j++){const b=sw+(j>sh-2?2:0);for(let i=0;i<b;i++)R(c,i>b-1-Math.max(1,b/4)?'#d3b58a':'#f7e6c4',x-Math.floor(b/2)+i,y-sh+j-1)}
@@ -100,28 +104,29 @@ const nacht=(c,w,h,wald=true)=>{for(let y=0;y<h;y++)R(c,['#1c2a52','#20325c','#2
  if(wald){for(let j=-4;j<=4;j++)for(let i=-4;i<=4;i++)if(i*i+j*j<18)R(c,(i===-1&&j===-2)||(i===2&&j===1)||(i===-2&&j===2)?'#e0c46a':'#ffe9a3',77+i,6+j);
  for(const[x,t]of[[3,15],[11,19],[77,16],[69,20],[84,20]])for(let y=t;y<h;y++){const b=1+Math.floor((y-t)%5*.9+(y-t)*.28);R(c,'#173a44',x-b,y,b*2+1)}}};
 const boden=(c,w,h)=>{for(let x=0;x<w;x++){R(c,'#2a5a3a',x,h-3-(x*7%5===0),1,5);R(c,'#1f4630',x,h-1)}};
-const MOOS=['#5f9a45','#4a8038','#386630','#83bd58'];
+const GRUEN=['#5f9a45','#4a8038','#386630','#83bd58'],SCHILLER=['#7272c9','#5958ab','#413f86','#a9b8ff'];let MOOS=GRUEN;
 const koerper=(c,cx,cy,rx,ry,h)=>{for(let y=0;y<h;y++)for(let x=0;x<84;x++){const a=(x+.5-cx)/rx,b=(y+.5-cy)/ry,d=a*a+b*b;if(d<1){const n=(x*13+y*29+x*y*3)%17;R(c,d>.93||(a+.45)**2+(b+.2)**2>1.35?MOOS[2]:d>.82||(a+.45)**2+(b+.2)**2>.95?MOOS[1]:n===0?MOOS[3]:n===7?MOOS[1]:MOOS[0],x,y)}}};
 const ring=[// hinten nach vorn: Winkel, Größe, Art
  [16,17,9,5,3,4,'braun'],[68,17,9,5,3,4,'ocker'],[29,14.5,10,5,4,4,'lila',1],[55,14.5,10,5,4,4,'braun'],[42,14.5,17,8,6,4,'rot',0,1],[9,23,10,5,4,4,'rot',0,2],[75,23,10,5,4,4,'lila',1]];
 const zier=(k)=>k===1?[[-6,3,3,1],[0,1,2,1],[4,4,3,2],[-2,5,2,1]]:k===2?[[-3,2,2,1],[1,1,1,1],[2,3,2,1]]:[];
-const feind=(o={})=>{const c=C(84,36),x=c.getContext('2d');nacht(x,84,36);
+/* o.gl = Glitzer-Pilzkreis: Moos in Blauviolett, Hüte in den Farben der Folie */const feind=(o={})=>{if(o.gl)MOOS=SCHILLER;const c=C(84,36),x=c.getContext('2d');nacht(x,84,36);
  // Moosbuckel, auf denen die äußeren Pilze stehen
  for(const[a,b]of ring)if(Math.abs(a-42)>22)for(let y=b;y<36;y++){const t=y-b,w=Math.min(9,Math.round(3.4+Math.sqrt(t)*2)),l=a<42;for(let i=-w;i<=w;i++)R(x,t<1?MOOS[3]:l?i<-w+2?MOOS[1]:MOOS[2]:i>w-3?MOOS[0]:MOOS[1],a+i,y)}
  koerper(x,42,37,37,23,36);
  // Lichtung auf dem Kopf
  for(let y=13;y<20;y++)for(let i=0;i<84;i++){const a=(i+.5-42)/22,b=(y+.5-16.5)/2.6;if(a*a+b*b<1)R(x,MOOS[3],i,y)}
  // o.t = Bild 0 bis 11 im Tanz: Die Pilze hüpfen reihum und wiegen sich dabei
- ring.forEach(([a,b,w,h,sw,sh,f,s,k])=>{const q=o.t===undefined?0:o.t/12*Math.PI*2-a/84*Math.PI*2;pilz(x,a+(o.t===undefined?0:Math.round(Math.sin(q))),b+1-(o.t===undefined?0:Math.round(Math.abs(Math.sin(q))*3)),w,h,sw,sh,f,{spitz:s,p:s?[[-2,3],[1,2],[2,4]]:zier(k)})});
+ ring.forEach(([a,b,w,h,sw,sh,f,s,k],n)=>{if(o.gl)f='g'+[3,4,1,2,0,2,3][n];const q=o.t===undefined?0:o.t/12*Math.PI*2-a/84*Math.PI*2;pilz(x,a+(o.t===undefined?0:Math.round(Math.sin(q))),b+1-(o.t===undefined?0:Math.round(Math.abs(Math.sin(q))*3)),w,h,sw,sh,f,{spitz:s,p:s?[[-2,3],[1,2],[2,4]]:zier(k)})});
  // Gesicht: schwere, schräge Brauen, halb geschlossene Augen, hängender Mund mit zwei Hauern
- const DU='#24401f';for(const s of[-1,1]){const m=v=>s<0?41-v:42+v; // v zählt von der Mitte nach außen
+ const DU=o.gl?'#25235c':'#24401f';for(const s of[-1,1]){const m=v=>s<0?41-v:42+v; // v zählt von der Mitte nach außen
   for(let v=6;v<15;v++){const o=22+Math.round((14-v)*.42)-1;for(let y=o+2;y<29;y++)if(!(y===28&&(v<7||v>13)))R(x,y===28?'#e0c46a':'#fff3b8',m(v),y);R(x,MOOS[2],m(v),o,1,1);R(x,DU,m(v),o+1,1,2)}
   R(x,DU,m(5),25,1,3);R(x,DU,m(15),20,1,2);for(const v of[8,9,10])R(x,'#1b1520',m(v),25,1,3);R(x,'#fffaf0',m(10),25);
   for(let v=7;v<14;v++)R(x,MOOS[2],m(v),29)}
  R(x,DU,40,21,1,3);R(x,DU,43,21,1,3);
  R(x,DU,37,30,10,1);R(x,DU,35,31,2,1);R(x,DU,47,31,2,1);R(x,DU,34,32);R(x,DU,49,32);R(x,'#fffaf0',37,28,2,2);R(x,'#fffaf0',45,28,2,2);
  boden(x,84,36);for(const[a,b]of[[22,8],[50,3],[36,5],[63,12],[5,13]]){R(x,'#ffe08a',a,b)}
- return c};
+ if(o.gl)for(const[a,b]of[[24,11],[60,10],[50,17],[30,27],[56,31],[13,29],[73,31],[36,16]]){R(x,'#fff',a,b-1,1,3);R(x,'#fff',a-1,b,3,1)}
+ MOOS=GRUEN;return c};
 const zu=()=>{const f=feind(),c=C(84,36),x=c.getContext('2d'),d=f.getContext('2d').getImageData(0,0,84,36).data,leer=C(84,36),lx=leer.getContext('2d');nacht(lx,84,36);const e=lx.getImageData(0,0,84,36).data;
  nacht(x,84,36);x.fillStyle='#2f427a66';x.fillRect(0,0,84,36);for(let y=0;y<36;y++)for(let i=0;i<84;i++){const p=(y*84+i)*4;if(Math.abs(d[p]-e[p])+Math.abs(d[p+1]-e[p+1])+Math.abs(d[p+2]-e[p+2])>30&&!(y<14&&d[p]>150&&d[p+2]<200&&d[p+1]>200))R(x,y>14&&(i*13+y*29)%17===0?'#182552':'#111b3f',i,y)}
  for(const s of[-1,1])for(let v=6;v<15;v++){const g=s<0?41-v:42+v;if(v<14)R(x,'#ffd35c',g,24+(v<8?1:0),1,v<8?1:2);if(v>7&&v<11)R(x,'#7a4a1a',g,24,1,2)}
@@ -135,11 +140,11 @@ const zerfall=()=>{const c=C(84,36),x=c.getContext('2d');nacht(x,84,36);boden(x,
  for(const[a,b]of[[18,16],[17,18],[63,14],[64,17],[41,17],[43,19],[30,20],[53,19]])R(x,'#fffaf0',a,b);
  pilz(x,42,14,17,8,6,4,'rot',{p:zier(1)});pilz(x,17,13,12,6,5,4,'braun');pilz(x,67,14,11,7,5,4,'lila',{spitz:1,p:[[-2,3],[1,3],[2,5]]});pilz(x,7,24,8,4,3,3,'ocker');pilz(x,77,23,8,4,3,3,'rot',{p:zier(2)});pilz(x,30,22,8,4,3,3,'ocker');pilz(x,55,22,8,4,3,3,'braun');
  return c};
-const klein=k=>{const c=C(24,20),x=c.getContext('2d');nacht(x,24,20,false);boden(x,24,20);
+/* frei = ohne Hintergrund, für die Glitzerkarten */const klein=(k,frei)=>{const c=C(24,20),x=c.getContext('2d');if(!frei){nacht(x,24,20,false);boden(x,24,20)}
  if(k===0)pilz(x,12,18,20,9,10,7,'rot',{g:1,gy:0,e:1,p:[[-7,4,3,2],[-2,1,3,2],[3,4,3,2],[7,6,2,1],[-3,6,2,1]]});
  if(k===1)pilz(x,12,18,20,6,14,8,'braun',{g:1,gy:1,e:2});
  if(k===2)pilz(x,12,18,16,11,8,6,'lila',{spitz:1,g:1,gy:0,e:1,p:[[-3,6,2,1],[1,4,1,1],[2,8,2,1],[-1,8,1,1],[-6,9,1,1]]});return c};
-const kopf=()=>{const f=feind(),c=C(38,38);c.getContext('2d').drawImage(f,23,0,38,36,0,1,38,36);return c};
-return{tanz:()=>Array.from({length:12},(_,t)=>feind({t}).toDataURL()),alle:()=>({pilz:kopf(),'pilz-gross':feind(),'pilz-zu':zu(),'pilz-fall':zerfall(),tuepfel:klein(0),stoepsel:klein(1),schirmchen:klein(2)})}})();
+const kopf=gl=>{const f=feind({gl}),c=C(38,38);c.getContext('2d').drawImage(f,23,0,38,36,0,1,38,36);return c};
+return{tanz:gl=>Array.from({length:12},(_,t)=>feind({t,gl}).toDataURL()),alle:()=>({pilz:kopf(),'pilz-gl':kopf(1),'pilz-gross-gl':feind({gl:1}),'tuepfel-gl':klein(0,1),'stoepsel-gl':klein(1,1),'schirmchen-gl':klein(2,1),'pilz-gross':feind(),'pilz-zu':zu(),'pilz-fall':zerfall(),tuepfel:klein(0),stoepsel:klein(1),schirmchen:klein(2)})}})();
 
 Object.assign(BILDER,{tuepfel:['Tüpfel','Fliegenpilz. Hat die meisten Punkte und zählt gern nach.',5],stoepsel:['Stöpsel','Steinpilz. Passt in jede Lücke und geht nicht wieder raus.',5],schirmchen:['Schirmchen','Glimmerpilz. Spannt sich auf, wenn jemand friert.',5]});

@@ -81,8 +81,8 @@ const bury=(p,k)=>(p.grave??=[]).push(k);
 const ev=(s,...e)=>s.ev&&s.ev.push(e);
 /* Erzfeind: Die Seite 1 ist mit einer Riesenfigur belegt, ihre Teppiche bleiben leer. riese = {t Nummer des nächsten Zugs, a Angriff, z zerfallen, tg setzt aus}.
    Jeder Treffer geht auf ihr Leben. Bei 0 zerfällt sie in KLEIN; danach zählt life nur noch deren Leben zusammen, und Treffer ins Leere gehen auf den schwächsten Pilz */
-// Nach dem ersten und zweiten Sieg kommt er stärker wieder: riese.st = Stufe 0 bis 2, wurzel = Heilung je leerem Teppich
-const STUFEN=[{life:40,a:4,wurzel:3,klein:[['tuepfel',4,7],['stoepsel',3,10],['schirmchen',2,6]]},{life:44,a:5,wurzel:3,klein:[['tuepfel',4,8],['stoepsel',3,11],['schirmchen',3,6]]},{life:50,a:5,wurzel:4,klein:[['tuepfel',5,9],['stoepsel',4,12],['schirmchen',3,8]]}],stufe=p=>STUFEN[p.riese?.st||0],ZUEGE=['ring','spore','wurzel'];
+// Nach dem ersten und zweiten Sieg kommt er stärker wieder: riese.st = Stufe 0 bis 2, 3 = Glitzer, wurzel = Heilung je leerem Teppich
+const STUFEN=[{life:40,a:4,wurzel:3,klein:[['tuepfel',4,7],['stoepsel',3,10],['schirmchen',2,6]]},{life:44,a:5,wurzel:3,klein:[['tuepfel',4,8],['stoepsel',3,11],['schirmchen',3,6]]},{life:50,a:5,wurzel:4,klein:[['tuepfel',5,9],['stoepsel',4,12],['schirmchen',3,8]]},/* Glitzer-Pilzkreis */{life:54,a:5,wurzel:4,klein:[['tuepfel',5,10],['stoepsel',4,13],['schirmchen',3,9]]}],stufe=p=>STUFEN[p.riese?.st||0],ZUEGE=['ring','spore','wurzel'];
 const ZUG={ring:['Ringelreihen','Greift alle drei Teppiche gleichzeitig an und wird danach um 1 stärker.'],spore:['Sporenwolke','Deine Figuren haben in deinem nächsten Zug 1 Angriff weniger.'],wurzel:['Wurzeln schlagen','Heilt Leben für jeden Teppich, der bei dir leer ist.']};
 const gross=p=>p.riese&&!p.riese.z,summe=p=>{if(p.riese?.z)p.life=p.board.reduce((n,f)=>n+(f?Math.max(0,f.h):0),0)};
 function zerfall(s,w){const p=s.p[w];p.riese.z=1;p.board=stufe(p).klein.map(([k,a,h])=>({...make(k),a,h,mh:h,n:s.n,t:s.n,done:true}));summe(p);los(s);ev(s,'zerfall',w,-1)}
