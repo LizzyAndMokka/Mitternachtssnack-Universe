@@ -22,10 +22,18 @@ main{width:min(100%,560px);display:grid;gap:14px;text-align:center}
 img{image-rendering:pixelated;display:block;height:auto}
 .szene{position:relative;width:min(74%,432px,58vh);margin:auto}
 .szene img{width:100%}
-.szene svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.szene svg{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;overflow:visible}
 .szene path{transform-box:fill-box;transform-origin:center;animation:funkeln 3.2s var(--d) steps(6) infinite}
 @keyframes funkeln{0%,45%,100%{opacity:1;transform:none;fill:#fffaf0}15%{transform:scale(1.5);fill:#ffe9a3}72%{opacity:.1;transform:scale(.6)}}
 @media(prefers-reduced-motion:reduce){.szene path{animation:none}}
+/* Antippen: Mokka und Krümel hüpfen. Plätze in Bildpunkten der 72x42 großen Szene */
+.tier{position:absolute;min-height:0;padding:0;border:0;background:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.tier img{position:absolute;bottom:0;transform-origin:bottom}
+.mokka{left:calc(24/72*100%);width:calc(16/72*100%);top:calc(18/42*100%);height:calc(17/42*100%)}.mokka img{left:calc(1/16*100%);width:calc(14/16*100%)}
+.kruemel{left:calc(41/72*100%);width:calc(14/72*100%);top:calc(22/42*100%);height:calc(13/42*100%)}.kruemel img{left:calc(2/14*100%);width:calc(10/14*100%)}
+.hopp img{animation:hopp .5s}.kruemel.hopp img{animation:hopp .28s 2}
+@keyframes hopp{0%,100%{transform:none}12%{transform:scale(1.08,.86)}50%{transform:translateY(-48%) scale(.96,1.05)}88%{transform:scale(1.06,.9)}}
+@media(prefers-reduced-motion:reduce){.hopp img{animation:none!important}}
 h1{margin:0;font:700 clamp(24px,8.6vw,52px)/1 'Pixelify Sans',VT323,monospace}
 .wer{margin:6px 0 0;font-size:24px}
 .by{margin:0;color:var(--gold);font-size:26px}
@@ -47,8 +55,9 @@ button{justify-self:center;min-height:48px;padding:8px 20px;border:0;border-bott
 <body>
 <button class="fahne" id="lang" lang="en" aria-label="Switch to English"><img src="app/sprache-de.png" width="30" height="18" alt=""></button>
 <main>
-<div class="szene"><img data-t="bild" src="app/szene.png" width="432" height="252" alt="Mokka und Krümel sitzen vor dem Mond auf einem Regal">
-<svg viewBox="0 0 72 42" shape-rendering="crispEdges" fill="#fffaf0" aria-hidden="true"><path style="--d:0s" d="M9 7h1v1h1v1h-1v1h-1v-1h-1v-1h1z"/><path style="--d:-1.1s" d="M58 5h1v1h1v1h-1v1h-1v-1h-1v-1h1z"/><path style="--d:-2.3s" d="M63 19h1v1h1v1h-1v1h-1v-1h-1v-1h1z"/><path style="--d:-0.7s" d="M14 20h1v1h-1z"/><path style="--d:-1.9s" d="M52 2h1v1h-1z"/><path style="--d:-2.8s" d="M4 16h1v1h-1z"/><path style="--d:-0.3s" d="M67 11h1v1h-1z"/></svg></div>
+<div class="szene"><img src="app/mond.png" width="432" height="252" alt="">
+<svg viewBox="0 0 72 42" shape-rendering="crispEdges" fill="#fffaf0" aria-hidden="true"><path style="--d:0s" d="M9 7h1v1h1v1h-1v1h-1v-1h-1v-1h1z"/><path style="--d:-1.1s" d="M58 5h1v1h1v1h-1v1h-1v-1h-1v-1h1z"/><path style="--d:-2.3s" d="M63 19h1v1h1v1h-1v1h-1v-1h-1v-1h1z"/><path style="--d:-0.7s" d="M14 20h1v1h-1z"/><path style="--d:-1.9s" d="M52 2h1v1h-1z"/><path style="--d:-2.8s" d="M4 16h1v1h-1z"/><path style="--d:-0.3s" d="M67 11h1v1h-1z"/></svg>
+<button class="tier mokka" id="mokka"><img src="app/mokka.png" width="14" height="15" alt="Mokka"></button><button class="tier kruemel" id="kruemel"><img data-t="maus" src="app/kruemel.png" width="10" height="9" alt="Krümel"></button></div>
 <div><h1 data-t="titel">Mitternachtssnack</h1><p class="by">by Lizzy</p><p class="wer" data-t="wer">Abenteuer mit Mokka und Krümel</p></div>
 <nav>
 <a href="mitternachtssnack/"><img src="app/sushi.png" width="72" height="60" alt=""><span><b><span data-t="titel">Mitternachtssnack</span> <small>(Frogger Clone)</small></b><span data-t="snack">Schleich mit Mokka durch die Küche und sammle Sushi.</span><span class="stand"><span data-t="stand">Aktualisiert:</span> <time id="d1">27.12.2026</time></span></span></a>
@@ -64,8 +73,13 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();frage=e;$('inst').
 $('inst').onclick=async()=>{const f=frage;frage=null;$('inst').hidden=true;await f?.prompt()};
 addEventListener('appinstalled',()=>$('inst').hidden=true);
 if(!app&&(/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))$('ios').hidden=false;
+// Mokka mauzt, Krümel piepst zweimal, passend zu ihren zwei Hüpfern. Jedes Mal etwas anders hoch
+let ac;
+function ton(a,b,d,typ,v,w=0){const n=ac.currentTime+.02+w,o=ac.createOscillator(),g=ac.createGain();o.type=typ;o.frequency.setValueAtTime(a,n);o.frequency.exponentialRampToValueAtTime(b,n+d);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+d)}
+const RUF={mokka:h=>{ton(620*h,900*h,.16,'sawtooth',.07);ton(900*h,430*h,.34,'sawtooth',.07,.16)},kruemel:h=>{ton(1500*h,2300*h,.1,'square',.05);ton(1700*h,2500*h,.12,'square',.05,.28)}};
+for(const i in RUF)$(i).onclick=async()=>{const e=$(i);e.classList.remove('hopp');void e.offsetWidth;e.classList.add('hopp');try{ac??=new(window.AudioContext||webkitAudioContext)();if(ac.state!=='running')await ac.resume();RUF[i](.92+Math.random()*.16)}catch(x){}};
 // Sprache: Deutsch steht im HTML, Englisch hier. Das Kartenduell liest und schreibt dieselbe Einstellung
-const EN={stand:'Updated:',titel:'Midnight Snack',bild:'Mokka and Crumb sitting on a shelf in front of the moon',snack:'Sneak through the kitchen with Mokka and collect sushi.',wer:'Adventures with Mokka and Crumb',duell:'Card Duel',karten:'Collect cards and beat every opponent.',inst:'Install as an app',ios:'To get the app on iPhone or iPad: tap “Share” in Safari, then “Add to Home Screen”.'},DE={};
+const EN={stand:'Updated:',titel:'Midnight Snack',maus:'Crumb',snack:'Sneak through the kitchen with Mokka and collect sushi.',wer:'Adventures with Mokka and Crumb',duell:'Card Duel',karten:'Collect cards and beat every opponent.',inst:'Install as an app',ios:'To get the app on iPhone or iPad: tap “Share” in Safari, then “Add to Home Screen”.'},DE={};
 const teile=[...document.querySelectorAll('[data-t]')],setze=(e,t)=>e.alt!==undefined?e.alt=t:e.textContent=t;
 teile.forEach(e=>DE[e.dataset.t]=e.alt??e.textContent);
 // Datum der letzten Aktualisierung: steht in den Spielen selbst und wird von dort geholt, im HTML steht nur der Stand für den Notfall
