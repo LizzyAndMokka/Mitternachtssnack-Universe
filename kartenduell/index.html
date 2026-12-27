@@ -212,7 +212,7 @@ html[lang=en] .hand:empty::before{content:"No cards in hand"}
 /* leeres Feld in Boostergröße */
 .pack.wood .bag,.pack.wood .lid{background:#2f6b3a}.pack.wood .bag b{color:#e6f5b8}
 .brands{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:440px}.brands button{display:flex;align-items:center;gap:8px;text-align:left;padding:6px 8px;min-width:0;font-size:17px;line-height:1}.brands img{width:30px;height:30px;object-fit:contain;flex:none}.brands span{min-width:0;overflow-wrap:anywhere}.brands small{display:block;font-size:15px;opacity:.85}.brands [aria-pressed=true]{background:var(--gold);color:#2b1a08}
-.teaser{display:flex;align-items:center;gap:10px;text-align:left;max-width:440px;background:#0a2226;padding:8px 12px}.teaser img{width:36px;height:36px;object-fit:contain;flex:none;filter:brightness(0) invert(.55)}
+.teaser.done img{filter:none;width:28px;height:28px}.teaser{display:flex;align-items:center;gap:10px;text-align:left;max-width:440px;background:#0a2226;padding:8px 12px}.teaser img{width:36px;height:36px;object-fit:contain;flex:none;filter:brightness(0) invert(.55)}
 .groves{display:grid;gap:8px;text-align:left}.groves div{display:flex;align-items:center;gap:10px;background:#ffffff12;padding:8px}.groves img{width:38px;height:38px;object-fit:contain;flex:none}.groves b,.groves small{display:block}.groves small{font-size:16px;line-height:1.2}
 .nopack{width:min(210px,56vw,27dvh);aspect-ratio:3/4;background:#0a2226;box-shadow:inset 0 8px 0 #0006,inset 8px 0 0 #0003,0 4px 0 #ffffff14}
 .stage:has(.nopack){cursor:default!important}
@@ -526,11 +526,11 @@ main.laden{min-height:100vh;min-height:100dvh;box-sizing:border-box;align-items:
 <script>window.LADEN=performance.now();/* Eigene Katze und Maus statt der Grundfarben, vom letzten Besuch gemerkt */try{const[h,t]=JSON.parse(localStorage['mokka-laden']);document.querySelector('.mische').innerHTML=h;document.querySelector('.laden h2').textContent=t}catch(e){}</script>
 <div id="toast" popover="manual" role="status"></div>
 <dialog id="dlg" aria-live="polite"><div id="box"></div><button id="shut" data-a="shut">×</button></dialog>
-<script src="bilder.js?v=1.17.0"></script>
-<script src="wald.js?v=1.17.0"></script><script src="motive.js?v=1.17.0"></script>
-<script src="sprache.js?v=1.17.0"></script>
-<script src="karten.js?v=1.17.0"></script>
-<script src="musik.js?v=1.17.0"></script>
-<script src="spiel.js?v=1.17.0"></script>
+<script src="bilder.js?v=1.17.1"></script>
+<script src="wald.js?v=1.17.1"></script><script src="motive.js?v=1.17.1"></script>
+<script src="sprache.js?v=1.17.1"></script>
+<script src="karten.js?v=1.17.1"></script>
+<script src="musik.js?v=1.17.1"></script>
+<script src="spiel.js?v=1.17.1"></script>
 </body>
 </html>
