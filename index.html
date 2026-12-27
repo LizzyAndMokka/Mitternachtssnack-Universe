@@ -67,8 +67,10 @@ button{justify-self:center;align-self:center;min-height:48px;padding:8px 20px;bo
 /* Niedrige Bildschirme: Erklärung weglassen, Schrift etwas kleiner */
 @media(max-height:750px){.satz{display:none}.los{padding:7px 24px 9px;font-size:25px}.wer,.by{font-size:19px;margin:0}.kopf{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:2px 10px}.wer{width:100%}#inst{min-height:40px;padding:2px 18px;font-size:20px}}
 @media(max-height:600px){.vor{display:none}nav{gap:10px}.faecher{min-height:78px}}
+@media(max-height:660px){main:has(#inst:not([hidden])) .szene{width:min(52%,250px,20svh)}}
+@media(max-height:600px){main:has(#inst:not([hidden])){gap:5px}}
 /* Handy quer: Szene und erstes Spiel links, Kartenduell rechts */
-@media(orientation:landscape) and (max-height:520px){main{width:min(100%,820px);display:grid;grid-template:1fr auto auto auto auto 1fr/1fr 1.15fr;gap:8px 18px}nav{display:contents}main>*,.klein{grid-column:1}.szene{grid-row:2;width:min(60%,40svh)}.kopf{grid-row:3}.kopf h1{font-size:min(3.9vw,30px)}.vor{display:block}main:has(#inst:not([hidden])) .vor{display:none}.klein{grid-row:4}#inst,.tipp{grid-row:5}.gross{grid-column:2;grid-row:1/-1}.gross b{font-size:34px}.gross small{font-size:24px}.fahne{right:auto;left:max(12px,env(safe-area-inset-left))}}
+@media(orientation:landscape) and (max-height:520px){main{width:min(100%,820px);display:grid;grid-template:1fr auto auto auto auto auto 1fr/1fr 1.15fr;gap:8px 18px}nav{display:contents}main>*,.klein{grid-column:1}.szene{grid-row:2;width:min(60%,40svh)}.kopf{grid-row:3}.kopf h1{font-size:min(3.9vw,30px)}.vor{display:block}main:has(#inst:not([hidden])) .vor{display:none}.klein{grid-row:4}#inst,.tipp{grid-row:5}.alter{grid-row:6}main:has(#inst:not([hidden])) .szene,main:has(#ios:not([hidden])) .szene{width:min(60%,32svh)}.gross{grid-column:2;grid-row:1/-1}.gross b{font-size:34px}.gross small{font-size:24px}.fahne{right:auto;left:max(12px,env(safe-area-inset-left))}}
 </style>
 </head>
 <body>
@@ -84,6 +86,7 @@ button{justify-self:center;align-self:center;min-height:48px;padding:8px 20px;bo
 </nav>
 <button id="inst" data-t="inst" hidden>Als App installieren</button>
 <p class="tipp" id="ios" data-t="ios" hidden>Als App: Teilen → Zum Home-Bildschirm</p>
+<p class="tipp alter" data-t="alter">Empfohlen ab 8 Jahren</p>
 </main>
 <script>
 // Installieren: Android und Computer melden sich selbst, auf iPhone und iPad geht es nur über das Teilen-Menü
@@ -98,7 +101,7 @@ function ton(a,b,d,typ,v,w=0){const n=ac.currentTime+.02+w,o=ac.createOscillator
 const RUF={mokka:h=>{ton(620*h,900*h,.16,'sawtooth',.07);ton(900*h,430*h,.34,'sawtooth',.07,.16)},kruemel:h=>{ton(1500*h,2300*h,.1,'square',.05);ton(1700*h,2500*h,.12,'square',.05,.28)}};
 for(const i in RUF)$(i).onclick=async()=>{const e=$(i);e.classList.remove('hopp');void e.offsetWidth;e.classList.add('hopp');try{ac??=new(window.AudioContext||webkitAudioContext)();if(ac.state!=='running')await ac.resume();RUF[i](.92+Math.random()*.16)}catch(x){}};
 // Sprache: Deutsch steht im HTML, Englisch hier. Das Kartenduell liest und schreibt dieselbe Einstellung
-const EN={stand:'Updated:',titel:'Midnight Snack',maus:'Crumb',vor:'Where it all began',los:'Play now',wer:'Adventures with Mokka and Crumb',duell:'Card Duel',karten:'Collect cards, build your deck and beat every opponent.',inst:'Install as an app',ios:'As an app: Share → Add to Home Screen'},DE={};
+const EN={stand:'Updated:',titel:'Midnight Snack',maus:'Crumb',vor:'Where it all began',los:'Play now',wer:'Adventures with Mokka and Crumb',duell:'Card Duel',karten:'Collect cards, build your deck and beat every opponent.',inst:'Install as an app',ios:'As an app: Share → Add to Home Screen',alter:'Recommended for ages 8 and up'},DE={};
 const teile=[...document.querySelectorAll('[data-t]')],setze=(e,t)=>e.alt!==undefined?e.alt=t:e.textContent=t;
 teile.forEach(e=>DE[e.dataset.t]=e.alt??e.textContent);
 // Datum der letzten Aktualisierung: steht in den Spielen selbst und wird von dort geholt, im HTML steht nur der Stand für den Notfall
