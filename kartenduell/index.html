@@ -313,9 +313,9 @@ p .sg{width:21px;height:21px;padding:2px;vertical-align:-5px;margin-right:5px}
 .fig.tg .pi>img{opacity:.45}
 .hop{animation:hop .3s}.foe .hop{animation-name:hopd}
 @keyframes hop{50%{transform:translateY(-34%)}}@keyframes hopd{50%{transform:translateY(34%)}}
-.num{position:absolute;left:50%;top:30%;z-index:5;translate:-50% 0;font:700 38px/1 "Pixelify Sans",monospace;color:#fff;background:#c9322a;padding:2px 9px 6px;pointer-events:none;animation:num .9s forwards;white-space:nowrap}
-.num.h{background:#2f7d4c}.num.b{background:#3a7fa8;font-size:24px}
-.life .num{top:-6px;font-size:28px}
+.num{position:absolute;left:50%;top:30%;z-index:5;translate:-50% 0;font:700 50px/.8 VT323,ui-monospace,monospace;color:#fff;background:#c9322a;padding:5px 9px 7px;pointer-events:none;animation:num .9s forwards;white-space:nowrap}
+.num.h{background:#2f7d4c}.num.b{background:#3a7fa8;font:700 24px/1 "Pixelify Sans",monospace;padding:2px 9px 6px}
+.life .num{top:-6px;font-size:38px}
 @keyframes num{0%{transform:scale(.4)}25%{transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-16px)}}
 .info{background:var(--paper);color:var(--brown);height:clamp(92px,15dvh,118px);box-sizing:border-box;padding:6px 10px 8px;display:flex;gap:10px;align-items:center;font-size:19px;line-height:1.02}
 .info p{flex:1;min-width:0;max-height:100%;overflow-y:auto;scrollbar-width:none}.info button{flex:none}.info.eng{gap:6px;padding:4px 7px 5px;line-height:1}.info.eng button{font-size:16px;padding:5px 6px 8px}@media(min-width:640px){.info{height:78px}}.info b{font-weight:400;color:#a3321c}
@@ -470,6 +470,11 @@ dialog.rolle{background:none;border:0;outline:none!important;padding:0 6px;overf
 .rolle #box::before{box-shadow:none;margin-bottom:2px}.rolle #box::after{margin-top:4px}.rolle #box h2{color:var(--brown);text-shadow:none;padding:0 40px}.rolle .log{background:none;width:calc(100% - 28px);max-height:min(50dvh,440px);padding:2px 0}.rolle .log .turnline{border-color:#d9c391}
 .rolle #shut,.rolle #shut:hover{top:0;margin:34px 20px -74px;background:none;box-shadow:none;color:#8c2413}
 /* Endlosnacht: funkelnde Sterne, die nächsten Gegner schwingen nacheinander und hüpfen beim Antippen */
+/* Rückblick nach dem Kampf: das letzte Bild des Duells, statt der Hand steht der Kampflog darunter, im Querformat daneben */
+.blick{display:flex;align-items:center;justify-content:center;gap:10px;min-height:42px;padding:4px 16px 8px}.blick .ic{width:24px!important;height:24px!important}@media(max-height:700px){.blick{min-height:36px;padding:2px 14px 6px;margin:-2px 0}#box:has(.blick):has(.trail) .big.small{width:88px}}
+.rueck{position:fixed;inset:0;z-index:50;overflow:auto;background:var(--bg) conic-gradient(#123a41 25%,#0f3238 0 50%,#123a41 0 75%,#0f3238 0) 0 0/64px 64px;text-align:left;font-size:20px}.rueck .duel{box-sizing:border-box;grid-template-rows:auto minmax(96px,1fr) minmax(96px,1fr) auto minmax(225px,1.2fr)}.rueck .duel.ruled{grid-template-rows:auto auto minmax(90px,1fr) minmax(90px,1fr) auto minmax(215px,1.2fr)}.rueck .duel button:not(.go){cursor:default}
+.nach{display:flex;flex-direction:column;align-items:center;gap:7px;min-height:0;min-width:0}.nach h2{font-size:24px;line-height:1;margin:0}.nach .log{flex:1;min-height:0;max-height:none;box-sizing:border-box}.nach .go{flex:none;min-width:160px}
+@media(min-width:640px) and (min-aspect-ratio:11/10){.rueck .duel{grid-template-rows:auto minmax(0,1fr) minmax(0,1fr) auto}.rueck .duel.ruled{grid-template-rows:auto auto minmax(0,1fr) minmax(0,1fr) auto}.rueck .nach{grid-column:2;grid-row:1/5}.rueck .ruled .nach{grid-row:2/6}}
 /* Ladebildschirm: Die drei Startkarten tauschen reihum die Plätze. Die Tiefe steckt in translate3d, so läuft es auch weiter, während die Bilder gemalt werden */
 main.laden{min-height:100vh;min-height:100dvh;box-sizing:border-box;align-items:center;justify-content:center;gap:44px;text-align:center}.mische{position:relative;width:min(38vw,150px);aspect-ratio:5/7;transform-style:preserve-3d;pointer-events:none}.mische .card{position:absolute;inset:0;will-change:transform;animation:mischen 2.1s -.16s infinite both}.mische .card:nth-child(1){transform:translate3d(-66%,6%,0) rotate(-9deg)}.mische .card:nth-child(2){transform:translate3d(0,-4%,20px);animation-delay:-.86s}.mische .card:nth-child(3){transform:translate3d(66%,6%,0) rotate(9deg);animation-delay:-1.56s}
 @keyframes mischen{0%,8%{transform:translate3d(-66%,6%,0) rotate(-9deg);animation-timing-function:ease-in-out}33.3%,41.3%{transform:translate3d(0,-4%,20px) rotate(0deg);animation-timing-function:ease-in-out}66.6%,74.6%{transform:translate3d(66%,6%,0) rotate(9deg);animation-timing-function:ease-in}87%{transform:translate3d(0,-26%,-20px) rotate(0deg);animation-timing-function:ease-out}to{transform:translate3d(-66%,6%,0) rotate(-9deg)}}@media(prefers-reduced-motion:reduce){.mische .card{animation:none}}
@@ -521,11 +526,11 @@ main.laden{min-height:100vh;min-height:100dvh;box-sizing:border-box;align-items:
 <script>window.LADEN=performance.now();/* Eigene Katze und Maus statt der Grundfarben, vom letzten Besuch gemerkt */try{const[h,t]=JSON.parse(localStorage['mokka-laden']);document.querySelector('.mische').innerHTML=h;document.querySelector('.laden h2').textContent=t}catch(e){}</script>
 <div id="toast" popover="manual" role="status"></div>
 <dialog id="dlg" aria-live="polite"><div id="box"></div><button id="shut" data-a="shut">×</button></dialog>
-<script src="bilder.js?v=1.14.3"></script>
-<script src="wald.js?v=1.14.3"></script><script src="motive.js?v=1.14.3"></script>
-<script src="sprache.js?v=1.14.3"></script>
-<script src="karten.js?v=1.14.3"></script>
-<script src="musik.js?v=1.14.3"></script>
-<script src="spiel.js?v=1.14.3"></script>
+<script src="bilder.js?v=1.15.0"></script>
+<script src="wald.js?v=1.15.0"></script><script src="motive.js?v=1.15.0"></script>
+<script src="sprache.js?v=1.15.0"></script>
+<script src="karten.js?v=1.15.0"></script>
+<script src="musik.js?v=1.15.0"></script>
+<script src="spiel.js?v=1.15.0"></script>
 </body>
 </html>
