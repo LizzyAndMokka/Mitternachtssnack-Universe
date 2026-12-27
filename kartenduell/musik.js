@@ -43,6 +43,10 @@ const SONGS={
  lynx:{bpm:122,gain:1.4,bar:8,swing:.2,lead:'pluck',back:'soft',arp:'...1..2.',bass:[[0,0,1],[3,1,1],[6,2,1]],drums:'k..h.kh.',
   a:{chords:'Cm Cm Fm G7 Cm G# Fm G7',tune:'r:1 G5:1 r:1 D#5:1 C5:2 r:2|r:1 G5:1 r:1 G#5:1 G5:2 D#5:2|F5:1 G#5:1 C6:2 r:2 G#5:2|G5:2 F5:1 D5:1 B4:2 r:2|r:1 G5:1 r:1 D#5:1 C5:2 G5:2|C6:2 G#5:2 D#5:2 r:2|F5:1 r:1 G#5:1 r:1 F5:2 C5:2|D5:2 B4:2 G4:2 r:2'},
   b:{chords:'G# D# Fm Cm G# D# G7 Cm',tune:'C6:3 A#5:1 G#5:4|A#5:3 G5:1 D#5:4|G#5:1 r:1 F5:1 r:1 C5:4|G5:3 F5:1 D#5:2 C5:2|D#6:2 C6:2 G#5:4|D6:2 A#5:2 G5:4|F5:1 G5:1 B5:2 D6:2 B5:2|C6:4 r:4'}},
+ // Pilzkreis: schwer und mürrisch, dazwischen ein Ringelreihen
+ pilz:{bpm:84,bar:8,swing:.15,lead:'pluck',back:'soft',arp:'1..2..3.',bass:[[0,0,2],[3,0,1],[4,1,2]],drums:'k..kk.h.',
+  a:{chords:'Dm Dm Gm A7 Dm F Gm A7',tune:'D5:3 F5:1 A5:2 F5:2|D5:3 F5:1 A5:4|A#5:3 A5:1 G5:2 D5:2|C#5:2 E5:2 A4:4|D5:3 F5:1 A5:2 D6:2|C6:3 A5:1 F5:4|A#5:2 G5:2 D5:2 G5:2|A5:2 E5:2 C#5:4'},
+  b:{chords:'F C Dm A7 F C Gm A7',tune:'A5:1 C6:1 A5:1 F5:1 C5:4|G5:1 E5:1 G5:1 C6:1 G5:4|F5:1 A5:1 D6:2 A5:4|E5:2 G5:2 C#5:4|A5:1 C6:1 F6:2 C6:4|E6:1 C6:1 G5:2 E5:4|D6:2 A#5:2 G5:4|A5:6 r:2'}},
  // Wacholder: ruft durch den nächtlichen Wald
  uhu:{bpm:98,bar:8,lead:'flute',back:'pluck',arp:'.1.2.3.2',bass:[[0,0,3],[4,1,2]],drums:'k..hk.h.',
   a:{chords:'Dm Gm Dm A7 Dm A# Gm A7',tune:'D5:3 F5:1 A5:2 F5:2|A#5:3 A5:1 G5:4|F5:3 E5:1 D5:4|E5:2 C#5:2 A4:4|D5:1 r:1 D5:1 r:1 A5:4|A#5:2 A5:1 G5:1 F5:2 D5:2|G5:3 F5:1 D5:2 A#4:2|A4:2 C#5:2 E5:4'},
