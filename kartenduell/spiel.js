@@ -7,7 +7,7 @@ const pics={},cans={};
 
 /* Spielstand in diesem Browser. c Sammlung, d Deck, n Erdnüsse, p Booster, rs Siege je Runde und Gegner, r gewählte Runde, o Tauschangebote, ox seit dem letzten Duell getauscht, snd Ton an, mu Musik an, g laufendes Duell, e laufende Endlosnacht, hi Bestenliste, nm Name, m und m2 Mokkas Talente, f Glitzerkarten (1 = eingeschaltet, 0 = gefunden, aber aus), b gekaufte Rückseiten (1 = einfach, 2 = Glitzer an, 3 = Glitzer gekauft, aber aus), bk benutzte Rückseite, fo gekaufte Farben, fc eigene Katze, fm eigene Maus, ds drei Decks (d ist immer das benutzte mit der Nummer di), dn ihre Namen, dq Tagesaufgaben, ap abgeholte Albumseiten, tp Pokale, pr entdeckte Paare, qz gelöste Rätsel, du laufendes Duell zu zweit, an wer das nächste Duell anfängt (0 = du), az dasselbe für zu zweit, la Sprache (de oder en), nw neue Karten, die noch niemand groß angesehen hat, st Geschichte schon erzählt, pw Waldbooster, wa Waldtierchen schon angekündigt, at wo Mokka auf dem Weg der Kampagne steht, uh Siege gegen Wacholder im Wald, t letzte Chance bereit (1) oder verbraucht (0) */
 // Bei jeder Änderung hochzählen
-const VERSION='1.84',STAND='27.12.2026';
+const VERSION='1.85',STAND='27.12.2026';
 const SAVE='mokka-karten';
 let S={c:{},d:[...START],n:0,p:2,rs:[[0,0,0,0,0]],r:0,o:[],snd:true,seen:false,g:null,m:null,m2:null,f:{},b:{mokka:1},bk:'mokka',t:1,e:null,hi:[],nm:'',ox:0,mu:1,fo:{},fc:'cat0',fm:'mouse0',ds:[[],[],[]],di:0,dn:['Deck 1','Deck 2','Deck 3'],dq:null,ap:{},tp:{},pr:{},qz:{},du:null,an:0,az:0,la:'de',st:0,pw:0,wa:0,uh:0,at:null,ca:0,ws:[[0,0,0,0,0]],wr:0,wt:null,nw:{},ls:null,tt:0,tn:{},tg:{},nb:0};
 for(const k of START)S.c[k]=(S.c[k]||0)+1;
@@ -168,7 +168,7 @@ const close=()=>$('dlg').open&&$('dlg').close();
 const band=()=>window.MUSIK?.set(!S.snd||!S.mu||omen?null:G?duo?duo.song:F.k:'menu',{speed:G&&!duo&&quiz<0?1+Math.min(5,run?S.e.n/5|0:rnd)*.04:1,wait:G?.4:1.6});
 const volume=()=>!S.snd?[T('Ton'),T('aus')]:S.mu?[T('Ton'),T('an')]:[T('Ohne'),T('Musik')];
 const SUBS=['pets','goals','riddles','duo','cabinet'];
-function render(){
+function render(){document.body.classList.toggle('himmel',tab==='riddles'&&!G);
  band();
  if(G)return drawDuel();
  daily();bloom();review();
@@ -357,7 +357,7 @@ function puzzleBits(){if(teile)return teile;const m=roofScene().getContext('2d')
 const bit=(i,front)=>`<img class="teil" src="${puzzleBits()[i][+!!front]}" alt="">`;
 function riddlePage(){const n=Object.keys(S.qz).length,all=K.RIDDLES.length,next=K.RIDDLES.findIndex((r,i)=>!S.qz[i]);
  return`${banner('rz',T('Knobelecke'),T('Rätsel'))}<p class="lead mitte">${T`Gewinne mit festen Karten in einem einzigen Zug! Jedes neu gelöste Rätsel bringt ${QUIZPAY} Nüsse und deckt ein Stück vom Bild auf. Ist es fertig, bekommst du eine besondere Rückseite.`}</p>
- <div class="tisch"><div class="sitz" aria-hidden="true">${img('me')}${img('pal')}</div><div class="quizzes ${n>=all?'fertig':''}">${K.RIDDLES.map((r,i)=>`<button data-a="riddle:${i}" class="${S.qz[i]?'done':''} ${i===next?'dran':''}" aria-label="${T`Rätsel ${i+1}${S.qz[i]?T(', gelöst'):''}`}">${bit(i,S.qz[i])}<b>${i+1}</b></button>`).join('')}</div>
+ <div class="tisch"><div class="quizzes ${n>=all?'fertig':''}"><div class="sitz" aria-hidden="true">${img('me')}${img('pal')}</div>${K.RIDDLES.map((r,i)=>`<button data-a="riddle:${i}" class="${S.qz[i]?'done':''} ${i===next?'dran':''}" aria-label="${T`Rätsel ${i+1}${S.qz[i]?T(', gelöst'):''}`}">${bit(i,S.qz[i])}<b>${i+1}</b></button>`).join('')}</div>
  <p class="stand">${icon('puzzle')}<span>${n>=all?T('Geschafft, das Bild ist fertig!'):T`${n} von ${all} gelöst`}</span></p><span class="bar"><i style="width:${n/all*100}%"></i></span><button class="preisk" data-a="back:puzzle"><i class="mini">${motif('puzzle',S.b.puzzle===2)}</i><span><b>${T`Rückseite Puzzle`}</b><small>${S.b.puzzle?T('Gehört dir'):T('Für das fertige Bild')}</small></span></button></div>
  <div class="row mid"><button data-a="tab:home">${T`Zurück`}</button></div>`}
 function puzzle(i){close();duo=null;run=false;quiz=i;F={...FOES[i%5],foil:[]};talk=null;G=K.riddle(K.RIDDLES[i]);diary=[];jotTurn();match++;sel=held=-1;busy=false;note=T`Rätsel ${i+1}: Bring ${F.n} in diesem Zug auf 0!`;tune([392,523,659]);render()}
@@ -812,6 +812,8 @@ function welcome(){if(!S.seen){S.seen=true;save();help()}else if(!S.m)talent();e
   for(let x=0;x<200;x+=7){const h=4+x*13%9;for(let i=0;i<5;i++)box(i<2?'#eafaff':'#9fd8ee',x+i,0,1,h-Math.abs(i-2)*3)}
   document.documentElement.style.setProperty('--burg',`url(${c.toDataURL()})`)}
  for(const k in LEAF){const c=document.createElement('canvas'),g=c.getContext('2d'),[p,m]=LEAF[k];c.width=c.height=11;m.split('|').forEach((l,y)=>[...l].forEach((q,x)=>{if(p[q]){g.fillStyle=p[q];g.fillRect(x,y,1,1)}}));pics['bl-'+k]=c.toDataURL()}
+ // Sternenhimmel der Rätselseite: zwei Kacheln mit 130×130 Punkten, die zweite funkelt
+ for(const[v,n,z]of[['--st1',46,7],['--st2',13,3]]){const c=document.createElement('canvas'),g=c.getContext('2d');c.width=c.height=130;let q=z*9973;const d=m=>(q=(q*1103515245+12345)%2147483648)/2147483648*m|0;for(let i=0;i<n;i++){const x=2+d(126),y=2+d(126),f=['#8fa6ff','#e8ecff','#c5d0ee','#ffd35c'][d(4)];g.fillStyle=f;g.globalAlpha=v==='--st2'?1:.45+d(4)*.15;g.fillRect(x,y,1,1);if(v==='--st2'&&i%2){g.globalAlpha=.55;g.fillRect(x-1,y,3,1);g.fillRect(x,y-1,1,3)}}document.documentElement.style.setProperty(v,`url(${c.toDataURL()})`)}
  // Muster der Puzzle-Rückseite, 16×16 Punkte, nahtlos
  {const c=document.createElement('canvas'),g=c.getContext('2d');c.width=c.height=16;const W=[1,2,2],nose=(d,t)=>d<3&&Math.abs(t-3.5)<W[d];for(let y=0;y<16;y++)for(let x=0;x<16;x++){const a=x%8,b=y%8;let l=((x>>3)+(y>>3))%2;if(l?nose(a,b)||nose(7-a,b):nose(b,a)||nose(7-b,a))l=1-l;g.fillStyle=l?'#4459ad':'#2b366e';g.fillRect(x,y,1,1)}document.documentElement.style.setProperty('--puz',`url(${c.toDataURL()})`)}
  for(const k in FLAG){const c=document.createElement('canvas'),g=c.getContext('2d');c.width=30;c.height=18;/* schräg geteilt: links oben die aktuelle Sprache, rechts unten die andere */const f=[k,k==='de'?'en':'de'].map(n=>FLAG[n].split('|'));for(let y=0;y<18;y++)for(let x=0;x<30;x++){const d=(x+.5)/30+(y+.5)/18-1;g.fillStyle=Math.abs(d)<.045?'#fffaf0':DYE[f[d<0?0:1][y>>1][x>>1]];g.fillRect(x,y,1,1)}pics['fl-'+k]=c.toDataURL()}
