@@ -8,7 +8,9 @@ Zwei kleine Pixelspiele rund um die Katze Mokka und die Maus Krümel, by Lizzy.
 
 Kostenlos, ohne Anmeldung und auf Deutsch oder Englisch. Umschalten geht über die Fahne.
 
-*In English: two small pixel games about Mokka the cat and Krümel the mouse. Play them for free in your browser and tap the flag for English.*
+**Empfohlen ab 8 Jahren.** Das ist unsere eigene Einschätzung, keine offizielle Altersfreigabe. Mit etwas Hilfe beim Lesen klappt es auch früher. Es gibt keine Werbung, keinen Chat und keine Käufe mit echtem Geld. Booster (Zufallspäckchen mit Karten) kosten nur Erdnüsse, die man im Spiel verdient.
+
+*In English: two small pixel games about Mokka the cat and Krümel the mouse. Play them for free in your browser and tap the flag for English. Recommended for ages 8 and up (our own estimate, not an official rating). No ads, no chat, no real-money purchases; card packs only cost nuts earned in the game.*
 
 ## Kartenduell
 
@@ -34,7 +36,7 @@ Auf der Website lassen sich die Spiele als App installieren und dann ohne Intern
 - **Android und Computer:** auf „Als App installieren“ tippen
 - **iPhone und iPad:** in Safari auf „Teilen“ und dann auf „Zum Home-Bildschirm“
 
-Spielstände liegen nur im Browser des jeweiligen Geräts und sind hier nicht gesichert.
+Spielstände liegen nur im Browser des jeweiligen Geräts und sind hier nicht gesichert. Beim Kartenduell kann man den Spielstand in den Optionen als Datei sichern und auf einem anderen Gerät wieder laden.
 
 ### Ohne Website
 
