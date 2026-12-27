@@ -7,7 +7,7 @@ const pics={},cans={};
 
 /* Spielstand in diesem Browser. c Sammlung, d Deck, n Erdnüsse, p Booster, rs Siege je Runde und Gegner, r gewählte Runde, o Tauschangebote, ox seit dem letzten Duell getauscht, snd Ton an, mu Musik an, g laufendes Duell, e laufende Endlosnacht, hi Bestenliste, nm Name, m und m2 Mokkas Talente, f Glitzerkarten (1 = eingeschaltet, 0 = gefunden, aber aus), b gekaufte Rückseiten (1 = einfach, 2 = Glitzer an, 3 = Glitzer gekauft, aber aus), bk benutzte Rückseite, fo gekaufte Farben, fc eigene Katze, fm eigene Maus, ds drei Decks (d ist immer das benutzte mit der Nummer di), dn ihre Namen, dq Tagesaufgaben, ap abgeholte Albumseiten, tp Pokale, pr entdeckte Paare, qz gelöste Rätsel, du laufendes Duell zu zweit, an wer das nächste Duell anfängt (0 = du), az dasselbe für zu zweit, la Sprache (de oder en), nw neue Karten, die noch niemand groß angesehen hat, st Geschichte schon erzählt, pw Waldbooster, wa Waldtierchen schon angekündigt, at wo Mokka auf dem Weg der Kampagne steht, uh Siege gegen Wacholder im Wald, t letzte Chance bereit (1) oder verbraucht (0) */
 // Bei jeder Änderung hochzählen
-const VERSION='1.58',STAND='27.12.2026';
+const VERSION='1.59',STAND='27.12.2026';
 const SAVE='mokka-karten';
 let S={c:{},d:[...START],n:0,p:2,rs:[[0,0,0,0,0]],r:0,o:[],snd:true,seen:false,g:null,m:null,m2:null,f:{},b:{mokka:1},bk:'mokka',t:1,e:null,hi:[],nm:'',ox:0,mu:1,fo:{},fc:'cat0',fm:'mouse0',ds:[[],[],[]],di:0,dn:['Deck 1','Deck 2','Deck 3'],dq:null,ap:{},tp:{},pr:{},qz:{},du:null,an:0,az:0,la:'de',st:0,pw:0,wa:0,uh:0,at:null,ca:0,ws:[[0,0,0,0,0]],wr:0,wt:null,nw:{}};
 for(const k of START)S.c[k]=(S.c[k]||0)+1;

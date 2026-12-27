@@ -337,8 +337,8 @@ p .sg{width:21px;height:21px;padding:2px;vertical-align:-5px;margin-right:5px}
 .bubble.neu{animation:pop .25s}
 .word{display:flex;align-items:center;gap:12px;width:100%;background:#fffaf0;color:var(--brown);padding:8px 12px;text-align:left;font-size:21px}
 .word img{width:52px;height:48px;object-fit:contain;flex:none}
-.hand{display:flex;gap:7px;overflow-x:auto;padding:12px 4px 7px;justify-content:safe center}
-.hand .card{flex:none;width:clamp(76px,min(20vw,14dvh),104px)}
+.hand{display:flex;gap:7px;overflow-x:auto;padding:12px 4px 7px;justify-content:safe center;align-items:center;box-sizing:border-box;--kw:clamp(76px,min(20vw,14dvh),104px);min-height:calc(var(--kw)*1.4 + 19px)} /* immer so hoch wie eine Karte, auch leer */
+.hand .card{flex:none;width:var(--kw)}
 .hand .card.dim .in{filter:brightness(.62)}
 .hand .card[aria-pressed=true]{transform:translateY(-9px)}
 .hand .card[aria-pressed=true] .in{outline:4px solid var(--gold)}
@@ -448,11 +448,11 @@ dialog .fl{color:var(--gold)}
 <div id="app"><main><h2>Karten werden gemischt …</h2></main></div>
 <div id="toast" popover="manual" role="status"></div>
 <dialog id="dlg" aria-live="polite"><div id="box"></div><button id="shut" data-a="shut">×</button></dialog>
-<script src="bilder.js?v=1.58"></script>
-<script src="wald.js?v=1.58"></script><script src="motive.js?v=1.58"></script>
-<script src="sprache.js?v=1.58"></script>
-<script src="karten.js?v=1.58"></script>
-<script src="musik.js?v=1.58"></script>
-<script src="spiel.js?v=1.58"></script>
+<script src="bilder.js?v=1.59"></script>
+<script src="wald.js?v=1.59"></script><script src="motive.js?v=1.59"></script>
+<script src="sprache.js?v=1.59"></script>
+<script src="karten.js?v=1.59"></script>
+<script src="musik.js?v=1.59"></script>
+<script src="spiel.js?v=1.59"></script>
 </body>
 </html>
