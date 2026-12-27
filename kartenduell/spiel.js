@@ -7,7 +7,7 @@ const pics={},cans={};
 
 /* Spielstand in diesem Browser. c Sammlung, d Deck, n Erdnüsse, p Booster, rs Siege je Runde und Gegner, r gewählte Runde, o Tauschangebote, ox seit dem letzten Duell getauscht, snd Ton an, mu Musik an, g laufendes Duell, e laufende Endlosnacht, hi Bestenliste, nm Name, m und m2 Mokkas Talente, f Glitzerkarten (1 = eingeschaltet, 0 = gefunden, aber aus), b gekaufte Rückseiten (1 = einfach, 2 = Glitzer an, 3 = Glitzer gekauft, aber aus), bk benutzte Rückseite, fo gekaufte Farben, fc eigene Katze, fm eigene Maus, ds drei Decks (d ist immer das benutzte mit der Nummer di), dn ihre Namen, dq Tagesaufgaben, ap abgeholte Albumseiten, tp Pokale, pr entdeckte Paare, qz gelöste Rätsel, du laufendes Duell zu zweit, an wer das nächste Duell anfängt (0 = du), az dasselbe für zu zweit, la Sprache (de oder en), nw neue Karten, die noch niemand groß angesehen hat, st Geschichte schon erzählt, pw Waldbooster, wa Waldtierchen schon angekündigt, at wo Mokka auf dem Weg der Kampagne steht, uh Siege gegen Wacholder im Wald, t letzte Chance bereit (1) oder verbraucht (0) */
 // Bei jeder Änderung hochzählen
-const VERSION='1.80',STAND='27.12.2026';
+const VERSION='1.81',STAND='27.12.2026';
 const SAVE='mokka-karten';
 let S={c:{},d:[...START],n:0,p:2,rs:[[0,0,0,0,0]],r:0,o:[],snd:true,seen:false,g:null,m:null,m2:null,f:{},b:{mokka:1},bk:'mokka',t:1,e:null,hi:[],nm:'',ox:0,mu:1,fo:{},fc:'cat0',fm:'mouse0',ds:[[],[],[]],di:0,dn:['Deck 1','Deck 2','Deck 3'],dq:null,ap:{},tp:{},pr:{},qz:{},du:null,an:0,az:0,la:'de',st:0,pw:0,wa:0,uh:0,at:null,ca:0,ws:[[0,0,0,0,0]],wr:0,wt:null,nw:{},ls:null,tt:0,tn:{},tg:{},nb:0};
 for(const k of START)S.c[k]=(S.c[k]||0)+1;
@@ -199,8 +199,15 @@ function rattle(b){const boss=b.matches('.lair'),c=boss?'beben':'ruck';b.classLi
  tone(85,34,1.3,'sawtooth',.16);tone(58,30,1.5,'triangle',.3);tone(180,52,.7,'square',.05,.12);crackle(420,70,1.3,.5);for(let i=0;i<7;i++)tone(i%2?430:560,i%2?300:380,.07,'square',.04,.1+i*.13)}
 // Tipp auf den Spielnamen: eine La-Ola-Welle durch die Buchstaben, dazu knabbert es
 let waving=false,munching=false;
+// Das Kampagnenband wird für die Welle in schmale Streifen geschnitten, die nacheinander hochgehen; die Buchstaben laufen im selben Takt mit
+const SWEEP=620;
+function cloth(h,bd){const H=h.getBoundingClientRect(),b=bd.getBoundingClientRect(),n=Math.ceil(H.width/8),t=document.createElement('span');t.className='tuch';t.ariaHidden='true';
+ const st=`left:${b.left-H.left}px;width:${b.width}px;height:${b.height}px`;
+ t.innerHTML=Array.from({length:n},(_,i)=>`<span style="clip-path:inset(-30px ${H.width-i*8-8.5}px -30px ${i*8}px);animation-delay:${Math.round(i*8/H.width*SWEEP)}ms"><i class="rib"></i><i class="plate" style="${st}"></i></span>`).join('');
+ h.querySelectorAll('.la>i').forEach(e=>{const r=e.getBoundingClientRect();e.style.animationDelay=Math.round((r.left+r.width/2-H.left)/H.width*SWEEP)+'ms'});
+ h.prepend(t);h.classList.add('flow');return()=>{t.remove();h.classList.remove('flow')}}
 const bite=(v=.4)=>{crackle(3400,1100,.07,v);tone(210,120,.04,'square',.02)};
-function wave(v,e){const h=e?.target?.closest('h1,h2')||document.querySelector('header h1');if(waving||!h)return;waving=true;const bd=h.querySelector('.band');if(bd)bd.style.width=bd.getBoundingClientRect().width+'px';const w=document.createTreeWalker(h,4),l=[];while(w.nextNode())l.push(w.currentNode);const undo=l.map((n,z)=>{const s=document.createElement('span');s.className='la';s.append(...[...n.data].map((c,i)=>{const e=document.createElement('i');e.textContent=c;e.style.animationDelay=(i+z*4)*32+'ms';return e}));n.replaceWith(s);return()=>s.replaceWith(n)});
+function wave(v,e){const h=e?.target?.closest('h1,h2')||document.querySelector('header h1');if(waving||!h)return;waving=true;const bd=h.querySelector('.band');if(bd)bd.style.width=bd.getBoundingClientRect().width+'px';const w=document.createTreeWalker(h,4),l=[];while(w.nextNode())l.push(w.currentNode);const undo=l.map((n,z)=>{const s=document.createElement('span');s.className='la';s.append(...[...n.data].map((c,i)=>{const e=document.createElement('i');e.textContent=c;e.style.animationDelay=(i+z*4)*32+'ms';return e}));n.replaceWith(s);return()=>s.replaceWith(n)});if(bd)undo.push(cloth(h,bd));
  for(let i=0;i<7;i++)setTimeout(bite,i*125+(i%2)*25,.3);setTimeout(()=>{undo.forEach(f=>f());if(bd)bd.style.width='';waving=false},1500)}
 // Tipp auf die Erdnuss: Krümel knabbert sie wirklich auf, eine ist danach weg
 function munch(){const b=document.querySelector('.nuts');if(munching||!b)return;if(S.n<1){tone(1500,900,.16,'square',.04);return toast(T`${myMouse()} schnuppert: Hier ist keine Erdnuss mehr.`)}
