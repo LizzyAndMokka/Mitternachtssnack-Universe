@@ -13,12 +13,22 @@ let zug0=null;addEventListener('touchstart',e=>{const t=e.touches[0];zug0=e.touc
 addEventListener('touchmove',e=>{if(!zug0||!e.cancelable||!document.querySelector('.duel')||e.target.closest?.('.log'))return;const t=e.touches[0],x=t.clientX-zug0[0],y=t.clientY-zug0[1];if(y<=0||y<Math.abs(x))return;for(let n=e.target;n?.nodeType===1;n=n.parentNode)if(n.scrollTop>0)return;e.preventDefault()},{passive:false});
 addEventListener('contextmenu',e=>{if(e.pointerType!=='mouse'&&!e.target.closest?.('input,.stgross'))e.preventDefault()});
 // Bei jeder Änderung hochzählen
-const VERSION='1.29.0',STAND='27.12.2026';
+const VERSION='1.29.1',STAND='27.12.2026';
 const SAVE='mokka-karten';
 let S={c:{},d:[...START],n:0,p:2,rs:[[0,0,0,0,0]],r:0,o:[],snd:true,seen:false,g:null,m:null,m2:null,f:{},b:{mokka:1},bk:'mokka',t:1,e:null,hi:[],nm:'',ox:0,mu:1,fo:{},fc:'cat0',fm:'mouse0',ds:[[],[],[]],di:0,dn:['Deck 1','Deck 2','Deck 3'],dq:null,ap:{},tp:{},pr:{},qz:{},du:null,an:0,az:0,la:'de',st:0,pw:0,wa:0,uh:0,at:null,ca:0,ws:[[0,0,0,0,0]],wr:0,wt:null,nw:{},ls:null,tt:0,tn:{},tg:{},nb:0,/* tf: wie oft alle Tagesaufgaben geschafft (bis 3), xs: Überraschung in den Extras angesehen */tf:0,xs:0,/* nl: schon gegen diesen Gegner verloren, no: wie weit seine Seite im Notizbuch gelesen ist */nl:{},no:{},/* fr: vor Duellen nach dem Deck fragen, fe: fehlende Karten in der Sammlung zeigen */fr:1,fe:1,/* ef: Erzfeind, w Siege, s laufendes Duell, l sein Kampflog, da schon angekündigt, z Zerfall schon erlebt (vorher wird nichts davon verraten) */ef:{w:0,s:null,l:null,da:0,z:0,/* Siege je Stufe, die vierte ist die Glitzerstufe */b:[0,0,0,0],st:0},/* ei: dasselbe für die alte Eiche */ei:{w:0,s:null,l:null,da:0,z:0,b:[0,0,0,0],st:0},qw:{},ot:0,sz:{w:0,l:0,a:0,b:0,h:0,z:0}};
 for(const k of START)S.c[k]=(S.c[k]||0)+1;
 const BLANK=JSON.stringify(S);/* bis 1.23 zählte nur w: Siege der Reihe nach */const altPilz=()=>{const e=S.ef;if(!e.b){e.b=[+(e.w>0),+(e.w>1),Math.max(0,e.w-2),0];e.st=Math.min(e.w,2);if(!e.b[e.st]&&!(S.rs.length>e.st+1))e.st=Math.max(0,e.w-1)}};
-try{const a=JSON.parse(localStorage.getItem(SAVE));if(a&&a.c){S={...S,...a};if(a.tt===undefined)S.tt=a.m?1:0;/* Siege der Kampagnen standen schon immer im Spielstand, alles andere zählt erst ab hier */if(!a.sz)S.sz={w:[...S.rs,...S.ws].flat().reduce((n,v)=>n+(+v||0),0),l:0,a:0,b:0,h:0,z:0,ab:a.rs||a.w?new Date().toISOString().slice(0,10):0};S.d=S.d.filter(k=>D[k]);if(a.w&&!a.rs)S.rs=[a.w];delete S.w;if(S.rs.length<5&&S.rs[S.rs.length-1][4])S.rs.push([0,0,0,0,0]);while(S.rs.length>5&&!S.rs.at(-1).some(n=>n)&&!(S.g&&S.g.q>=S.rs.length-1))S.rs.pop();if(!S.rs[S.r])S.r=S.rs.length-1;if(!S.ws[S.wr])S.wr=S.ws.length-1;if(!a.ws&&S.g?.f===5){S.g.f=9;S.g.q=0;S.ca=1}}}catch(e){}
+// stand: was zuletzt gelesen oder gespeichert wurde. Steht dort etwas anderes, hat ein zweites Fenster weitergespielt
+let stand=null;
+// Beschädigte Teile eines Spielstands fallen auf ihren Anfangswert zurück, der Rest bleibt erhalten
+function heile(a){const P=JSON.parse(BLANK),art=v=>Array.isArray(v)?'l':typeof v==='boolean'?'number':v===null?'null':typeof v,duell=s=>s?.p?.length===2&&s.p.every(p=>p&&Array.isArray(p.board)&&Array.isArray(p.hand)&&Array.isArray(p.deck));
+ for(const k in P)if(k in a&&P[k]!==null&&(art(a[k])!==art(P[k])||typeof a[k]==='number'&&!Number.isFinite(a[k])))delete a[k];
+ for(const k of['rs','ws'])if(a[k]){a[k]=a[k].filter(r=>Array.isArray(r)&&r.length===5);if(!a[k].length)delete a[k]}
+ if(a.g&&!(Number.isInteger(a.g.f)&&a.g.f>=0&&a.g.f<10&&duell(a.g.s)))a.g=null;
+ if(a.e&&(!Number.isFinite(a.e.n)||!Array.isArray(a.e.order)||a.e.s&&!duell(a.e.s)))a.e=null;
+ if(a.du&&!duell(a.du.s))a.du=null;if(a.dq&&!(Array.isArray(a.dq.l)&&a.dq.l.every(t=>t&&t.k)))a.dq=null;
+ for(const k of['ef','ei'])if(a[k]?.s&&!duell(a[k].s))a[k].s=a[k].l=null;if(a.ei)a.ei={...P.ei,...a.ei};return a}
+try{const a=JSON.parse(stand=localStorage.getItem(SAVE));if(a&&a.c){heile(a);S={...S,...a};if(a.tt===undefined)S.tt=a.m?1:0;/* Siege der Kampagnen standen schon immer im Spielstand, alles andere zählt erst ab hier */if(!a.sz)S.sz={w:[...S.rs,...S.ws].flat().reduce((n,v)=>n+(+v||0),0),l:0,a:0,b:0,h:0,z:0,ab:a.rs||a.w?new Date().toISOString().slice(0,10):0};S.d=S.d.filter(k=>D[k]);if(a.w&&!a.rs)S.rs=[a.w];delete S.w;if(S.rs.length<5&&S.rs[S.rs.length-1][4])S.rs.push([0,0,0,0,0]);while(S.rs.length>5&&!S.rs.at(-1).some(n=>n)&&!(S.g&&S.g.q>=S.rs.length-1))S.rs.pop();if(!S.rs[S.r])S.r=S.rs.length-1;if(!S.ws[S.wr])S.wr=S.ws.length-1;if(!a.ws&&S.g?.f===5){S.g.f=9;S.g.q=0;S.ca=1}}}catch(e){}
 S.ds=S.ds.map(d=>d.filter(k=>D[k]));
 // Auf der Website liegen beide Spiele nebeneinander, und die Startseite merkt sich die gewählte Sprache für alle
 const SITE=location.pathname.includes('/kartenduell/'),TONGUE='mokka-sprache',VOLL=3;
@@ -26,7 +36,11 @@ if(SITE)try{const l=localStorage.getItem(TONGUE);if(l==='en'||l==='de')S.la=l}ca
 /* Probekampf: Wer am verschlossenen Erzfeind fünfmal ans Schloss tippt, darf ihn ausprobieren. probe = der echte Spielstand; solange er dort liegt, wird nichts gespeichert */
 let probe='',klopf=0;
 altPilz();
-const save=()=>{S.ds[S.di]=S.d;if(probe)return;try{localStorage.setItem(SAVE,JSON.stringify(S))}catch(e){}};
+const save=()=>{S.ds[S.di]=S.d;if(probe)return;try{if(fremd())return ueberholt();const neu=JSON.stringify(S);localStorage.setItem(SAVE,neu);stand=neu}catch(e){}};
+// Das Spiel ist zweimal offen: Es gilt immer das Fenster, in dem zuletzt gespielt wurde. Das andere speichert nichts mehr und lädt sich neu, sobald man es ansieht
+const fremd=()=>{const d=localStorage.getItem(SAVE);return d!==null&&d!==stand};
+function ueberholt(){if(document.hidden)return;if(SITE)location.reload();else dialog(`<h2>${T`Hier geht es nicht weiter`}</h2><p>${T`Du hast in einem anderen Fenster weitergespielt. Lade das Spiel hier neu, dann ist alles auf dem neuesten Stand.`}</p><button class="go" data-a="neuladen">${T`Neu laden`}</button>`)}
+for(const[z,e]of[[window,'focus'],[document,'visibilitychange'],[window,'pageshow']])z.addEventListener(e,()=>{try{if(!probe&&!document.hidden&&fremd())ueberholt()}catch(e){}});
 // Mokkas Talente: eins am Anfang, ein zweites nach dem ersten Sieg über Eddi; sie gelten dauerhaft
 const TALENT={life:['Dickes Fell','Du startest jedes Duell mit 2 Leben mehr.','ninth'],skip:['Geduldige Pfote','Wenn du aussetzt, hast du im nächsten Zug ein Häppchen mehr.','nigiri_0'],pack:['Glücksnase','In manchen Boostern steckt eine sechste Karte.','gift'],sort:['Lieblingssorte','Bei allen Sushis deiner liebsten Sorte zählt die Zusatzwirkung doppelt.','maki_3']},LUCKY=.2;
 // Lieblingssorte: S.ls = Nummer der Sorte. Der erste Griff ist frei, jeder Wechsel kostet. S.tt = 1: darf einmal ein altes Talent dagegen tauschen
@@ -894,7 +908,7 @@ const ACT={
  story,told(){close();if(S.st)return;S.st=1;save();welcome()},
  lang(){S.la=toggle();save();if(SITE)try{localStorage.setItem(TONGUE,S.la)}catch(e){}speech();tone(500,800,.1);render()},
  swap(i){i=+i;if(!swapSel||i===K.locked(G.p[0]))return;swapSel.has(i)?swapSel.delete(i):swapSel.add(i);tone(swapSel.has(i)?520:700,swapSel.has(i)?360:950,.06);opening()},swapyes:swapYes,
- log(){showLog()},stats(){stats()},chronik(){chronik()},extras(){extras()},sticker(){sticker()},stick(i){stick(+i)},stteil(){stTeilen()},stsave(){stSichern()},stall(){stAlle()},klapper(_,e){klapper(e)},notiz(i){notiz(BOSS[i]?i:+i)},wackel(_,e){wackeln(e)},undo(){undo()},blick(){lookBack()},blickzu(){lookOff()},piles(){showPiles()},signs(){showSigns()},
+ log(){showLog()},stats(){stats()},chronik(){chronik()},extras(){extras()},sticker(){sticker()},stick(i){stick(+i)},stteil(){stTeilen()},stsave(){stSichern()},stall(){stAlle()},klapper(_,e){klapper(e)},notiz(i){notiz(BOSS[i]?i:+i)},neuladen(){location.reload()},wackel(_,e){wackeln(e)},undo(){undo()},blick(){lookBack()},blickzu(){lookOff()},piles(){showPiles()},signs(){showSigns()},
  claim(i){const t=S.dq.l[i];if(!t||!taskDone(t))return;t.got=1;S.n+=TASKPAY;const all=S.dq.l.every(t=>t.got);const p=all?sparkle():null,x=all&&tagVoll();save();render();if(!p)return tune([659,784,988]);twinkle();dialog(`${card(p.k,{a:'prize:'+p.k,cls:'big',foil:true,n:p.neu?T('neu'):''})}<h2>${T`Alle Aufgaben geschafft!`}</h2><p>${T`Du bekommst „${name(p.k)}“ als Glitzerkarte.`}</p>${x?`<div class="fund2">${icon('gift')}<span><b>${T`Oh, ein Päckchen!`}</b><br>${T`In den Extras wartet eine Überraschung auf dich.`}</span></div>`:PEEK()}<button class="go" data-a="close">${T`Fertig`}</button>`)},
  pokal(k){if(CUPS[k])pokal(k)},cabi(k){cabi=k==='album'?k:'cups';render();tone(500,700,.07)},
  cup(k){if(!S.tp[k]||S.tg[k])return;close();S.tg[k]=1;const n=CUPPAY[TIER[k]];S.n+=n;const p=n?null:sparkle();save();render();if(n){toast(`+${nuts(n)}`);return tune([659,784,988])}twinkle();dialog(`${card(p.k,{a:'prize:'+p.k,cls:'big',foil:true,n:p.neu?T('neu'):''})}<h2>${CUPS[k][0]}</h2><p>${T`Du bekommst „${name(p.k)}“ als Glitzerkarte.`}</p>${PEEK()}<button class="go" data-a="close">${T`Fertig`}</button>`)},
