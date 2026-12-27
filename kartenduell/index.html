@@ -183,7 +183,7 @@ html[lang=en] .hand:empty::before{content:"No cards in hand"}
 .versus{display:flex;align-items:center;justify-content:center;gap:18px}.versus img{width:52px;height:48px;object-fit:contain;margin:0}.versus img+h2+img{transform:scaleX(-1)}
 .chance{display:flex;align-items:center;justify-content:center;gap:8px}.chance img{width:22px;height:30px;object-fit:contain;margin:0}.chance.spent img{opacity:.45;filter:grayscale(1)}
 .pause{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(290px,calc(100vw - 80px))}.pause button{display:flex;align-items:center;gap:10px;padding-inline:10px;line-height:1;text-align:left;min-width:0}.pause .go{grid-column:1/-1;justify-content:center}
-.pause button:nth-child(n+4){grid-column:1/-1}
+.pause button:nth-child(n+4){grid-column:1/-1}.pause small{display:block;font-size:17px;line-height:1;color:var(--soft)}.wl{color:var(--gold);font-size:21px}
 .ic{width:33px!important;height:33px!important;flex:none;margin:0!important;image-rendering:pixelated}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-inline:-16px;padding-inline:16px}
 .chips button{flex:none}
@@ -526,11 +526,11 @@ main.laden{min-height:100vh;min-height:100dvh;box-sizing:border-box;align-items:
 <script>window.LADEN=performance.now();/* Eigene Katze und Maus statt der Grundfarben, vom letzten Besuch gemerkt */try{const[h,t]=JSON.parse(localStorage['mokka-laden']);document.querySelector('.mische').innerHTML=h;document.querySelector('.laden h2').textContent=t}catch(e){}</script>
 <div id="toast" popover="manual" role="status"></div>
 <dialog id="dlg" aria-live="polite"><div id="box"></div><button id="shut" data-a="shut">×</button></dialog>
-<script src="bilder.js?v=1.15.0"></script>
-<script src="wald.js?v=1.15.0"></script><script src="motive.js?v=1.15.0"></script>
-<script src="sprache.js?v=1.15.0"></script>
-<script src="karten.js?v=1.15.0"></script>
-<script src="musik.js?v=1.15.0"></script>
-<script src="spiel.js?v=1.15.0"></script>
+<script src="bilder.js?v=1.16.0"></script>
+<script src="wald.js?v=1.16.0"></script><script src="motive.js?v=1.16.0"></script>
+<script src="sprache.js?v=1.16.0"></script>
+<script src="karten.js?v=1.16.0"></script>
+<script src="musik.js?v=1.16.0"></script>
+<script src="spiel.js?v=1.16.0"></script>
 </body>
 </html>

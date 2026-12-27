@@ -30,6 +30,8 @@ const WOOD={
 Object.assign(D,WOOD);
 // Das geheime Waldtier: Belohnung für das zweite Puzzle, sonst nirgends zu bekommen
 D.stag=['F',5,3,5,3,'wood',[['kin',1]],'rudel'];
+// Letztes Licht: Belohnung für einen Sieg mit nur einem Leben, sonst nirgends zu bekommen
+D.licht=['Z',3,0,0,3,'',[['guard',1]]];
 // Auch diese Karten aus dem ersten Set sind Waldtiere
 for(const k of['hero1','hero2','hero3','friend1','friend3'])D[k][5]=(D[k][5]+' wood').trim();
 const flips=k=>D[k][8]||[],group=k=>D[k][7]||'';
@@ -54,7 +56,7 @@ const sorted=k=>/^(nigiri|temaki|maki|insideout|inari)_[0-4]$/.test(k)?+k.slice(
 function opsOf(k,so){const l=D[k][6]||[];if(so==null||sorted(k)!==so)return l;const[o,v]=SORT[so][1],i=l.findIndex(x=>x[0]===o);return l.map((x,j)=>j===i?[o,x[1]+v]:x)}
 function text(k,so){
  const[t,,,,,kw]=D[k],ops=opsOf(k,so),who=t==='F'?T('die Figur gegenüber'):T('eine gegnerische Figur'),opp=t==='O'?T('die Figur gegenüber'):who;
- const FX={hit:n=>T`${n} Schaden für ${opp}.`,face:n=>T`${n} Schaden für den Gegner.`,heal:n=>T`Du bekommst ${n} Leben.`,draw:n=>pl(n,T('Zieh eine Karte.'),T('Zieh # Karten.')),nrg:n=>T`+${n} Häppchen in diesem Zug.`,all:n=>T`${n} Schaden für alle gegnerischen Figuren.`,quake:n=>T`${n} Schaden für alle Figuren, auch deine.`,
+ const FX={guard:()=>T('Wenn du in diesem Duell das nächste Mal unter 1 Leben fallen würdest, bleibst du stattdessen bei 1.'),hit:n=>T`${n} Schaden für ${opp}.`,face:n=>T`${n} Schaden für den Gegner.`,heal:n=>T`Du bekommst ${n} Leben.`,draw:n=>pl(n,T('Zieh eine Karte.'),T('Zieh # Karten.')),nrg:n=>T`+${n} Häppchen in diesem Zug.`,all:n=>T`${n} Schaden für alle gegnerischen Figuren.`,quake:n=>T`${n} Schaden für alle Figuren, auch deine.`,
   a:n=>T`+${n} Angriff.`,h:n=>T`+${n} Leben für die Figur.`,sh:()=>T('Gibt einen Schild, der einen Treffer oder Streich abfängt.'),tgall:()=>T('Alle gegnerischen Figuren setzen ihren nächsten Angriff aus.'),bounce:()=>T`Schickt ${opp} zurück auf die Hand.`,weak:n=>T`Die Figur gegenüber verliert ${n} Angriff.`,steal:n=>T('Stiehl eine zufällige Handkarte.'),allbuff:n=>T`Alle deine Figuren: +${n} Angriff und +${n} Leben.`,allsh:()=>T('Alle deine Figuren bekommen einen Schild.'),party:n=>T`${n} Schaden für den Gegner je eigener Figur.`,give:()=>T('Die Figur huscht ab jetzt vorbei und trifft direkt den Gegner.'),cure:()=>T('Heilt alle deine Figuren ganz.'),
   kh:n=>T`+${n} Leben für jedes andere offene Waldtier bei dir.`,kina:n=>T`Deine anderen Waldtiere bekommen +${n} Angriff.`,kin:n=>T`Alle deine Waldtiere: +${n} Angriff und +${n} Leben.`,stash:n=>T`Im nächsten Zug hast du ${n} Häppchen mehr.`,feed:()=>T('Verbraucht alle Häppchen, die du noch hast. Für jedes bekommt die Figur +1 Angriff und +1 Leben.'),wake:()=>T('Deckt deine verdeckten Figuren sofort und kostenlos auf.'),
   gheal:n=>T`Du bekommst ${n} Leben und 1 dazu für je zwei Karten auf deinem Friedhof.`,ghit:n=>T`${n} Schaden für ${opp} und 1 dazu für je zwei Karten auf deinem Friedhof.`,gbuff:()=>T('+1 Angriff und +1 Leben für je drei Karten auf deinem Friedhof.'),dig:()=>T('Hol eine zufällige Karte von deinem Friedhof auf die Hand.'),mill:n=>T`Die obersten ${n} Karten deines Stapels kommen auf deinen Friedhof.`};
@@ -73,9 +75,12 @@ function atk(p,i){const f=p.board[i];return Math.max(0,f.a+(p.moon||0)+(on(p,i,'
 const bury=(p,k)=>(p.grave??=[]).push(k);
 const ev=(s,...e)=>s.ev&&s.ev.push(e);
 function hurt(s,w,i,n){const f=open(s.p[w],i);if(!f||n<1)return 0;if(f.sh){f.sh=false;ev(s,'block',w,i,0,f.k);return 0}f.h-=n;ev(s,'hit',w,i,n,f.k);if(f.h<=0){s.p[w].board[i]=null;bury(s.p[w],f.k);ev(s,'gone',w,i,f.k);return-f.h}return 0}
-function face(s,w,n){if(n>0){s.p[w].life-=n;ev(s,'face',w,-1,n)}}
+// guard: Letztes Licht brennt und fängt den Schlag ab, der die Seite sonst besiegt hätte
+function face(s,w,n){if(n<1)return;const p=s.p[w],g=p.guard&&p.life-n<1;if(g){n=p.life-1;delete p.guard}p.life-=n;if(n>0)ev(s,'face',w,-1,n);if(g)ev(s,'save',w,-1)}
 function heal(s,w,n){s.p[w].life+=n;ev(s,'heal',w,-1,n)} // ohne Obergrenze: Leben dürfen über den Startwert steigen
-function draw(s,w,n){const p=s.p[w];while(n-->0&&p.deck.length&&p.hand.length<HAND)p.hand.push(p.deck.pop())}
+// los zählt alles, was Verborgenes zeigt oder der Zufall entscheidet. Danach gibt es kein Rückgängig (siehe spiel.js)
+const los=s=>s.los=(s.los||0)+1;
+function draw(s,w,n){const p=s.p[w];while(n-->0&&p.deck.length&&p.hand.length<HAND){p.hand.push(p.deck.pop());los(s)}}
 const woods=(p,not)=>[0,1,2].filter(j=>j!==not&&open(p,j)&&has(p.board[j],'wood')).map(j=>p.board[j]),graves=p=>(p.grave||[]).length;
 // Häppchen für den nächsten Zug merken, samt Quelle für den Kampflog (siehe source in spiel.js)
 function later(p,n,src){p.plus=(p.plus||0)+n;(p.why??=[]).push([src,n])}
@@ -90,13 +95,13 @@ function fx(s,w,i,ops=[],src=''){
   else if(o==='bounce'&&g&&n&&g.sh){g.sh=false;ev(s,'block',1-w,i,0,g.k)} // Schild fängt auch den Kakao ab, Figuren kommen daran vorbei
   else if(o==='bounce'&&g){op.board[i]=null;if(op.hand.length<HAND)op.hand.push(g.k);else bury(op,g.k)}
   else if(o==='weak'&&g)g.a=Math.max(0,g.a-n);
-  else if(o==='steal'){if(op.hand.length&&me.hand.length<HAND)me.hand.push(...op.hand.splice(Math.random()*op.hand.length|0,1))}
+  else if(o==='steal'){if(op.hand.length&&me.hand.length<HAND)los(s),me.hand.push(...op.hand.splice(Math.random()*op.hand.length|0,1))}
   else if(o==='allbuff')ups(me).forEach(q=>{q.a+=n;q.h+=n;q.mh+=n});else if(o==='allsh')ups(me).forEach(q=>q.sh=true);
   else if(o==='party')face(s,1-w,n*ups(me).length);else if(o==='give'&&f)has(f,n)||f.kw.push(n);
   else if(o==='kh'&&f){const m=n*woods(me,i).length;f.h+=m;f.mh+=m}else if(o==='kina')woods(me,i).forEach(q=>q.a+=n);else if(o==='kin')woods(me).forEach(q=>{q.a+=n;q.h+=n;q.mh+=n});
-  else if(o==='stash')later(me,n,src);else if(o==='feed'&&f){f.a+=me.e;f.h+=me.e;f.mh+=me.e;me.e=0}else if(o==='wake')all.forEach(j=>me.board[j]?.down&&uncover(s,w,j));
+  else if(o==='guard')me.guard=true;else if(o==='stash')later(me,n,src);else if(o==='feed'&&f){f.a+=me.e;f.h+=me.e;f.mh+=me.e;me.e=0}else if(o==='wake')all.forEach(j=>me.board[j]?.down&&uncover(s,w,j));
   else if(o==='gheal')heal(s,w,n+Math.floor(graves(me)/2));else if(o==='ghit')hurt(s,1-w,i,n+Math.floor(graves(me)/2));else if(o==='gbuff'&&f){const m=Math.floor(graves(me)/3);f.a+=m;f.h+=m;f.mh+=m}
-  else if(o==='mill')me.deck.splice(-n,n).forEach(k=>bury(me,k));else if(o==='dig'){const l=(me.grave||[]).map((k,j)=>k==='?'?-1:j).filter(j=>j>=0);if(l.length&&me.hand.length<HAND){const k=me.grave.splice(l[Math.random()*l.length|0],1)[0];me.hand.push(k);ev(s,'dig',w,-1,k)}}
+  else if(o==='mill')los(s),me.deck.splice(-n,n).forEach(k=>bury(me,k));else if(o==='dig'){const l=(me.grave||[]).map((k,j)=>k==='?'?-1:j).filter(j=>j>=0);if(l.length&&me.hand.length<HAND){const k=me.grave.splice(l[Math.random()*l.length|0],1)[0];me.hand.push(k);los(s);ev(s,'dig',w,-1,k)}}
   else if(o==='cure')ups(me).forEach(q=>q.h=Math.max(q.h,q.mh));
  }
 }
@@ -171,7 +176,7 @@ const clone=s=>{const c=JSON.parse(JSON.stringify(s));delete c.ev;return c};
 function rate(s,w){
  const c=clone(s),one=v=>{for(let i=0;i<LANES;i++)strike(c,v,i);drift(c,v)},worth=p=>p.board.reduce((n,f,i)=>n+(f?.down?(f.a*1.3+f.h*.8)*VEIL-1+(f.done?0:lure(f.k)):f?atk(p,i)*1.3+f.h*.8+(f.sh?1.5:0)+f.kw.filter(q=>q!=='wood').length*.4-(f.tg?1:0):0),0);
  one(w);if(over(c)===w)return 1e4;one(1-w);if(over(c)===1-w)return-1e4;
- const me=c.p[w],op=c.p[1-w];return me.life*.8-op.life+worth(me)-worth(op)+me.hand.length*1.3-op.hand.length*1.1+(me.plus||0)*.9;
+ const me=c.p[w],op=c.p[1-w];return me.life*.8-op.life+worth(me)-worth(op)+me.hand.length*1.3-op.hand.length*1.1+(me.plus||0)*.9+(me.guard?4:0)-(op.guard?4:0);
 }
 // Was eine verdeckte Figur dem Computer im Vergleich zu einer offenen wert ist. Verdeckt legt er nur, wofür ihm genau ein Häppchen fehlt
 const VEIL=.6,lure=k=>D[k][0]!=='F'?0:((D[k][5]||'').includes('lurk')?2.6:0)+flips(k).reduce((n,[o,v])=>n+WORTH[o]*(v||1)*.8,0);
@@ -220,7 +225,7 @@ function meet(deck,life,b,first){const s=duel(deck,b.d,life,b.life,Math.random()
 // Deck auffüllen: legt Karte für Karte dazu, was dem Deck gerade am meisten bringt. have(k) = Zahl der Karten in der Sammlung
 // CURVE: gewünschte Zahl je Preis (bis 1, 2, 3, 4, ab 5 Häppchen), FIGS: gewünschte Zahl an Figuren
 const CURVE=[4,6,5,4,1],FIGS=14,slotOf=k=>Math.max(0,Math.min(4,cost(k)-1));
-const WORTH={hit:1.1,face:.8,heal:.4,draw:1.7,nrg:1,all:2.2,quake:.8,a:1.2,h:.7,sh:1.6,tgall:3.5,bounce:3,weak:1.2,steal:2.4,allbuff:3,allsh:3.5,party:2.5,give:1.5,cure:1.5,kh:1,kina:1.6,kin:3,stash:1,feed:3,wake:1.5,gheal:1.2,ghit:1.7,gbuff:3.5,dig:1.5,mill:.2};
+const WORTH={guard:4.5,hit:1.1,face:.8,heal:.4,draw:1.7,nrg:1,all:2.2,quake:.8,a:1.2,h:.7,sh:1.6,tgall:3.5,bounce:3,weak:1.2,steal:2.4,allbuff:3,allsh:3.5,party:2.5,give:1.5,cure:1.5,kh:1,kina:1.6,kin:3,stash:1,feed:3,wake:1.5,gheal:1.2,ghit:1.7,gbuff:3.5,dig:1.5,mill:.2};
 const PERK={roll:.8,slip:1.2,wander:.2,tangle:1.2,shield:1.8,spiky:1,cuddle:.6,rudel:1.2,hoard:.8,lurk:1.2};
 const merit=k=>{const[t,c,a,h,,kw,ops=[]]=D[k];return(t==='F'?a*1.3+h*.8:0)+(kw||'').split(' ').reduce((n,w)=>n+(PERK[w]||0),0)+ops.reduce((n,[o,v])=>n+WORTH[o]*(typeof v==='number'?v:1),0)+flips(k).reduce((n,[o,v])=>n+WORTH[o]*v*.6,0)-c*1.7};
 const mouse=k=>(D[k][5]||'').includes('cuddle');

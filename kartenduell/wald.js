@@ -1,8 +1,30 @@
 // Zweites Kartenset: Waldtierchen. Je Schlüssel [Name, Text, Bildzeilen]; jeder Buchstabe im Bild ist ein Punkt in der Farbe aus INKS, ein Punkt . bleibt frei.
 // Die Werte und Fähigkeiten stehen wie bei allen Karten in karten.js
 {
-const INKS={k:'#1b1520',w:'#fffaf0',g:'#9aa0ae',G:'#6f7688',d:'#3b3947',y:'#ffe08a',Y:'#e0a92c',o:'#ea7b35',n:'#a9682a',N:'#6b4226',m:'#d9a066',c:'#f0d3a2',r:'#e23b3b',R:'#a32424',l:'#7cc04a',L:'#3f7a35',u:'#3f8fd6',U:'#1f3f70',v:'#8b70ad',V:'#43325f',p:'#f0a0a0',t:'#4fb7b0',s:'#a9dcf0'};
+const INKS={1:'#1b2350',2:'#3a2f63',3:'#7a4560',4:'#c9784a',6:'#573520',k:'#1b1520',w:'#fffaf0',g:'#9aa0ae',G:'#6f7688',d:'#3b3947',y:'#ffe08a',Y:'#e0a92c',o:'#ea7b35',n:'#a9682a',N:'#6b4226',m:'#d9a066',c:'#f0d3a2',r:'#e23b3b',R:'#a32424',l:'#7cc04a',L:'#3f7a35',u:'#3f8fd6',U:'#1f3f70',v:'#8b70ad',V:'#43325f',p:'#f0a0a0',t:'#4fb7b0',s:'#a9dcf0'};
 const CARDS={
+licht:['Letztes Licht','Klein, aber es geht einfach nicht aus.',`
+111111222222222222111111
+1111122222222222222y1111
+1y1122223333o33322221111
+111222233334o33332222111
+11222233344oy44333222y11
+11222333444oyo4433322211
+1122233344oyyo4433322211
+1222333444oywo4443332221
+122y3334444yw44443332221
+122233334444d44433332221
+11222333cwwwwwwc33322211
+1122233cwwwwwwwcc3322211
+1122223cwcwwwwwcm3222211
+11122223wcwwwcwcm2222111
+11112222wwwwwcwcm222GG11
+11111222wwwwwwwcm22G11G1
+1111gwwwwwwwwwwwwwwgGG11
+nnnnnGgggggggggggggnnnnn
+NNNNNNNGGGGGGGGGGNNNNNNN
+NNNNN666666666NNNNNNNNNN
+NNNNNNNNNNNNNNNN666666NN`],
 stag:['Marzipan','Weißer Hirsch. Man sieht ihn nur, wenn man nicht nach ihm sucht.',`
 ....Y......Y....
 .Y..Y......Y..Y.
