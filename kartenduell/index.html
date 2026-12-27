@@ -414,6 +414,8 @@ dialog .fl{color:var(--gold)}
 .walker>span{position:absolute;inset:0}.walker img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}.walker .rider,.walker .rider img{width:54%;height:54%;left:23%;top:-36%;inset-block-end:auto}.walker .rider{position:absolute;inset:auto;left:23%;top:-36%}.walker .rider img{inset:0;width:100%;height:100%;object-position:50% 100%}
 .walker.wk>span{transform-origin:50% 100%;animation:hopp .34s infinite linear}.walker.wk .rider{animation:hopp2 .34s infinite linear}@keyframes hopp{0%,to{transform:scale(1.14,.84)}16%{transform:translateY(-5px) scale(.94,1.08)}34%{transform:translateY(-15px)}50%{transform:translateY(-18px)}66%{transform:translateY(-15px)}86%{transform:translateY(-4px) scale(.96,1.05)}}@keyframes hopp2{0%,20%,to{transform:none}60%{transform:translateY(-5px)}80%{transform:translateY(-4px)}}
 
+.quirk{display:flex;align-items:center;gap:10px;width:100%;background:var(--deep);padding:8px 12px;text-align:left}.quirk img{width:46px;height:46px;object-fit:contain;flex:none}.quirk p{margin:0;line-height:1.1}@media(max-width:340px){.quirk img{display:none}.quirk{padding:5px 44px 6px 10px}.quirk p{font-size:17px;line-height:1}.quirk+h2{font-size:23px}#box:has(.quirk){gap:7px}}.quirk b{display:block;color:var(--gold);font-weight:400}
+.walker .paw,.walker .rider,.hs,.hs:hover{background:none;box-shadow:none;border:0;padding:0;min-height:0}.walker .paw{position:absolute;inset:0;pointer-events:auto}.walker .rider{pointer-events:auto}.walker .rider::after{content:"";position:absolute;inset:-10px -12px 0}.walker.hop>span{animation:satz .5s}.walker.hip .rider{animation:satz .28s 2}@keyframes satz{0%,to{transform:none}12%{transform:scale(1.08,.86)}50%{transform:translateY(-48%) scale(.96,1.05)}88%{transform:scale(1.06,.9)}}
 .hs{position:absolute;right:6px;top:4px;width:162px;height:102px;z-index:1}.hs img{width:100%;height:100%;display:block}.home p{position:absolute;z-index:1;left:14px;bottom:8px;line-height:1;color:var(--soft);font-size:17px}
 /* Eddis Eispalast */
 .lair,.lair:hover{position:relative;z-index:1;display:grid;justify-items:center;align-content:end;gap:0;width:100%;padding:62px 0 0;overflow:hidden;box-shadow:none;border-top:6px solid #bfeaf7;background:#16305c var(--burg) 50% 0/max(100%,472px) auto no-repeat;image-rendering:pixelated;text-align:center;line-height:1}
@@ -447,11 +449,11 @@ dialog .fl{color:var(--gold)}
 <div id="app"><main><h2>Karten werden gemischt …</h2></main></div>
 <div id="toast" popover="manual" role="status"></div>
 <dialog id="dlg" aria-live="polite"><div id="box"></div><button id="shut" data-a="shut">×</button></dialog>
-<script src="bilder.js?v=1.66"></script>
-<script src="wald.js?v=1.66"></script><script src="motive.js?v=1.66"></script>
-<script src="sprache.js?v=1.66"></script>
-<script src="karten.js?v=1.66"></script>
-<script src="musik.js?v=1.66"></script>
-<script src="spiel.js?v=1.66"></script>
+<script src="bilder.js?v=1.67"></script>
+<script src="wald.js?v=1.67"></script><script src="motive.js?v=1.67"></script>
+<script src="sprache.js?v=1.67"></script>
+<script src="karten.js?v=1.67"></script>
+<script src="musik.js?v=1.67"></script>
+<script src="spiel.js?v=1.67"></script>
 </body>
 </html>
