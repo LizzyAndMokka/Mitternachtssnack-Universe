@@ -45,7 +45,7 @@ const QUIRKS={friend2:['Krümelspur','Jeden dritten Zug verliert Dotter einen Kr
 // Kartenpaare: Liegen beide offen nebeneinander, bekommen beide einmalig den Bonus. [Karte, Karte, Name, Wirkung, Wert]
 const PAIRS=[['cat0','mouse0','Beste Freundinnen','h',1],['cat2','mouse2','Nachtisch','h',1],['p','e','Kuchenteig','a',1],['v','b','Großputz','a',1],['d','ball','Spielzeugkiste','h',1],['bee','barrow','Blumenwiese','a',1],['spider','w','Strickstunde','h',1],['jab','crate','Beim Tierarzt','sh',1],['hero1','u','Rollbahn','a',1],['hero3','friend3','Wettlauf','a',1],['hero2','mouse3','Diebesbande','a',1],['friend1','friend2','Kindergarten','h',1],['eddi','sled','Schlittenfahrt','sh',1],['wolf','deer','Waldfrieden','h',1],['bear','bee','Honigtopf','a',1],['owl','bat','Nachtschicht','a',1]];
 const BONUS={a:'+1 Angriff',h:'+1 Leben',sh:'einen Schild'},pairOf=k=>PAIRS.filter(p=>p[0]===k||p[1]===k);
-const cat=k=>/^cat/.test(k),HAND=7,DECK=20,LANES=3,MAXE=8,DAWN=11;
+const cat=k=>/^cat/.test(k),HAND=7,DECK=20,DECKMAX=30,LANES=3,MAXE=8,DAWN=11;
 const pl=(n,a,b)=>n===1?a:b.replace('#',n);
 function text(k){
  const[t,,,,,kw,ops=[]]=D[k],who=t==='F'?T('die Figur gegenüber'):T('eine gegnerische Figur'),opp=t==='O'?T('die Figur gegenüber'):who;
@@ -101,10 +101,10 @@ function spots(s,w,k,down){
 }
 // down legt eine Figur verdeckt: ein Häppchen günstiger, ihre Wirkung kommt erst beim Umdrehen
 // h = -2 dreht bei der Regel turn eine gegnerische Figur um; h = -1 dreht stattdessen die eigene offene Figur auf Platz i wieder um (fold) und bringt ein Häppchen
-// h = -3 tauscht SWAP Häppchen gegen eine Karte mehr pro Zug (more), einmal im Duell. Der Vorrat max sinkt und wächst danach wieder bis MAXE
-const SWAP=4,dealable=(s,w)=>{const p=s.p[w];return!p.more&&p.max>SWAP&&p.e>=SWAP&&p.deck.length>0};
-function deal(s,w){if(!dealable(s,w))return false;const p=s.p[w];p.max-=SWAP;p.e-=SWAP;p.more=1;return true}
-function play(s,w,h,i,down){if(h===-3)return deal(s,w);if(h===-1)return fold(s,w,i);if(h===-2)return prod(s,w,i);const p=s.p[w],k=p.hand[h];if(k===undefined||!spots(s,w,k,down).includes(i))return false;p.hand.splice(h,1);p.e-=cost(k,down);if(D[k][0]==='F'&&p.board[i])bury(p,p.board[i].down?'?':p.board[i].k);if(D[k][0]==='F')p.board[i]={...make(k),n:s.n,t:s.n};if(down){p.board[i].down=true;return true}if(D[k][0]==='F')land(s,w,i);fx(s,w,i,D[k][6]);if(D[k][0]!=='F')bury(p,k);pairUp(s,w);return true}
+// h = -3 zieht nach: mit weniger als FEW Handkarten für PULL Häppchen eine Karte, beliebig oft
+const FEW=3,PULL=2,drawable=(s,w)=>{const p=s.p[w];return p.hand.length<FEW&&p.e>=PULL&&p.deck.length>0};
+function pull(s,w){if(!drawable(s,w))return false;s.p[w].e-=PULL;draw(s,w,1);return true}
+function play(s,w,h,i,down){if(h===-3)return pull(s,w);if(h===-1)return fold(s,w,i);if(h===-2)return prod(s,w,i);const p=s.p[w],k=p.hand[h];if(k===undefined||!spots(s,w,k,down).includes(i))return false;p.hand.splice(h,1);p.e-=cost(k,down);if(D[k][0]==='F'&&p.board[i])bury(p,p.board[i].down?'?':p.board[i].k);if(D[k][0]==='F')p.board[i]={...make(k),n:s.n,t:s.n};if(down){p.board[i].down=true;return true}if(D[k][0]==='F')land(s,w,i);fx(s,w,i,D[k][6]);if(D[k][0]!=='F')bury(p,k);pairUp(s,w);return true}
 // Zurückdrehen geht nicht im selben Zug, in dem die Figur ausgespielt oder aufgedeckt wurde (n = Zug). done: ihre Ausspiel-Wirkung ist verbraucht
 const foldable=(s,w,i)=>{const f=open(s.p[w],i);return!!f&&f.n!==s.n};
 function fold(s,w,i){if(!foldable(s,w,i))return false;const f=s.p[w].board[i];f.down=f.done=true;s.p[w].e++;return true}
@@ -145,7 +145,7 @@ function whim(s,w){const p=s.p[w],o=s.p[1-w];delete o.ice;if(!p.quirk||Math.ceil
  else if(p.quirk==='wolf'){const l=[0,1,2].filter(j=>open(p,j));if(!l.length)return;for(const j of l){p.board[j].h++;p.board[j].mh++}}
  else if(p.quirk==='lynx'){const l=[0,1,2].filter(j=>open(o,j)&&o.board[j].a>0);if(!l.length)return;i=l[Math.random()*l.length|0];o.board[i].a--}
  ev(s,'whim',w,i,p.quirk)}
-function begin(s){const p=s.p[s.who];s.n++;whim(s,s.who);p.max=Math.min(MAXE,p.max+1);p.e=p.max+(s.rule==='feast'?1:0);if(p.less){p.e=Math.max(0,p.e-p.less);p.less=0;ev(s,'less',s.who)}if(p.plus){p.e+=p.plus;ev(s,'plus',s.who,-1,p.plus);p.plus=0}draw(s,s.who,(s.rule==='two'?2:1)+(p.more||0));const r=Math.ceil(s.n/2);if(r>=DAWN)face(s,s.who,r-DAWN+1);if(p.rug?.k==='sun'&&open(p,p.rug.i)&&over(s)<0)heal(s,s.who,1);reveal(s,s.who)}
+function begin(s){const p=s.p[s.who];s.n++;whim(s,s.who);p.max=Math.min(MAXE,p.max+1);p.e=p.max+(s.rule==='feast'?1:0);if(p.less){p.e=Math.max(0,p.e-p.less);p.less=0;ev(s,'less',s.who)}if(p.plus){p.e+=p.plus;ev(s,'plus',s.who,-1,p.plus);p.plus=0}draw(s,s.who,s.rule==='two'?2:1);const r=Math.ceil(s.n/2);if(r>=DAWN)face(s,s.who,r-DAWN+1);if(p.rug?.k==='sun'&&open(p,p.rug.i)&&over(s)<0)heal(s,s.who,1);reveal(s,s.who)}
 // Greift gerade niemand an? Dann heißt der Zug Aussetzen; mit dem Talent skip gibt das ein Häppchen für den nächsten Zug
 const idle=(s,w)=>![0,1,2].some(i=>open(s.p[w],i)&&s.p[w].ice!==i&&!s.p[w].board[i].tg&&!tired(s,s.p[w].board[i])&&atk(s.p[w],i)>0);
 function rest(s,w){if(!idle(s,w))return false;if(s.p[w].trait==='skip')s.p[w].plus=(s.p[w].plus||0)+1;return true}
@@ -174,8 +174,8 @@ function think(s,w,dizzy=0){
  for(let j=0;j<LANES;j++)if(poke(s,w,j)&&Math.random()>=dizzy){const c=clone(s);prod(c,w,j);const v=rate(c,w);if(v>top){top=v;best=[-2,j]}}
  // Lohnt es sich, eine Figur umzudrehen, um sich mit dem Häppchen eine Karte leisten zu können?
  for(let j=0;j<LANES;j++)if(foldable(s,w,j)&&Math.random()>=dizzy){const b=clone(s);fold(b,w,j);b.p[w].hand.forEach((k,h)=>{if(cost(k)!==b.p[w].e)return;for(const i of spots(b,w,k)){if(i===j&&D[k][0]==='F')continue;const c=clone(b);play(c,w,h,i);const v=rate(c,w);if(v>top){top=v;best=[-1,j]}}})}
- // Nichts mehr zu tun und kaum noch Karten: Häppchen gegen Karten tauschen
- if(!best&&s.p[w].hand.length<2&&s.p[w].deck.length>2&&dealable(s,w)&&Math.random()>=dizzy)return[-3];
+ // Nichts mehr zu tun: übrige Häppchen in Karten stecken
+ if(!best&&drawable(s,w)&&Math.random()>=dizzy)return[-3];
  return best;
 }
 const list=t=>t.split(' ').flatMap(x=>{const[k,n]=x.split('*');return Array(+n||1).fill(k)});
@@ -252,7 +252,7 @@ const RIDDLES=[
  [6,7,'suds trap o ball','u mouse4 -','cat0 d -']
 ];
 function riddle(r){const row=t=>t.split(' ').map(x=>{if(x==='-')return null;const[k,a,h]=x.split(':'),f={...make(k),n:0,t:0};f.mh=--f.h;if(a!==undefined)f.a=+a;if(h!==undefined){f.h=+h;f.mh=Math.max(f.mh,f.h)}return f});return{who:0,n:9,p:[{life:20,max:r[0],e:r[0],deck:[],hand:r[2].split(' '),board:row(r[3])},{life:r[1],max:5,e:0,deck:[],hand:[],board:row(r[4])}]}}
-const K={dealable,WARDEN,WOODS,WOOD,group,redraw,unwanted,locked,strew,QUIRKS,PAIRS,BONUS,pairOf,pairUp,RIDDLES,riddle,RUGS,lay,RULES,poke,tired,open,foldable,fill,boss,night,meet,SNACK,D,KW,FOES,START,HAND,DECK,LANES,DAWN,text,atk,spots,play,strike,drift,begin,idle,rest,over,duel,clone,think,mix,cost};
+const K={drawable,DECKMAX,WARDEN,WOODS,WOOD,group,redraw,unwanted,locked,strew,QUIRKS,PAIRS,BONUS,pairOf,pairUp,RIDDLES,riddle,RUGS,lay,RULES,poke,tired,open,foldable,fill,boss,night,meet,SNACK,D,KW,FOES,START,HAND,DECK,LANES,DAWN,text,atk,spots,play,strike,drift,begin,idle,rest,over,duel,clone,think,mix,cost};
 T.list(KW,RULES,RUGS,QUIRKS,PAIRS,BONUS,FOES,WOODS);
 if(typeof module!=='undefined')module.exports=K;else window.K=K;
 }
