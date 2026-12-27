@@ -194,6 +194,7 @@ html[lang=en] .hand:empty::before{content:"No cards in hand"}
 .who .pile{padding:2px 5px 5px;gap:4px;font-size:18px;color:var(--soft)}
 .piles{border-collapse:collapse;width:100%;font-size:26px}.piles th{font-weight:400;font-size:20px;line-height:1}.piles thead img{display:block;width:40px;height:38px;object-fit:contain;margin:0 auto 4px}.piles tbody tr{border-top:2px solid var(--mid)}.piles td,.piles th{padding:6px 4px;width:29%}.piles tr>:first-child{width:42%}.piles tbody th div{display:flex;align-items:center;gap:10px;text-align:left}.piles tbody td{color:var(--gold)}
 /* Pausenmenü */
+.after{display:flex;flex-wrap:wrap;gap:7px;width:min(100%,330px);margin-top:4px}.after .go{flex:1 0 100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:5px 14px 10px}.after .go img{width:42px;height:38px;object-fit:contain}.after .ic{width:28px!important;height:28px!important}.after button:not(.go){flex:1 1 0;display:grid;justify-items:center;align-content:center;gap:4px;min-width:0;min-height:68px;padding:7px 3px 10px;line-height:1;font-size:19px}.after button:not(.go) img{width:28px;height:28px;object-fit:contain}@media(max-height:700px){.after .go{min-height:50px;padding-block:3px 8px}.after button:not(.go){min-height:60px;padding-block:5px 8px;gap:2px}#box:has(.trail){gap:8px}#box:has(.trail) .big.small{width:104px}#box:has(.trail) .word{padding-block:6px}#box:has(.trail) .word p{line-height:1.05}}
 .versus{display:flex;align-items:center;justify-content:center;gap:18px}.versus img{width:52px;height:48px;object-fit:contain;margin:0}.versus img+h2+img{transform:scaleX(-1)}
 .chance{display:flex;align-items:center;justify-content:center;gap:8px}.chance img{width:22px;height:30px;object-fit:contain;margin:0}.chance.spent img{opacity:.45;filter:grayscale(1)}
 .pause{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(290px,calc(100vw - 80px))}.pause button{display:flex;align-items:center;gap:10px;padding-inline:10px;line-height:1;text-align:left;min-width:0}.pause .go{grid-column:1/-1;justify-content:center}
@@ -445,7 +446,7 @@ dialog .fl{color:var(--gold)}
 .soon .lair{background-color:#0a1630;background-blend-mode:luminosity}.soon .lair .ray{display:none}.soon .lair .nd>img:first-child{filter:brightness(0) drop-shadow(0 0 2px #7fd4f7) drop-shadow(0 0 7px #4fb4e8)}.soon .lair .crn{filter:brightness(.55)}.soon .lair .wt b{color:#a9cfe0}.soon .lair .tagb{background:#7da6b8}
 .now .lair .nd{width:168px;height:168px}.now .lair .nd>img:first-child{width:158px;height:158px}.now .lair{border-color:var(--red);box-shadow:inset 0 0 0 4px var(--red)}.now .lair .nd{animation:loom 2.4s infinite ease-in-out}@keyframes loom{50%{transform:translateY(-6px)}}.now .lair .tagb{background:var(--red);color:#2b0f08}
 .done .lair{border-color:var(--gold)}.done .lair .ray{background:repeating-conic-gradient(#ffd35c52 0 9deg,#0000 0 24deg)}.done .lair .tagb{background:var(--gold);color:#2b1a08}.done .lair .crn{display:none}
-.end .walker{left:calc(50% - 126px);top:176px;width:64px;height:64px}.end.now .walker{top:196px;left:calc(50% - 140px)}.walker .crn{inset:auto!important;left:28%!important;top:-66%!important;width:44%!important;height:44%!important}
+.end .walker{left:calc(50% - 126px);top:176px;width:64px;height:64px}.end.now .walker{top:196px;left:calc(50% - 140px)}.walker .rider .crn{inset:auto!important;left:9%!important;top:-56%!important;width:82%!important;height:82%!important}.trail>i .crn{position:absolute;left:8px;top:-13px;width:18px!important;height:18px!important}
 .on .stn,.on .stn:hover{padding-left:138px}.on .stn.re{padding:0 138px 0 10px}.home .walker{left:auto;right:166px;top:58px}
 .hurry,.hurry:hover{position:fixed;inset:0;z-index:20;width:100%;background:none;box-shadow:none;display:flex;align-items:end;justify-content:center;padding:0 0 84px}.hurry span{background:#0a2226e6;color:var(--ink);padding:5px 14px 8px;font-size:18px}.hurry:focus-visible{outline:0}.hurry:focus-visible span{outline:3px solid var(--ink)}
 /* Kleiner Weg im Siegfenster */
@@ -465,11 +466,11 @@ dialog .fl{color:var(--gold)}
 <div id="app"><main><h2>Karten werden gemischt …</h2></main></div>
 <div id="toast" popover="manual" role="status"></div>
 <dialog id="dlg" aria-live="polite"><div id="box"></div><button id="shut" data-a="shut">×</button></dialog>
-<script src="bilder.js?v=1.71"></script>
-<script src="wald.js?v=1.71"></script><script src="motive.js?v=1.71"></script>
-<script src="sprache.js?v=1.71"></script>
-<script src="karten.js?v=1.71"></script>
-<script src="musik.js?v=1.71"></script>
-<script src="spiel.js?v=1.71"></script>
+<script src="bilder.js?v=1.72"></script>
+<script src="wald.js?v=1.72"></script><script src="motive.js?v=1.72"></script>
+<script src="sprache.js?v=1.72"></script>
+<script src="karten.js?v=1.72"></script>
+<script src="musik.js?v=1.72"></script>
+<script src="spiel.js?v=1.72"></script>
 </body>
 </html>
