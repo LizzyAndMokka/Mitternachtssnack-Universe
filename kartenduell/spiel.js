@@ -9,7 +9,7 @@ const pics={},cans={};
 // Langes Drücken auf dem Handy öffnet kein Menü. Rechtsklick mit der Maus und Eingabefelder bleiben, wie sie sind
 addEventListener('contextmenu',e=>{if(e.pointerType!=='mouse'&&!e.target.closest?.('input'))e.preventDefault()});
 // Bei jeder Änderung hochzählen
-const VERSION='1.12.0',STAND='27.12.2026';
+const VERSION='1.12.1',STAND='27.12.2026';
 const SAVE='mokka-karten';
 let S={c:{},d:[...START],n:0,p:2,rs:[[0,0,0,0,0]],r:0,o:[],snd:true,seen:false,g:null,m:null,m2:null,f:{},b:{mokka:1},bk:'mokka',t:1,e:null,hi:[],nm:'',ox:0,mu:1,fo:{},fc:'cat0',fm:'mouse0',ds:[[],[],[]],di:0,dn:['Deck 1','Deck 2','Deck 3'],dq:null,ap:{},tp:{},pr:{},qz:{},du:null,an:0,az:0,la:'de',st:0,pw:0,wa:0,uh:0,at:null,ca:0,ws:[[0,0,0,0,0]],wr:0,wt:null,nw:{},ls:null,tt:0,tn:{},tg:{},nb:0,qw:{},ot:0};
 for(const k of START)S.c[k]=(S.c[k]||0)+1;
@@ -274,7 +274,7 @@ const VIEW={
  <button class="optbar" data-a="options">${icon('gear')}<span><b>${T`Optionen`}</b><small>${T`Talente, Tiere, Ton und Regeln`}</small></span></button>${!S.m||second()?`<button class="gold" data-a="choose">${T`${S.m?T('Zweites'):T('Erstes')} Talent wählen`}</button>`:''}
  <div class="modes">${[['goals','list',T('Aufgaben'),ripe()],['riddles','puzzle',T('Rätsel'),0],['duo','pals',T('Zu zweit'),0],['cabinet','pokal',T('Vitrine')+(due().length?` (${due().length})`:''),PAGES.filter((p,i)=>pageDone(i)&&!S.ap[i]).length]].map(([k,i,n,c])=>`<button data-a="tab:${k}">${icon(i)}<span>${n}</span>${c?`<b aria-label="${T`${c} abholbereit`}">${c}</b>`:''}</button>`).join('')}</div>
  ${camps()}`,
- night:()=>`<section class="hero night"><h2>${T`Endlosnacht`}</h2><div class="queue">${(S.e?[0,1,2].map(j=>K.night(S.e.n+j,S.e.order)):[0,1,2].map(j=>K.night(j,[]))).map((f,j)=>`<div>${img(f.k)}<b>${f.n}</b><small>${T`${f.life} Leben`}</small></div>`).join('<span>›</span>')}</div><p>${S.e?T`Gegner ${S.e.n+1} wartet. ${myCat()} hat ${S.e.s?Math.max(0,S.e.s.p[0].life):S.e.life} Leben.${S.e.s?.rule?`<br>${law(S.e.s.rule,true)}`:''}`:T('Ein Gegner nach dem anderen, und deine Leben nimmst du mit. Wie viele schaffst du in einer Nacht?')}</p><button class="go" data-a="run">${S.e?T('Weiter durch die Nacht'):T('Losschleichen')}</button></section>
+ night:()=>`${banner('nn',T('Bis zum Morgengrauen'),T('Endlosnacht'))}<section class="hero night"><div class="queue">${(S.e?[0,1,2].map(j=>K.night(S.e.n+j,S.e.order)):[0,1,2].map(j=>K.night(j,[]))).map((f,j)=>`<div><button class="tap" data-a="chirp:${f.k}" aria-label="${T`${f.n} antippen`}">${img(f.k)}</button><b>${f.n}</b><small>${T`${f.life} Leben`}</small></div>`).join('<span>›</span>')}</div><p>${S.e?T`Gegner ${S.e.n+1} wartet. ${myCat()} hat ${S.e.s?Math.max(0,S.e.s.p[0].life):S.e.life} Leben.${S.e.s?.rule?`<br>${law(S.e.s.rule,true)}`:''}`:T('Ein Gegner nach dem anderen, und deine Leben nimmst du mit. Wie viele schaffst du in einer Nacht?')}</p><button class="go" data-a="run">${S.e?T('Weiter durch die Nacht'):T('Losschleichen')}</button></section>
  <p class="lead">${T`Nach jedem Sieg gibt es ${K.SNACK} Leben als Mitternachtssnack und Nüsse, bei jedem Gegner etwas mehr. Nach je fünf Gegnern werden alle stärker, und manche Duelle haben eine Sonderregel. Du kannst jederzeit Pause machen und zwischen den Duellen dein Deck ändern.`}</p>
  ${hoard()}
  <h2>${T`Bestenliste`}</h2>${S.hi.length?`<ol class="best">${S.hi.map((h,i)=>`<li class="${h===newest?'me':''}"><span>${i+1}.</span><span>${esc(h.n)}</span><b>${T`${h.s} Gegner`}</b></li>`).join('')}</ol>`:'<p class="lead">'+T('Noch keine Einträge. Die erste Nacht gehört dir!')+'</p>'}`,
@@ -721,6 +721,8 @@ const ACT={
  add(k){if(toDeck(k)){S.d.push(k);save();tone(500,800,.08)}render();look(k)},rem(k){const i=S.d.indexOf(k);if(i>=0)S.d.splice(i,1);save();tone(500,300,.08);render();look(k)},
  back:k=>behind(k),peek(v){const[k,g]=v.split(':');behind(k,g==='1');document.querySelector('[data-a^="peek"]').focus()},
  buyback(v){const[k,g]=v.split(':'),[,p,q]=BACKS[k],o=S.b[k]||0,c=g==='1'?q-p:p;if(o!==+g||S.n<c||!o&&BACKS[k].length>3)return;S.n-=c;S.b[k]=g==='1'?2:1;S.bk=k;save();g==='1'?twinkle():tune([523,659,784]);render();behind(k)},
+ // Gegner in der Endlosnacht hüpfen beim Antippen, jeder mit eigener Tonhöhe
+ chirp(k,e){const b=e.target.closest('button'),f=[...k].reduce((n,c)=>(n*31+c.charCodeAt(0))%997,7)%9*70+420;b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');tone(f,f*1.5,.1,'square',.045);tone(f*1.2,f*1.7,.13,'square',.045,.15)},
  prance(c,e){prance(e.target.closest('button'),c)},
  // Einen Nachtschatz gleich benutzen oder ansehen
  wear(k,e){if(!deep(k)&&k!=='puzzle'||!caught(k))return;k in BACKS?S.bk=k:S[petKind(k)==='cat'?'fc':'fm']=k;save();groom();tune([523,659,784]);e.target.closest('button').querySelector('small').textContent=T('Wird benutzt')},

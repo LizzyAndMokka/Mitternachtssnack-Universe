@@ -40,7 +40,7 @@ button:disabled{opacity:.5;cursor:default}
 .tarot .turn img{transform:scaleX(0)!important}.tarot .other{opacity:.6}.tarot .mine{color:var(--gold)}
 #fete{width:min(100%,460px,62dvh);image-rendering:pixelated}
 .gr{flex:1 0 auto}.who b i{font-style:normal;color:var(--gold)}
-.hero.night::before{content:none}.hero.night{background:linear-gradient(#0c1838,#22405f)}
+.hero.night::before{content:none}.hero.night{background:var(--st1) 50% 0/390px 390px,linear-gradient(#0c1838,#22405f)}
 .queue{display:flex;align-items:end;justify-content:center;gap:clamp(6px,3vw,26px);font-size:30px;color:var(--gold);width:100%}
 .queue div{display:grid;justify-items:center;font-size:18px;color:var(--ink)}.queue img{width:clamp(56px,17vw,104px);height:clamp(56px,17vw,104px);object-fit:contain}.queue b{font:700 20px "Pixelify Sans",monospace}.queue small{font-size:18px;color:var(--soft)}
 .best{list-style:none;margin:0;padding:0;background:var(--deep)}.best li{display:grid;grid-template-columns:3ch 1fr auto;gap:8px;padding:7px 12px;border-bottom:2px solid var(--mid)}.best b{font-weight:400;color:var(--gold)}.best .me{background:var(--gold);color:#2b1a08}.best .me b{color:inherit}
@@ -488,17 +488,23 @@ dialog.rolle{background:none;border:0;outline:none!important;padding:0 6px;overf
 .rolle #box::before,.rolle #box::after{content:"";display:block;height:32px;width:calc(100% + 26px);background:linear-gradient(#c9ab70,#c9ab70) 0 8px/5px 16px no-repeat,linear-gradient(#c9ab70,#c9ab70) 100% 8px/5px 16px no-repeat,linear-gradient(#8f7142,#8f7142) 10px 12px/5px 8px no-repeat,linear-gradient(#8f7142,#8f7142) calc(100% - 10px) 12px/5px 8px no-repeat,linear-gradient(#fffaf0 0 8px,#f7ebcd 8px 20px,#e2cd9d 20px 27px,#b8985e 27px) 5px 0/calc(100% - 10px) 100% no-repeat}
 .rolle #box::before{box-shadow:none;margin-bottom:2px}.rolle #box::after{margin-top:4px}.rolle #box h2{color:var(--brown);text-shadow:none;padding:0 40px}.rolle .log{background:none;width:calc(100% - 28px);max-height:min(50dvh,440px);padding:2px 0}.rolle .log .turnline{border-color:#d9c391}
 .rolle #shut,.rolle #shut:hover{top:0;margin:34px 20px -74px;background:none;box-shadow:none;color:#8c2413}
+/* Endlosnacht: funkelnde Sterne, die nächsten Gegner schwingen nacheinander und hüpfen beim Antippen */
+.camp.nn{--bd:#3a4a94;--bk:#232c5e;--bn:#ffe9a3}.hero.night::before{content:"";inset:0;width:auto;height:auto;clip-path:none;background:var(--st2) 50% 30px/390px 390px;image-rendering:pixelated;animation:funkel 2.8s steps(5) infinite alternate;pointer-events:none}.hero.night{image-rendering:pixelated}.hero.night>*{position:relative}
+.queue .tap{animation:woge 5s ease-in-out infinite}.queue div:nth-of-type(2) .tap{animation-delay:.45s}.queue div:nth-of-type(3) .tap{animation-delay:.9s}.queue .tap img{width:clamp(56px,17vw,104px);height:clamp(56px,17vw,104px)}
+.hero.night p{background:#182c4c;box-shadow:0 0 14px 7px #182c4c}
+@media(max-width:350px){.camp.nn small{font-size:15px;white-space:nowrap}.queue{gap:3px}.queue b{font-size:17px}.queue small{font-size:16px;white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){.queue .tap,.hero.night::before{animation:none}}
 </style>
 </head>
 <body>
 <div id="app"><main><h2>Karten werden gemischt …</h2></main></div>
 <div id="toast" popover="manual" role="status"></div>
 <dialog id="dlg" aria-live="polite"><div id="box"></div><button id="shut" data-a="shut">×</button></dialog>
-<script src="bilder.js?v=1.12.0"></script>
-<script src="wald.js?v=1.12.0"></script><script src="motive.js?v=1.12.0"></script>
-<script src="sprache.js?v=1.12.0"></script>
-<script src="karten.js?v=1.12.0"></script>
-<script src="musik.js?v=1.12.0"></script>
-<script src="spiel.js?v=1.12.0"></script>
+<script src="bilder.js?v=1.12.1"></script>
+<script src="wald.js?v=1.12.1"></script><script src="motive.js?v=1.12.1"></script>
+<script src="sprache.js?v=1.12.1"></script>
+<script src="karten.js?v=1.12.1"></script>
+<script src="musik.js?v=1.12.1"></script>
+<script src="spiel.js?v=1.12.1"></script>
 </body>
 </html>
