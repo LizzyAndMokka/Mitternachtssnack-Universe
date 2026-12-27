@@ -13,7 +13,7 @@ let zug0=null;addEventListener('touchstart',e=>{const t=e.touches[0];zug0=e.touc
 addEventListener('touchmove',e=>{if(!zug0||!e.cancelable||!document.querySelector('.duel'))return;const t=e.touches[0],x=t.clientX-zug0[0],y=t.clientY-zug0[1];if(y<=0||y<Math.abs(x))return;for(let n=e.target;n?.nodeType===1;n=n.parentNode)if(n.scrollTop>0)return;e.preventDefault()},{passive:false});
 addEventListener('contextmenu',e=>{if(e.pointerType!=='mouse'&&!e.target.closest?.('input'))e.preventDefault()});
 // Bei jeder Änderung hochzählen
-const VERSION='1.14.2',STAND='27.12.2026';
+const VERSION='1.14.3',STAND='27.12.2026';
 const SAVE='mokka-karten';
 let S={c:{},d:[...START],n:0,p:2,rs:[[0,0,0,0,0]],r:0,o:[],snd:true,seen:false,g:null,m:null,m2:null,f:{},b:{mokka:1},bk:'mokka',t:1,e:null,hi:[],nm:'',ox:0,mu:1,fo:{},fc:'cat0',fm:'mouse0',ds:[[],[],[]],di:0,dn:['Deck 1','Deck 2','Deck 3'],dq:null,ap:{},tp:{},pr:{},qz:{},du:null,an:0,az:0,la:'de',st:0,pw:0,wa:0,uh:0,at:null,ca:0,ws:[[0,0,0,0,0]],wr:0,wt:null,nw:{},ls:null,tt:0,tn:{},tg:{},nb:0,qw:{},ot:0};
 for(const k of START)S.c[k]=(S.c[k]||0)+1;
@@ -925,6 +925,8 @@ function welcome(){if(!S.seen){S.seen=true;save();help()}else if(!S.m)talent();e
   for(let y=0;y<22;y++)for(let x=0;x<22;x++)if(ist(x,y)){const lo=!ist(x,y+1)||!ist(x+1,y),hi=!ist(x,y-1)||!ist(x-1,y);g.fillStyle=lo?'#2f4596':hi?'#a9bdff':'#5b78d8';g.fillRect(x,y,1,1)}
   g.fillStyle='#fff3d6';TATZE.forEach((l,y)=>[...l].forEach((p,x)=>p==='x'&&g.fillRect(x+6,y+8,1,1)));pics.pfotenteil=c.toDataURL();cans.pfotenteil=c}
  for(const k in FLAG){const c=document.createElement('canvas'),g=c.getContext('2d');c.width=30;c.height=18;/* schräg geteilt: links oben die aktuelle Sprache, rechts unten die andere */const f=[k,k==='de'?'en':'de'].map(n=>FLAG[n].split('|'));for(let y=0;y<18;y++)for(let x=0;x<30;x++){const d=(x+.5)/30+(y+.5)/18-1;g.fillStyle=Math.abs(d)<.045?'#fffaf0':DYE[f[d<0?0:1][y>>1][x>>1]];g.fillRect(x,y,1,1)}pics['fl-'+k]=c.toDataURL()}
+ // Die Karten auf dem Ladebildschirm mischen sich mindestens eine Sekunde lang, auch wenn alles schon fertig ist
+ if(!calm)await wait(Math.max(0,1000-(performance.now()-(window.LADEN||0))));
  {const l=treasures(Math.max(0,S.e?.n||0,...S.hi.map(h=>h.s)));save();for(const k of l)toast(T`Nachtschatz gefunden: ${treasureName(k)}`)}
  groom();render();S.st?welcome():story()
 })();
