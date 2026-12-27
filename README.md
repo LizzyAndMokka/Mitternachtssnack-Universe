@@ -1,41 +1,59 @@
 # Mitternachtssnack-Universe
 
-Zwei kleine Spiele rund um die Katze Mokka, by Lizzy.
+Zwei kleine Pixelspiele rund um die Katze Mokka und die Maus Krümel, by Lizzy.
+
+![Kartenduell: Startseite, Duell und Vitrine](kartenduell/vorschau.png)
+
+**Hier spielen: https://lizzyandmokka.github.io/Mitternachtssnack-Universe/**
+
+Kostenlos, ohne Anmeldung und auf Deutsch oder Englisch. Umschalten geht über die Fahne.
+
+*In English: two small pixel games about Mokka the cat and Krümel the mouse. Play them for free in your browser and tap the flag for English.*
+
+## Kartenduell
+
+Das Hauptspiel ist ein Sammelkartenspiel: drei Teppiche, zwanzig Karten und jede Menge Tiere, Snacks und Streiche.
+
+- Kampagnen im Garten und im Wald, jede mit mehreren Durchgängen
+- Endlosnacht mit Nachtschätzen und Bestenliste
+- Erzfeinde, die erst später aufwachen
+- Booster, Glitzerkarten, eigene Decks und Kartenrückseiten
+- Tauschbörse, Rätsel, Tagesaufgaben und eine Vitrine voller Pokale
+- Duelle zu zweit an einem Gerät
+
+## Mitternachtssnack
+
+Das ursprüngliche Spiel: Mokka schleicht nachts durch die Küche, weicht Saugrobotern und Nudelhölzern aus, sammelt drei Sushi und springt in ihr Körbchen. Unterwegs füllt sich das Sammelalbum.
 
 ![Mitternachtssnack](mitternachtssnack/vorschau.png)
 
-- **[Kartenduell](kartenduell/)**: das Hauptspiel, ein Sammelkartenspiel mit den Dingen aus dem Album
-- **[Mitternachtssnack](mitternachtssnack/)**: das ursprüngliche Spiel mit Sammelalbum
+## Als App installieren
 
-## Spielen
-
-Am einfachsten auf der Website: **https://lizzyandmokka.github.io/Mitternachtssnack-Universe/**
-
-Dort lassen sich die Spiele auch als App installieren und dann ohne Internet spielen:
+Auf der Website lassen sich die Spiele als App installieren und dann ohne Internet spielen:
 
 - **Android und Computer:** auf „Als App installieren“ tippen
 - **iPhone und iPad:** in Safari auf „Teilen“ und dann auf „Zum Home-Bildschirm“
 
-Über die Fahne lässt sich alles zwischen Deutsch und Englisch umschalten.
+Spielstände liegen nur im Browser des jeweiligen Geräts und sind hier nicht gesichert.
 
 ### Ohne Website
 
-Oben auf „Code“ und dann „Download ZIP“ tippen, entpacken und im Ordner des Spiels die Datei `index.html` im Browser öffnen. Es muss nichts installiert werden. Beim Kartenduell müssen alle Dateien im selben Ordner bleiben.
+Oben auf „Code“ und dann „Download ZIP“ tippen, entpacken und im Ordner des Spiels die Datei `index.html` im Browser öffnen. Beim Kartenduell müssen alle Dateien im selben Ordner bleiben.
 
-Spielstände liegen nur im Browser und sind hier nicht gesichert.
+## Dateien
 
-## Dateien im Kartenduell
+**Kartenduell**
 
 - `index.html`: Seite und Aussehen
 - `karten.js`: alle Karten, Regeln und Gegner
 - `spiel.js`: Bedienung, Spielstand, Booster und Sprüche
 - `bilder.js`: die Pixelbilder
-- `wald.js`: Bilder und Texte der Waldtierchen, des zweiten Kartensets
-- `motive.js`: neu gezeichnete Kartenmotive, sie ersetzen einzelne Bilder aus `bilder.js` und `wald.js`
+- `wald.js`: Bilder und Texte der Waldtierchen
+- `motive.js`: neuere Kartenmotive, Kartenrückseiten, Glitzerfolie und Erzfeinde
 - `musik.js`: die Musik für Menüs und Duelle
 - `sprache.js`: die englische Übersetzung
 
-## Dateien der Website
+**Website**
 
 - `index.html`: Startseite mit beiden Spielen
 - `manifest.webmanifest` und `app/`: Name, Farben und Bilder der App
