@@ -4,28 +4,28 @@ if(typeof module!=='undefined')globalThis.T=require('./sprache.js');
 // Art: F Figur, O wirkt auf eigene Figur, X auf gegnerische Figur, Z ohne Ziel
 // [Art, Kosten, Angriff, Leben, Seltenheit 1-3, Fähigkeiten, Wirkungen]
 const D={
- v:['F',2,2,2,1,'wander'],p:['F',3,3,2,1,'roll'],c:['F',4,2,5,1,'',[['heal',2]]],b:['F',4,2,3,2,'',[['bounce']]],z:['F',4,4,3,2,'roll'],
- e:['F',1,2,1,1],w:['F',2,1,3,1,'tangle'],d:['F',1,1,2,1,'wander'],q:['F',2,2,2,1,'',[['weak',1]]],
+ v:['F',2,2,3,1,'wander'],p:['F',3,3,3,1,'roll'],c:['F',4,2,6,1,'',[['heal',2]]],b:['F',4,2,4,2,'',[['bounce']]],z:['F',4,4,4,2,'roll'],
+ e:['F',1,2,2,1],w:['F',2,1,4,1,'tangle'],d:['F',1,1,3,1,'wander'],q:['F',2,2,3,1,'',[['weak',1]]],
  milk:['X',2,0,0,1,'',[['hit',3]]],cocoa:['X',3,0,0,2,'',[['bounce']]],suds:['X',1,0,0,1,'',[['hit',2]]],
- o:['F',2,3,1,1,'roll'],n:['F',2,1,4,1],u:['F',3,2,4,1,'roll wander'],soup:['Z',4,0,0,2,'',[['all',2]]],trap:['X',3,0,0,1,'',[['hit',5]]],cheese:['Z',1,0,0,1,'',[['heal',3]]],
- bee:['F',2,2,1,1,'slip'],ball:['F',2,1,3,1,'wander slip'],mower:['F',5,5,4,2,'roll'],barrow:['F',3,2,2,2,'',[['draw',1]]],brook:['Z',3,0,0,2,'',[['all',1],['draw',1]]],
- spud:['F',1,1,3,1],spider:['F',3,2,3,2,'tangle'],sled:['F',4,3,3,2,'',[['draw',1]]],basket:['F',2,0,6,1],leak:['Z',5,0,0,3,'',[['all',3]]],
- cone:['F',2,1,3,1,'shield'],gauze:['F',2,1,2,1,'tangle',[['heal',2]]],jab:['F',3,2,2,2,'',[['hit',2]]],crate:['F',4,2,5,2,'shield'],wash:['Z',2,0,0,1,'',[['cure'],['heal',2]]],
- cat0:['F',4,3,5,2,'',[['heal',2]]],cat1:['F',4,3,3,2,'slip'],cat2:['F',3,4,2,2],cat3:['F',4,3,4,2,'shield'],cat4:['F',5,4,5,3,'',[['draw',1]]],
- mouse0:['F',1,1,2,1,'cuddle'],mouse1:['F',2,1,3,1,'cuddle',[['heal',2]]],mouse2:['F',2,2,2,2,'cuddle'],mouse3:['F',3,2,2,2,'cuddle',[['steal',1]]],mouse4:['F',3,2,3,2,'cuddle',[['draw',1]]],
- hero1:['F',5,5,3,3,'roll'],hero2:['F',4,3,4,3,'',[['steal',1]]],hero3:['F',3,3,2,3,'slip'],
- friend1:['F',3,1,5,2,'spiky'],friend2:['F',2,1,1,2,'',[['draw',1]]],friend3:['F',3,2,3,2,'',[['nrg',2]]],
+ o:['F',2,3,2,1,'roll'],n:['F',2,1,5,1],u:['F',3,2,5,1,'roll wander'],soup:['Z',4,0,0,2,'',[['all',2]]],trap:['X',3,0,0,1,'',[['hit',5]]],cheese:['Z',1,0,0,1,'',[['heal',3]]],
+ bee:['F',2,2,2,1,'slip'],ball:['F',2,1,4,1,'wander slip'],mower:['F',5,5,5,2,'roll'],barrow:['F',3,2,3,2,'',[['draw',1]]],brook:['Z',3,0,0,2,'',[['all',1],['draw',1]]],
+ spud:['F',1,1,4,1],spider:['F',3,2,4,2,'tangle'],sled:['F',4,3,4,2,'',[['draw',1]]],basket:['F',2,0,7,1],leak:['Z',5,0,0,3,'',[['all',3]]],
+ cone:['F',2,1,4,1,'shield'],gauze:['F',2,1,3,1,'tangle',[['heal',2]]],jab:['F',3,2,3,2,'',[['hit',2]]],crate:['F',4,2,6,2,'shield'],wash:['Z',2,0,0,1,'',[['cure'],['heal',2]]],
+ cat0:['F',4,3,6,2,'',[['heal',2]]],cat1:['F',4,3,4,2,'slip'],cat2:['F',3,4,3,2],cat3:['F',4,3,5,2,'shield'],cat4:['F',5,4,6,3,'',[['draw',1]]],
+ mouse0:['F',1,1,3,1,'cuddle'],mouse1:['F',2,1,4,1,'cuddle',[['heal',2]]],mouse2:['F',2,2,3,2,'cuddle'],mouse3:['F',3,2,3,2,'cuddle',[['steal',1]]],mouse4:['F',3,2,4,2,'cuddle',[['draw',1]]],
+ hero1:['F',5,5,4,3,'roll'],hero2:['F',4,3,5,3,'',[['steal',1]]],hero3:['F',3,3,3,3,'slip'],
+ friend1:['F',3,1,6,2,'spiky'],friend2:['F',2,1,2,2,'',[['draw',1]]],friend3:['F',3,2,4,2,'',[['nrg',2]]],
  super:['O',4,0,0,3,'',[['a',3],['h',3]]],nut:['Z',0,0,0,2,'',[['nrg',1]]],cup:['Z',2,0,0,1,'',[['heal',5]]],tarot:['Z',2,0,0,2,'',[['draw',2]]],ninth:['Z',5,0,0,3,'',[['heal',9]]],
  den:['O',2,0,0,2,'',[['give','slip'],['a',1]]],gift:['Z',3,0,0,2,'',[['draw',2],['nrg',1]]],helm:['O',1,0,0,1,'',[['sh']]],feast:['Z',5,0,0,3,'',[['allbuff',2]]],dark:['Z',3,0,0,2,'',[['tgall']]],
- quake:['Z',4,0,0,3,'',[['quake',4]]],thief:['Z',2,0,0,2,'',[['steal',1]]],clean:['Z',4,0,0,3,'',[['allsh'],['heal',3]]],eddi:['F',3,2,4,3,'',[['draw',1]]],party:['Z',4,0,0,3,'',[['party',2]]]
+ quake:['Z',4,0,0,3,'',[['quake',4]]],thief:['Z',2,0,0,2,'',[['steal',1]]],clean:['Z',4,0,0,3,'',[['allsh'],['heal',3]]],eddi:['F',3,2,5,3,'',[['draw',1]]],party:['Z',4,0,0,3,'',[['party',2]]]
 };
 // Zweites Set, die Waldtierchen: vier Gruppen, die in sich zusammenarbeiten. Siebtes Feld ist die Gruppe, achtes die Wirkung, die nur beim Aufdecken kommt. Diese Karten gibt es nur im Waldbooster
 // rudel: stärker mit anderen Waldtieren, vorrat: hebt Häppchen auf, nacht: will verdeckt gelegt werden, pilz: nutzt den Friedhof
 const WOOD={
- marten:['F',1,1,2,1,'wood rudel',[],'rudel'],deer:['F',2,2,2,1,'wood',[['kh',1]],'rudel'],wolf:['F',3,2,4,2,'wood rudel',[],'rudel'],boar:['F',4,3,4,2,'wood',[['kina',1]],'rudel'],howl:['Z',3,0,0,2,'',[['kin',1],['draw',1]],'rudel'],bear:['F',5,3,6,3,'wood rudel roll',[],'rudel'],
- ant:['F',1,1,2,1,'wood hoard',[],'vorrat'],hamster:['F',2,2,4,1,'wood hoard',[],'vorrat'],beaver:['F',3,3,4,1,'wood hoard',[],'vorrat'],jay:['F',3,3,2,2,'wood hoard slip',[],'vorrat'],larder:['Z',1,0,0,2,'',[['stash',2]],'vorrat'],acorn:['O',0,0,0,3,'',[['feed',1]],'vorrat'],
- firefly:['F',1,1,1,1,'wood lurk',[],'nacht',[['nrg',1]]],bat:['F',2,2,1,1,'wood slip lurk',[],'nacht'],badger:['F',3,3,4,1,'wood lurk',[],'nacht',[['heal',2]]],owl:['F',3,3,3,2,'wood lurk',[],'nacht',[['draw',1]]],lynx:['F',4,4,3,3,'wood lurk',[],'nacht',[['hit',3]]],newmoon:['Z',2,0,0,2,'',[['wake'],['draw',1]],'nacht'],
- bolete:['Z',1,0,0,1,'',[['gheal',3]],'pilz'],leaves:['Z',1,0,0,1,'',[['mill',3],['draw',1]],'pilz'],amanita:['X',2,0,0,2,'',[['ghit',2]],'pilz'],moss:['Z',1,0,0,2,'',[['dig',1],['heal',2]],'pilz'],mole:['F',3,3,3,2,'wood',[['dig',1]],'pilz'],oak:['F',4,2,5,3,'',[['gbuff',1]],'pilz']
+ marten:['F',1,1,3,1,'wood rudel',[],'rudel'],deer:['F',2,2,3,1,'wood',[['kh',1]],'rudel'],wolf:['F',3,2,5,2,'wood rudel',[],'rudel'],boar:['F',4,3,5,2,'wood',[['kina',1]],'rudel'],howl:['Z',3,0,0,2,'',[['kin',1],['draw',1]],'rudel'],bear:['F',5,3,7,3,'wood rudel roll',[],'rudel'],
+ ant:['F',1,1,3,1,'wood hoard',[],'vorrat'],hamster:['F',2,2,5,1,'wood hoard',[],'vorrat'],beaver:['F',3,3,5,1,'wood hoard',[],'vorrat'],jay:['F',3,3,3,2,'wood hoard slip',[],'vorrat'],larder:['Z',1,0,0,2,'',[['stash',2]],'vorrat'],acorn:['O',0,0,0,3,'',[['feed',1]],'vorrat'],
+ firefly:['F',1,1,2,1,'wood lurk',[],'nacht',[['nrg',1]]],bat:['F',2,2,2,1,'wood slip lurk',[],'nacht'],badger:['F',3,3,5,1,'wood lurk',[],'nacht',[['heal',2]]],owl:['F',3,3,4,2,'wood lurk',[],'nacht',[['draw',1]]],lynx:['F',4,4,4,3,'wood lurk',[],'nacht',[['hit',3]]],newmoon:['Z',2,0,0,2,'',[['wake'],['draw',1]],'nacht'],
+ bolete:['Z',1,0,0,1,'',[['gheal',3]],'pilz'],leaves:['Z',1,0,0,1,'',[['mill',3],['draw',1]],'pilz'],amanita:['X',2,0,0,2,'',[['ghit',2]],'pilz'],moss:['Z',1,0,0,2,'',[['dig',1],['heal',2]],'pilz'],mole:['F',3,3,4,2,'wood',[['dig',1]],'pilz'],oak:['F',4,2,6,3,'',[['gbuff',1]],'pilz']
 };
 Object.assign(D,WOOD);
 // Auch diese Karten aus dem ersten Set sind Waldtiere
@@ -222,7 +222,7 @@ function fill(deck,have){
    if(v>top){top=v;best=k}}
   if(!best)break;deck.push(best)}
  return deck}
-// Rätsel: In einem einzigen Zug gewinnen. [Häppchen, Leben des Gegners, Hand, eigene Figuren, gegnerische Figuren]; eine Figur ist Schlüssel oder Schlüssel:Angriff:Leben, - ist ein leerer Platz. Alle sind mit einem Suchprogramm geprüft und lösbar
+// Rätsel: In einem einzigen Zug gewinnen. [Häppchen, Leben des Gegners, Hand, eigene Figuren, gegnerische Figuren]; eine Figur ist Schlüssel oder Schlüssel:Angriff:Leben, - ist ein leerer Platz. Ohne Angabe hat eine Figur hier 1 Leben weniger als auf ihrer Karte, so sind die Rätsel ausgerechnet. Alle sind mit einem Suchprogramm geprüft und lösbar
 const RIDDLES=[
  [6,6,'bee inari_3 feast','- - cat4','q - barrow'],
  [5,6,'cocoa temaki_1 u','hero1 - -','w v -'],
@@ -245,7 +245,7 @@ const RIDDLES=[
  [4,6,'den d inari_1 mouse2','ball - eddi','d - mouse3'],
  [6,7,'suds trap o ball','u mouse4 -','cat0 d -']
 ];
-function riddle(r){const row=t=>t.split(' ').map(x=>{if(x==='-')return null;const[k,a,h]=x.split(':'),f={...make(k),n:0,t:0};if(a!==undefined)f.a=+a;if(h!==undefined){f.h=+h;f.mh=Math.max(f.mh,f.h)}return f});return{who:0,n:9,p:[{life:20,max:r[0],e:r[0],deck:[],hand:r[2].split(' '),board:row(r[3])},{life:r[1],max:5,e:0,deck:[],hand:[],board:row(r[4])}]}}
+function riddle(r){const row=t=>t.split(' ').map(x=>{if(x==='-')return null;const[k,a,h]=x.split(':'),f={...make(k),n:0,t:0};f.mh=--f.h;if(a!==undefined)f.a=+a;if(h!==undefined){f.h=+h;f.mh=Math.max(f.mh,f.h)}return f});return{who:0,n:9,p:[{life:20,max:r[0],e:r[0],deck:[],hand:r[2].split(' '),board:row(r[3])},{life:r[1],max:5,e:0,deck:[],hand:[],board:row(r[4])}]}}
 const K={WARDEN,WOODS,WOOD,group,redraw,unwanted,locked,strew,QUIRKS,PAIRS,BONUS,pairOf,pairUp,RIDDLES,riddle,RUGS,lay,RULES,poke,tired,open,foldable,fill,boss,night,meet,SNACK,D,KW,FOES,START,HAND,DECK,LANES,DAWN,text,atk,spots,play,strike,drift,begin,idle,rest,over,duel,clone,think,mix,cost};
 T.list(KW,RULES,RUGS,QUIRKS,PAIRS,BONUS,FOES,WOODS);
 if(typeof module!=='undefined')module.exports=K;else window.K=K;
