@@ -53,7 +53,7 @@ main{flex:1;width:min(100%,992px);margin:auto;padding:16px;display:flex;flex-dir
 /* Menüband und Rahmen sind gewebt wie die Teppiche: blaue Wolle mit heller Naht, der offene Bereich ist der rote Teppich */
 nav{position:sticky;bottom:0;z-index:3;display:grid;grid-template-columns:repeat(5,1fr);background:repeating-linear-gradient(#2a626e 0 4px,#2f6d7a 0 8px);border-top:4px dashed #9ed2cf;padding-bottom:env(safe-area-inset-bottom,0px)}
 nav button{background:none;box-shadow:none;min-height:52px;padding:4px;color:#e6f4ee;position:relative}
-.dot{position:absolute;top:5px;right:7px;width:10px;height:10px;background:var(--gold);box-shadow:0 0 0 2px #1b1520}.talent.won,.talent.won:hover{background:var(--paper);color:var(--brown)}.talent.won b{color:inherit}.talent.won{width:100%;text-align:left;cursor:pointer}.talent.won small{text-decoration:underline}
+.talent.won,.talent.won:hover{background:var(--paper);color:var(--brown)}.talent.won b{color:inherit}.talent.won{width:100%;text-align:left;cursor:pointer}.talent.won small{text-decoration:underline}
 nav button:hover{background:#3b8290}
 nav button[aria-current=page]{background:repeating-linear-gradient(#ab4936 0 4px,#b8503c 0 8px);color:#fff6e2;margin-top:-4px;border-top:4px dashed #e9c78f}
 
@@ -257,6 +257,11 @@ html[lang=en] .fig.nap::after{content:"tired"}html[lang=en] .hand:empty::before{
 .who b{font:700 18px "Pixelify Sans",monospace}
 .who .life{display:flex;align-items:center;gap:5px;font-size:28px;line-height:1;position:relative}
 .who .life img{width:22px}
+.who button.life,.who button.hap,.who button.life:hover,.who button.hap:hover{background:none;box-shadow:none;padding:0 3px;min-width:0;flex:none}.who .life img,.who .hap img{flex:none}.who .hap{display:flex;align-items:center;gap:4px}@media(max-width:400px){.who{gap:5px;padding-inline:6px}.who button.life,.who button.hap{padding:0 1px}.who .go{min-width:96px}}@media(max-width:340px){.who{gap:4px;padding-inline:4px}.who .life{font-size:25px;gap:3px}.who .life img{width:19px}.who .go{min-width:84px;padding-inline:5px}}.ansage .co{font-size:21cqw}
+.zeichen{list-style:none;margin:0;padding:0;display:grid;gap:9px;text-align:left;width:100%}.zeichen li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center}.zeichen p{margin:0;line-height:1.02}.zeichen b{font-weight:400;color:var(--gold);margin-right:4px}.zi{display:grid;place-items:center}.zi>img{width:28px;height:28px;object-fit:contain}.preis{font-style:normal;width:28px;height:28px;display:grid;place-items:center;background:#1b1520;color:var(--gold);font-size:24px;line-height:1;outline:2px solid var(--mid)}.stoss{width:24px;height:33px;display:flex}.stoss .bk{--u:8px}.stoss .bk img{width:88%;height:80%;padding:0;background:none}
+.lanes{position:relative}.ansage{position:absolute;inset:0;z-index:6;display:flex;align-items:center;gap:12px;padding:8px 12px;background:var(--paper);color:var(--brown);border:4px solid #7a4a96;cursor:pointer;animation:ansage .22s ease-out;text-align:left;overflow:hidden}.ansage.X{border-color:#a8415a}.ansage.O{border-color:#5c8c3a}
+.ansage .card{flex:none;width:auto;height:100%;max-height:190px;aspect-ratio:5/7}.ansage>div:last-child{flex:1;min-width:0}.ansage b{font:700 clamp(17px,5vw,24px)/1 "Pixelify Sans",monospace}.ansage p{margin:5px 0 0;font-size:18px;line-height:1}.ansage u{display:block;text-decoration:none;color:#9c3a1c;margin-bottom:2px}
+.slot.ziel{outline:4px solid var(--red);outline-offset:-2px;z-index:2}@keyframes ansage{from{transform:scale(.92);opacity:0}}@media(prefers-reduced-motion:reduce){.ansage{animation:none}}
 .who .sp{flex:1}
 .who small{white-space:nowrap;font-size:18px;color:var(--soft)}
 .who button{min-height:40px;padding:2px 10px 6px}
