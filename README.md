@@ -4,8 +4,8 @@ Zwei kleine Spiele rund um die Katze Mokka, by Lizzy.
 
 ![Mitternachtssnack](mitternachtssnack/vorschau.png)
 
+- **[Kartenduell](kartenduell/)**: das Hauptspiel, ein Sammelkartenspiel mit den Dingen aus dem Album
 - **[Mitternachtssnack](mitternachtssnack/)**: das ursprüngliche Spiel mit Sammelalbum
-- **[Kartenduell](kartenduell/)**: ein Sammelkartenspiel mit den Dingen aus dem Album
 
 ## Spielen
 

@@ -15,7 +15,7 @@
   {"src": "app/symbol-512.png?2", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
  ],
  "shortcuts": [
-  {"name": "Mitternachtssnack", "url": "mitternachtssnack/"},
-  {"name": "Kartenduell", "url": "kartenduell/"}
+  {"name": "Kartenduell", "url": "kartenduell/"},
+  {"name": "Mitternachtssnack", "url": "mitternachtssnack/"}
  ]
 }
