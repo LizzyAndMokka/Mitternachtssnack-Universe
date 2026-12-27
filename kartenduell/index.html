@@ -567,8 +567,10 @@ main.laden{min-height:100vh;min-height:100dvh;box-sizing:border-box;align-items:
 .notiz.chef{left:calc(50% + 62px);top:88px}.up .notiz.chef{left:calc(50% + 84px);top:92px}.notiz.chef::after{left:-7px;top:15px;border:7px solid #0000;border-right-color:#fffaf0;border-left:0}.notiz.chef.alt::after{left:-5px;top:9px;border-width:5px;border-left:0;border-right-color:#7d9a9c}
 .nbz{position:relative;box-sizing:border-box;width:100%;background:#fbf2dc repeating-linear-gradient(#fbf2dc 0 25px,#d5dfe2 25px 27px);color:#3a2c3a;text-align:left;padding:16px 14px 16px 34px;font-size:20px;line-height:27px}
 .nbz::before{content:"";position:absolute;left:24px;top:0;bottom:0;border-left:2px solid #efa6a0}.nbz::after{content:"";position:absolute;left:8px;top:14px;bottom:14px;width:8px;background:repeating-linear-gradient(#0a252a 0 8px,#0000 8px 32px)}
-.nbz h3{color:#5a4a94;font-size:22px;line-height:27px;margin:0 0 27px}.nbz p{margin:0 0 27px;line-height:27px}.nbz p:last-child{margin:0}.nbz .nbl{color:#857a78}
-.nbf{float:right;width:62px;height:62px;margin:-6px 0 -5px 8px}#dlg #box .nbf img{display:block;width:62px!important;height:62px!important;margin:0;padding:0;border:0;background:none;box-shadow:none;object-fit:contain;image-rendering:pixelated}
+.nbz h3{color:#5a4a94;font-size:22px;line-height:27px;margin:0}.nbz p{margin:0 0 27px;line-height:27px}.nbz p:last-child{margin:0}.nbz .nbl{color:#857a78}
+.krit{position:relative;height:108px}.krit h3{position:absolute;left:0;top:0;max-width:120px}#dlg #box .krit img{position:absolute;right:0;top:0;width:192px!important;height:108px!important;max-width:none;margin:0;padding:0;border:0;background:none;box-shadow:none;image-rendering:pixelated}
+.fbild{position:relative}.notiz.erz,.notiz.erz:hover{left:14px;top:14px}.notiz.erz.alt{left:18px;top:16px}.fbild .notiz img{width:33px;height:30px}.fbild .notiz.alt img{width:22px;height:20px}
+@media(max-width:340px){.nbz .krit h3{font-size:18px}}
 /* Die Gruft: das Bild mit den Augen liegt über dem dunklen */
 .gruft .schloss img+img{position:absolute;inset:0;animation:blinzeln 7s infinite steps(1)}.gruft .schloss.weg img+img{animation:blinzeln 7s -6.2s infinite steps(1)}
 @keyframes blinzeln{0%,42%,45%,47%,89%,97%{opacity:1}43%,46%,90%{opacity:0}}
@@ -580,11 +582,11 @@ main.laden{min-height:100vh;min-height:100dvh;box-sizing:border-box;align-items:
 <script>window.LADEN=performance.now();/* Eigene Katze und Maus statt der Grundfarben, vom letzten Besuch gemerkt */try{const[h,t]=JSON.parse(localStorage['mokka-laden']);document.querySelector('.mische').innerHTML=h;document.querySelector('.laden h2').textContent=t}catch(e){}</script>
 <div id="toast" popover="manual" role="status"></div>
 <dialog id="dlg" aria-live="polite"><div id="box"></div><button id="shut" data-a="shut">×</button></dialog>
-<script src="bilder.js?v=1.28.0"></script>
-<script src="wald.js?v=1.28.0"></script><script src="motive.js?v=1.28.0"></script>
-<script src="sprache.js?v=1.28.0"></script>
-<script src="karten.js?v=1.28.0"></script>
-<script src="musik.js?v=1.28.0"></script>
-<script src="spiel.js?v=1.28.0"></script>
+<script src="bilder.js?v=1.29.0"></script>
+<script src="wald.js?v=1.29.0"></script><script src="motive.js?v=1.29.0"></script>
+<script src="sprache.js?v=1.29.0"></script>
+<script src="karten.js?v=1.29.0"></script>
+<script src="musik.js?v=1.29.0"></script>
+<script src="spiel.js?v=1.29.0"></script>
 </body>
 </html>
