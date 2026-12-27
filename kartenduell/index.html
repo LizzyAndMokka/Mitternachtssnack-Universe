@@ -39,7 +39,7 @@ button:disabled{opacity:.5;cursor:default}
 .queue div{display:grid;justify-items:center;font-size:18px;color:var(--ink)}.queue img{width:clamp(56px,17vw,104px);height:clamp(56px,17vw,104px);object-fit:contain}.queue b{font:700 20px "Pixelify Sans",monospace}.queue small{font-size:18px;color:var(--soft)}
 .best{list-style:none;margin:0;padding:0;background:var(--deep)}.best li{display:grid;grid-template-columns:3ch 1fr auto;gap:8px;padding:7px 12px;border-bottom:2px solid var(--mid)}.best b{font-weight:400;color:var(--gold)}.best .me{background:var(--gold);color:#2b1a08}.best .me b{color:inherit}
 input{font:24px VT323,monospace;height:46px;width:min(100%,260px);text-align:center;border:3px solid var(--gold);background:var(--bg);color:var(--ink)}
-dialog .foes{width:100%}dialog .foes button{grid-template-columns:52px 1fr}#box>img{width:72px}
+dialog .foes{width:100%}dialog .tastes{gap:6px}dialog .tastes button{padding:5px 10px 8px;line-height:1}dialog .tastes .on{outline:3px solid var(--gold);opacity:1}@media(max-height:660px){#box:has(.tastes){gap:8px}#box:has(.tastes)>img{width:44px}#box:has(.tastes) h2{font-size:22px}dialog .tastes button{grid-template-columns:40px 1fr;gap:9px;padding:3px 8px 6px;min-height:0}dialog .tastes img{width:38px;height:36px}}dialog .foes button{grid-template-columns:52px 1fr}#box>img{width:72px}
 .who .go{min-width:112px;padding-inline:8px}
 .gold{background:var(--gold);color:#2b1a08}.gold:hover{background:#ffe08a}
 #app{min-height:100%;display:flex;flex-direction:column}
@@ -457,11 +457,11 @@ dialog .fl{color:var(--gold)}
 <div id="app"><main><h2>Karten werden gemischt …</h2></main></div>
 <div id="toast" popover="manual" role="status"></div>
 <dialog id="dlg" aria-live="polite"><div id="box"></div><button id="shut" data-a="shut">×</button></dialog>
-<script src="bilder.js?v=1.69"></script>
-<script src="wald.js?v=1.69"></script><script src="motive.js?v=1.69"></script>
-<script src="sprache.js?v=1.69"></script>
-<script src="karten.js?v=1.69"></script>
-<script src="musik.js?v=1.69"></script>
-<script src="spiel.js?v=1.69"></script>
+<script src="bilder.js?v=1.70"></script>
+<script src="wald.js?v=1.70"></script><script src="motive.js?v=1.70"></script>
+<script src="sprache.js?v=1.70"></script>
+<script src="karten.js?v=1.70"></script>
+<script src="musik.js?v=1.70"></script>
+<script src="spiel.js?v=1.70"></script>
 </body>
 </html>
