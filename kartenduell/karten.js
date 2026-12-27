@@ -186,7 +186,7 @@ const FOES=[
  {k:'hero3',n:'Klee',say:'Auf der Wiese bin ich schneller.',life:16,dizzy:.35,win:50,d:list('hero3 bee*2 ball*2 mower barrow*2 brook spud*2 o*2 e*2 suds*2 nigiri_1 den cone')},
  {k:'hero2',n:'Pfeffer',say:'Was dir gehört, gehört bald mir.',life:17,dizzy:.35,win:60,d:list('hero2*2 thief*2 mouse3 e spider*2 sled w*2 p*2 gauze v milk*2 trap nut n')},
  {k:'hero1',n:'Safran',say:'Aus dem Weg, ich rolle!',life:20,dizzy:.22,win:70,d:list('hero1*2 z*2 p*2 mower*2 cat2 o*2 u*2 friend3*2 jab*2 milk nigiri_3 maki_1')},
- {k:'eddi',n:'Eddi',say:'Willkommen im Eisfach. Zieh dich warm an.',life:22,dizzy:.1,win:90,d:list('eddi*2 cat3*2 cat4 crate*2 friend1*2 dark leak soup cone*2 jab*2 hero2 super trap*2')}];
+ {k:'eddi',n:'Eddi',say:'Willkommen im Eisfach. Zieh dich warm an.',life:25,dizzy:.1,win:90,d:list('eddi*2 cat3*2 cat4 crate*2 friend1*2 dark leak soup cone*2 jab*2 hero2 super trap*2')}];
 // Gegner i in Runde q (0 = erste): mehr Leben, aufmerksamer, je Runde zwei schwache Karten gegen starke getauscht, ab Runde 6 ein Häppchen Vorsprung
 const STRONG=['cat0','jab','friend1','hero2','cat3','hero1','crate','eddi','z','cat4','mower','super'];
 // Glitzernde Figuren eines Gegners, nur fürs Auge: stufe zählt ab Dotter in Runde 1 (0) durch. Safran hat eine, Eddi zwei, danach werden es immer mehr
