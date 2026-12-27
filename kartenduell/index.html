@@ -404,6 +404,15 @@ dialog .fl{color:var(--gold)}
 @media(prefers-reduced-motion:reduce){.gate.g2::before{opacity:1}}
 /* Übergang ins Duell: drehende Strahlen, beide Seiten springen ins Bild, dann öffnet sich das Feld */
 .vs{position:fixed;inset:0;z-index:30;padding:0;overflow:hidden;box-shadow:none;display:grid;place-content:center;justify-items:center;gap:4px;background:var(--h)!important;color:#fffaf0;animation:auf .36s ease-out both}.vs.weg{animation:zu .42s ease-in both}
+/* Deckwahl vor dem Duell */
+.haken{display:flex;align-items:center;gap:10px;text-align:left;line-height:1.05}.haken s{flex:none;width:20px;height:20px;border:3px solid currentColor}.haken[aria-checked=true] s{background:var(--gold);box-shadow:inset 0 0 0 3px var(--mid)}
+.vs.wahlbild{overflow-y:auto;place-content:safe center;padding:10px 0;row-gap:10px}.vs.wahlbild::before{position:fixed}.gegner{display:grid;justify-items:center;gap:4px}.vs.wahlbild .er img{width:min(120px,15vh);height:min(120px,15vh)}.vs.wahlbild .wir img{width:min(84px,11vh);height:min(84px,11vh)}.vs.wahlbild .wir img+img{width:min(54px,7vh);height:min(54px,7vh)}.vs.wahlbild b{font-size:min(40px,6vh)}.vs.wahlbild i{font-size:21px;padding:15px 26px 18px;margin:-2px 0}
+.wahl{box-sizing:border-box;width:min(400px,100vw - 24px);background:#0b2529;outline:2px dashed #9ed2cf;outline-offset:-5px;padding:15px 14px 16px;display:grid;gap:10px;text-align:center}.wahl h2{margin:0;font:400 21px/1.1 VT323,ui-monospace,monospace;color:var(--ink)}
+.wdecks{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}.wdecks button{display:grid;justify-items:center;gap:3px;padding:10px 2px 11px;line-height:1;min-width:0}.wdecks strong{font-weight:400;font-size:19px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wdecks small{font-size:16px;opacity:.85}.wdecks [aria-pressed=true]{background:var(--gold);color:#2b1a08}
+.faecher{display:flex;height:56px;align-items:end;justify-content:center;margin-bottom:3px}.faecher span{box-sizing:border-box;width:38px;height:48px;background:#f7ecd0;border:3px solid #2f7f94;display:grid;place-items:center;margin:0 -7px}.faecher span:nth-child(1){transform:rotate(-9deg)}.faecher span:nth-child(2){transform:translateY(-5px);z-index:1}.faecher span:nth-child(3){transform:rotate(9deg)}.vs .faecher img{width:29px;height:32px;filter:none}
+.wahl .haken{justify-self:center;background:none;box-shadow:none;padding:2px 8px}.wahl p{margin:-4px 0 0;font-size:17px;line-height:1.1;color:#b9d8d4;visibility:hidden}.wahl p.da{visibility:visible}.wzu{display:grid;grid-template-columns:auto 1fr;gap:8px}.wzu .go{margin:0;width:auto}
+@media(max-width:340px){.wahl{padding-inline:11px}.wdecks{gap:5px}.wdecks .faecher span{width:30px;margin:0 -5px}.wdecks .faecher img{width:22px;height:25px}}@media(max-height:580px){.vs.wahlbild .er img{width:13vh;height:13vh}.vs.wahlbild .wir img{width:9vh;height:9vh}.vs.wahlbild .wir img+img{width:6vh;height:6vh}}@media(max-height:675px){.vs.wahlbild i{padding:9px 24px 12px}.vs.wahlbild{row-gap:6px}.wahl{gap:7px;padding-block:12px}.faecher{height:48px}.faecher span{height:42px}}
+@media(min-aspect-ratio:11/10) and (max-height:620px){.vs.wahlbild .er img{width:min(120px,28vh);height:min(120px,28vh)}.vs.wahlbild{grid-template-columns:auto auto;align-items:center;column-gap:36px}}
 @keyframes auf{from{clip-path:circle(0 at 50% 50%)}to{clip-path:circle(75vmax at 50% 50%)}}@keyframes zu{to{opacity:0;transform:scale(1.7)}}
 .vs::before{content:"";position:absolute;left:50%;top:50%;width:240vmax;height:240vmax;margin:-120vmax;background:repeating-conic-gradient(#fff4d038 0 11deg,#0000 0 22.5deg);animation:turnray 9s linear infinite}
 .vs>*{position:relative}.vs img{object-fit:contain;display:block;filter:drop-shadow(0 6px 0 #0005)}.vs .er img{width:min(168px,40vw);height:min(168px,40vw);animation:rein .45s .18s cubic-bezier(.2,1.5,.5,1) both}.vs .wir{display:flex;align-items:end}.vs .wir img{width:min(112px,28vw);height:min(112px,28vw);animation:rein2 .45s .34s cubic-bezier(.2,1.5,.5,1) both}.vs .wir img+img{width:min(70px,18vw);height:min(70px,18vw);margin-left:-8px}
@@ -530,11 +539,11 @@ main.laden{min-height:100vh;min-height:100dvh;box-sizing:border-box;align-items:
 <script>window.LADEN=performance.now();/* Eigene Katze und Maus statt der Grundfarben, vom letzten Besuch gemerkt */try{const[h,t]=JSON.parse(localStorage['mokka-laden']);document.querySelector('.mische').innerHTML=h;document.querySelector('.laden h2').textContent=t}catch(e){}</script>
 <div id="toast" popover="manual" role="status"></div>
 <dialog id="dlg" aria-live="polite"><div id="box"></div><button id="shut" data-a="shut">×</button></dialog>
-<script src="bilder.js?v=1.20.0"></script>
-<script src="wald.js?v=1.20.0"></script><script src="motive.js?v=1.20.0"></script>
-<script src="sprache.js?v=1.20.0"></script>
-<script src="karten.js?v=1.20.0"></script>
-<script src="musik.js?v=1.20.0"></script>
-<script src="spiel.js?v=1.20.0"></script>
+<script src="bilder.js?v=1.21.0"></script>
+<script src="wald.js?v=1.21.0"></script><script src="motive.js?v=1.21.0"></script>
+<script src="sprache.js?v=1.21.0"></script>
+<script src="karten.js?v=1.21.0"></script>
+<script src="musik.js?v=1.21.0"></script>
+<script src="spiel.js?v=1.21.0"></script>
 </body>
 </html>
