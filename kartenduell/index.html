@@ -649,8 +649,8 @@ main:has(>.wiese):is(.vonr,.vonl){overflow-x:visible}.wiese{overflow-x:clip}.wie
 
 /* Der Boden beginnt hinter dem Band, sein Rand (Gras, Wolken, Dornen) ragt darüber in den Teppich. Das Band hält etwas Abstand dazu, in allen drei Modi gleich viel */
 .wiese{margin-top:8px;padding-top:0;flex:1;align-content:start}.wiese>.schiene{margin-top:12px;z-index:1}
-.wiese.wolkig{background:#141a46 var(--nachtgrund) 50% 0/192px 192px}.wiese.wolkig::before{background:var(--wolkenrand) 50% 0/216px 24px repeat-x}
-.wiese.grimm{background:#26142f var(--dornengrund) 50% 0/192px 192px}.wiese.grimm::before{background:var(--dornenrand) 50% 0/216px 24px repeat-x}
+.wiese.wolkig{background:#141a46 var(--nachtgrund) 50% 0/192px 192px}.wiese.wolkig::before{background-image:var(--g-nacht)}
+.wiese.grimm{background:#26142f var(--dornengrund) 50% 0/192px 192px}.wiese.grimm::before{background-image:var(--g-dorn)}.wiese:has(.f-wald)::before{background-image:var(--g-ocker)}
 main:has(.hero.start){gap:14px}main>.wiese>.hero.start{flex:1;align-content:center;max-height:600px;min-height:min-content}@media(max-width:560px) and (min-height:760px){main>.wiese>.hero.start .fan{margin-top:8px}main>.wiese>.hero.start{gap:20px}main>.wiese>.hero.start .dach{--f:69%;--fb:31%}}
 .kiosk .bude>h2{white-space:nowrap;font-size:min(26px,6.5vw);line-height:32px}
 /* Leerer Stand: gleich hoch wie mit Booster, damit Theke und Knöpfe nicht springen */.kiosk .stage.leer{height:calc(min(210px,56vw,27dvh)*4/3);align-items:end}.swipe.weg{visibility:hidden}@media(max-width:480px){.kauf{flex-direction:column;align-items:center}}.krumen{display:block;width:calc(100% + 28px);height:130px;margin:0 -14px 17px;justify-self:center;image-rendering:pixelated;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -674,15 +674,15 @@ main:has(.hero.start){gap:14px}main>.wiese>.hero.start{flex:1;align-content:cent
 .wiese>.camp{margin-top:14px;margin-bottom:22px;z-index:1;width:100%}
 main.vonr>.wiese>.camp,main.vonl>.wiese>.camp{animation:none}
 /* Farbe wie der Rahmen des Bildes darunter */.camp.sta{--bd:var(--rug);--bk:#0d333d;--bn:#9ed2cf}.camp.ka{--bd:#a8456e;--bk:#6b2a48;--bn:#f9c3d6}.camp.ka small{color:#ffe9a0}
-.k-teppich{background:#164a55 var(--teppich) 50% 0/144px 144px}.k-teppich::before{background:var(--fransen) 50% 0/144px 27px repeat-x;height:27px;top:-24px}
-.k-markt{background:#2e1420 var(--kacheln) 50% 0/144px 144px}.k-markt::before{background:var(--wimpel) 50% 0/144px 24px repeat-x}
-.k-tannen{background:#10291f var(--waldgrund) 50% 0/192px 192px}.k-tannen::before{background:var(--tannenrand) 50% 0/216px 24px repeat-x}
-.k-kiste{background:#3a1a30 var(--rauten) 50% 0/144px 144px}.k-kiste::before{background:var(--kartenrand) 50% 0/216px 24px repeat-x}
-.k-leine{background:#26343f radial-gradient(#ffffff0d 1px,#0000 1.5px) 0 0/8px 8px}.k-leine::before{background:var(--leine) 50% 0/216px 24px repeat-x}
-.k-postamt{background:#27507e var(--post) 50% 0/144px 144px}.k-postamt::before{background:var(--marken) 50% 0/144px 24px repeat-x}
-.k-knobel{background:none}.k-knobel::before{background:var(--puzzlerand) 50% 0/144px 24px repeat-x}.hainhimmel .k-knobel::before{background-image:var(--puzzlewald)}
-.k-girlande{background:#2b1c44 var(--konfetti) 50% 0/144px 144px}.k-girlande::before{height:24px;background:var(--papier) 50% 100%/28px 22px repeat-x}
-/* Das Polster reicht bis an den goldenen Saum des Vorhangs */.k-vorhang{background:#7f2431 var(--samt) 50% 0/96px 96px}.k-vorhang::before{background:var(--samtrand) 50% 0/144px 24px repeat-x,var(--samt) 50% 24px/96px 96px}
+.k-teppich{background:#164a55 var(--teppich) 50% 0/144px 144px}.wiese[class*=k-]::before{background:var(--fransen) 50% 0/144px 27px repeat-x;height:27px}
+.k-markt{background:#2e1420 var(--kacheln) 50% 0/144px 144px}.wiese.k-markt::before{background-image:var(--f-lachs)}
+.k-tannen{background:#10291f var(--waldgrund) 50% 0/192px 192px}.wiese.k-tannen::before{background-image:var(--f-moos)}
+.k-kiste{background:#3a1a30 var(--rauten) 50% 0/144px 144px}.wiese.k-kiste::before{background-image:var(--f-rosa)}
+.k-leine{background:#26343f radial-gradient(#ffffff0d 1px,#0000 1.5px) 0 0/8px 8px}.wiese.k-leine::before{background-image:var(--f-tuerkis)}
+.k-postamt{background:#27507e var(--post) 50% 0/144px 144px}.wiese.k-postamt::before{background-image:var(--f-himmel)}
+.k-knobel{background:none}.wiese.k-knobel::before{background-image:var(--f-veilchen)}.hainhimmel .wiese.k-knobel::before{background-image:var(--f-moos)}
+.k-girlande{background:#2b1c44 var(--konfetti) 50% 0/144px 144px}.wiese.k-girlande::before{background-image:var(--f-flieder)}
+.k-vorhang{background:#7f2431 var(--samt) 50% 0/96px 96px}.wiese.k-vorhang::before{background-image:var(--f-samt)}
 .wiese:is(.k-teppich,.k-markt,.k-tannen,.k-kiste,.k-leine,.k-postamt,.k-knobel,.k-girlande,.k-vorhang){display:flex;flex-direction:column;align-items:center}
 .wiese>.boden{width:auto;align-self:stretch}.k-postamt>.boden.post{background:none;border:0;padding-top:0}
 .k-kiste>.bereiche{width:auto;align-self:stretch;margin:0 -16px;background:#2a1022}
@@ -696,11 +696,11 @@ main.vonr>.wiese>.camp,main.vonl>.wiese>.camp{animation:none}
 <script>window.LADEN=performance.now();/* Eigene Katze und Maus statt der Grundfarben, vom letzten Besuch gemerkt */try{const[h,t]=JSON.parse(localStorage['mokka-laden']);document.querySelector('.mische').innerHTML=h;document.querySelector('.laden h2').textContent=t}catch(e){}</script>
 <div id="toast" popover="manual" role="status"></div>
 <dialog id="dlg" aria-live="polite"><div id="box"></div><button id="shut" data-a="shut">×</button></dialog>
-<script src="bilder.js?v=1.36.8"></script>
-<script src="wald.js?v=1.36.8"></script><script src="motive.js?v=1.36.8"></script>
-<script src="sprache.js?v=1.36.8"></script>
-<script src="karten.js?v=1.36.8"></script>
-<script src="musik.js?v=1.36.8"></script>
-<script src="spiel.js?v=1.36.8"></script>
+<script src="bilder.js?v=1.37.0"></script>
+<script src="wald.js?v=1.37.0"></script><script src="motive.js?v=1.37.0"></script>
+<script src="sprache.js?v=1.37.0"></script>
+<script src="karten.js?v=1.37.0"></script>
+<script src="musik.js?v=1.37.0"></script>
+<script src="spiel.js?v=1.37.0"></script>
 </body>
 </html>
