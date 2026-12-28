@@ -88,7 +88,7 @@ window.BILDER={
 "thief":["Erdnussdieb","Sieht niedlich aus. Ist es auch.",4,20,12],
 "clean":["Weiße Pfote","Eine Nacht ohne ein einziges Missgeschick.",4,16,16],
 "eddi":["Nori","Verkauft im Kühlschrank und friert nie.",4,16,16],
-"party":["Mäusefeier","Die ganze Straße hat gejubelt.",4,20,16],
+"party":["Mäusefeier","Die ganze Nachbarschaft hat gejubelt.",4,20,16],
 "heart":[null,null,null,9,8],
 "star":[null,null,null,9,9],
 "moon":[null,null,null,9,9]
