@@ -1608,7 +1608,7 @@ const RULES=$('oP').textContent;
 // Bei jeder Aktualisierung der Seite Version und Datum anpassen; gezählt wird in Hundertsteln: 2.06, 2.07, 2.08 …
 // Langes Drücken auf dem Handy öffnet kein Menü. Rechtsklick mit der Maus und Eingabefelder bleiben, wie sie sind
 addEventListener('contextmenu',e=>{if(e.pointerType!=='mouse'&&!e.target.closest?.('input'))e.preventDefault()});
-const VERSION='2.29.0',UPDATED='27.12.2026';
+const VERSION='2.29.1',UPDATED='28.12.2026';
 $('ver').textContent=`Version ${VERSION} · ${UPDATED}`;
 const STORY=TXT`Mokka ist die rundeste Katze der Straße und hat nachts immer Hunger. Eines Abends fand sie in der Küche eine winzige Maus, die in einer leeren Teetasse fror. Statt sie zu jagen, rollte Mokka sich um sie herum, bis ihr warm war. Seitdem sind Mokka und Krümel unzertrennlich und suchen jede Nacht zusammen einen Mitternachtssnack. Nur die Küche schläft leider nie: Überall rollt, saugt und kleckert es!`;
 function intro(){st='intro';button('gear','gear',false,TXT('Optionen'));show(TXT('Mitternachtssnack'),'',TXT('Spiel starten'));const s=document.createElement('small');s.className='by';s.textContent='by Lizzy';$('oH').append(' ',s);signet()}
@@ -1773,9 +1773,9 @@ const HEROES=[null,
   up:'................|..dd........dd..|..ddd......ddd..|..ddddccccdddd..|..dccccccccccd..|'+REAR+'..ccccddddcccs..|..sccccssccccs..|....dddddddd....',
   right:'................|......dd....dd..|......dwd..dwd..|.....cddccccdd..|.....ccccccccc..|dd...cccccwwwww.|ss...cccdddddddd|dd...cccddbbddbb|ss...cccddbkwwbk|ddd..ccwwwwwwwkk|..dcccrrrrrrrrr.|..cccccccccrrc..|..ccccccccccccc.|..ccccccccccccs.|..scccccccccccs.|...ddd....ddd...'}},
  {k:TXT('Hase'),n:TXT('Klee'),pal:{c:'#ead9c2',s:'#b99c82',d:'#8a6a55',b:'#8fd07a',r:'#8a6fd0'},s:{
-  down:'...dd......dd...|...dpd....dpd...|...cpc....cpc...|...cpccccccpc...|'+ROW+ROW+ROW+'..cccbbccbbccc..|..cccbkcckbccc..|..ccwwwppwwwcc..|...ccwwwwwwcc...|'+SCARF+'.ccccrrccccccs..|ww.cccwwwwcccs..|.w.scccwwcccss..|'+LEGS,
-  up:'...dd......dd...|...ddd....ddd...|...ccc....ccc...|...cccccccccc...|'+ROW+REAR+'..ccccwwwwcccs..|..sccccwwcccss..|'+LEGS,
-  right:'......dd...dd...|......dpd..dpd..|......cpc..cpc..|.....ccpccccpc..|.....cccccccccc.|.....cccccccccc.|.....ccccccccccc|.....cccccbbccbb|.....cccccbkccbk|.....cccccwwwwpp|..ccccrrrrrrrrr.|wwcccccccccrrc..|wwccccccccccccc.|..ccccccccccccs.|..scccccccccccs.|...ddd....ddd...'}}];
+  down:'...dd......dd...|..dccd....dccd..|..cppc....cppc..|..cppc....cppc..|..cppc....cppc..|'+ROW+ROW+'..cccbbccbbccc..|..cccbkcckbccc..|..ccwwwppwwwcc..|...ccwwwwwwcc...|'+SCARF+'.ccccrrccccccs..|ww.cccwwwwcccs..|.w.scccwwcccss..|'+LEGS,
+  up:'...dd......dd...|..dddd....dddd..|..cccc....cccc..|..cccc....cccc..|..cccc....cccc..|'+REAR+'..ccccwwwwcccs..|..sccccwwcccss..|'+LEGS,
+  right:'......dd...dd...|.....dccd.dccd..|.....cppc.cppc..|.....cppc.cppc..|.....cppc.cppc..|.....cccccccccc.|.....ccccccccccc|.....cccccbbccbb|.....cccccbkccbk|.....cccccwwwwpp|..ccccrrrrrrrrr.|wwcccccccccrrc..|wwccccccccccccc.|..ccccccccccccs.|..scccccccccccs.|...ddd....ddd...'}}];
 const FRIENDS=[null,
  {k:TXT('Igel'),n:TXT('Kümmel'),pal:{g:'#f0cfa4',p:'#c98a6a',y:'#ff6b4a',d:'#6b4a34',s:'#b98a5c'},s:{mouse:'..d.d.d...|.ddsdsdd..|dsddddddd.|ddsdggkgk.|dsddgggggk|ddsyyyyyy.|dsddgwwww.|.dddgwwww.|..pp..pp..',nap:'..d.d.d.d..|.dsddsddsd.|ddddddddddd|.dgggggggd.|.gkkgggkkg.|.ggggkgggg.|..yyyyyyy..'}},
  {k:TXT('Küken'),n:TXT('Dotter'),pal:{g:'#ffdf6e',p:'#f0802e',y:'#3fa796',w:'#fff6cf'},s:{mouse:'....gg....|..gggggg..|..ggggggg.|..ggkggkg.|..gggppgg.|g.yyyyyyy.|ggggggwwg.|.gggggww..|...p..p...',nap:'.....g.....|...ggggg...|..ggggggg..|.ggggggggg.|.gkkgggkkg.|.ggggpgggg.|..yyyyyyy..'}},
