@@ -13,7 +13,7 @@ let zug0=null;addEventListener('touchstart',e=>{const t=e.touches[0];zug0=e.touc
 addEventListener('touchmove',e=>{if(!zug0||!e.cancelable||!document.querySelector('.duel')||e.target.closest?.('.log'))return;const t=e.touches[0],x=t.clientX-zug0[0],y=t.clientY-zug0[1];if(y<=0||y<Math.abs(x))return;for(let n=e.target;n?.nodeType===1;n=n.parentNode)if(n.scrollTop>0)return;e.preventDefault()},{passive:false});
 addEventListener('contextmenu',e=>{if(e.pointerType!=='mouse'&&!e.target.closest?.('input,.stgross'))e.preventDefault()});
 // Bei jeder Änderung hochzählen
-const VERSION='1.36.5',STAND='28.12.2026';
+const VERSION='1.36.6',STAND='28.12.2026';
 const SAVE='mokka-karten';
 let S={c:{},d:[...START],n:0,p:2,rs:[[0,0,0,0,0]],r:0,o:[],snd:true,seen:false,g:null,m:null,m2:null,f:{},b:{mokka:1},bk:'mokka',t:1,e:null,hi:[],nm:'',ox:0,mu:1,fo:{},fc:'cat0',fm:'mouse0',ds:[[],[],[]],di:0,dn:['Deck 1','Deck 2','Deck 3'],dq:null,ap:{},tp:{},pr:{},qz:{},du:null,an:0,az:0,la:'de',st:0,pw:0,wa:0,uh:0,at:null,ca:0,ws:[[0,0,0,0,0]],wr:0,wt:null,nw:{},ls:null,tt:0,tn:{},tg:{},nb:0,/* tf: wie oft alle Tagesaufgaben geschafft (bis 3), xs: Überraschung in den Extras angesehen */tf:0,xs:0,/* bs: wer schon besiegt wurde, po: Fotos im Poesiebuch als [Katze, Maus], ps: wie viele Seiten schon gesehen, co: Stand für Mokkas Cousinen (d Siege in Folge, k bester Lauf, b Briefe, m Katzendeck, v verdeckt gelegt) */bs:{},po:{},ps:0,co:{d:0,k:0,b:0,m:0,v:0},/* nl: schon gegen diesen Gegner verloren, no: wie weit seine Seite im Notizbuch gelesen ist */nl:{},no:{},/* gs: wann zuletzt ins Einmachglas gesichert */gs:0,/* fr: vor Duellen nach dem Deck fragen, fe: fehlende Karten in der Sammlung zeigen */fr:1,fe:1,/* ef: Erzfeind, w Siege, s laufendes Duell, l sein Kampflog, da schon angekündigt, z Zerfall schon erlebt (vorher wird nichts davon verraten) */ef:{w:0,s:null,l:null,da:0,z:0,/* Siege je Stufe, die vierte ist die Glitzerstufe */b:[0,0,0,0],st:0},/* ei: dasselbe für die alte Eiche */ei:{w:0,s:null,l:null,da:0,z:0,b:[0,0,0,0],st:0},qw:{},ot:0,sz:{w:0,l:0,a:0,b:0,h:0,z:0}};
 for(const k of START)S.c[k]=(S.c[k]||0)+1;
@@ -1471,12 +1471,13 @@ function dachbilder(){const mal=(v,w,h,f)=>{const c=document.createElement('canv
  mal('--dornenrand',72,8,r=>{r('#26142f',0,6,72,2);for(let x=0;x<72;x++){const y=4+Math.round(Math.sin(x/72*Math.PI*6)*1.4),z=5-Math.round(Math.sin(x/72*Math.PI*6)*1.4);r('#4b2a5c',x,z,1,2);r('#7a4a8c',x,y,1,1);r('#5d3570',x,y+1,1,1);if(x%9===4){r('#b98ac4',x,y-1);r('#d9b3dd',x+1,y-2)}}for(const[x,f,d]of[[14,'#d8402f','#8f2530'],[50,'#8a63c9','#5d3f94']]){r('#f7e6c4',x+2,4,2,4);r('#d3b58a',x+3,4,1,4);r(f,x+1,1,4);r(f,x,2,6,2);r(d,x,3,6);r('#fffaf0',x+1,2);r('#fffaf0',x+4,1)}});
  mal('--dornengrund',64,64,r=>{r('#26142f',0,0,64,64);for(let i=0;i<22;i++){const x=i*37%60,y=i*23%60,f=['#321b3d','#2d1838','#1d0f25'][i%3];r(f,x,y,2);r(f,x+1,y+1,2);r(f,x+3,y,1)}for(const[x,y]of[[8,16],[40,44]]){for(let k=0;k<12;k++)r('#43254f',x+k,y+Math.round(Math.sin(k*.6)*1.5));r('#6b4078',x+3,y-1);r('#6b4078',x+8,y+2)}for(const[x,y]of[[46,14],[16,48]]){r('#c9a23a90',x,y,2);r('#c9a23a90',x+4,y,2)}});
  // Zierränder und Böden der übrigen Bereiche
- // Teppichfransen: einzelne Fäden, fast gerade und verschieden lang. Etwa jeder vierte liegt quer über seinen Nachbarn
- mal('--fransen',192,12,r=>{let z=5;const n=m=>(z=z*48271%2147483647)%m,W=192,f=(c,x,y)=>r(c,((x%W)+W)%W,y),unten=[],quer=[];let seit=0;
-  for(let x=0;x<W;x+=4){const q=++seit>2&&n(3)<2;if(q)seit=0;(q?quer:unten).push([x,q?(n(2)?1:-1)*(6+n(4)):n(3)-1,q?9+n(2):6+n(4),n(3)])}
-  for(const l of[unten,quer])for(const[x,d,h,k]of l){const w=t=>x+Math.round(d*t/9);for(let t=0;t<h;t++){const a=w(t),y=9-t;if(l===quer&&t>1){f('#3f3a2c',a-1,y);f('#3f3a2c',a+2,y)}}
-   for(let t=0;t<h;t++){const a=w(t),y=9-t;f(['#efdfb6','#e2cf9f','#fff3d0'][k],a,y);f(['#b89f6c','#a68d5c','#c9b27e'][k],a+1,y)}}
-  r('#ffd35c',0,10,W,1);r('#c98a2a',0,11,W,1);for(let x=0;x<W;x+=6){r('#c98a2a',x,10,2,1);r('#ffd35c',x+3,11,2,1)}});
+ // Teppichfransen: hinten eine dichte Reihe dunkler Fäden, davor Quasten mit Kopf, goldenem Band und Rock
+ mal('--fransen',192,16,r=>{let z=11;const n=m=>(z=z*48271%2147483647)%m,W=192,f=(c,x,y)=>r(c,((x%W)+W)%W,y);
+  for(let x=0;x<W;x+=2){const h=6+n(4),k=n(3)-1;for(let t=0;t<h;t++){const a=x+Math.round(k*t/7);f('#a0946c',a,13-t);f('#615e49',a+1,13-t)}}
+  for(let x=6;x<W;x+=12){const k=(n(3)-1)*.8;for(let v=0;v<9;v++){const w=2,m=Math.round(x+k*v/8);for(let u=-3;u<=3;u++){if(Math.abs(u)>w)continue;if(v>7&&(u+x)%2)continue;f(['#8f7c50','#fff3d0','#b89f6c','#efdfb6','#a8915f','#dcc897','#8a7549'][u+3],m+u,10-v)}}
+   for(let u=-2;u<=2;u++)f(['#c98a2a','#fff3d0','#ffd35c','#ffd35c','#a86a1c'][u+2],x+u,11);
+   for(let u=-1;u<=1;u++){f(['#fff3d0','#efdfb6','#b89f6c'][u+1],x+u,12);f(['#efdfb6','#dcc897','#a8915f'][u+1],x+u,13)}}
+r('#ffd35c',0,14,W,1);r('#c98a2a',0,15,W,1);for(let x=0;x<W;x+=6){r('#c98a2a',x,14,2,1);r('#ffd35c',x+3,15,2,1)}});
  mal('--teppich',48,48,r=>{r('#164a55',0,0,48,48);for(let y=0;y<48;y+=2)for(let x=y%4?1:0;x<48;x+=4)r('#1a525e',x,y,2);const ra=(a,b,f)=>{for(let k=-3;k<4;k++)r(f,a+k,b-3+Math.abs(k),1,1),r(f,a+k,b+3-Math.abs(k),1,1);r(f,a,b)};ra(12,12,'#2f7580');ra(36,36,'#2f7580');r('#8a8a5a',12,12);r('#8a8a5a',36,36)});
  mal('--wimpel',48,8,r=>{r('#2e1420',0,7,48,1);for(let k=0;k<6;k++){const f=['#d8553e','#f7ead0','#e0a92c'][k%3],d=['#9c3527','#cdbd9c','#a87a1c'][k%3];for(let j=0;j<4;j++)r(f,k*8+1+(j>>0),1+j,7-j*2>0?7-j*2:1);r(d,k*8+1,1,7);r(f,k*8+4,5)}r('#8f7a7a',0,0,48)});
  mal('--kacheln',48,48,r=>{r('#2e1420',0,0,48,48);for(let y=0;y<48;y+=12)for(let x=0;x<48;x+=12){r('#351925',x,y,11,11);if((x+y)%24===0)r('#3c1d2a',x+1,y+1,9,9)}for(const[a,b]of[[17,17],[41,41]]){r('#5a2c36',a-1,b,3);r('#5a2c36',a,b-1,1,3)}});
