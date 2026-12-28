@@ -33,7 +33,7 @@ Wäschekorb:'Laundry Basket','Weich, warm und ein gutes Versteck.':'Soft, warm a
 Rohrbruch:'Burst Pipe','Der Klempner kommt morgen. Vielleicht.':'The plumber comes tomorrow. Maybe.',
 Halskrause:'Cone of Shame','Steht niemandem.':'Suits nobody.',
 Verbandsrolle:'Bandage Roll','Wickelt gründlicher als nötig.':'Wraps more thoroughly than needed.',
-Spritze:'Syringe','Nur ein kleiner Piks, sagen sie.':'Just a little prick, they say.',
+Spritze:'Syringe','Nur ein kleiner Piks, sagen sie.':'Just a little pinch, they say.',
 Transportbox:'Pet Carrier','Darin wohnt jemand mit gelben Augen.':'Somebody with yellow eyes lives in there.',
 Shampoo:'Shampoo','Pflaster schwimmen erstaunlich gut.':'Plasters float surprisingly well.','Mjam!':'Yum!',
 Mokka:'Mokka','Katze, Farbe Siam':'Cat, colour Siamese',Lakritz:'Licorice','Katze, Farbe Nacht':'Cat, colour Night',Mango:'Mango','Katze, Farbe Karotte':'Cat, colour Carrot',Flocke:'Snowflake','Katze, Farbe Schnee':'Cat, colour Snow',Praline:'Praline','Katze, Farbe Schoko':'Cat, colour Chocolate',
