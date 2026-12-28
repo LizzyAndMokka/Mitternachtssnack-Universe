@@ -301,3 +301,54 @@ function szene(c,g,B,k,m,t=0){const C={...B,...eigen(B)},x=c.getContext('2d'),an
  else if(g==='kaefer'){r('#2a3f52',0,0,80,68);for(let i=0;i<5;i++){r('#d9503c',i*17-2,0,12,9);r('#fff4e0',i*17+2,2,4,4)}r('#4a3526',0,9,80,2);r('#38546b',0,20,80,1);for(const a of[10,40,70]){r(an&&(z(7)+a/10)%4<1?'#c9974f':'#ffd98a',a-2,13,5,6);r('#fff3c4',a-1,14,3,4)}F('x-kaefer',42,47,1.35);K(14,47,1.3);M(69,47,1.1,1);r('#7fd4f7',8,38+z(12)%7,1,3);r('#7fd4f7',19,38+(an&&(z(12)+3)%7),1,3);r('#a9713f',0,46,80,5);r('#c78a52',0,46,80,2);r('#7a4e2c',0,51,80,17);for(let i=0;i<8;i++)r('#6a4224',i*10+2,53,1,15);for(const[k,a]of[['nigiri_0',14],['nigiri_3',41],['maki_1',67]]){r('#f4f4f4',a-10,56,20,2);put(k,a,57,.7)}}
  else if(g==='wolf'){r('#22304f',0,0,80,68);stars(16,24);disc('#f6ecc4',40,13,10);r('#e2d199',34,9,4,4);r('#e2d199',42,15,3,3);r('#3b4766',0,26,22,42);r('#46547a',0,24,18,3);r('#3b4766',60,22,20,46);r('#46547a',62,20,18,3);r('#2c4a44',0,52,80,16);r('#38605a',0,52,80,2);F('wolf',41,53,1.45);K(16,65,1.25);M(63,65,1.1,1);if(an)for(let i=0;i<3;i++){const q=(z(12)+i*7)%21;if(q<17){r('#fff3c4',52+q,34-q,2,1);r('#fff3c4',53+q,31-q,1,3)}}}}
 return{T,szene,eigen}})();
+
+/* Das Baumhaus von innen, 128×148 Punkte. ORT = wo welches Geschenk liegt (linke obere Ecke), GABE = ihre Bilder [Farben, Zeilen]. Weitere Einrichtung bekommt hier einfach ihren Platz */
+const STUBE=(()=>{
+const GABE={friend2:[{a:'#fff6dc',b:'#ff7d5c',c:'#ffd35c',d:'#d85a3e',e:'#d9a93a'},'.......aa.......|......aaaa......|......aaaa......|.......cc.......|.....cccccc.....|....cccccccc....|...bbbbbbbbbb...|...bbdbbdbbdb...|..cccccccccccc..|..cccccccccccc..|..bbbbbbbbbbbb..|..bdbbdbbdbbdb..|.aaaaaaaaaaaaaa.|.aeaeaeaeaeaeae.|.aaaaaaaaaaaaaa.'],
+hero3:[{g:'#6cc24a',h:'#a5e07c',d:'#3d8a35',t:'#e07a4a',u:'#b9562e',e:'#6b4030'},'.....gg..gg.....|....ghhgghhg....|....ghhgghhg....|.....ggddgg.....|.....ggddgg.....|....ghhgghhg....|....ghhgghhg....|.....gg.dgg.....|...gg...d...gg..|....gd..d..dg...|.....dd.d.dd....|...tttttttttt...|...uuuuuuuuuu...|....tttttttu....|....tttttttu....|.....tttttu.....'],
+hero2:[{a:'#dfe8f2',b:'#a9b9cc',c:'#ffffff',d:'#7588a3',r:'#ff6b4a',s:'#c4452a'},'..........aaa...|.........accaa..|........accaaab.|........acaaaab.|........aaaaabb.|........aaaabb..|.........bbbb...|........abb.....|...rr..ab..rr...|..rssrrabrrssr..|...rrrsrrsrrr...|.....rrabrr.....|....rsab.sr.....|...rsab...sr....|...aab..........|...bb...........'],
+hero1:[{l:'#7a4a2c',m:'#a36a40',r:'#ffb02e',s:'#d9861a',g:'#8fdcf5',h:'#e2f8ff',k:'#4aa9cc'},'..mm........mm..|.ml..........lm.|.l............l.|.lssssss.ssssl..|.srrrrrrrrrrrrs.|srghhggrrghhggrs|srghggkrrghggkrs|srggggkrrggggkrs|srgggkkssgggkkrs|.srrrrs..srrrrs.|..ssss....ssss..'],
+eddi:[{a:'#ffffff',b:'#4a9be0',c:'#2f74b5',d:'#cfe6f7',e:'#8fc4ee'},'......aaaa......|.....aaaaad.....|.....aaaadd.....|......dddd......|.....bbbbbb.....|....bbebbebb....|...bbebbbbebb...|...aabaabaabaa..|..baabaabaabaab.|..bbbbbbbbbbbbc.|..bbebbebbebbcc.|.aadaadaadaadaa.|.aadaadaadaadaa.|.aadaadaadaadaa.'],
+hamster:[{r:'#ff6b4a',s:'#c4452a',w:'#fffaf0',k:'#3a2a30',g:'#ffd35c',h:'#d9a030'},'..ggg......ggg..|.ggggg.hh.ggggg.|.gghh..hh..hhgg.|.gg..rrrrrr..gg.|...rrwwwwwwrr...|..rrwwwkwwwwrr..|..rwwwwkwwwwws..|..rwwwwkwwwwws..|..rwkwwkkkwkws..|..rwwwwwwwwwws..|..rrwwwwwwwwss..|...rrwwwkwwss...|....rrssssss....|...rr......ss...|..rr........ss..'],
+mole:[{k:'#4a4f6a',l:'#737a9c',y:'#ffd35c',o:'#ff9f3c',w:'#fff6c8',g:'#a6b0cf'},'.....kkkkkk.....|....k......k....|....k......k....|.....kllllk.....|....kllllllk....|...kkkkkkkkkk...|....gyyyyyyg....|....gyywwyyg....|....gywwwoyg....|....gywwooyg....|....gyywoyyg....|....gyyooyyg....|...kkkkkkkkkk...|...klllllllkk...|...kkkkkkkkkk...'],
+wolf:[{y:'#ffe690',w:'#fffbe0',o:'#e8c050',b:'#5a6fae',c:'#3f4f85',s:'#8ea2dc'},'.....yyyyyy.....|...yywwwwyyyy...|..ywwwwyyyyyyo..|..ywwyyyyooyyo..|.ywwyyyyyooyyoo.|.ywyyyyyyyyyyoo.|.yyyyooyyyyyyoo.|.yyyyooyyyyyooo.|.yyyyyyyyoyyooo.|..yyyyyyyyyooo..|..yyyoyyyyoooo..|...yyyyoooooo...|.....oooooo.....|.....sbbbbc.....|....sbbbbbbc....|...sbbbbbbbbc...'],
+lynx:[{r:'#e05a7a',s:'#b03a5a',y:'#ffd35c',w:'#fff6c8',o:'#d99a2a',k:'#5a3a20'},'.rr..........rr.|.rrrr......rrrr.|.rssrrr..rrrssr.|..rssrrrrrrssr..|...rrrsrrsrrr...|......roor......|.....yyyyyy.....|....ywwyyyyo....|...ywwyyyyyyo...|...ywyyyyyyyo...|...yyyyyyyyyo...|...oooooooooo...|...yyyykkyyyo...|....yyykkyyo....|.....yykkoo.....'],
+uhu:[{v:'#8a5ac8',u:'#64409a',g:'#dff3f7',h:'#ffffff',b:'#c4503a',c:'#9a3828',p:'#fff3d6',q:'#dcc79a'},'.uvvvv....vvvvu.|uvghggv..vghggvu|vghggggvvghggggv|vgggggguugggggvv|vgggggv..vggggvv|.vggggv..vggggv.|..vvvv....vvvv..|................|.bbbbbbbbbbbbbb.|bbbbbbbbbbbbbbbc|bppppppppppppppc|bqqqqqqqqqqqqqqc|bppppppppppppppc|.cccccccccccccc.']};
+const ORT={hamster:[8,42],uhu:[8,68],wolf:[7,90],hero3:[42,56],lynx:[70,17],mole:[88,31],hero2:[70,46],hero1:[86,64],eddi:[107,56],friend2:[106,96]};
+const male=(k,x,X,Y)=>{const[f,z]=GABE[k];z.split('|').forEach((r,y)=>[...r].forEach((p,i)=>{if(f[p]){x.fillStyle=f[p];x.fillRect(X+i,Y+y,1,1)}}))};
+const bild=k=>{const c=document.createElement('canvas');c.width=16;c.height=GABE[k][1].split('|').length;male(k,c.getContext('2d'),0,0);return c.toDataURL()};
+function innen(da){const c=document.createElement('canvas'),x=c.getContext('2d');c.width=128;c.height=148;const b=(f,X,Y,w=1,h=1)=>{x.fillStyle=f;x.fillRect(X,Y,w,h)},rund=(f,X,Y,rx,ry=rx)=>{for(let j=-ry;j<=ry;j++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(j/(ry+.5))**2)));b(f,X-w,Y+j,w*2,1)}},dach=X=>Math.round(5+Math.abs(X-64)*.5);
+ // Nachthimmel und Blätter über dem Dach
+ b('#17265c',0,0,128,60);for(const[X,Y]of[[5,4],[17,9],[31,3],[92,4],[104,11],[119,3]])b('#fff6cf',X,Y);
+ // Wand aus hellen Brettern
+ for(let X=0;X<128;X++){const d=dach(X);b('#e9c58d',X,d,1,112-d)}
+ for(let X=0;X<128;X+=11){const d=dach(X);b('#d3aa70',X,d,1,112-d);b('#f3d6a5',X+1,d,1,112-d)}
+ for(let i=0;i<16;i++)b('#d3aa70',(i*29+5)%126,42+i*17%66,2,1);
+ // Boden
+ b('#c08a55',0,112,128,36);for(const y of[112,121,130,139]){b('#a87343',0,y,128,1);b('#d09c66',0,y+1,128,1)}for(const[X,y]of[[22,113],[80,113],[48,122],[104,122],[14,131],[92,131],[60,140],[118,140]])b('#a87343',X,y,1,8);b('#8f5f36',0,110,128,2);b('#f3d6a5',0,109,128,1);
+ // rundes Fenster in die Nacht, davor das Fensterbrett
+ rund('#a86f3e',50,55,19);rund('#f3d6a5',50,54,18);rund('#1d2f6e',50,55,16);rund('#26397f',50,60,13,10);for(const[X,Y]of[[40,48],[45,44],[58,62],[62,52],[39,60],[52,49]])b('#fff6cf',X,Y);rund('#ffe690',57,47,4);rund('#fff6cf',56,46,2);
+ for(const[X,Y]of[[36,62],[38,65],[41,67],[63,64],[60,67]]){b('#2f7446',X,Y,4,3);b('#55a458',X,Y,2,1)}b('#a86f3e',49,39,2,32);b('#c98f57',49,39,1,32);
+ b('#f7e2bd',30,72,40,3);b('#a86f3e',30,75,40,1);b('#d3aa70',34,76,3,3);b('#d3aa70',63,76,3,3);
+ // zwei Bretter an der Wand
+ for(const y of[58,84]){b('#f7e2bd',3,y,27,2);b('#a86f3e',3,y+2,27,1);b('#b57e4a',6,y+3,2,3);b('#b57e4a',25,y+3,2,3)}
+ // der Apfelbaum wächst mitten durch
+ for(let y=30;y<114;y++){const w=y>104?(y-104)>>1:0;b('#8a5a35',110-w,y,14+w*2,1);b('#a9743f',110-w,y,4,1);b('#6b4226',121+w,y,3,1)}for(let i=0;i<13;i++)b(i%2?'#6b4226':'#b5834e',112+i*5%9,36+i*17%72,1,5);b('#8a5a35',102,50,9,4);b('#a9743f',102,50,9,1);b('#8a5a35',100,47,3,5);
+ // Bett mit Flickendecke
+ b('#a86f3e',32,86,3,26);b('#a86f3e',95,92,3,20);b('#c98f57',32,86,1,26);b('#b57e4a',35,102,60,7);b('#8f5f36',35,109,60,1);b('#fffaf0',36,93,15,9);b('#e4d9ea',36,100,15,2);b('#fff',37,94,12,2);
+ for(let i=0;i<9;i++)for(let j=0;j<3;j++)b([['#3f9aa3','#ffb39e','#ffd98a'],['#8f7fd0','#5fb0b8','#ff8f76']][(i+j)%2][(i*2+j)%3],49+i*5,94+j*5,5,5);b('#fff3d6',49,93,45,1);b('#2f7c85',49,109,45,1);for(let X=50;X<94;X+=5)b('#fff3d6',X+1,101,2,1);
+ // Baumstumpf links, Eierkorb rechts
+ b('#8a5a35',5,107,20,13);b('#a9743f',5,107,5,13);b('#6b4226',21,107,4,13);rund('#e9c58d',15,107,10,2);rund('#c98f57',15,107,6,1);b('#6b4226',5,120,20,1);
+ b('#d9a05b',103,112,22,12);for(let y=112;y<124;y+=3)for(let X=103+(y%2);X<125;X+=4)b('#b57e4a',X,y,2,2);b('#f0c98d',102,110,24,3);b('#8f5f36',103,124,22,1);
+ // Teppich
+ rund('#0002',64,134,43,11);rund('#ff6b4a',64,133,43,11);rund('#ffd0b8',64,133,38,9);rund('#ff6b4a',64,133,35,8);rund('#e2523a',64,133,20,4);
+ // Dach mit Lichterkette, Blätter und Äpfel
+ for(let X=0;X<128;X++){const d=dach(X);b('#2f7c85',X,d-5,1,5);b(X%8<1?'#246670':'#3f9aa3',X,d-5,1,3);b('#8f5f36',X,d,1,2);b('#f3d6a5',X,d+2,1,1)}
+ for(let X=6;X<124;X+=2){if(X>104)break;const y=dach(X)+4+Math.round(Math.sin(X/18*3.14)**2*3);b('#6b4a3a',X,y,2,1);if(X%12===0){const f=['#ffd35c','#ff8f76','#8fe08a','#9fd8ff'][X/12%4];b(f,X,y+1,2,3);b('#fffaf0',X,y+1)}}
+ for(const[X,Y,r]of[[118,26,11],[106,20,7],[125,42,8],[3,24,7]]){rund('#2c6a35',X,Y,r,r-2);rund('#3f8a47',X-1,Y-2,r-3,r-5);b('#55a458',X-4,Y-4,4,2)}for(const[X,Y]of[[110,27],[122,32],[104,22],[124,47],[4,28]]){b('#ff6b4a',X,Y,4,4);b('#ffb39e',X,Y,2,1);b('#6b4226',X+2,Y-1)}
+ // Haken und Schnüre, dann die Geschenke; Lampen leuchten
+ const schein=(X,Y,r)=>{x.globalCompositeOperation='lighter';for(const[q,a]of[[r,.05],[r*.7|0,.07],[r*.45|0,.09]]){x.globalAlpha=a;rund('#ffb84a',X,Y,q)}x.globalAlpha=1;x.globalCompositeOperation='source-over'};
+ for(const[X,Y]of[[78,45],[94,64],[114,55]]){b('#6b4a3a',X,Y,2,2);b('#fff3d6',X,Y)}b('#6b4a3a',77,12,1,da('lynx')?6:4);b('#6b4a3a',96,21,1,da('mole')?11:4);
+ if(da('wolf'))schein(15,98,20);if(da('mole'))schein(96,42,20);
+ for(const k in ORT)if(da(k))male(k,x,...ORT[k]);return c}
+return{ORT,GABE,bild,innen}})();
