@@ -8,6 +8,14 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../app/tab-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../app/tab-192.png">
 <link rel="apple-touch-icon" href="../app/symbol-180.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mitternachtssnack Kartenduell">
+<meta property="og:description" content="Ein kleines Kartenspiel mit Katze und Maus, direkt im Browser.">
+<meta property="og:url" content="https://lizzyandmokka.github.io/Mitternachtssnack-Universe/kartenduell/">
+<meta property="og:image" content="https://lizzyandmokka.github.io/Mitternachtssnack-Universe/app/vorschau-karten.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Ein kleines Sammelkartenspiel (Trading Card Game) im Browser zum Katzenspiel Mitternachtssnack. Man öffnet Booster mit seltenen Glitzerkarten, sammelt 89 Pixelkarten mit Katzen, Mäusen, Sushi und rollenden Küchengeräten, wählt ein Talent für die Katze, baut ein Deck aus 20 bis 30 Karten, tauscht Doppelte und duelliert sich auf drei Teppichen gegen fünf Gegner bis zu Pinguin Nori, mit immer stärkeren Runden und einer Endlosnacht mit Bestenliste. Petrolblaue Nachtküche, cremefarbene Karten, Pixelschrift.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=VT323&display=swap">
 <style>
@@ -152,6 +160,9 @@ button.pet:hover{background:#d4ebe7}.pet.on{border-color:var(--gold)}.pet.show{w
 /* Weitere Bereiche: Aufgaben, Rätsel, zu zweit, Vitrine */
 .modes{display:grid;grid-template-columns:repeat(4,minmax(max-content,1fr));gap:6px}.modes button{position:relative;display:grid;justify-items:center;gap:4px;padding:8px 2px 9px;line-height:1;font-size:18px}
 .genadelt::after{content:"";position:absolute;right:-7px;top:-10px;width:26px;height:24px;background:var(--kugelnadel) 0 0/100% 100%;image-rendering:pixelated;pointer-events:none}nav .genadelt::after{right:-3px;top:-16px}.genadelt:has(b)::after{right:20px}
+/* Wunschkarte: ein Stern an der Karte, am Knopf und am Tauschzettel */.wstern{display:inline-block;flex:none;width:33px;height:33px;background:var(--wstern) 0 0/100% 100%;image-rendering:pixelated}.zelle:has(>.wstern){position:relative}.zelle>.wstern{position:absolute;right:-9px;top:-11px;z-index:3;pointer-events:none}.deal>.wstern{position:absolute;left:8px;top:-10px;width:44px;height:44px;z-index:2}.wknopf,.wzeile{display:flex;align-items:center;justify-content:center;gap:10px}.wzeile{text-align:left}#box .wknopf+.lead{margin-top:-4px}
+/* Deck teilen */.minis{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;width:100%}.minis span{position:relative;display:grid;place-items:center;height:44px;background:#f7ecd2}#dlg #box .minis img{width:88%;height:38px;margin:0;object-fit:contain;image-rendering:pixelated}.minis i{position:absolute;right:0;bottom:0;background:#8f3318;color:#fff3d8;font-style:normal;font-size:15px;line-height:1;padding:1px 4px 2px}.minis b{color:#b9d3d3;font-weight:400;font-size:26px}.minis .fehlt{background:#25444a}#dlg #box .minis .fehlt img{filter:brightness(0) opacity(.45)}#box .codefeld{box-sizing:border-box;width:100%;margin:0;padding:12px 8px 14px;border:2px dashed #4a8a92;background:#0d2b30;color:var(--gold);font-size:23px;letter-spacing:1px;line-height:1.2;text-align:center}.codefeld,.zettelchen{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}.zweier{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;width:100%}.zweier button{padding-inline:6px}#box .zettelchen{margin:0;padding:13px 14px 15px;background:#fffaf0;color:#3a2c4a;text-align:left;overflow-wrap:anywhere;line-height:1.2;box-shadow:0 5px 0 #0005;rotate:-.6deg}
+.fern{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;align-items:center;max-width:560px;margin:26px auto 0;padding:14px;background:var(--deep);border:2px dashed #5f9a9b}.fern .ic{width:52px;height:52px}.fern b{font:400 21px/1 "Pixelify Sans",monospace;color:var(--gold)}.fern p{margin:5px 0 0;line-height:1.15}.fern button{grid-column:1/-1}
 /* Sichel mit Stern am Knopf, solange die Monduhr heute noch wartet */.mondig{overflow:visible}.mondig::after{content:"";position:absolute;right:-13px;top:-15px;width:30px;height:30px;background:var(--sichel) 0 0/100% 100%;image-rendering:pixelated;pointer-events:none}
 /* Auf ganz kleinen Handys zeigt die Nadel statt der Zahl, dass es neue Karten gibt */@media(max-width:345px){nav .kz{display:inline-block;width:0;height:0;overflow:hidden;vertical-align:top}nav button:has(.kz):not([aria-current])::after{content:"";position:absolute;right:-3px;top:-16px;width:26px;height:24px;background:var(--kugelnadel) 0 0/100% 100%;image-rendering:pixelated;pointer-events:none}}
 .modes b{position:absolute;right:4px;top:4px;min-width:22px;background:var(--red);color:#2b0f08;font-weight:400;padding:1px 5px 3px}
@@ -699,11 +710,11 @@ main.vonr>.wiese>.camp,main.vonl>.wiese>.camp{animation:none}
 <script>window.LADEN=performance.now();/* Eigene Katze und Maus statt der Grundfarben, vom letzten Besuch gemerkt */try{const[h,t]=JSON.parse(localStorage['mokka-laden']);document.querySelector('.mische').innerHTML=h;document.querySelector('.laden h2').textContent=t}catch(e){}</script>
 <div id="toast" popover="manual" role="status"></div>
 <dialog id="dlg" aria-live="polite"><div id="box"></div><button id="shut" data-a="shut">×</button></dialog>
-<script src="bilder.js?v=1.37.2"></script>
-<script src="wald.js?v=1.37.2"></script><script src="motive.js?v=1.37.2"></script>
-<script src="sprache.js?v=1.37.2"></script>
-<script src="karten.js?v=1.37.2"></script>
-<script src="musik.js?v=1.37.2"></script>
-<script src="spiel.js?v=1.37.2"></script>
+<script src="bilder.js?v=1.38.0"></script>
+<script src="wald.js?v=1.38.0"></script><script src="motive.js?v=1.38.0"></script>
+<script src="sprache.js?v=1.38.0"></script>
+<script src="karten.js?v=1.38.0"></script>
+<script src="musik.js?v=1.38.0"></script>
+<script src="spiel.js?v=1.38.0"></script>
 </body>
 </html>
