@@ -382,17 +382,26 @@ GgggggggggggGG
 GGggggggggGGGG
 .GGGGGGGGGGGG.`],
 leaves:['Laubhaufen','Reinspringen ausdrücklich erlaubt.',`
-......oo......
-....ooyoor....
-..rr.oyoorr...
-.rrrroooyyrr..
-.rorryyooyyoo.
-oorroyyyooorro
-oyorrooyrroryo
-ooyorrorryyooo
-royyoorryyorrr
-rroyoooyyoorro
-.NNNNNNNNNNNN.`],
+................g.g.g.g.
+................g.g.g.g.
+................GGGGGGG.
+....................mn..
+....................mn..
+....................mn..
+...................mn...
+.........o..oo.....mn...
+........oooooo4..4.mn...
+.....oo.ooorNoo44omn....
+.....ooorNrrrNrNoo4n....
+....ooooNrrRrrNo4o4n....
+....yyyNrrRrRrrrNyyyN...
+...yyYyNrrrRrrrNoyYyyN..
+.oyyYyyNNrrRrrN44yyYyy..
+.yyYyyNorrNRNrrN4NyyYyy.
+.yYyyNooNNoRNNN444NyyYy.
+.YNNNoooo44N44444n4NNNY.
+.No4ooon4n44n4n444n444N.
+.NNNNNNNNNNNNNNNNNNNNNN.`],
 mole:['Rosine','Maulwurf. Buddelt aus, was andere vergraben.',`
 ...dddddddd...
 ..dddddddddd..
