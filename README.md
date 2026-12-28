@@ -10,7 +10,7 @@ Kostenlos, ohne Anmeldung und auf Deutsch oder Englisch. Umschalten geht über d
 
 **Empfohlen ab 8 Jahren.** Das ist unsere eigene Einschätzung, keine offizielle Altersfreigabe. Mit etwas Hilfe beim Lesen klappt es auch früher. Es gibt keine Werbung, keinen Chat und keine Käufe mit echtem Geld. Booster (Zufallspäckchen mit Karten) kosten nur Erdnüsse, die man im Spiel verdient.
 
-*In English: two small pixel games about Mokka the cat and Krümel the mouse. Play them for free in your browser and tap the flag for English. Recommended for ages 8 and up (our own estimate, not an official rating). No ads, no chat, no real-money purchases; card packs only cost nuts earned in the game.*
+*In English: two small pixel games about Mokka the cat and Crumb the mouse. Play them for free in your browser and tap the flag for English. Recommended for ages 8 and up (our own estimate, not an official rating). No ads, no chat, no real-money purchases; card packs only cost nuts earned in the game.*
 
 ## Kartenduell
 
