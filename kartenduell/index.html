@@ -160,6 +160,8 @@ button.pet:hover{background:#d4ebe7}.pet.on{border-color:var(--gold)}.pet.show{w
 /* Weitere Bereiche: Aufgaben, Rätsel, zu zweit, Vitrine */
 .modes{display:grid;grid-template-columns:repeat(4,minmax(max-content,1fr));gap:6px}.modes button{position:relative;display:grid;justify-items:center;gap:4px;padding:8px 2px 9px;line-height:1;font-size:18px}
 .genadelt::after{content:"";position:absolute;right:-7px;top:-10px;width:26px;height:24px;background:var(--kugelnadel) 0 0/100% 100%;image-rendering:pixelated;pointer-events:none}nav .genadelt::after{right:-3px;top:-16px}.genadelt:has(b)::after{right:20px}
+/* Deckseite: eine schmale Leiste mit allem, was man mit dem Deck machen kann */.werk{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;width:100%;max-width:560px;margin:0 auto}.werk button{display:grid;justify-items:center;align-content:start;gap:5px;min-height:72px;padding:9px 1px 8px;font-size:17px;line-height:.92;text-align:center;hyphens:manual}.werk i{width:26px;height:24px;background:0 0/100% 100%;image-rendering:pixelated}@media(max-width:374px){.werk{gap:3px}.werk button{font-size:15px}}
+/* Optionen als Kacheln, drei in einer Reihe */.optk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;width:min(290px,calc(100vw - 80px))}.optk button{display:grid;justify-items:center;align-content:center;gap:5px;min-height:70px;padding:7px 2px 10px;font-size:17px;line-height:.95;text-align:center}.optk .danger{grid-column:span 2;display:flex;align-items:center;justify-content:center;gap:10px}#dlg #box .optk .ic{width:30px;height:30px;margin:0;object-fit:contain}
 /* Wunschkarte: ein Stern an der Karte, am Knopf und am Tauschzettel */.wstern{display:inline-block;flex:none;width:33px;height:33px;background:var(--wstern) 0 0/100% 100%;image-rendering:pixelated}.zelle:has(>.wstern){position:relative}.zelle>.wstern{position:absolute;right:-9px;top:-11px;z-index:3;pointer-events:none}.deal>.wstern{position:absolute;left:8px;top:-10px;width:44px;height:44px;z-index:2}.wknopf,.wzeile{display:flex;align-items:center;justify-content:center;gap:10px}.wzeile{text-align:left}#box .wknopf+.lead{margin-top:-4px}
 /* Deck teilen */.minis{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;width:100%}.minis span{position:relative;display:grid;place-items:center;height:44px;background:#f7ecd2}#dlg #box .minis img{width:88%;height:38px;margin:0;object-fit:contain;image-rendering:pixelated}.minis i{position:absolute;right:0;bottom:0;background:#8f3318;color:#fff3d8;font-style:normal;font-size:15px;line-height:1;padding:1px 4px 2px}.minis b{color:#b9d3d3;font-weight:400;font-size:26px}.minis .fehlt{background:#25444a}#dlg #box .minis .fehlt img{filter:brightness(0) opacity(.45)}#box .codefeld{box-sizing:border-box;width:100%;margin:0;padding:12px 8px 14px;border:2px dashed #4a8a92;background:#0d2b30;color:var(--gold);font-size:23px;letter-spacing:1px;line-height:1.2;text-align:center}.codefeld,.zettelchen{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}.zweier{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;width:100%}.zweier button{padding-inline:6px}#box .zettelchen{margin:0;padding:13px 14px 15px;background:#fffaf0;color:#3a2c4a;text-align:left;overflow-wrap:anywhere;line-height:1.2;box-shadow:0 5px 0 #0005;rotate:-.6deg}
 .fern{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;align-items:center;max-width:560px;margin:26px auto 0;padding:14px;background:var(--deep);border:2px dashed #5f9a9b}.fern .ic{width:52px;height:52px}.fern b{font:400 21px/1 "Pixelify Sans",monospace;color:var(--gold)}.fern p{margin:5px 0 0;line-height:1.15}.fern button{grid-column:1/-1}
@@ -592,7 +594,7 @@ main.laden{min-height:100vh;min-height:100dvh;box-sizing:border-box;align-items:
 /* Pfeile am Band schwingen leicht nach außen */
 .pf.r .ic{animation:schwingr 2.2s ease-in-out infinite}.pf.l .ic{animation:schwingl 2.2s ease-in-out infinite}@keyframes schwingr{50%{translate:6px 0}}@keyframes schwingl{50%{translate:-6px 0}}
 /* Ab der Kampagne beginnt die Wiese */
-.wiese{position:relative;display:grid;gap:inherit;margin:34px calc(50% - 50vw) -16px;padding:26px calc(50vw - 50%) 30px;background:#12301f var(--wiese) 50% 0/192px 192px;image-rendering:pixelated}.wiese::before{content:"";position:absolute;left:0;right:0;top:-24px;height:24px;background:var(--rasen) 50% 0/144px 24px repeat-x}.wiese>*{min-width:0;width:100%;justify-self:center;box-sizing:border-box}.wiese .lead{color:#cfe6c0;width:fit-content}
+.wiese{position:relative;display:grid;gap:inherit;margin:34px calc(50% - 50vw) -16px;padding:26px calc(50vw - 50%) 30px;background:#12301f var(--wiese) 50% 0/192px 192px;image-rendering:pixelated}.wiese::before,.wiese::after{content:"";position:absolute;left:0;right:0;top:-24px;height:24px;background:var(--rasen) 50% 0/144px 24px repeat-x}/* Am Ende derselbe Rand noch einmal, nach unten gedreht */.wiese::after{top:100%;transform:scaleY(-1)}.wiese>*{min-width:0;width:100%;justify-self:center;box-sizing:border-box}.wiese .lead{color:#cfe6c0;width:fit-content}
 main:is(.vonr,.vonl)>.wiese{animation:none!important}main.vonr>.wiese>:not(.schiene){animation:vonr .26s ease-out}main.vonl>.wiese>:not(.schiene){animation:vonl .26s ease-out}
 /* Haus und Gartentor reagieren aufs Antippen */
 .hs i{position:absolute;pointer-events:none;opacity:0;image-rendering:pixelated}.qualm{left:98px;top:-22px;width:60px;height:48px;background:var(--rauch) 0 0/300px 48px}.hs.da .qualm{animation:hausrauch 1.9s steps(1) 2}.hs.da .q2{animation-delay:.55s}@keyframes hausrauch{0%{opacity:.95;background-position:0 0;translate:0 14px}20%{opacity:.95;background-position:-60px 0;translate:3px 6px}40%{opacity:.9;background-position:-120px 0;translate:6px -3px}60%{opacity:.75;background-position:-180px 0;translate:12px -12px}80%{opacity:.5;background-position:-240px 0;translate:18px -18px}to{opacity:0}}
@@ -662,9 +664,9 @@ main:has(>.wiese):is(.vonr,.vonl){overflow-x:visible}.wiese{overflow-x:clip}.wie
 .f-garten{--dampf:#ff9cc8}.f-wald{--dampf:#b9dc8c}.falt:is(.f-garten,.f-wald) .tasse i{background:linear-gradient(var(--dampf),var(--dampf)) 4px 0/4px 12px,linear-gradient(var(--dampf),var(--dampf)) 0 4px/12px 4px;background-repeat:no-repeat}.f-garten .tasse i{background:linear-gradient(#ffd35c,#ffd35c) 4px 4px/4px 4px,linear-gradient(var(--dampf),var(--dampf)) 4px 0/4px 12px,linear-gradient(var(--dampf),var(--dampf)) 0 4px/12px 4px;background-repeat:no-repeat}.f-wald .tasse i{background:linear-gradient(var(--dampf),var(--dampf)) 0 4px/8px 8px,linear-gradient(var(--dampf),var(--dampf)) 4px 0/8px 8px;background-repeat:no-repeat}.f-grimm .tasse i{background:linear-gradient(#efffce,#efffce) 4px 4px/4px 4px,#8fcf4a;border-radius:0;clip-path:polygon(4px 0,8px 0,8px 4px,12px 4px,12px 8px,8px 8px,8px 12px,4px 12px,4px 8px,0 8px,0 4px,4px 4px)}
 
 /* Der Boden beginnt hinter dem Band, sein Rand (Gras, Wolken, Dornen) ragt darüber in den Teppich. Das Band hält etwas Abstand dazu, in allen drei Modi gleich viel */
-.wiese{margin-top:8px;padding-top:0;flex:1;align-content:start}.wiese>.schiene{margin-top:12px;z-index:1}
-.wiese.wolkig{background:#141a46 var(--nachtgrund) 50% 0/192px 192px}.wiese.wolkig::before{background-image:var(--g-nacht)}
-.wiese.grimm{background:#26142f var(--dornengrund) 50% 0/192px 192px}.wiese.grimm::before{background-image:var(--g-dorn)}.wiese:has(.f-wald)::before{background-image:var(--g-ocker)}
+.wiese{margin-top:8px;margin-bottom:14px;padding-top:0;padding-bottom:22px;flex:1;align-content:start}.wiese>.schiene{margin-top:12px;z-index:1}
+.wiese.wolkig{background:#141a46 var(--nachtgrund) 50% 0/192px 192px}.wiese.wolkig::before,.wiese.wolkig::after{background-image:var(--g-nacht)}
+.wiese.grimm{background:#26142f var(--dornengrund) 50% 0/192px 192px}.wiese.grimm::before,.wiese.grimm::after{background-image:var(--g-dorn)}.wiese:has(.f-wald)::before,.wiese:has(.f-wald)::after{background-image:var(--g-ocker)}
 main:has(.hero.start){gap:14px}main>.wiese>.hero.start{flex:1;align-content:center;max-height:600px;min-height:min-content}@media(max-width:560px) and (min-height:760px){main>.wiese>.hero.start .fan{margin-top:8px}main>.wiese>.hero.start{gap:20px}main>.wiese>.hero.start .dach{--f:69%;--fb:31%}}
 .kiosk .bude>h2{white-space:nowrap;font-size:min(26px,6.5vw);line-height:32px}
 /* Leerer Stand: gleich hoch wie mit Booster, damit Theke und Knöpfe nicht springen */.kiosk .stage.leer{height:calc(min(210px,56vw,27dvh)*4/3);align-items:end}.swipe.weg{visibility:hidden}@media(max-width:480px){.kauf{flex-direction:column;align-items:center}}.krumen{display:block;width:calc(100% + 28px);height:130px;margin:0 -14px 17px;justify-self:center;image-rendering:pixelated;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -688,21 +690,21 @@ main:has(.hero.start){gap:14px}main>.wiese>.hero.start{flex:1;align-content:cent
 .wiese>.camp{margin-top:14px;margin-bottom:22px;z-index:1;width:100%}
 main.vonr>.wiese>.camp,main.vonl>.wiese>.camp{animation:none}
 /* Farbe wie der Rahmen des Bildes darunter */.camp.sta{--bd:var(--rug);--bk:#0d333d;--bn:#9ed2cf}.camp.ka{--bd:#a8456e;--bk:#6b2a48;--bn:#f9c3d6}.camp.ka small{color:#ffe9a0}
-.k-teppich{background:#164a55 var(--teppich) 50% 0/144px 144px}.wiese[class*=k-]::before{background:var(--fransen) 50% 0/144px 27px repeat-x;height:27px}
-.k-markt{background:#2e1420 var(--kacheln) 50% 0/144px 144px}.wiese.k-markt::before{background-image:var(--f-lachs)}
-.k-tannen{background:#10291f var(--waldgrund) 50% 0/192px 192px}.wiese.k-tannen::before{background-image:var(--f-moos)}
-.k-kiste{background:#3a1a30 var(--rauten) 50% 0/144px 144px}.wiese.k-kiste::before{background-image:var(--f-rosa)}
-.k-leine{background:#26343f radial-gradient(#ffffff0d 1px,#0000 1.5px) 0 0/8px 8px}.wiese.k-leine::before{background-image:var(--f-tuerkis)}
-.k-postamt{background:#27507e var(--post) 50% 0/144px 144px}.wiese.k-postamt::before{background-image:var(--f-himmel)}
-.k-knobel{background:none}.wiese.k-knobel::before{background-image:var(--f-veilchen)}.hainhimmel .wiese.k-knobel::before{background-image:var(--f-moos)}
-.k-girlande{background:#2b1c44 var(--konfetti) 50% 0/144px 144px}.wiese.k-girlande::before{background-image:var(--f-flieder)}
-.k-vorhang{background:#7f2431 var(--samt) 50% 0/96px 96px}.wiese.k-vorhang::before{background-image:var(--f-samt)}
+.k-teppich{background:#164a55 var(--teppich) 50% 0/144px 144px}.wiese[class*=k-]::before,.wiese[class*=k-]::after{background:var(--fransen) 50% 0/144px 27px repeat-x;height:27px}
+.k-markt{background:#2e1420 var(--kacheln) 50% 0/144px 144px}.wiese.k-markt::before,.wiese.k-markt::after{background-image:var(--f-lachs)}
+.k-tannen{background:#10291f var(--waldgrund) 50% 0/192px 192px}.wiese.k-tannen::before,.wiese.k-tannen::after{background-image:var(--f-moos)}
+.k-kiste{background:#3a1a30 var(--rauten) 50% 0/144px 144px}.wiese.k-kiste::before,.wiese.k-kiste::after{background-image:var(--f-rosa)}
+.k-leine{background:#26343f radial-gradient(#ffffff0d 1px,#0000 1.5px) 0 0/8px 8px}.wiese.k-leine::before,.wiese.k-leine::after{background-image:var(--f-tuerkis)}
+.k-postamt{background:#27507e var(--post) 50% 0/144px 144px}.wiese.k-postamt::before,.wiese.k-postamt::after{background-image:var(--f-himmel)}
+.k-knobel{background:none}.wiese.k-knobel::before,.wiese.k-knobel::after{background-image:var(--f-veilchen)}.hainhimmel .wiese.k-knobel::before,.hainhimmel .wiese.k-knobel::after{background-image:var(--f-moos)}
+.k-girlande{background:#2b1c44 var(--konfetti) 50% 0/144px 144px}.wiese.k-girlande::before,.wiese.k-girlande::after{background-image:var(--f-flieder)}
+.k-vorhang{background:#7f2431 var(--samt) 50% 0/96px 96px}.wiese.k-vorhang::before,.wiese.k-vorhang::after{background-image:var(--f-samt)}
 .wiese:is(.k-teppich,.k-markt,.k-tannen,.k-kiste,.k-leine,.k-postamt,.k-knobel,.k-girlande,.k-vorhang){display:flex;flex-direction:column;align-items:center}
 .wiese>.boden{width:auto;align-self:stretch}.k-postamt>.boden.post{background:none;border:0;padding-top:0}
 .k-kiste>.bereiche{width:auto;align-self:stretch;margin:0 -16px;background:#2a1022}
-.k-teppich{gap:14px;margin-bottom:-16px;padding-bottom:16px}.k-teppich>.camp{margin-bottom:12px}
+.k-teppich{gap:11px;margin-bottom:9px;padding-bottom:6px}.k-teppich>.camp{margin-bottom:8px}
 /* Die Startseite passt auch auf niedrigen Bildschirmen ohne Rollen */
-@media(max-height:840px){.k-teppich{gap:10px}.k-teppich>.camp{margin-bottom:8px}main>.wiese>.hero.start{gap:8px;padding-block:8px}main>.wiese>.hero.start .fan{width:min(70%,370px);padding:8px 0 6px;margin-top:0;margin-left:5%}main>.wiese>.hero.start h2{font-size:min(28px,6.6vw);text-wrap:balance}}
+@media(max-height:840px){.k-teppich{gap:9px;padding-bottom:5px}.k-teppich>.camp{margin-bottom:4px}main>.wiese>.hero.start{gap:8px;padding-block:8px}main>.wiese>.hero.start .fan{width:min(70%,370px);padding:8px 0 6px;margin-top:0;margin-left:5%}main>.wiese>.hero.start h2{font-size:min(28px,6.6vw);text-wrap:balance}}
 </style>
 </head>
 <body>
@@ -710,11 +712,11 @@ main.vonr>.wiese>.camp,main.vonl>.wiese>.camp{animation:none}
 <script>window.LADEN=performance.now();/* Eigene Katze und Maus statt der Grundfarben, vom letzten Besuch gemerkt */try{const[h,t]=JSON.parse(localStorage['mokka-laden']);document.querySelector('.mische').innerHTML=h;document.querySelector('.laden h2').textContent=t}catch(e){}</script>
 <div id="toast" popover="manual" role="status"></div>
 <dialog id="dlg" aria-live="polite"><div id="box"></div><button id="shut" data-a="shut">×</button></dialog>
-<script src="bilder.js?v=1.38.0"></script>
-<script src="wald.js?v=1.38.0"></script><script src="motive.js?v=1.38.0"></script>
-<script src="sprache.js?v=1.38.0"></script>
-<script src="karten.js?v=1.38.0"></script>
-<script src="musik.js?v=1.38.0"></script>
-<script src="spiel.js?v=1.38.0"></script>
+<script src="bilder.js?v=1.39.0"></script>
+<script src="wald.js?v=1.39.0"></script><script src="motive.js?v=1.39.0"></script>
+<script src="sprache.js?v=1.39.0"></script>
+<script src="karten.js?v=1.39.0"></script>
+<script src="musik.js?v=1.39.0"></script>
+<script src="spiel.js?v=1.39.0"></script>
 </body>
 </html>
