@@ -17,7 +17,7 @@ Kostenlos, ohne Anmeldung und auf Deutsch oder Englisch. Umschalten geht über d
 Das Hauptspiel ist ein Sammelkartenspiel: drei Teppiche, zwanzig Karten und jede Menge Tiere, Snacks und Streiche.
 
 - Kampagnen im Garten und im Wald, jede mit mehreren Durchgängen
-- Endlosnacht mit Nachtschätzen und Bestenliste
+- Endlosnacht mit Monduhr, Nachtschätzen und Bestenliste
 - Erzfeinde, die erst später aufwachen
 - Booster, Glitzerkarten, eigene Decks und Kartenrückseiten
 - Tauschbörse, Rätsel, Tagesaufgaben und eine Vitrine voller Pokale

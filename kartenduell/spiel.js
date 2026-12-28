@@ -13,7 +13,7 @@ let zug0=null;addEventListener('touchstart',e=>{const t=e.touches[0];zug0=e.touc
 addEventListener('touchmove',e=>{if(!zug0||!e.cancelable||!document.querySelector('.duel')||e.target.closest?.('.log'))return;const t=e.touches[0],x=t.clientX-zug0[0],y=t.clientY-zug0[1];if(y<=0||y<Math.abs(x))return;for(let n=e.target;n?.nodeType===1;n=n.parentNode)if(n.scrollTop>0)return;e.preventDefault()},{passive:false});
 addEventListener('contextmenu',e=>{if(e.pointerType!=='mouse'&&!e.target.closest?.('input,.stgross'))e.preventDefault()});
 // Bei jeder Änderung hochzählen
-const VERSION='1.35.0',STAND='28.12.2026';
+const VERSION='1.36.0',STAND='28.12.2026';
 const SAVE='mokka-karten';
 let S={c:{},d:[...START],n:0,p:2,rs:[[0,0,0,0,0]],r:0,o:[],snd:true,seen:false,g:null,m:null,m2:null,f:{},b:{mokka:1},bk:'mokka',t:1,e:null,hi:[],nm:'',ox:0,mu:1,fo:{},fc:'cat0',fm:'mouse0',ds:[[],[],[]],di:0,dn:['Deck 1','Deck 2','Deck 3'],dq:null,ap:{},tp:{},pr:{},qz:{},du:null,an:0,az:0,la:'de',st:0,pw:0,wa:0,uh:0,at:null,ca:0,ws:[[0,0,0,0,0]],wr:0,wt:null,nw:{},ls:null,tt:0,tn:{},tg:{},nb:0,/* tf: wie oft alle Tagesaufgaben geschafft (bis 3), xs: Überraschung in den Extras angesehen */tf:0,xs:0,/* bs: wer schon besiegt wurde, po: Fotos im Poesiebuch als [Katze, Maus], ps: wie viele Seiten schon gesehen, co: Stand für Mokkas Cousinen (d Siege in Folge, k bester Lauf, b Briefe, m Katzendeck, v verdeckt gelegt) */bs:{},po:{},ps:0,co:{d:0,k:0,b:0,m:0,v:0},/* nl: schon gegen diesen Gegner verloren, no: wie weit seine Seite im Notizbuch gelesen ist */nl:{},no:{},/* gs: wann zuletzt ins Einmachglas gesichert */gs:0,/* fr: vor Duellen nach dem Deck fragen, fe: fehlende Karten in der Sammlung zeigen */fr:1,fe:1,/* ef: Erzfeind, w Siege, s laufendes Duell, l sein Kampflog, da schon angekündigt, z Zerfall schon erlebt (vorher wird nichts davon verraten) */ef:{w:0,s:null,l:null,da:0,z:0,/* Siege je Stufe, die vierte ist die Glitzerstufe */b:[0,0,0,0],st:0},/* ei: dasselbe für die alte Eiche */ei:{w:0,s:null,l:null,da:0,z:0,b:[0,0,0,0],st:0},qw:{},ot:0,sz:{w:0,l:0,a:0,b:0,h:0,z:0}};
 for(const k of START)S.c[k]=(S.c[k]||0)+1;
@@ -232,7 +232,7 @@ function behind(k,gl){const[n,p,q,at]=BACKS[k],page=deep(k)||k==='puzzle'||BOSS[
  ${o>1?`<button class="foilbtn" role="switch" aria-checked="${o===2}" data-a="backfoil:${k}"><i></i>${T`Glitzer ist ${o===2?T('an'):T('aus')}`}</button>`:''}<div class="row mid">${o&&S.bk!==k?`<button class="gold" data-a="useback:${k}">${T`Benutzen`}</button>`:''}<button class="go" data-a="close">${T`Fertig`}</button></div>`)}
 let tab='start',filter='all',fach='all',/* bei Nur Glitzer auch die Karten zeigen, die noch nicht glitzern */luecken=false,pulled=null,shownUp=[],charged=false;
 // Das X oben rechts bricht ab. Bei der Starthand bricht es das ganze Duell ab. Es fehlt nur, wo erst eine Entscheidung nötig ist: Tarotkarte, Gerät weitergeben und erstes Talent
-function dialog(html){$('box').innerHTML=html;$('dlg').classList.toggle('start',!!swapSel);$('dlg').classList.toggle('rolle',html.includes('id="log"'));$('dlg').classList.toggle('nachtblau',html.includes('class="chronik"'));$('shut').hidden=!!(omen||shade)||!S.m&&html.includes('data-a="talent:');$('shut').ariaLabel=swapSel?T('Duell abbrechen'):T('Schließen');if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
+function dialog(html){$('box').innerHTML=html;$('dlg').classList.toggle('start',!!swapSel);$('dlg').classList.toggle('rolle',html.includes('id="log"'));$('dlg').classList.toggle('nachtblau',html.includes('class="chronik"'));$('dlg').classList.toggle('uhrnacht',html.includes('id="monduhr"'));$('shut').hidden=!!(omen||shade)||!S.m&&html.includes('data-a="talent:');$('shut').ariaLabel=swapSel?T('Duell abbrechen'):T('Schließen');if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
 const close=()=>$('dlg').open&&$('dlg').close();
 
 // Welche Musik gerade passt: im Duell die des Gegners, in höheren Runden etwas schneller, sonst die Menümusik. Bei der letzten Chance ist es still
@@ -439,7 +439,7 @@ const VIEW={
  <div class="oben"><button class="optbar" data-a="options">${icon('gear')}<span><b>${T`Optionen`}</b><small>${T`Farben, Regeln, Spielstand`}</small></span></button><button class="ext" data-a="extras">${icon('gift')}<span>${T`Extras`}${extraNeu()?` (${extraNeu()})`:''}</span></button></div>${!S.m||second()?`<button class="gold" data-a="choose">${T`${S.m?T('Zweites'):T('Erstes')} Talent wählen`}</button>`:''}
  <div class="modes">${[['goals','list',T('Aufgaben'),ripe()],['riddles','puzzle',T('Rätsel'),0],['duo','pals',T('Zu zweit'),0],['cabinet','pokal',T('Vitrine')+(due().length?` (${due().length})`:''),PAGES.filter((p,i)=>pageDone(i)&&!S.ap[i]).length]].map(([k,i,n,c])=>`<button data-a="tab:${k}">${icon(i)}<span>${n}</span>${c?`<b aria-label="${T`${c} abholbereit`}">${c}</b>`:''}</button>`).join('')}</div>`,
  home:()=>`<div class="wiese">${camps()}</div>`,
- night:()=>`<div class="wiese wolkig">${schiene('night',banner('nn',T('Bis zum Morgen'),T('Endlosnacht')))}${erklaer('nacht',T`Wie spielt sich die Endlosnacht?`,T`Nach jedem Sieg gibt es ${K.SNACK} Leben als Mitternachtssnack und Nüsse, bei jedem Gegner etwas mehr. Nach je fünf Gegnern werden alle stärker, und manche Duelle haben eine Sonderregel. Du kannst jederzeit Pause machen und zwischen den Duellen dein Deck ändern.`)}<section class="hero night"><button class="notiz nb ${nachtneu()?'':'alt'}" data-a="nachtbuch" aria-label="${T`${wessen(myMouse())} Notizbuch: ${T('Endlosnacht')}`}"><img src="${ZETTEL}" alt=""></button><div class="queue">${(S.e?[0,1,2].map(j=>K.night(S.e.n+j,S.e.order)):[0,1,2].map(j=>K.night(j,[]))).map((f,j)=>`<div><button class="tap" data-a="chirp:${f.k}" aria-label="${T`${f.n} antippen`}">${mug(f,f.lv,true)}</button><b>${f.n}</b><small>${T`${f.life} Leben`}</small></div>`).join('<span>›</span>')}</div><p>${S.e?T`Gegner ${S.e.n+1} wartet. ${myCat()} hat ${S.e.s?Math.max(0,S.e.s.p[0].life):S.e.life} Leben.${S.e.s?.rule?`<br>${law(S.e.s.rule,true)}`:''}`:T('Ein Gegner nach dem anderen, und deine Leben nimmst du mit. Wie viele schaffst du in einer Nacht?')}</p><button class="go" data-a="run">${S.e?T('Weiter durch die Nacht'):T('Losschleichen')}</button></section>
+ night:()=>`<div class="wiese wolkig">${schiene('night',banner('nn',T('Bis zum Morgen'),T('Endlosnacht')))}${erklaer('nacht',T`Wie spielt sich die Endlosnacht?`,T`Zu Beginn ziehst du die Monduhr auf: Je voller der Mond, desto besser dein Gewinn für diese Nacht. Nach jedem Sieg gibt es ${K.SNACK} Leben als Mitternachtssnack und Nüsse, bei jedem Gegner etwas mehr. Nach je fünf Gegnern werden alle stärker, und manche Duelle haben eine Sonderregel. Du kannst jederzeit Pause machen und zwischen den Duellen dein Deck ändern.`)}<section class="hero night"><button class="notiz nb ${nachtneu()?'':'alt'}" data-a="nachtbuch" aria-label="${T`${wessen(myMouse())} Notizbuch: ${T('Endlosnacht')}`}"><img src="${ZETTEL}" alt=""></button><div class="queue">${[0,1,2].map(nachtf).map((f,j)=>`<div><button class="tap" data-a="chirp:${f.k}" aria-label="${T`${f.n} antippen`}">${mug(f,f.lv,true)}</button><b>${f.n}</b><small>${T`${f.life} Leben`}</small></div>`).join('<span>›</span>')}</div><p>${S.e?T`Gegner ${S.e.n+1} wartet. ${myCat()} hat ${S.e.s?Math.max(0,S.e.s.p[0].life):S.e.life} Leben.${S.e.s?.rule?`<br>${law(S.e.s.rule,true)}`:''}`:T('Ein Gegner nach dem anderen, und deine Leben nimmst du mit. Wie viele schaffst du in einer Nacht?')}${mondzeile()}</p><button class="go" data-a="run">${S.e?T('Weiter durch die Nacht'):T('Losschleichen')}</button></section>
  <div class="tafeln">${hoard()}<section class="tafel samt"><h2>${T`Bestenliste`}</h2>${S.hi.length?`<ol class="best">${S.hi.map((h,i)=>`<li class="${h===newest?'me':''} ${i<3?'p'+i:''}"><span>${i<3?icon(['pokal','pokal2','pokal1'][i]):i+1+'.'}</span><span>${esc(h.n)}</span><b>${T`${h.s} Gegner`}</b></li>`).join('')}</ol>`:'<p>'+T('Noch keine Einträge. Die erste Nacht gehört dir!')+'</p>'}</section></div></div>`,
 // Erzfeind: verschlossen bis zum ersten Sieg über Nori
  feind:()=>`<div class="wiese grimm">${schiene('feind',banner('er',T('Riesenärger'),T('Erzfeinde')))}${erklaer('grimm',T`Wie kämpfen Erzfeinde?`,T`Erzfeinde spielen keine Karten, sie greifen selbst an. Jede deiner Figuren trifft sie, egal auf welchem Teppich sie liegt. Tipp den Erzfeind im Duell an, dann siehst du, was er als Nächstes vorhat. Es gibt mehrere Stufen, und der erste Sieg auf jeder Stufe bringt dir etwas Besonderes.`)}${erzbild('pilz')}${erzbild('eiche')}${gruft()}</div>`,
@@ -770,15 +770,166 @@ const volle=()=>S.ds.map((d,i)=>i).filter(i=>(i===S.di?S.d:S.ds[i]).length>=DECK
 function ready(){if(!S.m){talent();return false}if(S.d.length>=DECK||fragen())return true;{tab='cards';render();return dialog(`<h2>${T`Dein Deck ist zu klein`}</h2><p>${T`Du brauchst mindestens ${DECK} Karten, im Deck sind ${S.d.length}.`}</p><button class="go" data-a="fill">${T`Automatisch auffüllen`}</button>`);return false}}
 function fight(i){if(!ready())return;const c=campOf(i);if(c!==camp()){S.ca=+(i>4);if(tab==='home')render()}!calm&&spot()!==i%5?travel(i%5):begin(i)}
 function begin(i){const c=campOf(i);S.ca=+(i>4);S[c.at]={r:S[c.r],i:i%5};run=false;foe=i;rnd=S[c.r];F=K.boss(i,rnd);launch(body())}
-// Endlosnacht beginnen oder fortsetzen. S.e: n besiegte Gegner, order Reihenfolge ab dem sechsten, life Leben, s laufendes Duell
-function sneak(){if(!S.e){if(!ready())return;S.e={n:0,order:K.mix([0,1,2,3,4]),life:body(),s:null};newest=null}
- F=K.night(S.e.n,S.e.order);if(S.e.s){run=true;return carryOn(S.e.s,S.e.l)}if(!ready())return;run=true;launch(S.e.life)}
+// Monduhr: Zu Beginn jeder Endlosnacht zeigt ihr Zeiger auf eine Mondphase, die für die ganze Nacht gilt. Je voller der Mond, desto besser. [Name, Text, l Leben zum Start, g Leben weniger für Gegner, k Karten mehr auf der Starthand, n Nüsse]
+const MONDE=[['Neumond','Heute ist der Mond leer. Zum Trost gibt es 5 Nüsse.',{n:5}],['Zunehmende Sichel','Du startest die Nacht mit 3 Leben mehr.',{l:3}],['Zunehmender Halbmond','Du startest die Nacht mit 5 Leben mehr.',{l:5}],['Fast voll','Du startest die Nacht mit 8 Leben mehr.',{l:8}],['Vollmond','Hauptgewinn! Du startest die Nacht mit 5 Leben mehr. In jedem Duell hast du eine Karte mehr auf der Starthand und dein Gegner 1 Leben weniger.',{l:5,k:1,g:1}],['Schon angeknabbert','Alle Gegner starten mit 3 Leben weniger.',{g:3}],['Abnehmender Halbmond','Alle Gegner starten mit 2 Leben weniger.',{g:2}],['Abnehmende Sichel','Alle Gegner starten mit 1 Leben weniger.',{g:1}]];
+const mondgabe=()=>MONDE[S.e?.m]?.[2]||{},nachtf=j=>{const f=S.e?K.night(S.e.n+j,S.e.order):K.night(j,[]);return{...f,life:Math.max(1,f.life-(mondgabe().g||0))}};
+const mondzeile=()=>{const m=MONDE[S.e?.m];return m?`<br>${T`Heute am Himmel: ${T(m[0])}.`}${m[2].k?' '+T`Eine Karte mehr für dich, 1 Leben weniger für jeden Gegner.`:m[2].g?' '+T(m[1]):''}`:''};
+// Die Uhr selbst entsteht erst beim ersten Öffnen. an(Zeichenfläche, wann sie aufgezogen wird und welche Phase dann kommt, was danach passiert)
+let turmuhr=()=>{const TAU=Math.PI*2,neu=(w,h=w)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return[c,c.getContext('2d')]};
+const FARB={r:'#ff6b4a',l:'#ffc2ac',v:'#a995e8',V:'#d9ceff',w:'#fffaf0',g:'#ffd35c',G:'#d29a2b',n:'#e0b06a',N:'#a9682a',b:'#4fa3b5',k:'#1b1520',o:'#ff9a5c'};
+const ZEI={herz:'.rr.rr.|rlrrrrr|rrrrrrr|.rrrrr.|..rrr..|...r...',feind:'.vv.vv.|vVvvvvv|vvvvvvv|.vvvvv.|..vvv..|...v...',happ:'.ooooo.|ooooooo|wwwkwww|wwwkwww|wwwkwww|.wwkww.',karte:'wwwwww|wbbbbw|wbwwbw|wbwwbw|wbbbbw|wwwwww|wwwwww',nuss:'.nn.nn.|nnnnNnn|nNnnnnn|nnnnnNn|.nn.nn.'};
+const ZIF={'+':'...|.x.|xxx|.x.|...','-':'...|...|xxx|...|...','1':'.x.|xx.|.x.|.x.|xxx','2':'xx.|..x|.x.|x..|xxx','3':'xxx|..x|.xx|..x|xxx','5':'xxx|x..|xx.|..x|xx.','8':'xxx|x.x|xxx|x.x|xxx','x':'...|x.x|.x.|x.x|...'};
+let g=null,cv=null,dreh=Math.PI,sieg=-1,lauf=0,zieh=null,takt=0;
+// Alte Turmuhr: Kupfer mit etwas Grünspan auf den blauen Dachziegeln der Startseite, 200 × 321 Punkte. UX, UY = Mitte des Zifferblatts
+const UX=100,UY=160,UW=200,UH=321,SIMS=310,hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),KU=['#4a2130','#7d3c2c','#b05c33','#cf7e48','#e8a266','#ffd0a0'].map(hx),GR=['#2f6b66','#4f9484','#7fbfa6'].map(hx);
+const zufall=(x,y)=>{let h=Math.imul(x+11,374761393)^Math.imul(y+7,668265263);h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967296},fleck=(x,y)=>zufall((x>>2)+3,(y>>2)+7)*.65+zufall(x,y)*.35;
+// Mond aus poliertem Kupfer: gewölbt, mit hellem Glanzpunkt und zwei Lichtstreifen
+const PO=['#8f4527','#bf6636','#e08a50','#f7b27a','#ffd9b0','#fff4e2'];
+const kmond=p=>{const[c,x]=neu(21);for(let j=0;j<21;j++)for(let i=0;i<21;i++){const a=i-10,b=j-10,r2=a*a+b*b;if(r2>106)continue;const w=Math.sqrt(106-b*b),k=[1,.45,0,-.6,-1,-.6,0,.45][p]*w,hell=p===0?false:p<=4?a>=k-(p===4?1:0):a<=-k,rand=r2>84;
+ let q;if(hell){const l=(-a-b)/14.5,d=i+j;q=2.3+l*1.7-(r2>72?1:0)+(rand?-.3:0);if(d===24||d===25||d===28)q+=1.3;if((i-6)**2+(j-6)**2<4)q=5;x.fillStyle=PO[Math.max(0,Math.min(5,Math.round(q)))]}else x.fillStyle=rand?'#4b3a68':'#141d50';x.fillRect(i,j,1,1)}return c};
+// Zeichen direkt auf dem Kupfer: Bildchen mit feinem Rand, Zahlen eingraviert
+const gravur=l=>{const teile=l.flatMap(z=>ZEI[z]?[[ZEI[z],0]]:[...z].map(c=>[ZIF[c],1])),b=teile.map(([t])=>t.indexOf('|')),w=b.reduce((a,v)=>a+v+1,1)+2,[c,x]=neu(w,10);let X=1;
+ teile.forEach(([t,zahl],i)=>{const z=t.split('|'),Y=1+Math.floor((7-z.length)/2),jede=f=>z.forEach((q,j)=>[...q].forEach((p,k)=>p!=='.'&&f(X+k,Y+j,p)));
+  if(zahl){jede((u,v)=>{x.fillStyle='#32101f';x.fillRect(u,v,1,1)})}
+  else{jede((u,v)=>{x.fillStyle='#32101f';x.fillRect(u-1,v,3,1);x.fillRect(u,v-1,1,3)});jede((u,v,p)=>{x.fillStyle=p==='n'?'#ffe2ac':p==='N'?'#c98a44':FARB[p];x.fillRect(u,v,1,1)})}X+=b[i]+(zahl?1:2)});return c};
+const GRAV=[['nuss','+5'],['herz','+3'],['herz','+5'],['herz','+8'],['herz','karte','feind'],['feind','-3'],['feind','-2'],['feind','-1']].map(gravur);
+const MB=[0,1,2,3,4,5,6,7].map(kmond);
+const turm={};
+function stein(k){if(turm[k])return turm[k];const[c,x]=neu(UW,UH),D=x.createImageData(UW,UH),d=D.data,set=(x,y,c)=>{const o=(y*UW+x)*4;d[o]=c[0];d[o+1]=c[1];d[o+2]=c[2];d[o+3]=255};
+ const B=(X,Y,w,h,f)=>{x.fillStyle=f;x.fillRect(X,Y,w,h)};
+ // Himmel und Ziegel
+ for(let y=0;y<UH;y++)for(let x=0;x<UW;x++){const a=x-UX+.5,b=y-UY+.5,r=Math.hypot(a,b),h=Math.floor(zufall(x+50,y)*997),giebel=UY-116+Math.abs(a)/2;
+  if(h<4&&y<UY-30)set(x,y,h?[111,131,214]:[255,233,163]);
+  if(y>=giebel&&y<SIMS&&Math.abs(a)<92){const z=Math.floor((y-34)/12),u=(y-34)%12,v=(x+(z%2)*11)%22,e=Math.min(v,21-v),n=zufall(z+5,((x+(z%2)*11)/22|0)+3);
+   const g=zufall(z*3+1,((x+(z%2)*11)/22|0)*5+2),alt=u>1&&u<11&&fleck(x+40,y)>.86-.16*(g>.6);
+   const f=y<giebel+20?[17,25,68]:e===0||u>8&&e<(u-8)*2||u===0?[15,30,62]:alt?(u<5?[74,134,138]:[52,103,120]):u===1?[66,112,146]:u===2&&e>2||v===1?[50,86,126]:u>8?[28,53,90]:g>.6?[41,80,112]:n<.3?[32,59,99]:[36,67,107];set(x,y,f)}
+  if(r<88&&r>84&&a+b>-20)set(x,y,[14,20,55])}
+ x.putImageData(D,0,0);
+ // First und Stangen: zwei gedrechselte Säulen, Querstange, Streben und Schnörkel
+ const stange=(X,Y,l)=>{B(X-1,Y,6,l,'#32101f');B(X,Y,4,l,'#b05c33');B(X,Y,1,l,'#e8a266');B(X+1,Y,1,l,'#ffd0a0');B(X+3,Y,1,l,'#7d3c2c')};
+ const kugel=(X,Y,r)=>{for(let v=-r;v<=r;v++)for(let u=-r;u<=r;u++){const q=Math.hypot(u,v);if(q>r+.3)continue;B(X+u,Y+v,1,1,q>r-.7?'#4a2130':u+v<-r*.6?'#ffd0a0':u+v<r*.3?'#cf7e48':'#b05c33')}};
+ const linie=(p,f,b=1)=>{for(let i=0;i<=80;i++){const[X,Y]=p(i/80);B(Math.round(X)-(b>1?1:0),Math.round(Y)-(b>1?1:0),b,b,f)}};
+ for(const s of[-1,1]){const X=q=>UX+s*q;
+  for(const[q0,y0,q1,y1]of[[94,UY-41,76,UY-26],[94,UY+69,60,UY+53],[94,SIMS-37,70,SIMS-22]]){const p=t=>[X(q0+(q1-q0)*t),y0+(y1-y0)*t];linie(p,'#32101f',3);linie(t=>{const[a,b]=p(t);return[a,b-.6]},'#cf7e48')}
+  const S=s<0?4:192;stange(S,UY-68,SIMS-UY+68);for(const y of[UY-50,UY+11,UY+75,SIMS-9]){B(S-2,y,8,4,'#32101f');B(S-1,y,6,2,'#e8a266');B(S-1,y+2,6,1,'#b05c33')}}
+ // Giebel aus zwei Zierbändern: Leisten oben und unten, dazwischen Ringe mit achtzackigen Sternen und kleine Kringel
+ const STERNCHEN='.....x.....|.....x.....|..x.xxx.x..|...xxxxx...|..xxx.xxx..|xxxx...xxxx|..xxx.xxx..|...xxxxx...|..x.xxx.x..|.....x.....|.....x.....'.split('|'),glanz=(u,v)=>u+v<-5?'#ffd0a0':u+v<1?'#e8a266':u+v<7?'#cf7e48':'#b05c33';
+ const ring=(X,Y)=>{for(let v=-8;v<=8;v++)for(let u=-8;u<=8;u++){const q=Math.hypot(u,v);if(q<8.5&&q>6.4)B(X+u,Y+v,1,1,q>7.6?'#7d3c2c':(u*3+v*5+90)%4===0?'#ffd0a0':glanz(u,v));const z=STERNCHEN[v+5]?.[u+5];if(z==='x')B(X+u,Y+v,1,1,glanz(u*1.6,v*1.6))}};
+ const kringel=(X,Y)=>['.xxx.','x...x','x...x','x...x','.xxx.'].forEach((l,v)=>[...l].forEach((q,u)=>{if(q==='x')B(X+u-2,Y+v-2,1,1,glanz((u-2)*3,(v-2)*3))}));
+ const MITTE=q=>UY-107+Math.floor(q/2);
+ for(const s of[-1,1]){const X=q=>s>0?99+q:100-q;for(let q=1;q<98;q++){const o=MITTE(q)-12,n=MITTE(q)+10;['#32101f','#ffd0a0','#cf7e48','#7d3c2c'].forEach((f,k)=>{B(X(q),o+k,1,1,f);B(X(q),n+k,1,1,k===3?'#32101f':f)})}
+  for(let i=0;i<6;i++){const q=9+i*16;if(i<5)for(const k of[-1,1])kringel(X(q+8-k*3),MITTE(q+8)+k*7);ring(X(q),MITTE(q))}
+  B(X(97)-(s>0?1:2),MITTE(97)-12,4,27,'#32101f');B(X(97)-(s>0?0:1),MITTE(97)-11,2,25,'#cf7e48');kugel(s>0?195:4,MITTE(97)-14,4);kugel(s>0?195:4,MITTE(97)+16,3)}
+ kringel(100,UY-116);kringel(100,UY-98);
+ const BY=SIMS+10;for(let y=SIMS-70;y<SIMS;y++)for(let x=20;x<181;x++){const q=Math.hypot(x-100,y-BY);if(q>78.5||q<55.5)continue;const a=78.5-q,b=q-55.5,k=Math.min(a,b);B(x,y,1,1,k<1?'#32101f':k<2?(a<b?'#ffd0a0':'#cf7e48'):k<3?'#cf7e48':k<4?'#7d3c2c':'#111944')}
+ for(let i=-5;i<=5;i++){const w=i*.2645,P=(R,v)=>[Math.round(100+Math.sin(v)*R),Math.round(BY-Math.cos(v)*R)];if(i<5)for(const R of[60.5,73.5])kringel(...P(R,w+.132));ring(...P(67,w))}
+ const bild=(L,X,Y,f)=>{L.forEach((l,v)=>[...l].forEach((q,u)=>{if(q!=='.')for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]])if((L[v+b]?.[u+a]??'.')==='.')B(X+u+a,Y+v+b,1,1,'#32101f')}));L.forEach((l,v)=>[...l].forEach((q,u)=>{if(q!=='.')B(X+u,Y+v,1,1,f(u-l.length/2,v-L.length/2))}))};
+ // Türmchen auf den Dachecken
+ for(const X of[4,195]){const Y=MITTE(97)-14;stange(X-1,Y-12,9);kugel(X,Y-12,2);B(X-1,Y-22,3,9,'#32101f');B(X,Y-26,1,13,'#ffd0a0');B(X+1,Y-19,1,6,'#b05c33')}
+ // Dachspitze: dünne Stange, davor die Mondsichel, darin ein Stern mit Loch
+ const YK=UY-118,MY=YK-24,sichel=(u,v,d)=>Math.hypot(u,v)<13.4+d&&Math.hypot(u-4.5,v)>11.7-d&&u<10+d;
+ B(98,MY-15,4,40,'#32101f');B(99,MY-16,2,41,'#cf7e48');B(99,MY-16,1,41,'#ffd0a0');kugel(100,MY-17,1);
+ B(97,MY+16,6,4,'#32101f');B(98,MY+17,4,2,'#e8a266');B(98,MY+17,1,1,'#ffd0a0');kugel(100,YK-1,3);
+ for(const d of[1,0])for(let v=-14;v<=14;v++)for(let u=-14;u<=14;u++)if(sichel(u,v,d)){const q=Math.hypot(u,v),l=(-u-v)/12,k=u+v;B(100+u,MY+v,1,1,d?'#32101f':PO[Math.max(0,Math.min(5,Math.round(2.4+l*1.5-(q>12.5?.7:0)+(k===-15||k===6?1.2:0))))])}
+ bild(['....x....','.x..x..x.','..xxxxx..','..xx.xx..','xxx...xxx','..xx.xx..','..xxxxx..','.x..x..x.','....x....'],96,MY-4,(u,v)=>u+v<-3?'#fff4e2':u+v<1?'#ffd0a0':u+v<4?'#e8a266':'#cf7e48');B(99,MY,3,1,'#111944');B(100,MY-1,1,3,'#111944');
+ // Zifferblatt
+ const E=x.getImageData(0,0,UW,UH);d.set(E.data);
+ const frei=(x,y)=>GRAV.some((z,i)=>{const w=i/8*TAU;return Math.abs(x-UX-Math.sin(w)*71)<z.width/2+2&&Math.abs(y-UY+Math.cos(w)*71)<7});
+ // Gravur: Kerbenkranz wie am inneren Ring, dazu eine feine Rille
+ const ritz=(a,b,r)=>r>75.4&&r<76.4||r>64&&r<65?-1:r>76.4&&(Math.atan2(a,-b)/TAU*96+96)%1<.5?-1:0;
+ for(let y=0;y<UH;y++)for(let x=0;x<UW;x++){const a=x-UX+.5,b=y-UY+.5,r=Math.hypot(a,b),h=Math.floor(zufall(x,y+50)*997);
+  const wi=((Math.atan2(a,-b)/TAU*8+.5)+8)%8,i=Math.floor(wi);
+  if(r<=84){const l=(-a-b)/(r||1)/1.42;let q;
+   if(r>81)q=2.6+l*2.4+(zufall(y,x)-.5)*.5;else if(r>79.5)q=0;else if(r>62.5)q=3.15+l*.75+.25+(k===i?1:0)+ritz(a,b,r);else if(r>61)q=0;else if(r>59)q=2.6-l*2.4;
+   if(q!==undefined){const g=k!==i&&fleck(x,y)>.88&&r>62.5&&r<80&&!frei(x,y);set(x,y,g?GR[q>2.8?2:1]:KU[Math.max(0,Math.min(5,Math.round(q)))])}
+   else{const e=Math.min(wi%1,1-wi%1)*TAU/8*r;
+    if(r>36&&e<.75)set(x,y,KU[2]);else if(r<37.5&&r>36)set(x,y,KU[3]);else if(k===i&&r>37)set(x,y,[74,96,190]);else set(x,y,h<4&&r<36?[200,190,150]:r<36?[17,27,76]:[22,34,92])}}
+  const ty=y-SIMS+34,tx=Math.abs(a);if(ty>=0&&ty<34&&tx<17){const bogen=ty<17?Math.hypot(tx,16.5-ty):tx;if(bogen<16.5&&bogen>13)set(x,y,KU[a<0?4:2]);else if(bogen<=13)set(x,y,tx<1?KU[0]:tx>10||ty%9===8?[40,30,60]:[74,54,92])}
+  if(y>=SIMS&&y<SIMS+11&&x>=2&&x<198)set(x,y,y===SIMS?KU[5]:y===SIMS+1||y===SIMS+9?KU[3]:y===SIMS+10?KU[0]:[17,25,68])}
+ x.putImageData(D,0,0);
+ // eingravierte Sternchen zwischen den Feldern, daneben je zwei Punkte
+ for(let i=0;i<8;i++){const w=(i+.5)/8*TAU,P=v=>[Math.floor(UX+Math.sin(v)*70.3),Math.floor(UY-Math.cos(v)*70.3)],[X,Y]=P(w),R=(u,v,f)=>B(X+u,Y+v,1,1,f);
+  const G=['....x....','....x....','..x.x.x..','...xxx...','xxxx.xxxx','...xxx...','..x.x.x..','....x....','....x....'],an=(u,v)=>G[v+4]?.[u+4]==='x';
+  for(let v=-4;v<=5;v++)for(let u=-4;u<=5;u++)if(an(u,v))R(u,v,'#7d3c2c');else if(an(u-1,v-1))R(u,v,k===i||k===(i+1)%8?'#fff4e2':'#ffd0a0');
+  for(const o of[-.125,.125,-.175,.175]){const[x,y]=P(w+o);B(x,y,2,2,'#ffd0a0');B(x,y,1,1,'#7d3c2c');if(Math.abs(o)<.15)B(x,y,2,1,'#7d3c2c')}}
+ for(let X=4;X<197;X+=6)kringel(X,SIMS+5);
+ B(96,SIMS-13,2,2,'#e8a266');B(102,SIMS-13,2,2,'#e8a266');
+ // Ring mit achtzackigem Stern wie in der Zierleiste, groß in der Mitte
+ for(let v=-32;v<32;v++)for(let u=-32;u<32;u++){const a=u+.5,b=v+.5,q=Math.hypot(a,b),w=Math.atan2(a,-b)/TAU*8,e=Math.abs(w-Math.round(w))*2,aus=23.5-e*11.5,li=(-a-b)/(q||1)/1.42;let f=-1;
+  if(q<31&&q>24.5){f=q>30||q<25.4?1:q>29||q<26.4?3.2+li*1.4:2;if(q>26.6&&q<29&&(Math.atan2(a,-b)/TAU*40+40)%1<.55)f=4.2+li}
+  else if(q<aus&&q>aus-4.6){const k=aus-q;f=k<.9||k>3.7?1:3.3+li*1.5}
+  if(f>=0){const c=KU[Math.max(0,Math.min(5,Math.round(f)))];B(UX+u,UY+v,1,1,`rgb(${c})`)}}
+ MB.forEach((b,i)=>{const w=i/8*TAU,h=b.width/2,z=GRAV[i];if(i)x.drawImage(b,Math.round(UX+Math.sin(w)*48.5-h),Math.round(UY-Math.cos(w)*48.5-h));x.drawImage(z,Math.round(UX+Math.sin(w)*71-z.width/2),Math.round(UY-Math.cos(w)*71-4.5))});
+ const BL=[['#10302a','#2f6a4a','#4c8f5a'],['#10302a','#3b7a50','#6fae68'],['#10302a','#275a48','#418256']];
+ const blatt=(X,Y,n)=>{const[o,m,h]=BL[n%3];['.oo.oo.','ohmomho','ohmmmmo','.ommmo.','..omo..','...o...'].forEach((l,v)=>[...l].forEach((q,u)=>{if(q!=='.')B(X+u-3,Y+v-2,1,1,q==='o'?o:q==='m'?m:h)}))},klein=(X,Y,n)=>{const[o,m,h]=BL[n%3];B(X-1,Y,4,3,o);B(X,Y-1,2,5,o);B(X,Y,2,2,m);B(X,Y,1,1,h)};
+ const ranke=(P,d=6)=>{let n=0,rest=0;for(let i=0;i<P.length-1;i++){const[a,b]=P[i],[e,f]=P[i+1],L=Math.hypot(e-a,f-b);for(let t=0;t<L;t++){const X=Math.round(a+(e-a)*t/L+Math.sin(n*.35)*1.6),Y=Math.round(b+(f-b)*t/L);B(X,Y,1,1,'#1c4637');n++;if(++rest>=d){rest=0;const s=(n/d|0)%2?1:-1;(zufall(n,X)>.42?blatt:klein)(X+s*3,Y,n*7+X)}}}};
+ ranke([[8,SIMS],[5,SIMS-40],[9,SIMS-78],[5,SIMS-112],[8,SIMS-138]],5);ranke([[10,SIMS-2],[22,SIMS-14],[25,SIMS-30],[33,SIMS-43]],5);ranke([[7,SIMS-60],[17,SIMS-68],[22,SIMS-82]],5);
+ ranke([[195,UY-72],[192,UY-40],[195,UY-14],[191,UY+14]],5);ranke([[186,UY-76],[180,UY-56],[182,UY-42]],5);ranke([[196,UY-70],[176,UY-80],[158,UY-88],[146,UY-94]],6);
+ ranke([[193,SIMS],[195,SIMS-22],[190,SIMS-44]],5);ranke([[190,SIMS-1],[178,SIMS-8],[176,SIMS-20]],5);ranke([[22,UY-79],[40,UY-88],[50,UY-93]],6);ranke([[28,UY-72],[27,UY-62]],4);
+ // Moospolster auf Sims, Leisten und Uhrrand
+ const moos=(X,Y0,l,st=0)=>{for(let u=0;u<l;u++){const Y=Math.floor(Y0+u*st),h=1+Math.round(Math.sin(u/l*Math.PI)*2*zufall(X+u,Y));B(X+u,Y-h,1,h+1,zufall(u,X)>.5?'#4c8f5a':'#2f6a4a');if(zufall(X+u,3)>.6)B(X+u,Y-h,1,1,'#86bd6e');if(zufall(u,Y)>.78)B(X+u,Y+1,1,1+(zufall(X,u)*3|0),'#2f6a4a')}};
+ moos(30,SIMS,16);moos(60,SIMS,14);moos(146,SIMS,20);moos(122,SIMS,15);moos(66,UY-103,15,-.5);moos(116,UY-111,13,.5);moos(140,UY-99,8,.5);for(const[w,l]of[[3.75,10],[3.95,7],[2.45,9],[2.62,6]])for(let i=0;i<l;i++){const a=w+i*.012,X=Math.round(UX+Math.sin(a)*82),Y=Math.round(UY-Math.cos(a)*82);B(X,Y,2,2+(zufall(i,l)*3|0),i%3?'#3b7a50':'#6fae68')}
+ return turm[k]=c}
+// Nur Mokkas Kopf schaut aus dem leeren Mond, zwei Pfötchen halten sich am Rand. Ab und zu taucht der Kopf kurz ab
+let LF={o:'#1b1030'};
+let tauch=0,zuletzt=0;
+function schaukel(t){const nah=Math.abs(Math.atan2(Math.sin(dreh),Math.cos(dreh))),weg=sieg===0||nah<(lauf?.75:.3);tauch=Math.max(0,Math.min(12,tauch+(weg?1:-1)*Math.min(200,Math.max(0,t-zuletzt))*(weg?.09:.03)));if(calm)tauch=weg?12:0;zuletzt=t;
+ const X=UX-11,Y=UY-60,p=(u,v,f,w=1,h=1)=>{g.fillStyle=f;g.fillRect(X+u,Y+v,w,h)},z=t/1000%9,ab=tauch>1?2+Math.round(tauch):lauf||z<7.2?2+Math.floor(t/800)%2:z<7.4||z>8.6?4:z<7.6||z>8.4?8:12,zu=Math.floor(t/160)%23===0;
+ const rand=vorn=>{for(let v=0;v<23;v++)for(let u=0;u<23;u++){const q=Math.hypot(u-11,v-11);if(q>11.4)continue;if(q>9.3){if(!vorn||v>13)p(u,v,q>10.5?(v>11?'#7d3c2c':'#cf7e48'):v>16?'#e8a266':u<11?'#ffd0a0':'#cf7e48')}else if(!vorn)p(u,v,'#0f1846')}};
+ rand();if(cans.me){g.save();g.beginPath();for(let v=2;v<21;v++){const h=Math.floor(Math.sqrt(Math.max(0,90-(v-11)**2)));g.rect(X+11-h,Y+v,h*2+1,1)}g.clip();const k=9+ab;g.drawImage(cans.me,0,0,14,10,X+4,Y+k,14,10);if(zu){p(7,k+5,LF.l,3,3);p(12,k+5,LF.l,3,3)}g.restore()}rand(1);
+ if(ab<12)for(const u of[2,16]){p(u,16,LF.o,5,5);p(u+1,16,LF.c,3,2);p(u+1,18,LF.d,3,2)}}
+// Motten sitzen meistens still auf Dach, Mauer, Bogen und Tür. Ab und zu fliegt eine in Ruhe zu ihrem nächsten Platz: [Dauer einer Runde, Versatz, helle Farbe, dunkle Farbe, Plätze]
+const MOTTEN=[[19,0,'#efe4c6','#bfa983',[[66,UY-106],[146,UY-99],[88,UY-134]]],[23,9,'#d6c6a6','#9c8770',[[30,SIMS-84],[14,UY+24],[44,SIMS-62]]],[21,15,'#efe4c6','#bfa983',[[166,SIMS-82],[150,SIMS-60],[178,SIMS-34]]],[26,20,'#d6c6a6','#9c8770',[[92,SIMS-35],[66,SIMS-22],[134,SIMS-25]]]];
+function motten(t){MOTTEN.forEach(([T,o,f,d,P],i)=>{const z=t/1000/T+o/T,n=Math.floor(z),e=(z-n)*T,[a,b]=P[n%P.length],[A,C]=P[(n+1)%P.length],p=(X,Y,l)=>l.forEach(([u,v,w,h,c])=>{g.fillStyle=c;g.fillRect(X+u,Y+v,w,h)}),flug=4;
+ if(calm||e<T-flug){const zuck=!calm&&e%7>6.8;return p(a,b,zuck?[[-3,-1,2,3,f],[2,-1,2,3,f],[-1,-1,1,3,d],[1,-1,1,3,d],[0,-2,1,4,'#6b503e']]:[[-1,-2,3,1,d],[-2,-1,5,2,f],[-3,1,3,1,f],[1,1,3,1,f],[-2,0,1,1,d],[2,0,1,1,d],[0,-2,1,4,'#6b503e']])}
+ const q=(e-T+flug)/flug,k=q*q*(3-2*q),h=Math.sin(q*Math.PI),X=Math.round(a+(A-a)*k+Math.sin(q*9)*4*h),Y=Math.round(b+(C-b)*k-h*9+Math.sin(q*14)*2*h),s=Math.floor(t/150)%2;
+ p(X,Y,s?[[-4,-2,3,2,f],[2,-2,3,2,f],[-3,0,2,1,d],[2,0,2,1,d],[0,-1,1,3,'#6b503e'],[-1,-1,1,1,d],[1,-1,1,1,d]]:[[-2,-3,1,3,f],[2,-3,1,3,f],[-1,-1,1,2,d],[1,-1,1,2,d],[0,-1,1,3,'#6b503e']])})}
+let klang=-1e9,bimmel=-1e9;
+// Glöckchen am Bogen, schwingt beim Schlagen
+function glocke(t){const v0=t-bimmel<1500,w=t-klang<2600||v0?[0,1,0,-1][Math.floor((t-(v0?bimmel:klang))/(v0?95:130))%4]*(v0&&t-bimmel<800?2:1):0,Y=SIMS-45;g.fillStyle='#e8a266';g.fillRect(100,Y,1,2);[['#cf7e48',-1,2,3,1],['#e8a266',-2,3,5,3],['#ffd0a0',-1,3,1,3],['#b05c33',2,3,1,3],['#cf7e48',-3,6,7,1],['#7d3c2c',-1,7,3,1]].forEach(([f,u,v,l,h])=>{g.fillStyle=f;g.fillRect(100+u+(v>3?w:0),Y+v,l,h)})}
+function uhr(t){g.clearRect(0,0,UW,UH);g.drawImage(stein(sieg),0,0);
+ schaukel(t);
+ // Zeiger aus Kupfer mit scharfer Spitze: u läuft den Zeiger entlang, v quer dazu
+ const c=Math.cos(dreh),s=Math.sin(dreh),teil=(u,v)=>{const k=(p,q,r)=>Math.hypot(u-p,v-q)<r;if(Math.abs(v)>6||u>56||u<-28)return-1;if(u<-20&&u>-27.5){const b=(u+27.5)*.34;if(Math.abs(v)<Math.max(.55,b))return v<0?5:3}if(u>=17&&u<56){const b=u<23?(u-17)*.6+.8:Math.max(.55,(56-u)*.125);if(Math.abs(v)<b)return v<0?5:3}if(k(14,0,2.6))return v<0?4:2;if(u>-17&&u<18&&Math.abs(v)<1.5)return v<0?4:2;if(k(-17,0,4.2))return k(-17,0,1.8)?0:3;return-1};
+ const punkt=(x,y,q)=>{g.fillStyle=typeof q==='string'?q:`rgb(${KU[q]})`;g.fillRect(x,y,1,1)};
+ for(const lage of[1,2,3])for(let y=UY-58;y<UY+58;y++)for(let x=UX-58;x<UX+58;x++){const m=(dx,dy)=>{const a=x-UX+.5-dx,b=y-UY+.5-dy;return teil(a*s-b*c,a*c+b*s)},q=m(0,0);
+  if(lage===1&&q<0&&m(2,3)>=0)punkt(x,y,'#0b133c');if(lage===2&&q<0&&(m(1,0)>=0||m(-1,0)>=0||m(0,1)>=0||m(0,-1)>=0))punkt(x,y,'#2a1022');if(lage===3&&q>=0)punkt(x,y,q)}
+ for(let y=-7;y<7;y++)for(let x=-7;x<7;x++){const r=Math.hypot(x+.5,y+.5);if(r<6.6)punkt(UX+x,UY+y,r>5.4?0:r<2?0:x+y<-3?5:x+y<3?3:2)}
+ glocke(t);motten(t)}
+
+const da=()=>cv?.isConnected&&$('dlg').open,mal=()=>uhr(performance.now()),feld=()=>((Math.round(dreh/TAU*8)%8)+8)%8,tick=()=>tone(300,300,.04,'triangle',.05);
+function an(c,wahl,fertig){cv=c;{// Pfoten und Augenlider in den Farben der eigenen Katze
+ const h=neu(14,15)[1];h.drawImage(cans.me,0,0);const f=(x,y)=>`rgb(${h.getImageData(x,y,1,1).data.slice(0,3)})`;LF={o:'#1b1030',c:f(3,11),d:f(4,14),l:f(7,6)}}
+ g=c.getContext('2d');dreh=Math.PI;sieg=-1;lauf=0;zieh=null;tauch=0;klang=bimmel=-1e9;mal();clearInterval(takt);if(!calm)takt=setInterval(()=>{if(!da())return clearInterval(takt);if(!lauf&&!document.hidden)mal()},110);
+ const ort=e=>{const b=c.getBoundingClientRect(),k=UW/b.width,x=(e.clientX-b.left)*k,y=(e.clientY-b.top)*k;return{x,y,r:Math.hypot(x-UX,y-UY),w:Math.atan2(x-UX,UY-y)}};
+ // Aufziehen: ziel steht sofort fest und ist gespeichert, der Zeiger läuft nur noch dorthin. sinn = Richtung, in die gedreht wurde
+ const los=(sinn=1)=>{if(lauf||sieg>=0)return;const ziel=wahl(),von=dreh,rest=(((sinn*(ziel/8*TAU-von))%TAU)+TAU)%TAU,weg=sinn*(rest+TAU*4),T0=calm?1:4200;let s=0,alt=feld();lauf=1;
+  const schritt=t=>{if(cv!==c||!da()){lauf=0;return}s||=t;const q=Math.min(1,(t-s)/T0);dreh=von+weg*(1-(1-q)**3);const o=feld();if(o!==alt){alt=o;tick()}
+   if(q<1){mal();requestAnimationFrame(schritt)}else{lauf=0;sieg=ziel;klang=performance.now();dreh=ziel/8*TAU;for(const w of[0,.9])for(const[f,l,v]of[[196,1.6,.12],[392,1.1,.06],[523,.8,.04]])tone(f,f,l,'triangle',v,w);mal();fertig(ziel)}};requestAnimationFrame(schritt)};
+ // Mit dem Finger im Kreis drehen: Der Zeiger folgt. Ab einer Achteldrehung läuft die Uhr beim Loslassen los, sonst rutscht er zurück
+ c.onpointerdown=e=>{const o=ort(e);if(e.button||lauf||sieg>=0||o.r>86||o.r<8)return;zieh={id:e.pointerId,w:o.w,sum:0,f:feld()};try{c.setPointerCapture(e.pointerId)}catch(_){}c.classList.add('zieht')};
+ c.onpointermove=e=>{if(zieh?.id!==e.pointerId)return;const o=ort(e);if(o.r<8)return;const d=Math.atan2(Math.sin(o.w-zieh.w),Math.cos(o.w-zieh.w));zieh.w=o.w;zieh.sum+=d;dreh+=d;const f=feld();if(f!==zieh.f){zieh.f=f;tick()}mal()};
+ c.onpointerup=c.onpointercancel=e=>{if(zieh?.id!==e.pointerId)return;const{sum}=zieh;zieh=null;c.classList.remove('zieht');if(Math.abs(sum)>=TAU/8)return los(Math.sign(sum));const von=dreh,s=performance.now(),zu=()=>{if(zieh||lauf||cv!==c)return;const q=calm?1:Math.min(1,(performance.now()-s)/250);dreh=von-sum*q;mal();if(q<1)requestAnimationFrame(zu)};zu()};
+ // Auf dem Zifferblatt dreht der Finger, überall sonst scrollt er
+ c.addEventListener('touchstart',e=>{if(ort(e.touches[0]).r<=86&&sieg<0)e.preventDefault()},{passive:false});
+ c.onclick=e=>{const o=ort(e);if(Math.abs(o.x-100.5)>13||Math.abs(o.y-SIMS+41)>11)return;bimmel=performance.now();[0,.19,.38,.62].forEach((w,i)=>{tone(1568,1568,.5,'triangle',.05/(1+i*.4),w);tone(i%2?2093:2349,i%2?2093:2349,.35,'triangle',.03/(1+i*.4),w);tone(4186,4186,.12,'triangle',.01,w)});if(!lauf)mal()};
+ return los}
+const fest=an;turmuhr=()=>fest;return fest};
+let ziehAuf=null;
+// Neue Nacht: erst die Uhr, dann geht es los. Beim Aufziehen ist die Nacht schon gespeichert, Neuladen ändert nichts mehr
+function monduhr(){dialog(`<h2>${T`Monduhr`}</h2><canvas id="monduhr" width="200" height="321" role="img" aria-label="${T`Alte Turmuhr aus Kupfer mit acht Mondphasen`}"></canvas><button class="go" data-a="aufzieh">${T`Uhr aufziehen`}</button><div class="mondtext" aria-live="polite"><p>${T`Dreh den Zeiger im Kreis oder tipp auf den Knopf. Der Mond gilt für die ganze Nacht.`}</p></div>`);
+ const c=$('monduhr'),sag=(h,b)=>{if(!c.isConnected)return;document.querySelector('.mondtext').innerHTML=h;const k=document.querySelector('#box .go');k.disabled=!b;if(b){k.dataset.a='run';k.textContent=T('Losschleichen');k.focus({preventScroll:true})}};
+ ziehAuf=turmuhr()(c,()=>{const m=Math.random()*8|0,w=MONDE[m][2];nachtNeu(m);S.n+=w.n||0;save();sag(`<p>${T`Tick, tack, tick, tack …`}</p>`);$('dlg').addEventListener('close',()=>{if(!G&&tab==='night')render()},{once:true});return m},m=>{if(m===4)twinkle();sag(`<h3>${T(MONDE[m][0])}</h3><p>${T(MONDE[m][1])}</p>`,true)})}
+const nachtNeu=m=>{S.e={n:0,order:K.mix([0,1,2,3,4]),life:body()+(MONDE[m][2].l||0),s:null,m};delete S.mk;newest=null};
+// Endlosnacht beginnen oder fortsetzen. S.e: n besiegte Gegner, order Reihenfolge ab dem sechsten, life Leben, s laufendes Duell, m Mondphase. S.mk = Phase einer Nacht ohne Sieg, sie gilt für die nächste weiter, damit Aufgeben keinen besseren Mond bringt
+function sneak(){if(!S.e){if(!ready())return;if(!MONDE[S.mk])return monduhr();nachtNeu(S.mk)}
+ F=nachtf(0);if(S.e.s){run=true;return carryOn(S.e.s,S.e.l)}if(!ready())return;run=true;launch(S.e.life)}
 function probeAn(){probe=JSON.stringify(S);const d=K.boss(4,2).d;for(const k of['ef','ei'])S[k]={w:0,s:null,l:null,da:5,z:0,b:[0,0,0,0],st:0};S.ds=[S.d,d,[]];S.di=0;S.dn=[T('Mein Deck'),T('Starkes Deck'),'Deck 3'];S.fr=1;for(const k of d)S.c[k]=Math.max(own(k),d.filter(x=>x===k).length);tab='feind';render();twinkle();
  dialog(`${img('pilz')}<h2>${T`Probekampf`}</h2><p>${T`Du darfst die Erzfeinde ausprobieren, auch ohne sie freizuschalten. Vor dem Duell kannst du dein eigenes oder ein starkes Deck nehmen.`}</p><p class="fl">${T`Davon wird nichts gespeichert. Dein Spielstand bleibt, wie er ist.`}</p><button class="go" data-a="close">${T`Alles klar`}</button>`)}
 function probeAus(){if(!probe)return;S=JSON.parse(probe);probe='';klopf=0;G=null;run=false;match++;busy=false;groom();tab='feind';close();render()}
 function herausfordern(k='pilz'){if(!bosse(k))return;const b=BOSS[k],e=b.e(),st=kampf(k);if(!e.s&&(!offen(k,st)||!ready()))return;run=false;rnd=0;F={...b.f,foil:st===3?b.beute:[]};if(e.s)return carryOn(e.s,e.l);launch(body())}
 function launch(life){if(fragen())return frage(life);start(life);entry()}
-function start(life){talk=null;quiet=2;if(erz())G=K.feind(S.d,life,ef().st,F.k);else{G=K.meet(S.d,life,F,S.an);S.an=1-S.an}G.start=life;diary=[];jotTurn();traits();match++;sel=-1;busy=false;note=T`${F.n}: „${F.say}“${G.rule?` ${T`Heute gilt für euch beide: ${law(G.rule)}.`}`:''}${erz()?'':` ${T`Eigenheit: ${K.QUIRKS[F.k][0]}.`}`}${G.p[0].rug?` ${T`Bei dir liegt: ${K.RUGS[G.p[0].rug.k][0]}.`}`:''}${G.p[1].rug?` ${T`Bei ${F.n}: ${K.RUGS[G.p[1].rug.k][0]}.`}`:''}`;tune([392,523,659]);keep()}
+function start(life){talk=null;quiet=2;if(erz())G=K.feind(S.d,life,ef().st,F.k);else{G=K.meet(S.d,life,F,S.an);S.an=1-S.an;const p=G.p[0];if(run&&mondgabe().k&&p.deck.length&&p.hand.length<K.HAND)p.hand.push(p.deck.pop())}G.start=life;diary=[];jotTurn();traits();match++;sel=-1;busy=false;note=T`${F.n}: „${F.say}“${G.rule?` ${T`Heute gilt für euch beide: ${law(G.rule)}.`}`:''}${erz()?'':` ${T`Eigenheit: ${K.QUIRKS[F.k][0]}.`}`}${G.p[0].rug?` ${T`Bei dir liegt: ${K.RUGS[G.p[0].rug.k][0]}.`}`:''}${G.p[1].rug?` ${T`Bei ${F.n}: ${K.RUGS[G.p[1].rug.k][0]}.`}`:''}`;tune([392,523,659]);keep()}
 // Drehende Strahlen zwischen Menü und Duell. Antippen überspringt sie, bei reduzierter Bewegung fallen sie weg
 let vs=null;
 // Farbe des Kleckses je Gegner: [vor seiner eigenen Farbe, vor dem Blutrot des fünften Durchgangs]
@@ -802,7 +953,7 @@ function opening(){swapSel??=new Set();const p=G.p[0],lock=K.locked(p),n=swapSel
  const q=duo?null:K.QUIRKS[F.k];
  dialog(`${q?`<div class="quirk">${mug(F)}<p><b>${T`${voll(F)}: ${q[0]}`}</b>${q[1]}</p></div>`:''}<h2>${T`Deine Starthand`}</h2><p>${T`${p.fresh===1?T`${duo?SEAT[duo.seat][0]+T(' fängt'):T('Du fängst')} an.`:T`${F.n} ${duo?T('hat angefangen'):T('fängt an')}. Dafür hast du eine Erdnuss extra.`} Tipp an, was du tauschen möchtest. Das geht nur jetzt.`}</p><div class="swap">${p.hand.map((k,i)=>card(k,{a:'swap:'+i,cls:swapSel.has(i)?'out':'',x:i===lock?'disabled':`aria-pressed="${swapSel.has(i)}"`})).join('')}</div><button class="go" data-a="swapyes">${n?T`${n===1?T('Eine Karte'):n+T(' Karten')} tauschen`:T('Alle behalten')}</button>`);if(f)document.querySelector(`#box [data-a="${f}"]`)?.focus({preventScroll:true})}
 // X bei der Starthand: Das Duell gilt als nie begonnen. In der Endlosnacht bleibt es ab dem zweiten Gegner liegen, damit man sich keine bessere Hand holen kann
-function abort(){if(!swapSel||!G)return;swapSel=null;close();match++;busy=false;if(duo){S.du=null;S.az=1-S.az;duo=null;tab='duo'}else if(run){run=false;tab='night';if(!S.e.n){S.e=null;S.an=1-S.an}}else if(erz()){ef().s=null;tab='feind'}else{S.g=null;S.an=1-S.an;tab='home';G=null;save();render();document.querySelector('.walker')?.scrollIntoView({block:'center'});return tone(500,350,.1)}
+function abort(){if(!swapSel||!G)return;swapSel=null;close();match++;busy=false;if(duo){S.du=null;S.az=1-S.az;duo=null;tab='duo'}else if(run){run=false;tab='night';if(!S.e.n&&!MONDE[S.e.m]){S.e=null;S.an=1-S.an}}else if(erz()){ef().s=null;tab='feind'}else{S.g=null;S.an=1-S.an;tab='home';G=null;save();render();document.querySelector('.walker')?.scrollIntoView({block:'center'});return tone(500,350,.1)}
  G=null;save();render();scrollTo(0,0);tone(500,350,.1)}
 function swapYes(){if(!swapSel)return;const n=K.redraw(G,0,[...swapSel]);swapSel=null;close();if(n){note=T`${n===1?T('Eine Karte'):n+T(' Karten')} getauscht. ${note}`;jot(0,T`${n===1?T('Eine Karte'):n+T(' Karten')} der Starthand getauscht`);tune([440,554,659],.07)}else tone(500,800,.08);keep();render();if(G.who===1)rival()}
 function resume(){if(!S.g)return;run=false;foe=S.g.f;rnd=S.g.q||0;S[campOf(foe).at]={r:rnd,i:foe%5};F=K.boss(foe,rnd);carryOn(S.g.s,S.g.l)}
@@ -917,9 +1068,9 @@ function feindEnde(won){const wk=F.k,b=BOSS[wk],e=b.e(),st=G.p[1].riese.st||0,gl
 // Ende eines Duells in der Endlosnacht
 // quit: aufgegeben, dann bleiben die Tauschangebote, wie sie sind
 function dusk(won,quit){if(quit)ende=null;else tally(won);match++;run=false;busy=false;const e=S.e,left=G.p[0].life;G=null;tab='night';
- if(won){e.n++;e.life=left+K.SNACK;e.s=null;S.n+=F.win;const found=treasures(e.n);if(found.length)twinkle();save();render();tune([392,523,659,784],.1);const next=K.night(e.n,e.order);
+ if(won){e.n++;e.life=left+K.SNACK;e.s=null;S.n+=F.win;const found=treasures(e.n);if(found.length)twinkle();save();render();tune([392,523,659,784],.1);const next=nachtf(0);
   return dialog(`<h2>${T`${voll(F)} schläft jetzt`}</h2>${found.length?found.map(foundTile).join(''):lastWord(true)}${LICHTFUND()}<p>${T`${e.n} Gegner geschafft, +${F.win} Nüsse. ${myCat()} nascht und hat jetzt ${e.life} Leben.`}</p><p>${T`Als Nächstes: ${next.n} mit ${next.life} Leben.${e.n%5===0?T(' Ab jetzt sind alle stärker!'):''}`}</p>${BLICK()}${after('run',mug(next,next.lv,true),T('Weiter'),[['mydeck',icon('cards'),T('Mein Deck')],['close',icon('moon'),T('Pause')]])}`)}
- const s=e.n;S.e=null;const rank=s>0&&(S.hi.length<10||s>S.hi[S.hi.length-1].s);newest=null;if(rank){newest={n:S.nm||T('Namenlos'),s};S.hi=[...S.hi,newest].sort((a,b)=>b.s-a.s).slice(0,10)}save();render();tune([392,370,349,330],.22);
+ const s=e.n;S.e=null;if(!s&&MONDE[e.m])S.mk=e.m;const rank=s>0&&(S.hi.length<10||s>S.hi[S.hi.length-1].s);newest=null;if(rank){newest={n:S.nm||T('Namenlos'),s};S.hi=[...S.hi,newest].sort((a,b)=>b.s-a.s).slice(0,10)}save();render();tune([392,370,349,330],.22);
  dialog(`${card('dark',{cls:'big small'})}<h2>${T`Die Nacht ist vorbei`}</h2>${lastWord(false)}<p>${s?T`Du hast ${s} Gegner geschafft${rank&&S.hi[0]===newest?T(', neuer Rekord!'):'.'}`:T`${F.n} war diesmal stärker.`}</p>${rank?`<label for="nm">${T`Dein Name für die Bestenliste`}</label><input id="nm" maxlength="12" autocomplete="off" spellcheck="false" value="${esc(S.nm)}">`:''}${BLICK()}${rank?after('enter',icon('pokal'),T('Eintragen'),[['rerun',icon('again'),T('Noch eine Nacht')]]):after('rerun',icon('again'),T('Noch eine Nacht'),[['mydeck',icon('cards'),T('Mein Deck')],['close',icon('haus'),T('Menü')]])}`)}
 function sign(){const e=$('nm');if(!e||!newest)return;S.nm=e.value.trim().slice(0,12);newest.n=S.nm||T('Namenlos');save()}
 
@@ -959,7 +1110,7 @@ function stats(){const z=S.sz,row=(i,n,v)=>`<li>${i}<span>${n}</span><b>${v}</b>
  dialog(`<h2>${T`Statistik`}</h2><div class="stat">${teil(T`Duelle`,[row(icon('crown'),T`Siege`,z.w),row(icon('broken'),T`Niederlagen`,z.l),row(icon('flag'),T`Aufgegeben`,z.a),row(icon('moon'),T`Rekord in der Endlosnacht`,S.nb),row(icon('pals'),T`Duelle zu zweit`,z.z)])}${teil(T`Gekaufte Booster`,[row(img('super'),T`Mitternachtssnack`,z.b),row(img('wolf'),T`Waldtierchen`,z.h)])}${teil(T`Gesammelt`,[row(icon('cards'),T`Verschiedene Karten`,`${got()}/${KEYS.length}`),row(icon('puzzle'),T`Gelöste Rätsel`,`${quizzed()+quizzed(1)}/${K.RIDDLES.length+K.GROVES.length}`),row(icon('pokal'),T`Gewonnene Pokale`,`${Object.keys(CUPS).filter(k=>S.tp[k]).length}/${Object.keys(CUPS).length}`)])}</div>${z.ab?`<p class="fl">${T`Deine Kampagnensiege und dein Rekord von früher sind schon dabei. Alles andere bei Duellen und Boostern zählt seit dem ${new Date(z.ab+'T12:00').toLocaleDateString(S.la==='en'?'en-GB':'de-DE')}.`}</p>`:''}<button class="go" data-a="options">${T`Zurück`}</button>`)}
 // Spielchronik hinter der Versionsnummer: neuester Tag oben, [Tag, Überschrift, Stichworte]. Bei jeder größeren Neuerung ergänzen, dabei keine Überraschungen verraten. PLAN steht ausgegraut darüber
 const PLAN=['Kampagne „Der Friedhof“','Dritter Erzfeind','Mehr Talente'],CHRONIK=[
- ['28.12.2026','Post und Poesie',['Poesiebuch mit Fotos','Mokkas Cousinen','Post von Wacholder','Booster am Nachtkiosk','Nachtseiten im Notizbuch','Gegnerdecks zum Auffüllen','Neues Menü zum Wischen','Banner für jeden Bereich','Neue Bilder für 22 Tierkarten']],
+ ['28.12.2026','Post und Poesie',['Poesiebuch mit Fotos','Mokkas Cousinen','Post von Wacholder','Booster am Nachtkiosk','Nachtseiten im Notizbuch','Gegnerdecks zum Auffüllen','Neues Menü zum Wischen','Banner für jeden Bereich','Monduhr für die Endlosnacht','Neue Bilder für 22 Tierkarten']],
  ['27.12.2026','Feinschliff und Erzfeinde',['Rätsel als Puzzle','Vitrine und Album','Nachtschätze','Karten ziehen','Maus auf dem Dach','Pinnwand zum Tauschen','Statistik','Erzfeinde','Bewegte Rückseiten','Spielchronik','Extras','Krümels Notizbuch','Einmachglas für den Spielstand']],
  ['26.12.2026','Das Spiel wächst',['Talente','Endlosnacht','Glitzerkarten','Musik im Spiel','Zu zweit spielen','Geschichte','Waldtierchen','Garten und Wald','Englisch','Website und App']],
  ['25.12.2026','Der Anfang',['Die ersten Karten','Booster','Fünf Gegner']]];T.list(PLAN,CHRONIK.map(z=>z[2]),CHRONIK);
@@ -1109,7 +1260,7 @@ const ACT={
  deal(i){const o=S.o[i];if(!o||!spare(o.give))return;S.c[o.give]--;gain(o.get);S.o.splice(i,1);S.ox++;S.o=S.o.filter(o=>spare(o.give));bump('swap');save();tune([659,784,988]);render();look(o.get)},
  three(){const k=kind(),miss=k?lacks(k):[];if(!miss.length)return;S.c[k]-=3;bump('swap');const l=miss.filter(k=>rar(k)<3),n=pick(l.length&&Math.random()<.85?l:miss);gain(n);S.o=S.o.filter(o=>spare(o.give));save();tune([523,659,784,988,1319]);render();look(n)},
  other(){sort++;render()},
- fight(i){close();S.g?dialog(`<h2>${T`Neues Duell?`}</h2><p>${T`Dein Duell gegen ${rivalOf(S.g.f).n} läuft noch.`}</p><div class="row mid"><button class="go" data-a="resume">${T`Fortsetzen`}</button><button data-a="fresh:${i}">${T`Neu beginnen`}</button></div>`):fight(+i)},fresh(i){close();fight(+i)},resume(){close();resume()},run(){close();sneak()},enter(){sign();close();render()},rerun(){sign();close();sneak()},round(d){S.r=Math.max(0,Math.min(S.rs.length-1,S.r+ +d));save();render()},
+ fight(i){close();S.g?dialog(`<h2>${T`Neues Duell?`}</h2><p>${T`Dein Duell gegen ${rivalOf(S.g.f).n} läuft noch.`}</p><div class="row mid"><button class="go" data-a="resume">${T`Fortsetzen`}</button><button data-a="fresh:${i}">${T`Neu beginnen`}</button></div>`):fight(+i)},fresh(i){close();fight(+i)},resume(){close();resume()},run(){close();sneak()},aufzieh(){ziehAuf?.()},enter(){sign();close();render()},rerun(){sign();close();sneak()},round(d){S.r=Math.max(0,Math.min(S.rs.length-1,S.r+ +d));save();render()},
  hand(i){sel=sel===+i?-1:+i;held=-1;note='';const c=G.p[0].hand[i];hid=!!c&&D[c][1]>G.p[0].e&&veil(c);tone(700,950,.05);render()},
  slot(v){const w=+v[0],i=+v[1],k=sel>=0?G.p[0].hand[sel]:null;if(w&&!duo&&K.gross(G.p[1])&&!(k&&D[k][0]==='X'&&fits().includes(1)))return ACT.foe();
   if(k&&fits().includes(i)&&(D[k][0]==='X')===(w===1))return mine(sel,i,hid);
