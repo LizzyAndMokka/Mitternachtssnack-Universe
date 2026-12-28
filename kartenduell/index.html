@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../app/tab-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../app/tab-192.png">
 <link rel="apple-touch-icon" href="../app/symbol-180.png">
-<meta name="claude:search" content="Ein kleines Sammelkartenspiel (Trading Card Game) im Browser zum Katzenspiel Mitternachtssnack. Man öffnet Booster mit seltenen Glitzerkarten, sammelt 89 Pixelkarten mit Katzen, Mäusen, Sushi und rollenden Küchengeräten, wählt ein Talent für die Katze, baut ein Deck aus 20 bis 30 Karten, tauscht Doppelte und duelliert sich auf drei Teppichen gegen fünf Gegner bis zum Pinguin Eddi, mit immer stärkeren Runden und einer Endlosnacht mit Bestenliste. Petrolblaue Nachtküche, cremefarbene Karten, Pixelschrift.">
+<meta name="claude:search" content="Ein kleines Sammelkartenspiel (Trading Card Game) im Browser zum Katzenspiel Mitternachtssnack. Man öffnet Booster mit seltenen Glitzerkarten, sammelt 89 Pixelkarten mit Katzen, Mäusen, Sushi und rollenden Küchengeräten, wählt ein Talent für die Katze, baut ein Deck aus 20 bis 30 Karten, tauscht Doppelte und duelliert sich auf drei Teppichen gegen fünf Gegner bis zu Pinguin Nori, mit immer stärkeren Runden und einer Endlosnacht mit Bestenliste. Petrolblaue Nachtküche, cremefarbene Karten, Pixelschrift.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=VT323&display=swap">
 <style>
 /* Z, 2, 5 und H der Überschriftenschrift neu gezeichnet: Die echten sehen aus wie S und M */
@@ -650,7 +650,7 @@ main:has(>.wiese):is(.vonr,.vonl){overflow-x:visible}.wiese{overflow-x:clip}.wie
 .wiese{margin-top:8px;padding-top:0;flex:1;align-content:start}.wiese>.schiene{margin-top:12px;z-index:1}
 .wiese.wolkig{background:#141a46 var(--nachtgrund) 50% 0/192px 192px}.wiese.wolkig::before{background:var(--wolkenrand) 50% 0/216px 24px repeat-x}
 .wiese.grimm{background:#26142f var(--dornengrund) 50% 0/192px 192px}.wiese.grimm::before{background:var(--dornenrand) 50% 0/216px 24px repeat-x}
-main:has(>.hero.start){gap:14px}main>.hero.start{flex:1;align-content:center;max-height:600px;min-height:min-content}@media(max-width:560px) and (min-height:760px){main>.hero.start .fan{margin-top:8px}main>.hero.start{gap:20px}main>.hero.start .dach{--f:69%;--fb:31%}}
+main:has(.hero.start){gap:14px}main>.wiese>.hero.start{flex:1;align-content:center;max-height:600px;min-height:min-content}@media(max-width:560px) and (min-height:760px){main>.wiese>.hero.start .fan{margin-top:8px}main>.wiese>.hero.start{gap:20px}main>.wiese>.hero.start .dach{--f:69%;--fb:31%}}
 .kiosk .bude>h2{white-space:nowrap;font-size:min(26px,6.5vw);line-height:32px}
 /* Leerer Stand: gleich hoch wie mit Booster, damit Theke und Knöpfe nicht springen */.kiosk .stage.leer{height:calc(min(210px,56vw,27dvh)*4/3);align-items:end}.swipe.weg{visibility:hidden}@media(max-width:480px){.kauf{flex-direction:column;align-items:center}}.krumen{display:block;width:calc(100% + 28px);height:130px;margin:0 -14px 17px;justify-self:center;image-rendering:pixelated;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .kiosk .lichter{top:43px;height:39px;background-size:144px 39px}
@@ -668,6 +668,26 @@ main:has(>.hero.start){gap:14px}main>.hero.start{flex:1;align-content:center;max
 .under .sheen,.tearing .sheen,.torn .sheen{display:none}
 @keyframes folie{0%{background-position:130% 0}32%,to{background-position:-30% 0}}@keyframes funk{0%,30%{opacity:0}31%{opacity:.9}35%{opacity:.4}38%{opacity:1}42%,to{opacity:0}}
 @media(prefers-reduced-motion:reduce){.sheen::before{animation:none;background-position:62% 0}.sheen::after{animation:none;opacity:.8}}
+
+/* Boden und Zierrand je Bereich, im selben Aufbau wie bei den Duellen */
+.wiese>.camp{margin-top:14px;margin-bottom:22px;z-index:1;width:100%}
+main.vonr>.wiese>.camp,main.vonl>.wiese>.camp{animation:none}
+/* Farbe wie der Rahmen des Bildes darunter */.camp.sta{--bd:var(--rug);--bk:#0d333d;--bn:#9ed2cf}.camp.ka{--bd:#a8456e;--bk:#6b2a48;--bn:#f9c3d6}.camp.ka small{color:#ffe9a0}
+.k-teppich{background:#164a55 var(--teppich) 50% 0/144px 144px}.k-teppich::before{background:var(--fransen) 50% 0/144px 24px repeat-x}
+.k-markt{background:#2e1420 var(--kacheln) 50% 0/144px 144px}.k-markt::before{background:var(--wimpel) 50% 0/144px 24px repeat-x}
+.k-tannen{background:#10291f var(--waldgrund) 50% 0/192px 192px}.k-tannen::before{background:var(--tannenrand) 50% 0/216px 24px repeat-x}
+.k-kiste{background:#3a1a30 var(--rauten) 50% 0/144px 144px}.k-kiste::before{background:var(--kartenrand) 50% 0/216px 24px repeat-x}
+.k-leine{background:#26343f radial-gradient(#ffffff0d 1px,#0000 1.5px) 0 0/8px 8px}.k-leine::before{background:var(--leine) 50% 0/216px 24px repeat-x}
+.k-postamt{background:#27507e var(--post) 50% 0/144px 144px}.k-postamt::before{background:var(--marken) 50% 0/144px 24px repeat-x}
+.k-knobel{background:none}.k-knobel::before{background:var(--puzzlerand) 50% 0/144px 24px repeat-x}.hainhimmel .k-knobel::before{background-image:var(--puzzlewald)}
+.k-girlande{background:#2b1c44 var(--konfetti) 50% 0/144px 144px}.k-girlande::before{height:24px;background:var(--papier) 50% 100%/28px 22px repeat-x}
+/* Das Polster reicht bis an den goldenen Saum des Vorhangs */.k-vorhang{background:#7f2431 var(--samt) 50% 0/96px 96px}.k-vorhang::before{background:var(--samtrand) 50% 0/144px 24px repeat-x,var(--samt) 50% 24px/96px 96px}
+.wiese:is(.k-teppich,.k-markt,.k-tannen,.k-kiste,.k-leine,.k-postamt,.k-knobel,.k-girlande,.k-vorhang){display:flex;flex-direction:column;align-items:center}
+.wiese>.boden{width:auto;align-self:stretch}.k-postamt>.boden.post{background:none;border:0;padding-top:0}
+.k-kiste>.bereiche{width:auto;align-self:stretch;margin:0 -16px;background:#2a1022}
+.k-teppich{gap:14px;margin-bottom:-16px;padding-bottom:16px}.k-teppich>.camp{margin-bottom:12px}
+/* Die Startseite passt auch auf niedrigen Bildschirmen ohne Rollen */
+@media(max-height:840px){.k-teppich{gap:10px}.k-teppich>.camp{margin-bottom:8px}main>.wiese>.hero.start{gap:8px;padding-block:8px}main>.wiese>.hero.start .fan{width:min(70%,370px);padding:8px 0 6px;margin-top:0;margin-left:5%}main>.wiese>.hero.start h2{font-size:min(28px,6.6vw);text-wrap:balance}}
 </style>
 </head>
 <body>
@@ -675,11 +695,11 @@ main:has(>.hero.start){gap:14px}main>.hero.start{flex:1;align-content:center;max
 <script>window.LADEN=performance.now();/* Eigene Katze und Maus statt der Grundfarben, vom letzten Besuch gemerkt */try{const[h,t]=JSON.parse(localStorage['mokka-laden']);document.querySelector('.mische').innerHTML=h;document.querySelector('.laden h2').textContent=t}catch(e){}</script>
 <div id="toast" popover="manual" role="status"></div>
 <dialog id="dlg" aria-live="polite"><div id="box"></div><button id="shut" data-a="shut">×</button></dialog>
-<script src="bilder.js?v=1.34.7"></script>
-<script src="wald.js?v=1.34.7"></script><script src="motive.js?v=1.34.7"></script>
-<script src="sprache.js?v=1.34.7"></script>
-<script src="karten.js?v=1.34.7"></script>
-<script src="musik.js?v=1.34.7"></script>
-<script src="spiel.js?v=1.34.7"></script>
+<script src="bilder.js?v=1.35.0"></script>
+<script src="wald.js?v=1.35.0"></script><script src="motive.js?v=1.35.0"></script>
+<script src="sprache.js?v=1.35.0"></script>
+<script src="karten.js?v=1.35.0"></script>
+<script src="musik.js?v=1.35.0"></script>
+<script src="spiel.js?v=1.35.0"></script>
 </body>
 </html>

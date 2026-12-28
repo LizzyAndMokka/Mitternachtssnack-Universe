@@ -23,7 +23,7 @@ const SONGS={
  hero1:{bpm:142,bar:8,lead:'brass',back:'pluck',arp:'01210121',bass:[[0,0,.8],[1,0,.8],[2,0,.8],[3,2,.8],[4,0,.8],[5,0,.8],[6,1,.8],[7,2,.8]],drums:'k.s.k.sh',
   a:{chords:'Am Am F G Am Am F E7',tune:'A4:2 C5:1 E5:3 D5:1 C5:1|E5:2 D5:1 C5:1 A4:4|F5:3 E5:1 C5:2 A4:2|B4:2 D5:2 G5:4|A5:2 G5:1 E5:3 D5:1 C5:1|E5:2 G5:2 A5:4|C6:3 A5:1 F5:2 C5:2|B4:2 E5:2 G#5:4'},
   b:{chords:'Dm Am E7 Am Dm Am F E7',tune:'D5:1 D5:1 F5:2 A5:4|C5:1 C5:1 E5:2 A5:4|B5:2 G#5:2 E5:2 D5:2|C5:2 B4:2 A4:4|F5:1 F5:1 A5:2 D6:4|E5:1 E5:1 A5:2 C6:4|A5:2 F5:2 C5:2 F5:2|E5:2 G#5:2 B5:4'}},
- // Eddi: ein eisiger Walzer
+ // Nori: ein eisiger Walzer
  eddi:{bpm:150,bar:6,lead:'bell',back:'soft',arp:'..1.2.',bass:[[0,0,2]],drums:'k.h.h.',
   a:{chords:'Bm Bm G F#7 Bm Em F#7 Bm',tune:'F#5:4 D5:2|B4:4 C#5:2|D5:4 G5:2|F#5:2 E5:2 A#4:2|B4:2 D5:2 F#5:2|G5:4 E5:2|C#5:2 E5:2 A#5:2|B5:6'},
   b:{chords:'G D Em Bm G Em F#7 F#7',tune:'B5:4 G5:2|A5:4 F#5:2|G5:2 E5:2 B4:2|D5:4 F#5:2|B5:2 D6:2 B5:2|G5:2 B5:2 E6:2|C#6:2 A#5:2 F#5:2|E5:2 C#5:2 A#4:2'}},
