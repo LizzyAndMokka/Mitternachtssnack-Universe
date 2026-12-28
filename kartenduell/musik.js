@@ -100,7 +100,9 @@ function feed(){const l=live;if(!l)return;const until=ctx.currentTime+.5;
  for(let n=0;n<400;n++){if(l.i>=l.s.notes.length){l.i=0;l.t+=l.s.length*l.beat}const[t,k,m,d,v]=l.s.notes[l.i],w=l.t+t*l.beat;if(w>until)return;if(w>=ctx.currentTime-.05)voice(ctx,l.bus,k,m,w,d*l.beat,v*l.s.gain);l.i++}}
 // Gewünschtes Stück; null heißt Stille. wait = Sekunden Pause davor, etwa für die Siegesmelodie
 function set(key,{speed=1,wait=.25}={}){if(key===want.key&&speed===want.speed)return;want={key,speed};hush();begin(wait)}
-const MUSIK={SONGS,VOICES,score,voice,chord,set,get now(){return live?.key||null}};
+// Kurz zurücktreten, damit ein leises Geräusch gut zu hören ist, danach langsam wieder auf volle Lautstärke
+function leiser(s){if(!live)return;const g=live.bus.gain,t=ctx.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(.2,t+.03);g.setValueAtTime(.2,t+s);g.linearRampToValueAtTime(1,t+s+.7)}
+const MUSIK={leiser,SONGS,VOICES,score,voice,chord,set,get now(){return live?.key||null}};
 if(typeof module!=='undefined')module.exports=MUSIK;
 else{window.MUSIK=MUSIK;
  const wake=()=>{if(awake)return;awake=true;if(!live)begin(.1)};for(const e of['pointerup','keydown'])document.addEventListener(e,wake,true);
