@@ -13,7 +13,7 @@ let zug0=null;addEventListener('touchstart',e=>{const t=e.touches[0];zug0=e.touc
 addEventListener('touchmove',e=>{if(!zug0||!e.cancelable||!document.querySelector('.duel')||e.target.closest?.('.log'))return;const t=e.touches[0],x=t.clientX-zug0[0],y=t.clientY-zug0[1];if(y<=0||y<Math.abs(x))return;for(let n=e.target;n?.nodeType===1;n=n.parentNode)if(n.scrollTop>0)return;e.preventDefault()},{passive:false});
 addEventListener('contextmenu',e=>{if(e.pointerType!=='mouse'&&!e.target.closest?.('input,.stgross'))e.preventDefault()});
 // Bei jeder Änderung hochzählen
-const VERSION='1.36.2',STAND='28.12.2026';
+const VERSION='1.36.3',STAND='28.12.2026';
 const SAVE='mokka-karten';
 let S={c:{},d:[...START],n:0,p:2,rs:[[0,0,0,0,0]],r:0,o:[],snd:true,seen:false,g:null,m:null,m2:null,f:{},b:{mokka:1},bk:'mokka',t:1,e:null,hi:[],nm:'',ox:0,mu:1,fo:{},fc:'cat0',fm:'mouse0',ds:[[],[],[]],di:0,dn:['Deck 1','Deck 2','Deck 3'],dq:null,ap:{},tp:{},pr:{},qz:{},du:null,an:0,az:0,la:'de',st:0,pw:0,wa:0,uh:0,at:null,ca:0,ws:[[0,0,0,0,0]],wr:0,wt:null,nw:{},ls:null,tt:0,tn:{},tg:{},nb:0,/* tf: wie oft alle Tagesaufgaben geschafft (bis 3), xs: Überraschung in den Extras angesehen */tf:0,xs:0,/* bs: wer schon besiegt wurde, po: Fotos im Poesiebuch als [Katze, Maus], ps: wie viele Seiten schon gesehen, co: Stand für Mokkas Cousinen (d Siege in Folge, k bester Lauf, b Briefe, m Katzendeck, v verdeckt gelegt) */bs:{},po:{},ps:0,co:{d:0,k:0,b:0,m:0,v:0},/* nl: schon gegen diesen Gegner verloren, no: wie weit seine Seite im Notizbuch gelesen ist */nl:{},no:{},/* gs: wann zuletzt ins Einmachglas gesichert */gs:0,/* fr: vor Duellen nach dem Deck fragen, fe: fehlende Karten in der Sammlung zeigen */fr:1,fe:1,/* ef: Erzfeind, w Siege, s laufendes Duell, l sein Kampflog, da schon angekündigt, z Zerfall schon erlebt (vorher wird nichts davon verraten) */ef:{w:0,s:null,l:null,da:0,z:0,/* Siege je Stufe, die vierte ist die Glitzerstufe */b:[0,0,0,0],st:0},/* ei: dasselbe für die alte Eiche */ei:{w:0,s:null,l:null,da:0,z:0,b:[0,0,0,0],st:0},qw:{},ot:0,sz:{w:0,l:0,a:0,b:0,h:0,z:0}};
 for(const k of START)S.c[k]=(S.c[k]||0)+1;
@@ -799,7 +799,6 @@ function stein(k){if(turm[k])return turm[k];const[c,x]=neu(UW,UH),D=x.createImag
  const B=(X,Y,w,h,f)=>{x.fillStyle=f;x.fillRect(X,Y,w,h)};
  // Himmel und Ziegel
  for(let y=0;y<UH;y++)for(let x=0;x<UW;x++){const a=x-UX+.5,b=y-UY+.5,r=Math.hypot(a,b),h=Math.floor(zufall(x+50,y)*997),giebel=UY-116+Math.abs(a)/2;
-  if(h<4&&y<UY-30)set(x,y,h?[111,131,214]:[255,233,163]);
   if(y>=giebel&&y<SIMS&&Math.abs(a)<92){const z=Math.floor((y-34)/12),u=(y-34)%12,v=(x+(z%2)*11)%22,e=Math.min(v,21-v),n=zufall(z+5,((x+(z%2)*11)/22|0)+3);
    const g=zufall(z*3+1,((x+(z%2)*11)/22|0)*5+2),alt=u>1&&u<11&&fleck(x+40,y)>.86-.16*(g>.6);
    const f=y<giebel+20?[17,25,68]:e===0||u>8&&e<(u-8)*2||u===0?[15,30,62]:alt?(u<5?[74,134,138]:[52,103,120]):u===1?[66,112,146]:u===2&&e>2||v===1?[50,86,126]:u>8?[28,53,90]:g>.6?[41,80,112]:n<.3?[32,59,99]:[36,67,107];set(x,y,f)}
@@ -886,7 +885,7 @@ function motten(t){MOTTEN.forEach(([T,o,f,d,P],i)=>{const z=t/1000/T+o/T,n=Math.
  p(X,Y,s?[[-4,-2,3,2,f],[2,-2,3,2,f],[-3,0,2,1,d],[2,0,2,1,d],[0,-1,1,3,'#6b503e'],[-1,-1,1,1,d],[1,-1,1,1,d]]:[[-2,-3,1,3,f],[2,-3,1,3,f],[-1,-1,1,2,d],[1,-1,1,2,d],[0,-1,1,3,'#6b503e']])})}
 let klang=-1e9,bimmel=-1e9;
 // Glöckchen am Bogen, schwingt beim Schlagen
-function glocke(t){const v0=t-bimmel<1500,w=t-klang<2600||v0?[0,1,0,-1][Math.floor((t-(v0?bimmel:klang))/(v0?95:130))%4]*(v0&&t-bimmel<800?2:1):0,Y=SIMS-45;g.fillStyle='#e8a266';g.fillRect(100,Y,1,2);[['#cf7e48',-1,2,3,1],['#e8a266',-2,3,5,3],['#ffd0a0',-1,3,1,3],['#b05c33',2,3,1,3],['#cf7e48',-3,6,7,1],['#7d3c2c',-1,7,3,1]].forEach(([f,u,v,l,h])=>{g.fillStyle=f;g.fillRect(100+u+(v>3?w:0),Y+v,l,h)})}
+function glocke(t){const a=t-bimmel<1500?t-bimmel:t-klang<2600?t-klang:-1,w=q=>a<q?0:[0,1,0,-1][Math.floor((a-q)/140)%4],Y=SIMS-45;g.fillStyle='#e8a266';g.fillRect(100,Y,1,2);[['#7d3c2c',-1,7,3,1,w(140)],['#cf7e48',-1,2,3,1,0],['#e8a266',-2,3,5,3,0],['#ffd0a0',-1,3,1,3,0],['#b05c33',2,3,1,3,0],['#cf7e48',-3,6,7,1,w(0)]].forEach(([f,u,v,l,h,d])=>{g.fillStyle=f;g.fillRect(100+u+d,Y+v,l,h)})}
 function uhr(t){g.clearRect(0,0,UW,UH);g.drawImage(stein(sieg),0,0);
  schaukel(t);
  // Zeiger aus Kupfer mit scharfer Spitze: u läuft den Zeiger entlang, v quer dazu
@@ -918,7 +917,10 @@ const fest=an;turmuhr=()=>fest;return fest};
 // Aufziehen geht einmal am Tag, S.mt = Tag des letzten Mals. Weitere Nächte an diesem Tag haben keinen Mond
 let ziehAuf=null;const uhrda=()=>S.mt!==today();
 // Neue Nacht: erst die Uhr, dann geht es los. Beim Aufziehen ist die Nacht schon gespeichert, Neuladen ändert nichts mehr
-function monduhr(){dialog(`<h2>${T`Monduhr`}</h2><canvas id="monduhr" width="200" height="321" role="img" aria-label="${T`Alte Turmuhr aus Kupfer mit acht Mondphasen`}"></canvas><button class="go" data-a="aufzieh">${T`Uhr aufziehen`}</button><div class="mondtext" aria-live="polite"><p>${T`Dreh den Zeiger im Kreis oder tipp auf den Knopf. Das geht einmal am Tag und gilt für die ganze Nacht.`}</p></div>`);
+// Sternenhimmel für das ganze Fenster hinter der Uhr, einmal gemalt
+const uhrhimmel=()=>{const r=document.documentElement.style;if(r.getPropertyValue('--uhrsterne'))return;const c=document.createElement('canvas'),x=c.getContext('2d');c.width=230;c.height=460;let z=7;const n=m=>(z=z*48271%2147483647)%m;
+ for(let j=0;j<20;j++)for(let i=0;i<10;i++){if(n(9)<2)continue;const a=i*23+n(21)+1,b=j*23+n(21)+1,q=n(9);x.fillStyle=q<2?'#ffe9a3':q<6?'#6f83d6':'#4b5cae';x.fillRect(a,b,1,1);if(!q){x.fillStyle='#6f83d6';for(const[u,v]of[[1,0],[-1,0],[0,1],[0,-1]])x.fillRect(a+u,b+v,1,1)}}r.setProperty('--uhrsterne',`url(${c.toDataURL()})`)};
+function monduhr(){uhrhimmel();dialog(`<h2>${T`Monduhr`}</h2><canvas id="monduhr" width="200" height="321" role="img" aria-label="${T`Alte Turmuhr aus Kupfer mit acht Mondphasen`}"></canvas><button class="go" data-a="aufzieh">${T`Uhr aufziehen`}</button><div class="mondtext" aria-live="polite"><p>${T`Dreh den Zeiger im Kreis oder tipp auf den Knopf. Das geht einmal am Tag und gilt für die ganze Nacht.`}</p></div>`);
  const c=$('monduhr'),sag=(h,b)=>{if(!c.isConnected)return;document.querySelector('.mondtext').innerHTML=h;const k=document.querySelector('#box .go');k.disabled=!b;if(b){k.dataset.a='run';k.textContent=T('Losschleichen');k.focus({preventScroll:true})}};
  ziehAuf=turmuhr()(c,()=>{const m=Math.random()*8|0,w=MONDE[m][2];nachtNeu(m);S.mt=today();S.n+=w.n||0;save();sag(`<p>${T`Tick, tack, tick, tack …`}</p>`);$('dlg').addEventListener('close',()=>{if(!G&&tab==='night')render()},{once:true});return m},m=>{if(m===4)twinkle();sag(`<h3>${T(MONDE[m][0])}</h3><p>${T(MONDE[m][1])}</p>`,true)})}
 const nachtNeu=m=>{S.e={n:0,order:K.mix([0,1,2,3,4]),life:body()+(MONDE[m]?.[2].l||0),s:null,m};delete S.mk;newest=null};
