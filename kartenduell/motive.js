@@ -434,28 +434,32 @@ function heimat(nur){const o=flaeche(54,34),{x,b,rund}=o;if(!nur){b('#2f6b45',0,
  b('#a86f3e',18,22,1,9);b('#a86f3e',22,22,1,9);for(let y=23;y<31;y+=2)b('#c98f57',19,y,3,1);
  for(const[X,Y]of[[14,11],[21,3],[37,4],[45,12],[41,8]]){b('#ff6b4a',X,Y,2,2);b('#ffb39e',X,Y)}return o.c}
 /* vier Plätze: oben zwei Töpfe, unten die Halstücher */const REGAL=[[25,52],[58,52],[25,86],[58,86]];
+const Z={A:'010101111101101',U:'101101101101111',S:'111100111001111',V:'101101101101010',E:'111100110100111',R:'110101110101101',K:'101110100110101',F:'111100110100100',T:'111010010010010',O:'111101101101111',L:'100100100100111',D:'110101101101110','-':'000000110000000'};
+/* kleines Holzschild auf einem leeren Platz im Regal, Mitte X, Unterkante Y */
+function schildchen(b,X,Y,l,beine){const w=Math.max(...l.map(q=>q.length*4-(q.endsWith('-')?2:1)))+4,h=l.length*6+3,x=X-Math.ceil(w/2),y=Y-h-beine;if(beine){b('#7a4a26',x+4,Y-beine,2,beine);b('#7a4a26',x+w-6,Y-beine,2,beine)}b('#7a4a26',x,y,w,h);b('#d9a066',x+1,y+1,w-2,h-2);b('#f0c08a',x+1,y+1,w-2,1);l.forEach((q,n)=>{const a=x+Math.round((w-(q.length*4-1))/2)+(q.endsWith('-')?1:0);[...q].forEach((c,i)=>[...Z[c]||''].forEach((v,j)=>+v&&b('#5a2f1c',a+i*4+j%3,y+2+n*6+(j/3|0))))})}
 function laden(da,wahl,nori,tep){const o=flaeche(128,132),{x,b,rund}=o;b('#a9d8ee',0,0,128,132);for(let Y=0;Y<100;Y+=12)for(let X=0;X<128;X+=20){b('#bfe5f5',X+(Y%24?10:0),Y,19,11);b('#e4f6ff',X+(Y%24?10:0),Y,19,1);b('#94c8e2',X+(Y%24?10:0),Y+11,20,1)}
- for(let X=0;X<128;X+=5){const h=4+X*7%9;b('#f4fcff',X,0,4,h);b('#d3eefa',X+1,h,2,3)}b('#ffffff',0,0,128,4);
+ /* Eiszapfen: [links, Breite oben, Länge], unten spitz, links Glanz, rechts Schatten. Darüber eine unebene Schneekante */
+ for(const[X,w,l]of[[-2,8,19],[7,4,8],[14,6,14],[25,4,7],[31,7,17],[45,5,10],[53,7,15],[63,4,8],[70,6,13],[80,8,26],[90,5,11],[109,5,9],[115,7,21],[123,6,13]])for(let y=0;y<l;y++){const q=Math.max(1,Math.round(w*(1-(y/l)**1.3))),a=X+((w-q)>>1),Y=y+3;b('#8fcdec',a,Y,q,1);if(q>2)b('#5ea6cf',a+q-(q>5?2:1),Y,q>5?2:1,1);b('#4688b3',a+q-1,Y);if(q>3)b('#ffffff',a+1,Y,q>5&&y<l*.5?2:1,1);if(q>1)b('#6db3d8',a,Y)}
+ for(let X=0;X<128;X++){const h=3+[0,1,1,2,2,1,0,0,1,2,3,3,2,1,1,0][(X+(X>>4)*5)%16];b('#ffffff',X,0,1,h);b('#cfe9f6',X,h)}
  // Regal
  b('#2f5a78',6,18,72,76);b('#3f7391',8,20,68,72);b('#28506c',8,20,68,2);
  for(const y of[52,86]){b('#28506c',8,y+4,68,3);b('#f4fcff',6,y,72,4);b('#94c8e2',6,y+3,72,1);for(let X=8;X<76;X+=6)b('#d3eefa',X,y+4,2,1+X%4)}
-  const rahmenum=(X,Y)=>{for(let q=0;q<27;q++)if(q%4<2){b('#fff6cf',X-13+q,Y-25);b('#fff6cf',X-13+q,Y-1);b('#fff6cf',X-13,Y-25+Math.min(q,24));b('#fff6cf',X+13,Y-25+Math.min(q,24))}b('#fff6cf2a',X-12,Y-24,25,23)};
-  da.forEach((k,i)=>{if(!k)return;const[X,Y]=REGAL[i];if(k===wahl)rahmenum(X,Y);topf(o,X,Y-1,k)});/* verkauft: der Holzkopf bleibt ohne Tuch stehen */tep.tuch?.forEach((q,i)=>{const[X,Y]=REGAL[i+2];if(q&&wahl===(i?'tuchm':'tuchc'))rahmenum(X,Y);TUCH.staender(x,X,Y,q,i)});
+  const rahmenum=(X,Y)=>b('#fff6cf2a',X-12,Y-24,25,23);
+  da.forEach((k,i)=>{const[X,Y]=REGAL[i];if(!k)return tep.klein&&schildchen(b,X,Y,tep.klein,5);if(k===wahl)rahmenum(X,Y);topf(o,X,Y-1,k)});/* verkauft: der Holzkopf bleibt ohne Tuch stehen */tep.tuch?.forEach((q,i)=>{const[X,Y]=REGAL[i+2];if(q&&wahl===(i?'tuchm':'tuchc'))rahmenum(X,Y);TUCH.staender(x,X,Y,q,i);if(!q&&tep.klein)schildchen(b,X,Y,tep.klein,0)});
  // Laterne, Schild
- b('#28506c',103,0,1,14);glanz(o,103,20,13);b('#b8693a',99,14,9,2);b('#ffe690',100,16,7,8);b('#fff6cf',101,17,3,5);b('#b8693a',99,24,9,2);
+ b('#28506c',103,0,1,14);if(!tep.zu)glanz(o,103,20,13);b('#b8693a',99,14,9,2);b(tep.zu?'#3d5870':'#ffe690',100,16,7,8);b(tep.zu?'#5b7c94':'#fff6cf',101,17,tep.zu?1:3,5);b('#b8693a',99,24,9,2);
+ /* Kreidetafel über Nori, die Schrift darauf ist echter Text */b('#7a4a26',81,33,45,24);b('#b97b45',81,33,45,1);b('#b97b45',81,33,1,24);b('#24403c',83,35,41,20);b('#2d4d48',85,37,12,1);b('#2d4d48',106,52,15,1);b('#7a4a26',86,57,35,2);b('#fffaf0',90,56,4,1);b('#ffc1d0',97,56,3,1);
  // Nori und Theke
  const vorn=flaeche(128,132);{const{x,b}=vorn;x.imageSmoothingEnabled=false;b('#5f9ab8',0,98,128,34);b('#f4fcff',0,96,128,5);b('#c9e8f5',0,100,128,2);for(let X=0;X<128;X+=16){b('#75aec9',X+2,106,12,20);b('#8fc2d9',X+2,106,12,2);b('#5289a6',X+2,124,12,2)}
  for(const[X,Y,k]of[[12,97],[20,97],[16,92]]){b('#d9a066',X,Y-4,6,4);b('#f0c08a',X+1,Y-4,2,1);b('#a9682a',X+3,Y-2,1,1)}
  /* Teppich der Woche über der Theke, daneben der Farbkessel */
  if(tep.rolle){x.drawImage(tep.rolle,6,104);b('#7a5a36',40,102,1,3);b('#fffaf0',35,97,12,7);b('#d8c9a4',35,103,12,1);for(const X of[37,40,43])b('#b8503c',X,99,2,3)}
- else{const Z={A:'010101111101101',U:'101101101101111',S:'111100111001111',V:'101101101101010',E:'111100110100111',R:'110101110101101',K:'101110100110101',F:'111100110100100',T:'111010010010010',O:'111101101101111',L:'100100100100111',D:'110101101101110'},w=tep.schild.length*4+5,X=Math.round(36-w/2);b('#7a4a26',X+5,118,2,13);b('#7a4a26',X+w-7,118,2,13);b('#7a4a26',X,108,w,13);b('#d9a066',X+1,109,w-2,11);b('#f0c08a',X+1,109,w-2,1);[...tep.schild].forEach((l,i)=>[...Z[l]||''].forEach((v,j)=>+v&&b('#5a2f1c',X+3+i*4+j%3,112+(j/3|0))))}
+ else{const w=tep.schild.length*4+5,X=Math.round(36-w/2);b('#7a4a26',X+5,118,2,13);b('#7a4a26',X+w-7,118,2,13);b('#7a4a26',X,108,w,13);b('#d9a066',X+1,109,w-2,11);b('#f0c08a',X+1,109,w-2,1);[...tep.schild].forEach((l,i)=>[...Z[l]||''].forEach((v,j)=>+v&&b('#5a2f1c',X+3+i*4+j%3,112+(j/3|0))))}
  for(const[y,l,q]of[[109,90,120],[110,89,121],[111,89,121],[112,90,120],[113,91,119],[114,90,120],[115,89,121],[116,89,121],[117,88,122],[118,88,122],[119,88,122],[120,88,122],[121,89,121],[122,89,121],[123,90,120],[124,91,119],[125,93,117],[126,95,115]]){b('#2b2f45',l,y,q-l,1);b(y>113?'#4b5272':'#5d6588',l+2,y,4,1)}
  b('#1d2033',93,127,3,4);b('#1d2033',114,127,3,4);
  if(tep.voll){b('#75609c',92,109,26,1);b('#8a74b4',91,110,28,1);b('#75609c',91,111,28,1);for(const[X,Y,w]of[[96,108,3],[104,107,4],[112,109,3],[100,105,2],[109,104,1]]){b('#a18bc9',X,Y,w,w>1?2:1);b('#d3c4ec',X,Y,1,1)}b('#8a74b4',94,112,2,6);b('#8a74b4',107,112,2,4);b('#a18bc9',94,117,2,1);b('#ffb347',98,129,14,2);b('#ffe08a',101,128,3,2);b('#ff8a4a',107,127,2,3)}
  else{b('#14172a',92,109,26,3);b('#5a4a42',98,129,14,2);b('#7d6a5e',101,128,4,1)}
  for(let i=0;i<16;i++){b('#a8713c',114+(i>>1),109-i,2,1);b('#c98f57',114+(i>>1),109-i,1,1)}
- const rahmen=(X,Y,w,h)=>{for(let i=0;i<w;i++)if(i%4<2){b('#fff6cf',X+i,Y);b('#fff6cf',X+i,Y+h-1)}for(let i=0;i<h;i++)if(i%4<2){b('#fff6cf',X,Y+i);b('#fff6cf',X+w-1,Y+i)}};
- if(wahl==='teppich')rahmen(3,95,68,37);if(wahl==='kessel')rahmen(85,91,41,41);
  /* Farbkleckse vom letzten Färben */if(tep.klecks){const[A,B]=tep.klecks;for(const[F,...l]of[[A,[95,111,2,8],[96,119,1,2],[103,112,3,2],[104,114,1,3],[116,117,3,2],[85,129,3,1],[122,130,2,1]],[B,[110,112,2,5],[111,117,1,3],[99,117,2,2],[106,121,3,2],[90,116,1,2],[88,131,2,1],[119,129,3,1]]])for(const q of l)b(F,...q)}
  /* Kasse: Anzeige, Tasten, Schublade */b('#24485c',67,97,18,1);b('#a34f63',68,89,16,8);b('#bf6a7b',68,89,16,1);b('#7f3a4d',68,96,16,1);b('#a34f63',70,85,12,4);b('#bf6a7b',70,85,12,1);for(const X of[71,74,77,80])for(const Y of[86,88])b(Y>87&&X>79?'#ffd35c':'#fff0d8',X,Y,2,1);b('#d9a94e',71,79,10,6);b('#f6dc94',71,79,10,1);b('#1d3a40',72,80,8,4);b('#d9a066',75,81,2,2);b('#f0c08a',75,81,1,1);b('#8c4055',69,91,14,4);b('#ffd35c',75,93,2,1)}
  return{hinten:o.c,vorn:vorn.c}}
