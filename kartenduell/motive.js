@@ -471,7 +471,6 @@ const baumgross=o=>{const{x,b,rund}=o;// Krone, Stamm
  glanz(o,98,51,9);rund('#a86f3e',98,51,6);rund('#ffe690',98,51,5,4);b('#a86f3e',97,46,1,10);b('#a86f3e',93,51,10,1);b('#8a5a35',110,47,10,17);b('#5f9ea6',111,48,8,16);b('#7fb8bd',111,48,2,16);b('#ffd35c',117,56);b('#fff6cf',113,50,4,3);
  for(let y=67;y<108;y+=5)b('#c98f57',85,y,7,1);b('#a86f3e',84,64,1,45);b('#a86f3e',92,64,1,45);
  if(SAISON.fr)SAISON.bluehend(b,[[79,25],[76,34],[86,32],[84,19],[91,13],[97,20],[99,8],[108,5],[107,15],[114,22],[117,10],[123,17],[126,27],[131,34],[120,31],[90,25],[100,30],[111,34]]);if(SAISON.fest)[[82,29],[92,20],[88,10],[104,13],[117,11],[113,22],[124,24],[130,14],[75,36],[125,37]].forEach(([X,Y],i)=>SAISON.kugel(b,X,Y,i));else for(const[X,Y]of SAISON.fr?[]:SAISON.winter?[[80,34],[91,23],[124,38]]:[[80,30],[91,23],[116,14],[124,31],[103,9],[86,38]]){b('#ff6b4a',X,Y,4,4);b(SAISON.f('#ffb39e','#f1f6ff'),X,Y,SAISON.winter?4:2,1);b('#6b4226',X+2,Y-1)}
- /* ein Vogel auf dem Geländer */if(SAISON.fr){b('#5b9bd5',81,50,5,4);b('#5b9bd5',79,49,4,3);b('#8cc0ea',82,51,3,1);b('#f3d9b8',80,52,3,2);b('#3d74ab',86,50,2,1);b('#1b2350',80,50);b('#ffb03a',78,50);b('#6b4226',82,54)}
  };
 function heimat(nur){const o=flaeche(54,34),{x,b,rund}=o;if(!nur){b(SAISON.f('#2f6b45','#5470a6'),0,29,54,5);b(SAISON.f('#3f8050','#c3d5ef'),0,29,54,1);for(let X=0;X<54;X+=4){b('#f1e4cc',X,25,2,6);b('#c9b796',X+1,26,1,5)}b('#fff6e4',0,27,54,1)}
  rund(SAISON.f('#2c6a35','#2b5663'),29,8,17,8);rund(SAISON.f('#2c6a35','#2b5663'),16,12,7,5);rund(SAISON.f('#2c6a35','#2b5663'),43,12,8,5);rund(SAISON.f('#3f8a47','#39707a'),27,6,12,5);rund(SAISON.f('#55a458','#f1f6ff'),23,4,5,2);
@@ -626,15 +625,29 @@ function kupfermond(n,art=0){const o=flaeche(48,48),{b}=o,d=(x,y,a=23.5,c=23.5)=
  return o.c}
 /* Frühling: Blütenblätter in der Luft, Blumenranke auf den Schildern, Moos und Blumen auf dem First, Blüten statt Nadeln */
 function blaetter(n,g){const o=flaeche(96,96);for(let i=0;i<n;i++){const X=(i*61+g*23)%93,Y=(i*37+i*i*5+g*41)%94;o.b(i%2?'#f9bfd2':'#ffe3ec',X,Y,g+1,g);if(g>1)o.b('#f29ab8',X+1,Y+g,g,1)}return o.c}
-function ranke(){const o=flaeche(64,10),{b}=o,y=X=>4+Math.round(Math.sin(X/64*Math.PI*4)*1.4);for(let X=0;X<64;X++){b('#2f7043',X,y(X)+1);b('#4f9858',X,y(X))}for(let i=0;i<13;i++){const X=1+i*5,Y=y(X)+(i%2?1:-2);b(i%3?'#6fb95c':'#4f9858',X,Y,3,2);b('#8ac56a',X,Y,1,1)}[[6,'#f9bfd2','#ffd35c'],[21,'#fffaf0','#ffd35c'],[37,'#ffd35c','#e0962c'],[52,'#f9bfd2','#ffd35c']].forEach(([X,f,c])=>{const Y=y(X);b(f,X-2,Y-1,5,3);b(f,X-1,Y-2,3,5);b(c,X-1+1,Y)});return o.c}
-function firstmoos(){const o=flaeche(56,14),{b}=o;for(let X=0;X<56;X++){const n=[2,3,3,2,2,1,2,3,4,4,3,2,2,1,1,2,3,3,4,3,2,2,3,2,1,2,2,3][X>>1];b('#4f9858',X,0,1,n);b('#68ad62',X,0);b('#2f7043',X,n)}for(const[X,f]of[[9,'#fffaf0'],[25,'#ffd35c'],[43,'#f9bfd2']])SAISON.bluete(b,X,2,f,f==='#ffd35c'?'#e0962c':'#ffd35c');return o.c}
-function nadelbluete(f,d,c){const o=flaeche(9,12),{b}=o;b('#4f9858',4,7,1,5);b('#6fb95c',5,9,2,1);b(d,1,2,7,4);b(d,2,1,5,6);b(f,1,2,3,2);b(f,5,2,3,2);b(f,3,0,3,3);b(f,2,4,2,3);b(f,5,4,2,3);b(c,3,2,3,3);return o.c}
+/* Knospe an der Stelle X,Y. r = Richtung wie auf der Uhr: 0 hoch, 1 rechts hoch, 2 rechts, 3 rechts runter, 4 runter ... */
+const KNOSPE=[['.f.','ffd','ffd','kkk'],['..ff','.ffd','kfd.','kk..']],KNF=[['#f9a8c4','#e0708f'],['#fffaf0','#e6d5dc'],['#ffd97a','#e0a53c'],['#d3b4f5','#a583d4']];
+function knospe(b,X,Y,r,f){const z=KNOSPE[r%2],q=r>>1,C={f:KNF[f][0],d:KNF[f][1],k:'#3b8250'};z.forEach((l,j)=>[...l].forEach((p,i)=>{if(!C[p])return;let u=r%2?i+1:i-1,v=r%2?j-4:j-4;for(let n=0;n<q;n++)[u,v]=[-v,u];b(C[p],X+u,Y+v)}))}
+function ranke(){const o=flaeche(128,16),{b}=o,y=X=>8+Math.round(Math.sin(X/128*Math.PI*6)*1.3+Math.sin(X/128*Math.PI*10+1)*.8);for(let X=0;X<128;X++){b('#2f7043',X,y(X)+1);b('#4f9858',X,y(X))}
+ for(const[X,s]of[[3,-1],[11,1],[16,-1],[27,1],[31,-1],[42,1],[49,-1],[54,1],[66,-1],[71,1],[83,-1],[87,1],[97,1],[101,-1],[113,1],[121,-1]]){const Y=y(X)+(s>0?2:-2);b(X%3?'#6fb95c':'#4f9858',X,Y,3,2);b('#8ac56a',X+(s>0?0:1),Y)}
+ [[7,1,0],[14,0,1],[22,3,2],[35,7,0],[39,1,3],[46,5,1],[58,0,0],[62,3,3],[75,7,2],[79,1,1],[91,0,0],[94,5,3],[106,1,2],[109,7,0],[118,3,1]].forEach(([X,d,f])=>knospe(b,X,y(X),d,f));return o.c}
+/* Ranken, die an den Dachseiten von unten nach oben klettern. s = andere Seite */
+function dachranke(s){const o=flaeche(34,44),{b}=o;for(const[X0,h,w,p]of s?[[29,41,2.4,.4],[21,24,2,2.2]]:[[4,40,2.4,1],[13,27,2,3.4]]){const x=k=>X0+Math.round(Math.sin(k/5.5+p)*w*(.4+k/h*.6));for(let k=0;k<h;k++){const X=x(k),Y=43-k;b('#2f7043',X+1,Y);b('#4f9858',X,Y)}
+  for(let k=3,i=0;k<h-3;k+=3+(i*5+X0)%3,i++){const X=x(k),l=(i*7+X0)%5<2,Y=43-k;b(i%3?'#6fb95c':'#4f9858',l?X-3:X+2,Y,3,2);b('#8ac56a',l?X-3:X+3,Y)}
+  knospe(b,x(h-1),44-h+1,[0,1,7][X0%3],X0%4);for(const[a,d,f]of[[.72,1,0],[.5,7,1],[.28,1,3]])if(h>16||a>.6){const k=h*a|0;knospe(b,x(k)+(d<4?1:0),43-k,d,(f+X0)%4)}}return o.c}
+/* Blaumeise auf dem Geländer, 7 Bilder: sitzen, blinzeln, zurückschauen, singen, Schwanz hoch, Flügel hoch, Flügel runter */
+function vogel(){const o=flaeche(112,13);for(let n=0;n<7;n++){const b=(f,X,Y,w=1,h=1)=>o.b(f,n*16+X,Y,w,h),B='#5b9bd5',D='#3d74ab',L='#8cc0ea',C='#f7dfb6';
+ if(n===4){b(D,12,6,1,2);b(D,13,5,1,2);b(D,14,4)}else{b(D,12,8,2,1);b(D,13,9,2,1)}b(B,6,7,6,3);b(B,7,10,4,1);b(C,6,8,3,2);b(C,7,10,3,1);
+ if(n===5){b(D,9,4,2,4);b(D,11,2,2,4);b(L,9,3,2,2)}else if(n===6){b(D,9,8,3,4);b(L,9,8,1,3)}else{b(D,8,7,4,2);b(L,8,7,3,1)}
+ b(B,4,4,4,4);b(B,5,3,2,1);b(C,n===2?6:4,6,2,1);if(n===2){b('#1b2350',7,5);b('#ffb03a',8,6)}else{b(n===1?D:'#1b2350',5,5);if(n===3){b('#ffb03a',3,5);b('#ffb03a',3,7);b('#ffe9a0',1,1,1,3);b('#ffe9a0',0,3)}else b('#ffb03a',3,6)}
+ if(n<5){b('#6b4226',8,11);b('#6b4226',10,11)}}return o.c}
+function nadelbluete(f,d,c){const o=flaeche(19,23),{b,rund}=o;b('#4f9858',9,15,1,8);b('#6fb95c',10,19,4,2);b('#8ac56a',11,19,2,1);for(const i of[2,3,1,4,0]){const w=i*Math.PI*.4,X=Math.round(9+Math.sin(w)*5.6),Y=Math.round(8.5-Math.cos(w)*5.4);rund(d,X,Y,4,4);rund(f,X,Y,3,3);b(d,Math.round(9+Math.sin(w)*3.2),Math.round(8.5-Math.cos(w)*3.2),1,1)}rund('#d08a2e',9,9,2,2);rund(c,9,8,2,2);b('#fff3c4',8,7,2,1);return o.c}
 /* Dachfirst mit Schnee, passend zu den Ziegeln */function dachschnee(){const o=flaeche(56,14),{b}=o;for(let X=0;X<56;X++){const n=[8,8,9,9,10,11,11,10,9,8,7,7,6,6,7,8,9,9,8,7,7,6,6,7,8,10,11,9][X>>1];b('#f1f6ff',X,0,1,n);b('#d3e0f4',X,n-2,1,2);b('#a9c0e2',X,n)}return o.c}
 /* Geschenkpapier, Ton in Ton: 0 Sterne, 1 Streifen, 2 Schneeflocken. Dazu eine Schleife */
 function geschenk(n,f){const o=flaeche(24,24),{b}=o;if(n===1)for(let Y=0;Y<24;Y++)for(let X=0;X<24;X++){if((X+Y)%12<3)b(f,X,Y)}
  else for(const[X,Y]of[[6,6],[18,18]]){b(f,X-2,Y,5,1);b(f,X,Y-2,1,5);if(n)for(const[p,q]of[[-2,-2],[2,-2],[-2,2],[2,2]])b(f,X+p,Y+q);else b(f,X-1,Y-1,3,3)}return o.c}
 function schleife(h,m,d){const o=flaeche(22,12),{b}=o;for(const s of[0,1]){const r=(f,X,Y,w,H)=>b(f,s?22-X-w:X,Y,w,H);r(m,1,1,7,7);r(m,0,2,9,5);r(h,1,2,6,1);r(d,3,4,5,2);r(m,5,8,4,2);r(d,4,10,3,2);r(m,3,10,3,1)}b(d,8,2,6,6);b(m,9,2,4,5);b(h,9,2,3,1);return o.c}
-return{topfton(f){topfton=f},flocken,kupfermond,blaetter,ranke,firstmoos,nadelbluete,schildschnee,dachschnee,geschenk,schleife,korb,sichelbild,lichtung,turmklein,waldrand,/* wo die Pilze unterm Baumhaus stehen */PILZE:[[117,112],[125,115],[133,112]],hand,PLATZ,BODEN,ARTEN,REGAL,TON,topfbild,blume,kannenbild,tuete,land,huegel,heimat,reihe,laden,zapfen,feuer,kekse,loeffel,film,DAUER,runde,RUNDE}})();
+return{topfton(f){topfton=f},flocken,kupfermond,blaetter,ranke,dachranke,vogel,nadelbluete,schildschnee,dachschnee,geschenk,schleife,korb,sichelbild,lichtung,turmklein,waldrand,/* wo die Pilze unterm Baumhaus stehen */PILZE:[[117,112],[125,115],[133,112]],hand,PLATZ,BODEN,ARTEN,REGAL,TON,topfbild,blume,kannenbild,tuete,land,huegel,heimat,reihe,laden,zapfen,feuer,kekse,loeffel,film,DAUER,runde,RUNDE}})();
 /* Bilder für das Märchenbuch, 84×78 Punkte. Alles liegt im selben Raster wie die Spielfiguren (nichts vergrößert), Verläufe sind gerastert */
 window.MALE = (Q => {
   const W = 84, H = 78, B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
