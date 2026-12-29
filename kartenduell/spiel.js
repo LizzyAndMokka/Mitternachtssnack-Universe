@@ -13,7 +13,7 @@ let zug0=null;addEventListener('touchstart',e=>{const t=e.touches[0];zug0=e.touc
 addEventListener('touchmove',e=>{if(!zug0||!e.cancelable||!document.querySelector('.duel')||e.target.closest?.('.log'))return;const t=e.touches[0],x=t.clientX-zug0[0],y=t.clientY-zug0[1];if(y<=0||y<Math.abs(x))return;for(let n=e.target;n?.nodeType===1;n=n.parentNode)if(n.scrollTop>0)return;e.preventDefault()},{passive:false});
 addEventListener('contextmenu',e=>{if(e.pointerType!=='mouse'&&!e.target.closest?.('input,.stgross'))e.preventDefault()});
 // Bei jeder Änderung hochzählen
-const VERSION='1.58.0',STAND='29.12.2026';
+const VERSION='1.58.1',STAND='29.12.2026';
 const SAVE='mokka-karten';
 /* Freundschaft. Nach FREUND Duellen (egal ob gewonnen) gibt es je ein Herz: neuer Gruß, Nüsse, Foto fürs Poesiebuch, Booster und zuletzt ein Geschenk fürs Baumhaus. GABEN in der Reihenfolge der Kampagnen: n Geschenk, w was das Tier dazu sagt, g die Grüße ab dem ersten und ab dem fünften Herz. Bilder und Plätze: STUBE in motive.js */
 const FREUND=[1,3,6,10,15],HERZNUSS=15,GABEN={
@@ -153,7 +153,7 @@ const hoard=()=>`<section class="tafel"><h2>${T`Nachtschätze`}</h2><p>${T`Die Z
 if(!PETS.cat.includes(S.fc)||!hasPet(S.fc))S.fc='cat0';if(!PETS.mouse.includes(S.fm)||!hasPet(S.fm))S.fm='mouse0';
 const myCat=()=>name(S.fc),myMouse=()=>name(S.fm);
 // Startkarten, zugleich für den Ladebildschirm in index.html gemerkt: Dort sind die Bilder noch nicht gemalt
-function faecher(){const h=card(S.fm)+card(S.fc)+card('super');try{const n=JSON.stringify([h,T('Karten werden gemischt …')]);if(localStorage['mokka-laden']!==n)localStorage['mokka-laden']=n}catch(e){}return h}
+function faecher(){const h=card(S.fm)+card(S.fc)+/* glitzert immer, damit man sieht, dass es Glitzerkarten gibt */card('super',{foil:true});try{const n=JSON.stringify([h,T('Karten werden gemischt …')]);if(localStorage['mokka-laden']!==n)localStorage['mokka-laden']=n}catch(e){}return h}
 /* Halstücher: [Name, Muster, zwei Farben, Noris Spruch] */
 function tuchan(z,k=S.tu[z].t,f=S.tu[z].h[k]?.f??-1){const w=TUECHER[k],q=cans[z==='c'?S.fc:S.fm];if(!q||!w&&f<0)return null;const p=WEB.FARBEN[f%9];return TUCH.an(q,z==='m',f<0?w.slice(1,4):[w?w[1]:'',...f>8?[p[1],p[0]]:p])}
 const tuchbild=(z,k,f)=>tuchan(z,k,f)?.toDataURL()||pics[z==='c'?S.fc:S.fm];
