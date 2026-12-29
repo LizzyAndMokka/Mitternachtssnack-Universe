@@ -13,7 +13,7 @@ let zug0=null;addEventListener('touchstart',e=>{const t=e.touches[0];zug0=e.touc
 addEventListener('touchmove',e=>{if(!zug0||!e.cancelable||!document.querySelector('.duel')||e.target.closest?.('.log'))return;const t=e.touches[0],x=t.clientX-zug0[0],y=t.clientY-zug0[1];if(y<=0||y<Math.abs(x))return;for(let n=e.target;n?.nodeType===1;n=n.parentNode)if(n.scrollTop>0)return;e.preventDefault()},{passive:false});
 addEventListener('contextmenu',e=>{if(e.pointerType!=='mouse'&&!e.target.closest?.('input,.stgross'))e.preventDefault()});
 // Bei jeder Änderung hochzählen
-const VERSION='1.64.0',STAND='29.12.2026';
+const VERSION='1.64.1',STAND='29.12.2026';
 const SAVE='mokka-karten';
 /* Freundschaft. Nach FREUND Duellen (egal ob gewonnen) gibt es je ein Herz: neuer Gruß, Nüsse, Foto fürs Poesiebuch, Booster und zuletzt ein Geschenk fürs Baumhaus. GABEN in der Reihenfolge der Kampagnen: n Geschenk, w was das Tier dazu sagt, g die Grüße ab dem ersten und ab dem fünften Herz. Bilder und Plätze: STUBE in motive.js */
 const FREUND=[1,3,6,10,15],HERZNUSS=15,GABEN={
@@ -1431,16 +1431,18 @@ function auslage(t){t.pw=reihum(BEET.ARTEN.slice(1),a=>!S.bg.t[a],t.pw?.at(-1),2
 function woche(){const t=S.te,w=wochnr();if(t.w===w&&!t.pw){auslage(t);save()}if(t.w!==w){auslage(t);t.r=0;t.tb='';const l=Object.keys(TEPPICHE).slice(1).filter(k=>!TEPPICHE[k].b),i=l.indexOf(t.a);t.a=[...l.slice(i+1),...l.slice(0,i+1)].find(k=>!t.h[k])||'';t.w=w;t.g=0;save()}return t}
 T.list(TEPPICHE,FARBNAMEN);T.list(TUECHER);
 let tw=null,/* Vorschau am Kessel */topfprobe=null;
-/* Dezember bis Februar ist Winter. S.jz = [gewählte Jahreszeit, Jahreszeit im Kalender]: gilt, bis der Kalender weiterrückt */
-const kalender=()=>[11,0,1].includes(new Date().getMonth())?'winter':'sommer',jahreszeit=()=>{if(S.jz&&S.jz[1]!==kalender())delete S.jz;return S.jz?.[0]||kalender()};
+/* Dezember bis Februar ist Winter. S.jz = [gewählte Jahreszeit, Tag]: gilt nur an diesem Tag, am nächsten stimmt wieder der Kalender */
+const kalender=()=>[11,0,1].includes(new Date().getMonth())?'winter':'sommer',jahreszeit=()=>{if(S.jz&&S.jz[1]!==tagnr())delete S.jz;return S.jz?.[0]||kalender()};
 function saison(){const d=new Date(),m=d.getMonth();SAISON.winter=jahreszeit()==='winter';SAISON.fest=SAISON.winter&&(kalender()!=='winter'||m===11||m===0&&d.getDate()<7);document.documentElement.classList.toggle('winter',SAISON.winter);document.documentElement.classList.toggle('fest',SAISON.fest)}
 saison();for(const[n,q]of[['--flock1',BEET.flocken(7,1)],['--flock2',BEET.flocken(5,2)],['--schildschnee',BEET.schildschnee()],['--dachschnee',BEET.dachschnee()],['--papier0',BEET.geschenk(0,'#f5d673')],['--papier1',BEET.geschenk(1,'#fbb3c5')],['--papier2',BEET.geschenk(2,'#e2f6fb')],['--schleife0',BEET.schleife('#ff9fb4','#e8708a','#b54a66')],['--schleife1',BEET.schleife('#8fd0c8','#3f9aa3','#246670')],['--schleife2',BEET.schleife('#ffe9a0','#f7c948','#c98f2a')]])document.documentElement.style.setProperty(n,`url(${q.toDataURL()})`);
 /* Geheimer Trick: viermal auf den Kupfermond ganz oben auf der Monduhr tippen, dann dreht sie das Jahr weiter */
 function saisonbilder(){pics.daheim=BEET.heimat(1).toDataURL();for(const[n,q]of[['--huegel',BEET.huegel()],['--waldrand',BEET.waldrand()]])document.documentElement.style.setProperty(n,`url(${q.toDataURL()})`)}
 let jahrtipp=0,jahrzeit=0,jahrlauf=false;
+function jahrneu(){saison();saisonbilder();beetmal.m='';lichtmal.c=[];if(!G)render()}
+setInterval(()=>{if(S.jz&&S.jz[1]!==tagnr()&&!G&&!jahrlauf&&!uhrlauf&&!beetlauf&&!inhand&&!$('dlg').open){jahrneu();save()}},2000);
 function jahrdreh(){if(jahrlauf||uhrlauf||tab!=='lichtung')return;const t=Date.now();jahrtipp=t-jahrzeit<2500?jahrtipp+1:1;jahrzeit=t;const b=document.querySelector('.kupfermond');b?.classList.remove('blinkt');void b?.offsetWidth;b?.classList.add('blinkt');tone([523,659,784,1047][jahrtipp-1],[523,659,784,1047][jahrtipp-1],.5,'triangle',.08);if(jahrtipp<4)return;
- jahrtipp=0;jahrlauf=true;const neu=jahreszeit()==='winter'?'sommer':'winter',e=document.querySelector('.bl');if(neu===kalender())delete S.jz;else S.jz=[neu,kalender()];save();
- const los=()=>{jahrlauf=false;saison();saisonbilder();beetmal.m='';lichtmal.c=[];if(!G)render();twinkle();toast(neu==='winter'?T`Die Uhr dreht das Jahr weiter: Es schneit!`:T`Die Uhr dreht das Jahr weiter: Alles ist wieder grün!`)};
+ jahrtipp=0;jahrlauf=true;const neu=jahreszeit()==='winter'?'sommer':'winter',e=document.querySelector('.bl');if(neu===kalender())delete S.jz;else S.jz=[neu,tagnr()];save();
+ const los=()=>{jahrlauf=false;jahrneu();twinkle();toast(neu==='winter'?T`Die Uhr dreht das Jahr weiter: Es schneit!`:T`Die Uhr dreht das Jahr weiter: Alles ist wieder grün!`)};
  if(calm||!e)return los();e.classList.add('wandelt');setTimeout(los,900)}
 BEET.topfton(a=>{const f=topfprobe?.a===a?topfprobe.f:S.te.tp[a]?.f??-1;return f<0?null:WEB.topfton(f)});
 const eigen=()=>BEET.ARTEN.filter(a=>S.bg.t[a]),reiterF=k=>`<div class="tps tps3">${[['faerben',T`Teppiche`],eigen().length&&['topffarbe',T`Töpfe`],['tuchfarbe',T`Halstücher`]].map((q,i)=>q?`<button data-a="${q[0]}" aria-pressed="${i===k}">${q[1]}</button>`:'').join('')}</div>`,kleer=()=>`<button class="go" disabled>${T`Der Kessel ist leer`}</button>`;

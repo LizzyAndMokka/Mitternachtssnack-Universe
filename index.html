@@ -101,7 +101,7 @@ $('inst').onclick=async()=>{const f=frage;frage=null;$('inst').hidden=true;await
 addEventListener('appinstalled',()=>$('inst').hidden=true);
 if(!app&&(/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))$('ios').hidden=false;
 // Mokka mauzt, Krümel piepst zweimal, passend zu ihren zwei Hüpfern. Jedes Mal etwas anders hoch
-let winter=[11,0,1].includes(new Date().getMonth());try{const j=JSON.parse(localStorage.getItem('mokka-karten'))?.jz;if(j&&j[1]===(winter?'winter':'sommer'))winter=j[0]==='winter'}catch(e){}
+let winter=[11,0,1].includes(new Date().getMonth());try{const j=JSON.parse(localStorage.getItem('mokka-karten'))?.jz;const d=new Date();if(j&&j[1]===Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5))winter=j[0]==='winter'}catch(e){}
 if(winter){const w=document.documentElement,mal=(n,W,H,f)=>{const c=document.createElement('canvas'),x=c.getContext('2d');c.width=W;c.height=H;f((k,X,Y,p=1,q=1)=>{x.fillStyle=k;x.fillRect(X,Y,p,q)});w.style.setProperty(n,`url(${c.toDataURL()})`)};w.classList.add('winter');
  mal('--haube',64,8,b=>{for(let X=0;X<64;X++){const o=[1,1,0,0,0,1,1,1,0,0,1,1,1,1,0,0][X>>1&15],n=[4,4,5,5,6,6,5,4,4,3,3,4,5,6,7,7,6,5,4,4,3,3,4,5,5,6,6,5,4,3,3,4][X>>1];b('#f4f8ff',X,o,1,n-o);b('#b9cdea',X,n)}});
  for(const[v,n,g]of[['--flock1',7,1],['--flock2',5,2]])mal(v,96,96,b=>{for(let i=0;i<n;i++)b(i%3?'#dbe7f8':'#ffffff',(i*61+g*17)%95,(i*37+i*i*5+g*29)%95,g,g)})}
