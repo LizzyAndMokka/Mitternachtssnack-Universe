@@ -325,7 +325,11 @@ const hoch=k=>GABE[k][1].split('|').length;
 const ORT={monduhr:[3,123],hamster:[8,42],uhu:[8,68],wolf:[7,90],hero3:[42,56],lynx:[70,17],mole:[88,31],hero2:[70,46],hero1:[86,64],eddi:[107,56],friend2:[106,96]};
 const male=(k,x,X,Y)=>{const[f,z]=GABE[k];z.split('|').forEach((r,y)=>[...r].forEach((p,i)=>{if(f[p]){x.fillStyle=f[p];x.fillRect(X+i,Y+y,1,1)}}))};
 const bild=k=>{const c=document.createElement('canvas');c.width=16;c.height=GABE[k][1].split('|').length;male(k,c.getContext('2d'),0,0);return c.toDataURL()};
-function innen(da){const c=document.createElement('canvas'),x=c.getContext('2d');c.width=128;c.height=148;const b=(f,X,Y,w=1,h=1)=>{x.fillStyle=f;x.fillRect(X,Y,w,h)},rund=(f,X,Y,rx,ry=rx)=>{for(let j=-ry;j<=ry;j++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(j/(ry+.5))**2)));b(f,X-w,Y+j,w*2,1)}},dach=X=>Math.round(5+Math.abs(X-64)*.5);
+/* Plätze: an Haken und Schnur hängt ein Stück mit der Oberkante, sonst steht es unten auf. t1 bis t3 liegen auf dem Teppich, zum Abstellen */
+const HAENGT=new Set(['lynx','mole','hero2','hero1','eddi']),TEPPICH={t1:56,t2:37,t3:77};
+const platz=(p,k)=>TEPPICH[p]?[TEPPICH[p],146-hoch(k)]:HAENGT.has(p)?ORT[p]:[ORT[p][0],ORT[p][1]+hoch(p)-hoch(k)];
+/* wer(p) sagt, welches Stück am Platz p steht. Die Stücke selbst liegen als Knöpfe über dem Bild */
+function innen(wer){const c=document.createElement('canvas'),x=c.getContext('2d');c.width=128;c.height=148;const b=(f,X,Y,w=1,h=1)=>{x.fillStyle=f;x.fillRect(X,Y,w,h)},rund=(f,X,Y,rx,ry=rx)=>{for(let j=-ry;j<=ry;j++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(j/(ry+.5))**2)));b(f,X-w,Y+j,w*2,1)}},dach=X=>Math.round(5+Math.abs(X-64)*.5);
  // Nachthimmel und Blätter über dem Dach
  b('#17265c',0,0,128,60);for(const[X,Y]of[[5,4],[17,9],[31,3],[92,4],[104,11],[119,3]])b('#fff6cf',X,Y);
  // Wand aus hellen Brettern
@@ -356,7 +360,6 @@ function innen(da){const c=document.createElement('canvas'),x=c.getContext('2d')
  for(const[X,Y,r]of[[118,26,11],[106,20,7],[125,42,8],[3,24,7]]){rund('#2c6a35',X,Y,r,r-2);rund('#3f8a47',X-1,Y-2,r-3,r-5);b('#55a458',X-4,Y-4,4,2)}for(const[X,Y]of[[110,27],[122,32],[104,22],[124,47],[4,28]]){b('#ff6b4a',X,Y,4,4);b('#ffb39e',X,Y,2,1);b('#6b4226',X+2,Y-1)}
  // Haken und Schnüre, dann die Geschenke; Lampen leuchten
  const schein=(X,Y,r)=>{x.globalCompositeOperation='lighter';for(const[q,a]of[[r,.05],[r*.7|0,.07],[r*.45|0,.09]]){x.globalAlpha=a;rund('#ffb84a',X,Y,q)}x.globalAlpha=1;x.globalCompositeOperation='source-over'};
- for(const[X,Y]of[[78,45],[94,64],[114,55]]){b('#6b4a3a',X,Y,2,2);b('#fff3d6',X,Y)}b('#6b4a3a',77,12,1,da('lynx')?6:4);b('#6b4a3a',96,21,1,da('mole')?11:4);
- if(da('wolf'))schein(15,98,20);if(da('mole'))schein(96,42,20);
- for(const k in ORT)if(da(k))male(k,x,...ORT[k]);return c}
-return{ORT,GABE,bild,innen,paket,papier,hoch,karton}})();
+ for(const[X,Y]of[[78,45],[94,64],[114,55]]){b('#6b4a3a',X,Y,2,2);b('#fff3d6',X,Y)}b('#6b4a3a',77,12,1,wer('lynx')?6:4);b('#6b4a3a',96,21,1,wer('mole')?11:4);
+ /* Mond- und Grubenlampe leuchten, wo immer sie stehen */for(const p in ORT)if(['wolf','mole'].includes(wer(p))){const[X,Y]=platz(p,wer(p));schein(X+8,Y+(wer(p)==='wolf'?8:11),20)}return c}
+return{ORT,TEPPICH,platz,GABE,bild,innen,paket,papier,hoch,karton}})();
