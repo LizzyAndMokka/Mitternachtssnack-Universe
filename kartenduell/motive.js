@@ -445,14 +445,15 @@ function kekse(n,biss){const o=flaeche(128,132),{b}=o;b('#3f6f9e',9,99,17,1);b('
  KEKSE.slice(0,n).forEach(([X,Y],i)=>{const weg=i===n-1?biss*2:0;for(let y=0;y<6;y++)for(let x=0;x<8;x++){const rand=(x===0||x===7)&&(y===0||y===5);if(rand||x>=8-weg-(y%2&&weg?1:0))continue;b(y>4?'#a9682a':y<1?'#f0c08a':'#d9a066',X+x,Y+y);if([[2,2],[5,1],[4,4],[6,3],[1,3]].some(q=>q[0]===x&&q[1]===y))b('#5a2f1c',X+x,Y+y)}});
  if(n<3||biss)for(const[X,Y]of[[8,95],[22,95],[13,96],[26,96],[18,96]].slice(0,(3-n)*2+(biss?1:0)))b('#d9a066',X,Y);return o.c}
 function loeffel(){const o=flaeche(128,132),{b}=o;for(let i=0;i<16;i++){b('#a8713c',114+(i>>1),109-i,2,1);b('#c98f57',114+(i>>1),109-i,1,1)}return o.c}
+/* Eiszapfen: [links, Breite oben, Länge], unten spitz, links Glanz, rechts Schatten. Jeder ist ein eigenes Bild, damit er wackeln kann. Darüber eine unebene Schneekante */
+let eis;
+function zapfen(){return eis??=(()=>{const l=[[0,7,19],[8,4,8],[14,6,14],[25,4,7],[31,7,17],[45,5,10],[53,7,15],[63,4,8],[70,6,13],[80,8,26],[90,5,11],[109,5,9],[114,7,21],[122,6,13]].map(([X,w,l])=>{const o=flaeche(w,l),{b}=o;for(let y=0;y<l;y++){const q=Math.max(1,Math.round(w*(1-(y/l)**1.3))),a=(w-q)>>1;b('#8fcdec',a,y,q,1);if(q>2)b('#5ea6cf',a+q-(q>5?2:1),y,q>5?2:1,1);b('#4688b3',a+q-1,y);if(q>3)b('#ffffff',a+1,y,q>5&&y<l*.5?2:1,1);if(q>1)b('#6db3d8',a,y)}return{X,w,l,bild:o.c.toDataURL()}}),
+ o=flaeche(128,132);for(let X=0;X<128;X++){const h=3+[0,1,1,2,2,1,0,0,1,2,3,3,2,1,1,0][(X+(X>>4)*5)%16];o.b('#ffffff',X,0,1,h);o.b('#cfe9f6',X,h)}return{l,schnee:o.c.toDataURL()}})()}
 /* Gefaltetes Papierschild wie auf einer Konferenz, Mitte X, Unterkante Y: vorn die Schrift, rechts schaut die hintere Hälfte hervor */
 function papierschild(b,X,Y,t){const w=t.length*4+7,x=Math.round(X-w/2)-1,H=12;b('#1b2f4240',x-1,Y,w+7,1);
  for(let y=0;y<H;y++){const q=Math.round(y*.42);b('#9fb3c4',x+w-1,Y-H+y,q+1,1);b('#7f95a8',x+w-1+q,Y-H+y);b(y<1?'#ffffff':y>H-2?'#d3dde6':'#f7f9fb',x-(y>5?1:0),Y-H+y,w+(y>5?1:0),1);b('#c3d0db',x+w-1,Y-H+y)}
  b('#dfe7ee',x,Y-H+1,w-1,1);[...t].forEach((c,i)=>[...Z[c]||''].forEach((v,k)=>+v&&b('#3b4660',x+3+i*4+k%3,Y-H+4+(k/3|0))))}
 function laden(da,wahl,nori,tep){const o=flaeche(128,132),{x,b,rund}=o;b('#a9d8ee',0,0,128,132);for(let Y=0;Y<100;Y+=12)for(let X=0;X<128;X+=20){b('#bfe5f5',X+(Y%24?10:0),Y,19,11);b('#e4f6ff',X+(Y%24?10:0),Y,19,1);b('#94c8e2',X+(Y%24?10:0),Y+11,20,1)}
- /* Eiszapfen: [links, Breite oben, Länge], unten spitz, links Glanz, rechts Schatten. Darüber eine unebene Schneekante */
- for(const[X,w,l]of[[-2,8,19],[7,4,8],[14,6,14],[25,4,7],[31,7,17],[45,5,10],[53,7,15],[63,4,8],[70,6,13],[80,8,26],[90,5,11],[109,5,9],[115,7,21],[123,6,13]])for(let y=0;y<l;y++){const q=Math.max(1,Math.round(w*(1-(y/l)**1.3))),a=X+((w-q)>>1),Y=y+3;b('#8fcdec',a,Y,q,1);if(q>2)b('#5ea6cf',a+q-(q>5?2:1),Y,q>5?2:1,1);b('#4688b3',a+q-1,Y);if(q>3)b('#ffffff',a+1,Y,q>5&&y<l*.5?2:1,1);if(q>1)b('#6db3d8',a,Y)}
- for(let X=0;X<128;X++){const h=3+[0,1,1,2,2,1,0,0,1,2,3,3,2,1,1,0][(X+(X>>4)*5)%16];b('#ffffff',X,0,1,h);b('#cfe9f6',X,h)}
  // Regal
  b('#2f5a78',6,18,72,76);b('#3f7391',8,20,68,72);b('#28506c',8,20,68,2);
  for(const y of[52,86]){b('#28506c',8,y+4,68,3);b('#f4fcff',6,y,72,4);b('#94c8e2',6,y+3,72,1);for(let X=8;X<76;X+=6)b('#d3eefa',X,y+4,2,1+X%4)}
@@ -547,7 +548,7 @@ function korb(l){const o=flaeche(56,40),{b}=o,vorn=k=>/^(flieg|stein|leucht)$/.t
 const SICHEL=['....hhhhhh....','..hhwwwwwwhh..','.hwwwhhhhwwwh.','.hww......hwwh','hww........hww','hw..........ww','h...........ww','............wh','...........wwh','..........wwh.','.........nnh..','........nnN...','........nN....','.......nnN....','.......nN.....'],SF={h:'#8ea4bd',w:'#f1f6fc',n:'#c2703f',N:'#7a4826'};
 const sichel=(b,X,Y)=>SICHEL.forEach((z,j)=>[...z].forEach((q,i)=>SF[q]&&b(SF[q],X+i,Y+j)));
 const sichelbild=()=>{const o=flaeche(14,15);sichel(o.b,0,0);return o.c};
-return{topfton(f){topfton=f},korb,sichelbild,lichtung,turmklein,waldrand,/* wo die Pilze unterm Baumhaus stehen */PILZE:[[117,112],[125,115],[133,112]],hand,PLATZ,BODEN,ARTEN,REGAL,TON,topfbild,blume,kannenbild,tuete,land,huegel,heimat,reihe,laden,feuer,kekse,loeffel,film,DAUER,runde,RUNDE}})();
+return{topfton(f){topfton=f},korb,sichelbild,lichtung,turmklein,waldrand,/* wo die Pilze unterm Baumhaus stehen */PILZE:[[117,112],[125,115],[133,112]],hand,PLATZ,BODEN,ARTEN,REGAL,TON,topfbild,blume,kannenbild,tuete,land,huegel,heimat,reihe,laden,zapfen,feuer,kekse,loeffel,film,DAUER,runde,RUNDE}})();
 /* Bilder für das Märchenbuch, 84×78 Punkte. Alles liegt im selben Raster wie die Spielfiguren (nichts vergrößert), Verläufe sind gerastert */
 window.MALE = (Q => {
   const W = 84, H = 78, B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
