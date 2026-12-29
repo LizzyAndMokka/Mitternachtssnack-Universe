@@ -1971,10 +1971,10 @@ function dachbilder(){const mal=(v,w,h,f)=>{const c=document.createElement('canv
  /* Tafel von vorn: helle Tischplatte, darunter hängt das Tuch mit Bogenkante */
  /* Rahmen je Duellart: der gestrichelte Rahmen, außen dieselbe Spitzenkante wie bei der Tischdecke, nur anders gefärbt. Kachel 42 mit Ecke 11 */
  const saum=(v,m,strich,f,punkt,linie)=>mal(v,42,42,r=>{for(let y=0;y<42;y++)for(let x=0;x<42;x++){const a=Math.min(x,41-x),b=Math.min(y,41-y),k=Math.min(a,b),l=a<b?y:x,t=((l-11)%10+10)%10,tief=Math.round(2.4*(1-Math.sin((t+.5)/10*Math.PI)));if(k>10||a<4&&b<4&&a+b<3||k<tief&&Math.max(a,b)>3)continue;r(k<5?k===3&&(t===4||t===5)?punkt:f:k===5?linie:k===8&&((l-11)%5+5)%5<3?strich:m,x,y)}});
- saum('--r-garten','#2f6d7a','#9ed2cf','#e2b4c4','#b9738f','#1a434d');
- saum('--r-wald','#2f6d7a','#9ed2cf','#8db58c','#4f7f5c','#1a434d');
- saum('--r-nacht','#2f6d7a','#9ed2cf','#e6d3a0','#b3954f','#1a434d');
- saum('--r-dorn','#5b2f6a','#ffb3d6','#b896cb','#7d4f93','#381b44');
+ saum('--r-garten','#2f6d7a','#9ed2cf','#8a6478','#7a576b','#2a5f6b');
+ saum('--r-wald','#2f6d7a','#9ed2cf','#47745a','#3d674f','#2a5f6b');
+ saum('--r-nacht','#2f6d7a','#9ed2cf','#4d5c99','#435189','#2a5f6b');
+ saum('--r-dorn','#5b2f6a','#ffb3d6','#765287','#694779','#50295e');
  /* Tischdecke als Rahmen: außen Spitze, dann Stoff, innen eine Naht. 9 Teile, Ecke 13 */mal('--decke',46,46,r=>{const z=(x,y)=>{const a=Math.min(x,45-x),b=Math.min(y,45-y),k=Math.min(a,b),l=a<b?y:x,t=((l-13)%10+10)%10,tief=Math.round(2.4*(1-Math.sin((t+.5)/10*Math.PI)));if(k>12)return'';if(a<4&&b<4&&a+b<3)return'';if(k<tief&&Math.max(a,b)>3)return'';if(k<5)return k===3&&(t===4||t===5)?'#c4566c':'#f2dcc4';if(k===5)return'#7a2a40';if(k===12)return'#5e1526';if(k===11)return'#a83f58';if(k===9)return l%4<2?'#f2dcc4':'#c4566c';return(x+y*2)%5===0?'#b34a62':'#c4566c'};for(let y=0;y<46;y++)for(let x=0;x<46;x++){const f=z(x,y);if(f)r(f,x,y)}});
  mal('--liegend',132,11,r=>{for(const[a,b]of[[1,7],[8,2]])for(let x=0;x<130;x++){const y=Math.round(a+(b-a)*x/129),w=x<44?1:2,g=x>98;r('#0b102866',x+1,y+w);r(g?x===100||x===101||x===126?'#8f5c14':'#e9b93f':'#a5303f',x,y,1,w);if(w>1)r(g?'#fff0a8':'#d8606c',x,y)}});
  mal('--tafel',24,14,r=>{r('#a83f58',0,0,24,14);r('#c4566c',0,0,24,1);r('#b34a62',0,1,24,3);r('#7a2a40',0,8,24,6);r('#f2dcc4',0,8,24,1);for(let x=0;x<24;x++){const y=9+Math.round(2.4*Math.sin((x%12+.5)/12*Math.PI));r('#f2dcc4',x,9,1,y-9);r('#5e2136',x,y+0,1)}for(const x of[5,17])r('#c4566c',x,9,2)});
