@@ -1,8 +1,29 @@
 // Zweites Kartenset: Waldtierchen. Je Schlüssel [Name, Text, Bildzeilen]; jeder Buchstabe im Bild ist ein Punkt in der Farbe aus INKS, ein Punkt . bleibt frei.
 // Die Werte und Fähigkeiten stehen wie bei allen Karten in karten.js
 {
-const INKS={5:'#ffb3d6',7:'#b9efb0',8:'#cdbcff',1:'#1b2350',2:'#3a2f63',3:'#7a4560',4:'#c9784a',6:'#573520',k:'#1b1520',w:'#fffaf0',g:'#9aa0ae',G:'#6f7688',d:'#3b3947',y:'#ffe08a',Y:'#e0a92c',o:'#ea7b35',n:'#a9682a',N:'#6b4226',m:'#d9a066',c:'#f0d3a2',r:'#e23b3b',R:'#a32424',l:'#7cc04a',L:'#3f7a35',u:'#3f8fd6',U:'#1f3f70',v:'#8b70ad',V:'#43325f',p:'#f0a0a0',t:'#4fb7b0',s:'#a9dcf0'};
+const INKS={A:'#b8693a',B:'#7c4024',C:'#f0b27a',E:'#8f9ad8',5:'#ffb3d6',7:'#b9efb0',8:'#cdbcff',1:'#1b2350',2:'#3a2f63',3:'#7a4560',4:'#c9784a',6:'#573520',k:'#1b1520',w:'#fffaf0',g:'#9aa0ae',G:'#6f7688',d:'#3b3947',y:'#ffe08a',Y:'#e0a92c',o:'#ea7b35',n:'#a9682a',N:'#6b4226',m:'#d9a066',c:'#f0d3a2',r:'#e23b3b',R:'#a32424',l:'#7cc04a',L:'#3f7a35',u:'#3f8fd6',U:'#1f3f70',v:'#8b70ad',V:'#43325f',p:'#f0a0a0',t:'#4fb7b0',s:'#a9dcf0'};
 const CARDS={
+taschenuhr:['Taschenmonduhr','Sie geht nach dem Mond, und der kommt, wann er will.',`
+8VVVVVVV8VV66VVC8VVCVVVV
+VVVVVVVVVV6CA6AVAVAVAVVV
+VVVVVVVVVVV66VVVVCVVVCVV
+VVVVVVVVV66CC66VVVVVVVAV
+VVVV8VV6CCCCCCAA6VVV8VAV
+VVVVVV6CCC6116AAA6VVVCVV
+VVVVV6CC61www116AA6VVVVV
+VVVV6CC11www111E1AA6VVVV
+8VVVCC61www11y1116AAVVVV
+VVVVCC11www1yyy111AAVVVV
+VVV6CC11www11y1111AB6VVV
+VVV6CC11www1111wE1BB6VVV
+VVV6CC11wwww11ww11BB6VVV
+VVVVCA111wwwwww111BBVVVV
+VVVVAA6111wwww1116BBVVVV
+VVVV6AA1111111111BB6VVVV
+8VVVV6AA61111116BB6VVVVV
+VVVVVV6AAA6116BBB6VVVVVV
+VVVVVVV6AAABBBBB6VVVVVVV
+VVVVVVVVV66BB66VVVVVVVVV`],
 licht:['Letztes Licht','Klein, aber es geht einfach nicht aus.',`
 111111222222222222111111
 1111122222222222222y1111
