@@ -380,6 +380,9 @@ knospe:['....g....','...ggG...','...gGG...','...ggG...','....G....','....s....',
 flieg:['....rrrr....','..rrwwrrrr..','.rrrwwrrrwr.','rwrrrrrrrrrr','rrrrrwwrrrRr','RrrrrwwrrRRR','..CCCCCCCC..','....wwwc....','...cwwwwC...','....wwwC....','....wwwC....','...wwwwCC...'],
 stein:['...PPPPPP...','..PPPppppp..','.PPpppppppp.','PPppppppppqq','ppppppppqqqq','..CCCCCCCC..','...wwwwcC...','..wwwwwccC..','..wwwwwccC..','..wwwwcccC..','...wwwccC...'],
 leucht:['...tt......','..tttt.....','.tttwtT..t.','.TTTTTT.ttt','...ww..tttT','...ww..TTTT','.t.ww...w..','ttTww...w..','.w.ww...w..','.w.ww...w..'],
+flieg1:['..rrr..','.rwrrr.','rrrrrwr','.CCCCC.','..wwc..','..wwC..'],flieg2:['...rrr...','.rrwwrrr.','rrrwwrrwr','rwrrrrrrr','.CCCCCCC.','...wwc...','...wwC...','..wwwwC..'],
+stein1:['..PPp..','.PPppp.','Ppppppq','.CCCCC.','..wwc..','..wwC..'],stein2:['...PPp...','.PPppppp.','PPppppppq','pppppppqq','.CCCCCCC.','...wwcC..','..wwwcC..','..wwwcC..'],
+leucht1:['..t....','.ttt...','tttTT..','..w..t.','..w.ttT','..w..w.'],leucht2:['...t.....','..tttt...','.ttwtTT..','.TTTTTT..','...ww..t.','...ww.ttT','.t.ww..w.','ttTww..w.','.w.ww..w.'],
 keim:['..g...g..','.gGg.gG..','..gG.G...','...GsG...','....s....'],
 };
 const TON={gelb:{h:'#ffe9a0',m:'#f7c948',d:'#c98f2a'},weiss:{h:'#fffaf0',m:'#eadfd0',d:'#bfae98'},lila:{h:'#d3b8ff',m:'#a583e0',d:'#7355ad'},rot:{h:'#ff9a80',m:'#f0644c',d:'#b83f34'}};
@@ -440,7 +443,7 @@ const kannenbild=()=>{const o=flaeche(19,10);kanne(o,3,2);return o.c};
 function land(W,H,L,D){const o=flaeche(W,H),{x,b,rund}=o,G=102+D,zuf=k=>{const v=Math.sin(k*127.1+3.7)*43758.5;return v-Math.floor(v)};
  ['#101a4c','#121e54','#15235d','#182965','#1b306c','#1e3872'].forEach((f,i)=>b(f,0,Math.round((G-6)*i/6),W,H));for(let i=0;i<W*G/420;i++)b(i%5?'#b9c6ee':'#fff6cf',zuf(i+1)*W|0,zuf(i*2.3+91)*(G-34)|0);b('#fff6cf',L+22,D+44,1,3);b('#fff6cf',L+21,D+45,3,1);
  for(let X=0;X<W;X++){const h=G-24+Math.round(Math.sin(X/21+.6)*5+Math.sin(X/53)*3),q=G-12+Math.round(Math.sin(X/17+2.4)*4);b('#1f4660',X,h,1,G+1-h);b('#23564f',X,q,1,G+1-q)}
- b('#2f6b45',0,G,W,H-G);b('#3f8050',0,G,W,1);for(let i=0;i<W*(H-G)/105;i++){const X=i*37%W,Y=G+4+i*53%Math.max(1,H-G-5),f=i%3?'#3a7a4c':'#28603c';b(f,X,Y,1,2);b(f,X+2,Y,1,2);b(f,X+1,Y+1)}
+ b('#2f6b45',0,G,W,H-G);b('#3f8050',0,G,W,1);for(let i=0;i<W*(H-G)/105;i++){const X=zuf(i+5)*W|0,Y=G+4+zuf(i*1.7+40)*Math.max(1,H-G-5)|0,f=i%3?'#3a7a4c':'#28603c';b(f,X,Y,1,2);b(f,X+2,Y,1,2);b(f,X+1,Y+1)}
  x.save();x.translate(L,D);x.save();x.translate(17,0);baumgross(o);x.restore();
  for(const X of PLATZ){rund('#28603c',X,BODEN+1,9,2);rund('#a3562f',X,BODEN,8,2);rund('#d98a5c',X,BODEN-1,8,1);rund('#8f4a2b',X,BODEN-1,6,1);b('#b5683f',X-5,BODEN,10,1)}x.restore();return o.c}
 /* Kartenbild: Hügel als Kachel und die Töpfe im Kleinen, l[i] = [Topf, Stand, Blütenfarbe] */
@@ -494,7 +497,15 @@ const RUNDE=950;function runde(c,t,l,katze,maus){const{x,b}=pinsel(c),i=Math.min
  const letzt=i===l.length-1,weg=letzt?weich(L(s,720,RUNDE)):0;weg?giess(x,ueber(X),KANNA,weg,0):giess(x,i?ueber(l[i-1]):KANNA,ueber(X),weich(L(s,0,300)),weich(L(s,300,400))*(1-weich(L(s,640,720))));
  if(s>400&&s<680)tropfen(b,X,s)}
 /* Was man mit dem Finger hält. z: a 'kanne' oder 'tuete', w Waldsamen, x y Ort, k 0 bis 1 wie weit gekippt, s Richtung, r Rütteln, m = Mitte des Topfs darunter; l = fallende Körner oder Tropfen [x, y, Art] */
-function hand(c,z,l){const{x,b}=pinsel(c);for(const[X,Y,f]of l)z.a==='kanne'?b(f%3?'#a9dcf5':'#e2f6ff',Math.round(X),Math.round(Y),1,2):b(f%2?'#e9c07a':'#8a5a35',Math.round(X),Math.round(Y),2,2);
+function hand(c,z,l){const{x,b}=pinsel(c);if(z.a==='sichel'){x.save();x.translate(z.x,z.y);x.rotate(z.r-.25);sichel((f,X,Y,w=1,h=1)=>{x.fillStyle=f;x.fillRect(X,Y,w+.03,h+.03)},-7,-11);x.restore();for(const[X,Y,f]of l)b(f%2?'#6cbf4f':'#3f8a40',Math.round(X),Math.round(Y),2,1);return}for(const[X,Y,f]of l)z.a==='kanne'?b(f%3?'#a9dcf5':'#e2f6ff',Math.round(X),Math.round(Y),1,2):b(f%2?'#e9c07a':'#8a5a35',Math.round(X),Math.round(Y),2,2);
  x.save();if(z.a==='kanne'){x.translate(z.x-z.s*17*z.k-z.s*5*(1-z.k),z.y);x.scale(z.s,1);x.rotate(.55*z.k);kanne({b:(f,a,b,w=1,h=1)=>{x.fillStyle=f;x.fillRect(a,b,w,h)}},0,0)}
  else{const q=tuete(z.w);x.translate(z.x,z.y);x.rotate(-2.3*z.k+z.r);x.drawImage(q,0,z.k>.6?5:0,24,30,-12,z.k>.6?-10:-15,24,30)}x.restore()}
-return{lichtung,turmklein,waldrand,/* wo die Pilze unterm Baumhaus stehen */PILZE:[[117,112],[125,115],[133,112]],hand,PLATZ,BODEN,ARTEN,REGAL,TON,topfbild,blume,kannenbild,tuete,land,huegel,heimat,reihe,laden,film,DAUER,runde,RUNDE}})();
+/* Der Korb: l = [Pflanze, Farbe], die ersten sieben schauen heraus. Die Pilze stehen vorn */
+function korb(l){const o=flaeche(56,40),{b}=o,vorn=k=>/^(flieg|stein|leucht)$/.test(k),z=l.slice(-7),X=i=>z.length<2?28:Math.round(28+(i-(z.length-1)/2)*Math.min(12,36/(z.length-1)));
+ for(let i=0;i<=60;i++){const w=i/60*Math.PI,x=27-Math.round(Math.cos(w)*22),y=26-Math.round(Math.sin(w)*24);b('#8a5a35',x,y,2,2);b('#c98f57',x,y)}
+ b('#6b4226',7,26,43,4);z.forEach(([k,c],i)=>vorn(k)||pf(o.x,k,X(i),29,c));z.forEach(([k],i)=>vorn(k)&&pf(o.x,k,X(i),30));
+ for(let j=0;j<11;j++){const e=j>>2;for(let x=6+e;x<51-e;x++)b((x+(j>>1)*2>>1)%2?j>8?'#a9743f':'#e9c58d':'#c98f57',x,28+j)}b('#a86f3e',5,27,47,2);b('#e3b57c',5,27,47,1);b('#8a5a35',9,38,39,1);return o.c}
+const SICHEL=['....hhhhhh....','..hhwwwwwwhh..','.hwwwhhhhwwwh.','.hww......hwwh','hww........hww','hw..........ww','h...........ww','............wh','...........wwh','..........wwh.','.........nnh..','........nnN...','........nN....','.......nnN....','.......nN.....'],SF={h:'#8ea4bd',w:'#f1f6fc',n:'#c2703f',N:'#7a4826'};
+const sichel=(b,X,Y)=>SICHEL.forEach((z,j)=>[...z].forEach((q,i)=>SF[q]&&b(SF[q],X+i,Y+j)));
+const sichelbild=()=>{const o=flaeche(14,15);sichel(o.b,0,0);return o.c};
+return{korb,sichelbild,lichtung,turmklein,waldrand,/* wo die Pilze unterm Baumhaus stehen */PILZE:[[117,112],[125,115],[133,112]],hand,PLATZ,BODEN,ARTEN,REGAL,TON,topfbild,blume,kannenbild,tuete,land,huegel,heimat,reihe,laden,film,DAUER,runde,RUNDE}})();
