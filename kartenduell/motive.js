@@ -604,15 +604,39 @@ function zapfen(){return eis??=(()=>{const l=[[0,7,19],[8,4,8],[14,6,14],[25,4,7
 function papierschild(b,X,Y,t){const w=t.length*4+7,x=Math.round(X-w/2)-1,H=12;b('#1b2f4240',x-1,Y,w+7,1);
  for(let y=0;y<H;y++){const q=Math.round(y*.42);b('#9fb3c4',x+w-1,Y-H+y,q+1,1);b('#7f95a8',x+w-1+q,Y-H+y);b(y<1?'#ffffff':y>H-2?'#d3dde6':'#f7f9fb',x-(y>5?1:0),Y-H+y,w+(y>5?1:0),1);b('#c3d0db',x+w-1,Y-H+y)}
  b('#dfe7ee',x,Y-H+1,w-1,1);[...t].forEach((c,i)=>[...Z[c]||''].forEach((v,k)=>+v&&b('#3b4660',x+3+i*4+k%3,Y-H+4+(k/3|0))))}
+/* Nori mit Blüte, Sonnenhut, Mütze oder Ohrenschützern: Kopf von x 3 bis 12 */
+function noriputz(c){const H=5,o=flaeche(c.width,c.height+H),{x,b}=o,j=SAISON.winter?3:SAISON.fr?0:SAISON.he?2:1;x.drawImage(c,0,H);PUTZ(b,j,H);return o.c}
+const PUTZ=(b,j,H)=>{if(j===0){for(const[X,Y,f,g]of[[2,H-1,'#f07a94','#ffd35c'],[5,H-2,'#fffaf0','#ffd35c'],[8,H-1,'#c9a9f0','#ffd35c']]){b(f,X-1,Y,3,1);b(f,X,Y-1,1,3);b(g,X,Y)}b('#6cb45a',3,H);b('#6cb45a',7,H);b('#6cb45a',4,H-1,1,1);b('#6cb45a',6,H-1,1,1)}
+ if(j===1){b('#e0b45c',3,H-3,5,1);b('#f2d08a',3,H-2,5,1);b('#5cc4c0',3,H-1,5,1);b('#f2d08a',0,H,11,1);b('#c99a45',1,H+1,1,1);b('#c99a45',9,H+1,1,1)}
+ if(j===2){b('#ffe0a0',5,H-4,1,1);b('#ffce6a',4,H-3,3,1);b('#d9562f',3,H-2,5,1);b('#d9562f',2,H-1,7,1);b('#ffce6a',2,H,7,1);b('#eda443',3,H);b('#eda443',5,H);b('#eda443',7,H)}
+ if(j===3){b('#d9485a',3,H-1,5,1);b('#d9485a',2,H,1,1);b('#d9485a',8,H,1,1);b('#ff9daa',0,H+1,2,3);b('#ff9daa',9,H+1,2,3);b('#ffd3da',0,H+1);b('#ffd3da',9,H+1)}};
+/* Jahreszeit im Laden: 0 Kette am Regal, 1 an der Kreidetafel, 2 auf dem Boden zwischen Teppich und Kessel */
+function ladenschmuck(o,wo){const{b,rund}=o,j=SAISON.winter?3:SAISON.fr?0:SAISON.he?2:1,bogen=X=>21+Math.round(3*Math.sin((X-8)%17/17*Math.PI));
+ if(!wo){for(let X=8;X<76;X++){b(['#6cb45a','#fff0d8','#8a5a35','#3f7a4a'][j],X,bogen(X),1,1);if(j===3&&X%2){b('#2f6340',X,bogen(X)+1);b('#5a9a62',X,bogen(X)-1)}if(j===0&&X%4===1)b('#8ac56a',X,bogen(X)+1,2,1)}
+  for(let i=0;i<12;i++){const X=11+Math.round(i*5.7),Y=bogen(X);if(j===0){const[f,g]=[['#f9bfd2','#ffe4ec'],['#fffaf0','#fffaf0'],['#d8c2f5','#efe4ff']][i%3];b(f,X-1,Y,3,1);b(g,X,Y-1,1,3);b('#ffd35c',X,Y)}
+   if(j===1){const[f,g]=[['#ff8f6b','#ffb79c'],['#ffd35c','#fff0a8'],['#5cc4c0','#a4e6e0']][i%3];b(f,X-2,Y+1,4,2);b(f,X-1,Y+3,2,2);b(g,X-2,Y+1,4,1)}
+   if(j===2){const f=['#d9562f','#eda443','#b5452a'][i%3];b(f,X-1,Y,3,3);b(f,X,Y-1,1,5);b('#ffce6a',X,Y+1)}
+   if(j===3){const[f,g]=[['#ffd35c','#fff6cf'],['#ff7d6b','#ffd0c4'],['#8fd0ff','#e4f6ff']][i%3];b(f,X-1,Y+1,2,3);b(g,X-1,Y+1)}}}
+ if(wo===1){if(j===0){b('#7f9cf0',117,28,3,3);b('#b9caff',117,28,2,1);b('#7f9cf0',121,28,3,3);b('#b9caff',122,28,2,1);b('#5a76cf',118,31,2,1);b('#5a76cf',121,31,2,1);b('#2b2430',120,28,1,5);for(const X of[83,88])b('#6cb45a',X,31,2,2);b('#f9bfd2',85,30,3,2);b('#ffe4ec',86,29,1,4);b('#ffd35c',86,30)}
+  if(j===1){['...a...','...a...','aaabaaa','.abbba.','..aba..','.aa.aa.','.a...a.'].forEach((z,y)=>[...z].forEach((q,i)=>q!=='.'&&b(q==='a'?'#ff8a5c':'#ffc9a4',83+i,26+y)));b('#ffe4cf',117,30,6,3);b('#ffe4cf',118,29,4,1);b('#f0b9a0',118,30,1,3);b('#f0b9a0',120,29,1,4);b('#f0b9a0',122,30,1,3)}
+  if(j===2){for(const[X,Y,f]of[[82,30,'#d9562f'],[87,31,'#eda443'],[121,30,'#b5452a']]){b(f,X,Y,4,3);b(f,X+1,Y-1,2,5);b('#ffce6a',X+1,Y+1,2,1)}b('#c98a45',116,31,3,3);b('#7a4a26',116,30,3,1);b('#7a4a26',117,29)}
+  if(j===3)for(let X=80;X<127;X++){const d=3+Math.round(1.3*Math.sin(X/3.1)+.8*Math.sin(X/1.7));b('#fdfeff',X,31+(X<82||X>124?1:0),1,d);b('#a9c6e6',X,31+d+(X<82||X>124?1:0))}}
+ if(wo===2){b('#0002',67,130,17,2);
+  if(j===0){/* Gummistiefel, aus denen Blumen wachsen */for(const[X,Y,f,g]of[[69,107,'#ffd35c','#fff0a8'],[73,103,'#f07a94','#ffc2cf'],[77,106,'#fffaf0','#ffd35c'],[80,109,'#c9a9f0','#ffd35c']]){b('#4f9a4a',X+1,Y+3,1,117-Y-3);b(f,X,Y+1,3,1);b(f,X+1,Y,1,3);b(g,X+1,Y+1)}b('#6cb45a',71,113,1,4);b('#6cb45a',76,112,1,5);for(const X of[68,76]){b('#e8b63a',X,117,6,14);b('#ffd35c',X,117,2,13);b('#fff0a8',X,117,6,1);b('#e8b63a',X+1,127,7,4);b('#ffd35c',X+1,127,6,1);b('#a87a20',X,130,8,1)}}
+  if(j===1){/* Sandeimer mit Schaufel und Wasserball */b('#5cc4c0',79,107,1,13);b('#a4e6e0',78,105,3,3);b('#f3dca0',69,118,13,2);b('#e0c07a',72,117,7,1);b('#ff7d5c',68,119,15,3);b('#ff9d80',68,119,15,1);b('#ff7d5c',69,122,13,5);b('#ff7d5c',70,127,11,4);b('#ffb79c',70,122,2,8);b('#d9583c',80,122,2,5);b('#fffaf0',74,123,4,1);b('#fffaf0',75,122,2,4);rund('#fffaf0',67,127,4);b('#5aa9e0',64,125,2,4);b('#ffd35c',67,124,2,7);b('#5aa9e0',70,125,1,4)}
+  if(j===2){/* Drachen lehnt am Tresen, davor Laub */for(let i=0;i<18;i++){const w=i<7?i:Math.round((18-i)*.62);b(i<7?'#e86a4a':'#d9562f',76-w,104+i,w+1,1);b('#ffce6a',77,104+i,w,1)}b('#7a4a26',76,104,1,19);b('#7a4a26',71,110,12,1);b('#3f7391',75,123,1,2);b('#3f7391',76,125);for(const[X,Y,f]of[[67,128,'#eda443'],[70,126,'#b5452a'],[74,127,'#d9562f'],[78,126,'#eda443'],[81,128,'#b5452a'],[72,129,'#d9562f'],[76,129,'#ffce6a']]){b(f,X,Y,4,2);b(f,X+1,Y-1,2,1)}b('#c98a45',69,129,3,2);b('#7a4a26',69,128,3,1)}
+  if(j===3){/* Tännchen im Topf mit Lichtern */for(let i=0;i<18;i++){const w=1+(i%6)+(i/6|0)*1;b(i%6>4?'#24553c':'#357a4e',76-w,105+i,w*2+1,1);b('#4f9a62',76-w,105+i,2,1)}b('#ffe08a',75,102,3,3);b('#fff6cf',76,103);for(const[X,Y,f]of[[74,111,'#ff7d6b'],[78,114,'#ffd35c'],[73,117,'#8fd0ff'],[77,119,'#ff7d6b'],[80,121,'#8fd0ff'],[72,121,'#ffd35c']])b(f,X,Y,2,2);b('#7a4a26',75,123,3,2);b('#a94452',71,125,11,2);b('#8c3443',72,127,9,4);b('#c9606c',72,127,2,4)}}}
 function laden(da,wahl,nori,tep){const o=flaeche(128,132),{x,b,rund}=o;b('#a9d8ee',0,0,128,132);for(let Y=0;Y<100;Y+=12)for(let X=0;X<128;X+=20){b('#bfe5f5',X+(Y%24?10:0),Y,19,11);b('#e4f6ff',X+(Y%24?10:0),Y,19,1);b('#94c8e2',X+(Y%24?10:0),Y+11,20,1)}
  // Regal
  b('#2f5a78',6,18,72,76);b('#3f7391',8,20,68,72);b('#28506c',8,20,68,2);
  for(const y of[52,86]){b('#28506c',8,y+4,68,3);b('#f4fcff',6,y,72,4);b('#94c8e2',6,y+3,72,1);for(let X=8;X<76;X+=6)b('#d3eefa',X,y+4,2,1+X%4)}
   const rahmenum=(X,Y)=>b('#fff6cf2a',X-12,Y-24,25,23);
   da.forEach((k,i)=>{const[X,Y]=REGAL[i];if(!k)return;if(k===wahl)rahmenum(X,Y);topf(o,X,Y-1,k)});/* verkauft: der Holzkopf bleibt ohne Tuch stehen */tep.tuch?.forEach((q,i)=>{const[X,Y]=REGAL[i+2];if(q&&wahl===(i?'tuchm':'tuchc'))rahmenum(X,Y);TUCH.staender(x,X,Y,q,i);});if(!da.some(Boolean))papierschild(b,42,52,tep.schild);if(tep.tuch&&!tep.tuch.some(Boolean))papierschild(b,42,86,tep.schild);
+ ladenschmuck(o,0);
  // Laterne, Schild
  b('#28506c',103,0,1,14);if(!tep.zu)glanz(o,103,20,13);b('#b8693a',99,14,9,2);b(tep.zu?'#3d5870':'#ffe690',100,16,7,8);b(tep.zu?'#5b7c94':'#fff6cf',101,17,tep.zu?1:3,5);b('#b8693a',99,24,9,2);
  /* Kreidetafel über Nori, die Schrift darauf ist echter Text */b('#7a4a26',81,33,45,24);b('#b97b45',81,33,45,1);b('#b97b45',81,33,1,24);b('#24403c',83,35,41,20);for(const[X,Y,w,q]of[[84,36,16,1],[86,37,20,2],[90,39,13,1],[104,50,17,1],[99,51,23,2],[108,53,13,1],[84,46,7,3],[86,49,5,1],[113,37,9,2],[116,39,6,1],[95,44,18,1]])b('#ffffff12',X,Y,w,q);for(let i=0;i<34;i++)b('#ffffff2b',84+(i*29)%39,36+(i*17+(i>>2)*5)%18);b('#7a4a26',86,57,35,2);b('#fffaf0',90,56,4,1);b('#ffc1d0',97,56,3,1);
+ ladenschmuck(o,1);
  // Nori und Theke
  const vorn=flaeche(128,132);{const{x,b}=vorn;x.imageSmoothingEnabled=false;b('#5f9ab8',0,98,128,34);b('#f4fcff',0,96,128,5);b('#c9e8f5',0,100,128,2);for(let X=0;X<128;X+=16){b('#75aec9',X+2,106,12,20);b('#8fc2d9',X+2,106,12,2);b('#5289a6',X+2,124,12,2)}
  /* Teppich der Woche über der Theke, daneben der Farbkessel */
@@ -620,6 +644,7 @@ function laden(da,wahl,nori,tep){const o=flaeche(128,132),{x,b,rund}=o;b('#a9d8e
  else papierschild(b,36,130,tep.schild);
  for(const[y,l,q]of[[109,90,120],[110,89,121],[111,89,121],[112,90,120],[113,91,119],[114,90,120],[115,89,121],[116,89,121],[117,88,122],[118,88,122],[119,88,122],[120,88,122],[121,89,121],[122,89,121],[123,90,120],[124,91,119],[125,93,117],[126,95,115]]){b('#2b2f45',l,y,q-l,1);b(y>113?'#4b5272':'#5d6588',l+2,y,4,1)}
  b('#1d2033',93,127,3,4);b('#1d2033',114,127,3,4);
+ ladenschmuck(vorn,2);
  if(tep.voll){b('#75609c',92,109,26,1);b('#8a74b4',91,110,28,1);b('#75609c',91,111,28,1);for(const[X,Y,w]of[[96,108,3],[104,107,4],[112,109,3],[100,105,2],[109,104,1]]){b('#a18bc9',X,Y,w,w>1?2:1);b('#d3c4ec',X,Y,1,1)}b('#8a74b4',94,112,2,6);b('#8a74b4',107,112,2,4);b('#a18bc9',94,117,2,1);scheite(b,0)}
  else{b('#14172a',92,109,26,3);scheite(b,1)}
  /* Farbkleckse vom letzten Färben */if(tep.klecks){const[A,B]=tep.klecks;for(const[F,...l]of[[A,[95,111,2,8],[96,119,1,2],[103,112,3,2],[104,114,1,3],[116,117,3,2],[85,129,3,1],[122,130,2,1]],[B,[110,112,2,5],[111,117,1,3],[99,117,2,2],[106,121,3,2],[90,116,1,2],[88,131,2,1],[119,129,3,1]]])for(const q of l)b(F,...q)}
@@ -746,8 +771,8 @@ const BOOT=['.....w.....','....www....','...wwwcc...','w..wwwcc..w','wwrrrrrrrww
  /* auf den Giebeln und Simsen der Uhr */UHRSCHNEE=u=>{SAISON.haube(u,8,193,X=>Math.round(41+Math.abs(X-100)*.42),4)}
 /* Waldkarte: der Turm im Kleinen, links neben dem Gartentor */
 function turmklein(){const o=flaeche(70,36),{x,b,rund}=o,j=SAISON.winter?3:SAISON.fr?0:SAISON.he?2:1;x.translate(0,2);
- /* der Spiegelsee daneben */b(['#4a9455','#3a7a48','#7a7a3c','#dfe9fb'][j],40,26,24,2);b(['#4a9455','#3a7a48','#7a7a3c','#dfe9fb'][j],36,28,32,2);[[44,16],[40,25],[38,29],[37,31],[36,33],[37,32],[39,28]].forEach(([X,w],i)=>{b(j===3?['#eaf5ff','#c3dcf3','#b3cfec','#a9c6e6','#a3c0e3','#9dbbe0','#8fb0d8'][i]:['#5a9ccc','#4688be','#3f80b6','#3a78b0','#336ea6','#2f689f','#2c6298'][i],X,27+i,w,1)});
- if(j===3){b('#fffaf0',46,29,7,1);b('#dff0ff',55,32,8,1);b('#dff0ff',42,33,5,1);b('#f1f6ff',35,29,33,1);b('#f1f6ff',34,30,6,1);b('#f1f6ff',66,30,3,2)}else{b('#ffe9a8',51,28,4,1);b('#ffe08a',50,29,6,2);b('#ffd76a',51,32,4,1);b('#86bfe4',42,32,4,1);b('#86bfe4',59,31,5,1)}
+ /* der Spiegelsee daneben */b(['#4a9455','#3a7a48','#7a7a3c','#dfe9fb'][j],40,26,24,2);b(['#4a9455','#3a7a48','#7a7a3c','#dfe9fb'][j],36,28,32,2);[[44,16],[40,25],[38,29],[37,31],[36,33],[37,32],[39,28]].forEach(([X,w],i)=>{b(j===3?['#d4e9fb','#93c4ea','#7fb5e2','#70a8da','#659dd2','#5b92c8','#5085bb'][i]:['#5a9ccc','#4688be','#3f80b6','#3a78b0','#336ea6','#2f689f','#2c6298'][i],X,27+i,w,1)});
+ if(j===3){b('#f1f6ff',35,29,5,1);b('#f1f6ff',34,30,5,1);b('#f1f6ff',66,30,3,2);b('#f1f6ff',63,28,4,1);b('#fff3cf',51,28,4,1);b('#f9e6a6',50,29,6,2);b('#e6dcb4',51,32,4,1);b('#c6e1f6',42,31,5,1);b('#c6e1f6',58,31,5,1);b('#c6e1f6',45,33,4,1)}else{b('#ffe9a8',51,28,4,1);b('#ffe08a',50,29,6,2);b('#ffd76a',51,32,4,1);b('#86bfe4',42,32,4,1);b('#86bfe4',59,31,5,1)}
  for(const X of[36,38,67])if(j<3){b(['#6cb45a','#4f9a4a','#a8843c'][j],X,26,1,5);if(j)b('#8a5a35',X,25,1,2)}
  if(j===0)for(const[X,Y]of[[44,30],[57,32],[62,30],[47,33],[46,28]]){b('#f9bfd2',X,Y,2,1);b('#ffe9f0',X,Y)}if(j===2)for(const[X,Y]of[[44,30],[57,32],[62,30],[47,33],[40,32],[58,28]]){b('#d06f2f',X,Y,2,1);b('#eda443',X,Y)}if(j===1){b('#fffaf0',58,30,5,1);b('#d9c79c',59,31,3,1);b('#e5484d',60,27,1,3);b('#fffaf0',61,28,2,2);b('#4f9a4a',44,32,3,1);b('#ffd3e6',45,31)}
  b('#24465f',11,12,21,18);for(let i=0;i<16;i++)b(i%2?'#2f5a78':'#1d3a55',11+i*5%19,13+i*7%16,3,1);for(const X of[10,32]){b('#b8693a',X,9,1,21);b('#f0b27a',X,7,1,2)}
@@ -883,7 +908,7 @@ function nadelbluete(f,d,c,ohne){if(SAISON.so){const o=flaeche(19,23),{b,rund}=o
 function geschenk(n,f){const o=flaeche(24,24),{b}=o;if(n===1)for(let Y=0;Y<24;Y++)for(let X=0;X<24;X++){if((X+Y)%12<3)b(f,X,Y)}
  else for(const[X,Y]of[[6,6],[18,18]]){b(f,X-2,Y,5,1);b(f,X,Y-2,1,5);if(n)for(const[p,q]of[[-2,-2],[2,-2],[-2,2],[2,2]])b(f,X+p,Y+q);else b(f,X-1,Y-1,3,3)}return o.c}
 function schleife(h,m,d){const o=flaeche(22,12),{b}=o;for(const s of[0,1]){const r=(f,X,Y,w,H)=>b(f,s?22-X-w:X,Y,w,H);r(m,1,1,7,7);r(m,0,2,9,5);r(h,1,2,6,1);r(d,3,4,5,2);r(m,5,8,4,2);r(d,4,10,3,2);r(m,3,10,3,1)}b(d,8,2,6,6);b(m,9,2,4,5);b(h,9,2,3,1);return o.c}
-return{topfton(f){topfton=f},flocken,kupfermond,blaetter,schildblust,firstblust,dachmoos,lukekuerbis,lukefern,gluh,falter,lampions,sternschnuppe,kuekenflug,seemond,BAUZEIT,BAUTEILE,schneebau,strauss,STRAUSSZEIT,PFLUCK,fledder,schwimmring,kufen,seefrosch,seeboot,seeglanz,drachen,dunst,nest,lukeoffen,dachranke,vogel,nadelbluete,schildschnee,dachschnee,geschenk,schleife,korb,sichelbild,lichtung,turmklein,waldrand,/* wo die Pilze unterm Baumhaus stehen */PILZE:[[117,112],[125,115],[133,112]],hand,PLATZ,BODEN,ARTEN,REGAL,TON,topfbild,blume,kannenbild,tuete,land,huegel,heimat,vorgarten,verkauf,reihe,laden,zapfen,feuer,kekse,loeffel,film,DAUER,runde,RUNDE}})();
+return{topfton(f){topfton=f},flocken,kupfermond,blaetter,schildblust,firstblust,dachmoos,lukekuerbis,lukefern,gluh,falter,lampions,sternschnuppe,kuekenflug,seemond,BAUZEIT,BAUTEILE,schneebau,strauss,STRAUSSZEIT,PFLUCK,fledder,schwimmring,kufen,seefrosch,seeboot,seeglanz,drachen,dunst,nest,lukeoffen,dachranke,vogel,nadelbluete,schildschnee,dachschnee,geschenk,schleife,korb,sichelbild,lichtung,turmklein,waldrand,/* wo die Pilze unterm Baumhaus stehen */PILZE:[[117,112],[125,115],[133,112]],hand,PLATZ,BODEN,ARTEN,REGAL,TON,topfbild,blume,kannenbild,tuete,land,huegel,heimat,vorgarten,noriputz,verkauf,reihe,laden,zapfen,feuer,kekse,loeffel,film,DAUER,runde,RUNDE}})();
 /* Bilder für das Märchenbuch, 84×78 Punkte. Alles liegt im selben Raster wie die Spielfiguren (nichts vergrößert), Verläufe sind gerastert */
 window.MALE = (Q => {
   const W = 84, H = 78, B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
