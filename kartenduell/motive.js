@@ -612,29 +612,30 @@ const sichelbild=()=>{const o=flaeche(14,15);sichel(o.b,0,0);return o.c};
 /* n = Anzahl, g = Größe */
 function flocken(n,g){const o=flaeche(96,96);for(let i=0;i<n;i++)o.b(i%3?'#dbe7f8':'#ffffff',(i*61+g*17)%95,(i*37+i*i*5+g*29)%95,g,g);return o.c}
 function schildschnee(){const o=flaeche(64,8),{b}=o;for(let X=0;X<64;X++){const t=[1,1,0,0,0,1,1,1,0,0,1,1,1,1,0,0][X>>1&15],n=[4,4,5,5,6,6,5,4,4,3,3,4,5,6,7,7,6,5,4,4,3,3,4,5,5,6,6,5,4,3,3,4][X>>1];b('#f4f8ff',X,t,1,n-t);b('#b9cdea',X,n)}return o.c}
-/* Mond der Endlosnacht, 48×48: Kupfer wie die Monduhr, die Nummer des Duells ist eingraviert. art 0 = Mond, 1 = Medaille */
+/* Mond der Endlosnacht, 48×48: Kupfer wie die Monduhr, die Nummer des Duells ist eingraviert */
 const ZIFFER=['.xx.x..xx..xx..xx..xx..x.xx.','..x..xx...x...x...x...x..xxx','.xx.x..x...x..x..x..x...xxxx','xxx....x...x.xx....x...xxxx.','...x..xx.x.xx..xxxxx...x...x','xxxxx...xxx....x...xx..x.xx.','.xx.x...x...xxx.x..xx..x.xx.','xxxx...x...x..x...x..x...x..','.xx.x..xx..x.xx.x..xx..x.xx.','.xx.x..xx..x.xxx...x...x.xx.'];
-function kupfermond(n,art=0){const o=flaeche(48,48),{b}=o,d=(x,y,a=23.5,c=23.5)=>Math.hypot(x-a,y-c),fest=new Set,setz=(f,x,y)=>b(f,x,y);
+function kupfermond(n){const o=flaeche(48,48),{b}=o,d=(x,y,a=23.5,c=23.5)=>Math.hypot(x-a,y-c),fest=new Set,setz=(f,x,y)=>b(f,x,y);
  for(let y=0;y<48;y++)for(let x=0;x<48;x++){const r=d(x,y);if(r>23.6)continue;const l=(23.5-x+23.5-y)/r/1.414;let f;
-  if(r>22.5)f='#4a2030';else if(art){f=r>20.6?l>.35?'#ffd9a0':l>-.3?'#dc9455':'#a35836':r>19.6?'#5e2a30':r>15.6?((Math.atan2(y-23.5,x-23.5)/Math.PI*14+28)%1<.28?'#8a4632':l>0?'#e0995a':'#c27845'):r>14.6?l>.2?'#7a3a30':'#f3bd80':(x-y+60)%17<3?'#e0995a':'#cf8449'}
-  else{const s=d(x,y,18,18);f=r>21.2?l>.45?'#ffd9a0':l>-.2?'#d98f50':'#98502f':s<13?'#eba866':s<21?'#dc9455':s<27?'#c67a45':'#aa6038';const q=(x+y*1.6)%23;if(r<=21.2&&s<25&&q<2.4)f=s<13?'#f6c28a':'#e6a262'}setz(f,x,y)}
- if(!art)for(const[X,Y,R]of[[13,8.5,3],[35,9,2.4],[7,21,2.2],[41,24,2.6],[12,38,2.8],[33,40,3.2],[24,5,1.4],[41,34,1.4],[22,42,1.3],[6,29,1.2]])for(let y=0;y<48;y++)for(let x=0;x<48;x++)if(d(x,y,X,Y)<R)setz(d(x,y,X+.9,Y+.9)<R-.5?'#c0733f':'#8a4632',x,y);else if(d(x,y,X+1,Y+1)<R&&d(x,y)<21)setz('#ffd09a',x,y);
- for(const[X,Y]of art?[[9,31],[10,32],[37,14],[38,15],[20,40],[21,40]]:[[5,33],[6,34],[7,34],[43,29],[42,30],[28,44],[29,44],[17,3]])setz('#5fae98',X,Y);
+  if(r>22.5)f='#4a2030';else{const s=d(x,y,18,18);f=r>21.2?l>.45?'#ffd9a0':l>-.2?'#d98f50':'#98502f':s<13?'#eba866':s<21?'#dc9455':s<27?'#c67a45':'#aa6038';const q=(x+y*1.6)%23;if(r<=21.2&&s<25&&q<2.4)f=s<13?'#f6c28a':'#e6a262'}setz(f,x,y)}
+ for(const[X,Y,R]of[[13,8.5,3],[35,9,2.4],[7,21,2.2],[41,24,2.6],[12,38,2.8],[33,40,3.2],[24,5,1.4],[41,34,1.4],[22,42,1.3],[6,29,1.2]])for(let y=0;y<48;y++)for(let x=0;x<48;x++)if(d(x,y,X,Y)<R)setz(d(x,y,X+.9,Y+.9)<R-.5?'#c0733f':'#8a4632',x,y);else if(d(x,y,X+1,Y+1)<R&&d(x,y)<21)setz('#ffd09a',x,y);
+ /* Grünspan: sammelt sich am Rand und in den Kratern */const GS=(l,f)=>{for(const[X,Y,w=1]of l)for(let i=0;i<w;i++)if(d(X+i,Y)<22.6)setz(f,X+i,Y)};
+ GS([[4,31,2],[4,32,3],[5,33,3],[6,34,3],[7,35,2],[8,36,2],[40,31,3],[40,32,2],[39,33,3],[38,35,2],[26,44,5],[28,43,3],[19,3,3],[18,4,2],[40,14,2],[41,15,2],[42,17,1],[11,9,2],[12,10,2],[39,25,3],[40,26,2],[31,41,3],[6,21,2]],'#5fae98');
+ GS([[5,31],[6,33,2],[8,35],[41,31],[40,33],[29,43,2],[20,3],[41,14],[11,9],[40,25],[32,41],[9,38],[36,37],[24,43],[15,5],[44,20],[3,27],[34,9]],'#8fd3bb');
+ GS([[4,33],[6,35],[9,37],[42,32],[39,34],[31,44],[27,45,2],[18,5],[42,16],[13,11],[41,27],[33,42],[7,22]],'#3f8a80');
  /* die Zahl: dunkle Kerbe, Schatten oben links, Lichtkante unten rechts */const z=String(n),w=z.length*10-2,X0=Math.round(24-w/2),Y0=17,an=(x,y)=>{const i=Math.floor((x-X0)/10),u=x-X0-i*10,v=y-Y0;return i>=0&&i<z.length&&u<8&&v>=0&&v<14&&ZIFFER[z[i]][(v>>1)*4+(u>>1)]==='x'};
  for(let y=14;y<34;y++)for(let x=2;x<46;x++)if(an(x,y))setz(!an(x-1,y)||!an(x,y-1)?'#3d1826':'#6b2f2e',x,y);else if(an(x-1,y)||an(x,y-1)||an(x-1,y-1))setz('#ffd9a0',x,y);
  return o.c}
 /* Frühling: Blütenblätter in der Luft, Blumenranke auf den Schildern, Moos und Blumen auf dem First, Blüten statt Nadeln */
 function blaetter(n,g){const o=flaeche(96,96);for(let i=0;i<n;i++){const X=(i*61+g*23)%93,Y=(i*37+i*i*5+g*41)%94;o.b(i%2?'#f9bfd2':'#ffe3ec',X,Y,g+1,g);if(g>1)o.b('#f29ab8',X+1,Y+g,g,1)}return o.c}
-/* Knospe an der Stelle X,Y. r = Richtung wie auf der Uhr: 0 hoch, 1 rechts hoch, 2 rechts, 3 rechts runter, 4 runter ... */
-const KNOSPE=[['.f.','ffd','ffd','kkk'],['..ff','.ffd','kfd.','kk..']],KNF=[['#f9a8c4','#e0708f'],['#fffaf0','#e6d5dc'],['#ffd97a','#e0a53c'],['#d3b4f5','#a583d4']];
-function knospe(b,X,Y,r,f){const z=KNOSPE[r%2],q=r>>1,C={f:KNF[f][0],d:KNF[f][1],k:'#3b8250'};z.forEach((l,j)=>[...l].forEach((p,i)=>{if(!C[p])return;let u=r%2?i+1:i-1,v=r%2?j-4:j-4;for(let n=0;n<q;n++)[u,v]=[-v,u];b(C[p],X+u,Y+v)}))}
-function ranke(){const o=flaeche(128,16),{b}=o,y=X=>8+Math.round(Math.sin(X/128*Math.PI*6)*1.3+Math.sin(X/128*Math.PI*10+1)*.8);for(let X=0;X<128;X++){b('#2f7043',X,y(X)+1);b('#4f9858',X,y(X))}
- for(const[X,s]of[[3,-1],[11,1],[16,-1],[27,1],[31,-1],[42,1],[49,-1],[54,1],[66,-1],[71,1],[83,-1],[87,1],[97,1],[101,-1],[113,1],[121,-1]]){const Y=y(X)+(s>0?2:-2);b(X%3?'#6fb95c':'#4f9858',X,Y,3,2);b('#8ac56a',X+(s>0?0:1),Y)}
- [[7,1,0],[14,0,1],[22,3,2],[35,7,0],[39,1,3],[46,5,1],[58,0,0],[62,3,3],[75,7,2],[79,1,1],[91,0,0],[94,5,3],[106,1,2],[109,7,0],[118,3,1]].forEach(([X,d,f])=>knospe(b,X,y(X),d,f));return o.c}
-/* Ranken, die an den Dachseiten von unten nach oben klettern. s = andere Seite */
-function dachranke(s){const o=flaeche(34,44),{b}=o;for(const[X0,h,w,p]of s?[[29,41,2.4,.4],[21,24,2,2.2]]:[[4,40,2.4,1],[13,27,2,3.4]]){const x=k=>X0+Math.round(Math.sin(k/5.5+p)*w*(.4+k/h*.6));for(let k=0;k<h;k++){const X=x(k),Y=43-k;b('#2f7043',X+1,Y);b('#4f9858',X,Y)}
-  for(let k=3,i=0;k<h-3;k+=3+(i*5+X0)%3,i++){const X=x(k),l=(i*7+X0)%5<2,Y=43-k;b(i%3?'#6fb95c':'#4f9858',l?X-3:X+2,Y,3,2);b('#8ac56a',l?X-3:X+3,Y)}
-  knospe(b,x(h-1),44-h+1,[0,1,7][X0%3],X0%4);for(const[a,d,f]of[[.72,1,0],[.5,7,1],[.28,1,3]])if(h>16||a>.6){const k=h*a|0;knospe(b,x(k)+(d<4?1:0),43-k,d,(f+X0)%4)}}return o.c}
+/* Kleine Blüte mit grünem Blatt, die hinter einem Rand hervorguckt: immer dieselbe Form, vier Farben. r = Rand: 0 oben, 1 rechts, 2 unten, 3 links */
+const BLUETE=['....fff....','.ff.fff.ff.','.ffffdffff.','..ffcccff..','..dfcccfd..','.fffcccfggg','.ffffdfggl.','..ff.f.gg..'],BLUF=[['#f9a8c4','#ffd35c','#e0708f'],['#fffaf0','#ffd35c','#d9cfe0'],['#ffd97a','#d08a2e','#e0a53c'],['#d3b4f5','#ffe9a0','#a583d4']];
+function bluetchen(i,r){const o=flaeche(r%2?16:22,r%2?22:16),[f,c,d]=BLUF[i],F={f,c,d,g:'#4f9858',l:'#8ac56a'};BLUETE.forEach((l,y)=>[...l].forEach((q,x)=>{if(!F[q])return;const[X,Y]=[[x,y],[7-y,x],[10-x,7-y],[y,10-x]][r];o.b(F[q],X*2,Y*2,2,2)}));return o.c}
+/* Feiner Efeu wie an der Monduhr, klettert an den Dachseiten hoch. s = andere Seite */
+function dachranke(s){const o=flaeche(64,72),{b}=o,H=['lg.lg','ggggg','dgggd','.dgd.','..d..'],R=['lg.','ggd','.dd'],blatt=(z,X,Y,F)=>{for(const n of[0,1])z.forEach((l,y)=>[...l].forEach((q,x)=>{if(!F[q])return;if(n)b(F[q],X+x,Y+y);else b('#14323a',X+x-1,Y+y,3,1),b('#14323a',X+x,Y+y-1,1,3)}))},HELL={l:'#7cc06a',g:'#3f8f52',d:'#2a6b45'},DUNK={l:'#5fa656',g:'#37804a',d:'#28603f'};
+ const L=s?[[58,0,64,-.05,1.3],[52,22,26,-.75,2],[36,0,17,-.3,.5]]:[[5,0,60,.06,.4],[12,14,30,.7,3],[25,0,13,.35,1]],lage=([X,u,h,n,p],k)=>[X+Math.round(n*k+Math.sin(k/6+p)*1.7),71-u-k];
+ for(const l of L)for(let k=0;k<l[2];k++){const[X,Y]=lage(l,k);b('#2a6b45',X,Y)}
+ L.forEach((l,j)=>{for(let k=3,i=0;k<l[2];k+=5+(i*3+j*2)%4,i++){const[X,Y]=lage(l,k),li=(i+j)%2,g=(i*5+j)%3;g?blatt(H,li?X-5:X+1,Y-2,i%2?DUNK:HELL):blatt(R,li?X-3:X+1,Y-1,HELL)}});
+ [[0,.42,0],[0,.97,1],[1,.95,0],[2,.9,3]].forEach(([j,a,f])=>{const[X,Y]=lage(L[j],L[j][2]*a|0);b('#3b8250',X-1,Y,3,1);b(BLUF[f][0],X-1,Y-2,3,2);b(BLUF[f][0],X,Y-3);b(BLUF[f][2],X+1,Y-1)});return o.c}
 /* Blaumeise auf dem Geländer, 7 Bilder: sitzen, blinzeln, zurückschauen, singen, Schwanz hoch, Flügel hoch, Flügel runter */
 function vogel(){const o=flaeche(112,13);for(let n=0;n<7;n++){const b=(f,X,Y,w=1,h=1)=>o.b(f,n*16+X,Y,w,h),B='#5b9bd5',D='#3d74ab',L='#8cc0ea',C='#f7dfb6';
  if(n===4){b(D,12,6,1,2);b(D,13,5,1,2);b(D,14,4)}else{b(D,12,8,2,1);b(D,13,9,2,1)}b(B,6,7,6,3);b(B,7,10,4,1);b(C,6,8,3,2);b(C,7,10,3,1);
@@ -647,7 +648,7 @@ function nadelbluete(f,d,c){const o=flaeche(19,23),{b,rund}=o;b('#4f9858',9,15,1
 function geschenk(n,f){const o=flaeche(24,24),{b}=o;if(n===1)for(let Y=0;Y<24;Y++)for(let X=0;X<24;X++){if((X+Y)%12<3)b(f,X,Y)}
  else for(const[X,Y]of[[6,6],[18,18]]){b(f,X-2,Y,5,1);b(f,X,Y-2,1,5);if(n)for(const[p,q]of[[-2,-2],[2,-2],[-2,2],[2,2]])b(f,X+p,Y+q);else b(f,X-1,Y-1,3,3)}return o.c}
 function schleife(h,m,d){const o=flaeche(22,12),{b}=o;for(const s of[0,1]){const r=(f,X,Y,w,H)=>b(f,s?22-X-w:X,Y,w,H);r(m,1,1,7,7);r(m,0,2,9,5);r(h,1,2,6,1);r(d,3,4,5,2);r(m,5,8,4,2);r(d,4,10,3,2);r(m,3,10,3,1)}b(d,8,2,6,6);b(m,9,2,4,5);b(h,9,2,3,1);return o.c}
-return{topfton(f){topfton=f},flocken,kupfermond,blaetter,ranke,dachranke,vogel,nadelbluete,schildschnee,dachschnee,geschenk,schleife,korb,sichelbild,lichtung,turmklein,waldrand,/* wo die Pilze unterm Baumhaus stehen */PILZE:[[117,112],[125,115],[133,112]],hand,PLATZ,BODEN,ARTEN,REGAL,TON,topfbild,blume,kannenbild,tuete,land,huegel,heimat,reihe,laden,zapfen,feuer,kekse,loeffel,film,DAUER,runde,RUNDE}})();
+return{topfton(f){topfton=f},flocken,kupfermond,blaetter,bluetchen,dachranke,vogel,nadelbluete,schildschnee,dachschnee,geschenk,schleife,korb,sichelbild,lichtung,turmklein,waldrand,/* wo die Pilze unterm Baumhaus stehen */PILZE:[[117,112],[125,115],[133,112]],hand,PLATZ,BODEN,ARTEN,REGAL,TON,topfbild,blume,kannenbild,tuete,land,huegel,heimat,reihe,laden,zapfen,feuer,kekse,loeffel,film,DAUER,runde,RUNDE}})();
 /* Bilder für das Märchenbuch, 84×78 Punkte. Alles liegt im selben Raster wie die Spielfiguren (nichts vergrößert), Verläufe sind gerastert */
 window.MALE = (Q => {
   const W = 84, H = 78, B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
