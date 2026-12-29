@@ -506,9 +506,18 @@ function feuer(){const o=flaeche(80,13),{b}=o;[[6,11,7,9,4],[4,8,11,6,7],[7,6,9,
 const MELONE=['........r........','.......rrr.......','......rrkrr......','.....rrrrrrr.....','....rrkrrrkrr....','...rrrrrrrrrrr...','..rrkrrrkrrrkrr..','.rrrrrrrrrrrrrrr.','wwwwwwwwwwwwwwwww','ggggggggggggggggg','.ddddddddddddddd.'],
  /* Bissmulden: [x, y, Halbmesser], je drei für einen Bissen */BISSE=[[14,3,3],[14,5,4],[16,8,5],[8,0,4],[10,4,4],[11,9,4],[5,4,4],[5,8,4],[1,9,6]];
 function melone(b,n,biss){const weg=BISSE.slice(0,(3-n)*3+biss);MELONE.forEach((l,y)=>[...l].forEach((q,x)=>{if(q!=='.'&&!weg.some(([X,Y,R])=>(x-X)**2+(y-Y)**2<=R*R+1))b({r:x<8?'#f0566a':'#e5485e',k:'#3a1c2a',w:'#f7f0d0',g:'#5fae5a',d:'#2f7a45'}[q],9+x,85+y)}));for(const[X,Y]of[[24,96],[12,95],[20,95],[9,96]].slice(0,3-n+(biss>1?1:0)))b('#3a1c2a',X,Y)}
+/* Im Frühling drei Erdbeeren, übrig bleiben die Blättchen */
+const ERDBEERE=['...g...','.ggdgg.','rrgrgrr','ryrrryd','rrryrrd','.ryrrd.','..rrd..','...d...'];
+function erdbeeren(b,n,biss){for(const[X,Y]of[[24,95],[11,95],[18,96]].slice(0,3-n)){b('#5fae5a',X-1,Y,3,1);b('#3b8a45',X,Y-1)}
+ [[8,88],[19,88],[14,85]].slice(0,n).forEach(([X,Y],i)=>{const weg=i===n-1?biss:0;ERDBEERE.forEach((l,y)=>[...l].forEach((q,x)=>{if(q==='.'||y>1&&y>=8-weg*2-(x%2&&weg?1:0))return;b({g:'#5fae5a',d:y<2?'#3b8a45':'#b8324a',r:x<3&&y<5?'#f4697a':'#e5485e',y:'#ffd98a'}[q],X+x,Y+y)}))})}
+/* Im Herbst ein Apfel: rechts, links, rundherum, dann steht nur noch das Kerngehäuse da. Bissmulden wie bei der Melone */
+const APFEL=['...rrr.rrr...','..rrrrrrrrr..','.rrrrrrrrrrr.','rrrrrrrrrrrrr','rrrrrrrrrrrrr','rrrrrrrrrrrrr','rrrrrrrrrrrrr','.rrrrrrrrrrr.','.rrrrrrrrrrr.','..rrrrrrrrr..','...rrrrrrr...'],
+ APFELBISSE=[[14,5,3],[13,3,3],[13,7,4],[-2,5,3],[-1,3,3],[-1,7,4],[12,4,4.3],[0,4,4.3],[99,0,0]];
+function apfel(b,n,biss){const z=(3-n)*3+biss,weg=APFELBISSE.slice(0,z),kern=z>7;b('#5a3a24',15,82,1,4);b('#6fae4e',16,82,3,1);b('#4f8f40',17,83,3,1);APFEL.forEach((l,y)=>[...l].forEach((q,x)=>{if(q==='.'||weg.some(([X,Y,R])=>(x-X)**2+(y-Y)**2<=R*R+1))return;if(kern&&(y>1&&y<9)&&Math.abs(x-6)>2)return;
+ const nah=weg.some(([X,Y,R])=>(x-X)**2+(y-Y)**2<=(R+1.7)**2+1)||kern&&y>1&&y<9;b(nah?x>7?'#ead9a4':'#f8edc4':y>8||x>9?'#b93c34':x<4&&y>2&&y<8?'#efb04c':x<6?'#e2703f':'#d5503c',9+x,85+y)}));if(!weg.length){b('#ffe2b0',11,88,1,2)}if(z>5){b('#4a2a1c',14,89,1,2);b('#4a2a1c',16,90,1,2)}}
 /* Kekse auf ihrem Teller: n Stück, am obersten biss = 0 bis 3 */
 const KEKSE=[[10,91],[17,91],[14,86]];
-function kekse(n,biss){const o=flaeche(128,132),{b}=o;b('#3f6f9e',9,99,17,1);b('#5b93c4',6,96,23,2);b('#4a7fb0',8,98,19,1);b('#dcebf5',8,96,19,1);b('#8fbbe0',6,96,2,1);b('#8fbbe0',27,96,2,1);if(SAISON.so){melone(b,n,biss);return o.c}
+function kekse(n,biss){const o=flaeche(128,132),{b}=o;b('#3f6f9e',9,99,17,1);b('#5b93c4',6,96,23,2);b('#4a7fb0',8,98,19,1);b('#dcebf5',8,96,19,1);b('#8fbbe0',6,96,2,1);b('#8fbbe0',27,96,2,1);const snack=SAISON.so?melone:SAISON.fr?erdbeeren:SAISON.he?apfel:0;if(snack){snack(b,n,biss);return o.c}
  KEKSE.slice(0,n).forEach(([X,Y],i)=>{const weg=i===n-1?biss*2:0;for(let y=0;y<6;y++)for(let x=0;x<8;x++){const rand=(x===0||x===7)&&(y===0||y===5);if(rand||x>=8-weg-(y%2&&weg?1:0))continue;b(y>4?'#a9682a':y<1?'#f0c08a':'#d9a066',X+x,Y+y);if([[2,2],[5,1],[4,4],[6,3],[1,3]].some(q=>q[0]===x&&q[1]===y))b('#5a2f1c',X+x,Y+y)}});
  if(n<3||biss)for(const[X,Y]of[[8,95],[22,95],[13,96],[26,96],[18,96]].slice(0,(3-n)*2+(biss?1:0)))b('#d9a066',X,Y);return o.c}
 function loeffel(){const o=flaeche(128,132),{b}=o;for(let i=0;i<16;i++){b('#a8713c',114+(i>>1),109-i,2,1);b('#c98f57',114+(i>>1),109-i,1,1)}return o.c}
