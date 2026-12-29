@@ -661,11 +661,8 @@ function lukefern(){const o=flaeche(34,27),{b}=o;b('#161c3f',7,3,20,22);b('#5868
  for(const[X,s]of[[1,1],[28,-1]]){b('#161c3f',X-1,5,7,18);b('#6d7dc6',X,6,5,16);b('#a9c4ec',X+1,8,3,5);b('#a9c4ec',X+1,15,3,5);b('#dcebfb',X+(s>0?1:3),8,1,3);b('#dcebfb',X+(s>0?1:3),15,1,3)}
  b('#6d7dc6',6,22,22,2);b('#8f9ee0',6,22,22,1);b('#161c3f',7,24,20,1);
  b('#26397f',10,6,14,11);b('#33498f',10,12,14,5);for(const[X,Y]of[[11,7],[14,9],[20,14],[22,16],[12,12]])b('#fff6cf',X,Y);for(let k=0;k<10;k++){const X=21-k,Y=8+Math.round(k*.5),F=k<3?['#f6d27a','#e0a43c','#b07a26']:k>7?['#f6d27a','#e0a43c','#b07a26']:['#f0a486','#d9694a','#a8432f'];b(F[0],X,Y,1,1);b(F[1],X,Y+1,1,2);b(F[2],X,Y+3)}b('#f6d27a',22,7,1,5);b('#bfe0f5',23,8,1,3);b('#e0a43c',16,14,2,2);b('#d9b48a',16,16,2,4);b('#b8895c',14,18,1,2);b('#b8895c',15,17,1,2);b('#b8895c',18,17,1,2);b('#b8895c',19,18,1,2);return o.c}
-/* Schmetterlinge auf den Bannern, dicht an dicht, 26 Bilder untereinander: 0 sitzen, 1 bis 23 ein paar fliegen auf und kommen zurück, 24 und 25 einzelne klappen die Flügel zu */
-function falter(flach){const w=128,h=30,o=flaeche(w,h*26),A=['ff...ff','fdf.fdf','fffkfff','.dfkfd.','.f.k.f.'],Z=['..f.f..','..f.f..','..fkf..','..dkd..','...k...'],F=[['#fff3d6','#e3b97a'],['#a9c8f2','#6b92d6'],['#f8bd86','#d9824e'],['#cdbcf2','#9a82d4']],R=[0,1,2,0,3,1,0,2,1,3,0,2,1,0,3,2];
- for(let n=0;n<26;n++)for(let i=0;i<16;i++){const flug={2:0,5:3,6:1,11:2,14:4}[i],t=flug===undefined||n<1||n>23?0:Math.max(0,Math.min(1,(n-flug)/19)),e=Math.sin(t*3.1416),zu=t>0&&t<1?n%2:n===24?i%5===1:n===25&&i%5===3;
-  const X=i*8+Math.round(Math.sin(t*6.2832)*(i%2?1:-1)*(flach?15:8)),Y=18+(i%2)-Math.round(e*(flach?4.5:9+i%4*1.5)+(t>0&&t<1?n%2:0));
-  (zu?Z:A).forEach((l,j)=>[...l].forEach((q,k)=>{if(q==='.')return;const f=q==='k'?'#4a3550':F[R[i]][+(q==='d')],x=((X+k)%w+w)%w;if(Y+j>=0&&Y+j<h)o.b(f,x,n*h+Y+j)}))}return o.c}
+/* Ein Schmetterling, vier Farben untereinander, zwei Bilder nebeneinander: Flügel offen, Flügel zu */
+function falter(){const o=flaeche(18,28),A=['.ff...ff.','.fdf.fdf.','.fffkfff.','..dfkfd..','..f.k.f..'],Z=['...f.f...','...f.f...','...fkf...','...dkd...','....k....'];[['#fff3d6','#e3b97a'],['#a9c8f2','#6b92d6'],['#f8bd86','#d9824e'],['#cdbcf2','#9a82d4']].forEach((F,n)=>[A,Z].forEach((S,s)=>S.forEach((l,j)=>[...l].forEach((q,k)=>q!=='.'&&o.b(q==='k'?'#4a3550':F[+(q==='d')],s*9+k,n*7+1+j)))));return o.c}
 /* Glühwürmchen, verstreut leuchtend */
 function gluh(k){const o=flaeche(96,96),{b}=o;(k?[[14,20],[58,44],[82,80]]:[[34,66],[74,12],[8,86]]).forEach(([X,Y])=>{b('rgba(214,255,150,.10)',X-3,Y-2,7,5);b('rgba(214,255,150,.10)',X-2,Y-3,5,7);b('rgba(220,255,160,.28)',X-1,Y-1,3,3);b('#f2ffb8',X,Y)});return o.c}
 /* Dachfenster mit Kürbislaterne */
