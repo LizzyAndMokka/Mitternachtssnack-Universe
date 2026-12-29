@@ -68,7 +68,7 @@ button{justify-self:center;align-self:center;min-height:48px;padding:8px 20px;bo
 @media(max-height:750px){.satz{display:none}.los{padding:7px 24px 9px;font-size:25px}.wer,.by{font-size:19px;margin:0}.kopf{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:2px 10px}.wer{width:100%}#inst{min-height:40px;padding:2px 18px;font-size:20px}}
 @media(max-height:600px){.vor{display:none}nav{gap:10px}.faecher{min-height:78px}}
 @media(max-height:660px){main:has(#inst:not([hidden])) .szene{width:min(52%,250px,20svh)}}
-@media(max-height:600px){main:has(#inst:not([hidden])){gap:5px}}
+@media(max-height:600px){main:has(#inst:not([hidden])){gap:5px}}@media(max-height:830px){main:has(#inst:not([hidden])) .satz{display:none}}
 /* Handy quer: Szene und erstes Spiel links, Kartenduell rechts */
 @media(orientation:landscape) and (max-height:520px){main{width:min(100%,820px);display:grid;grid-template:1fr auto auto auto auto auto 1fr/1fr 1.15fr;gap:8px 18px}nav{display:contents}main>*,.klein{grid-column:1}.szene{grid-row:2;width:min(60%,40svh)}.kopf{grid-row:3}.kopf h1{font-size:min(3.9vw,30px)}.vor{display:block}main:has(#inst:not([hidden])) .vor{display:none}.klein{grid-row:4}#inst,.tipp{grid-row:5}.alter{grid-row:6}main:has(#inst:not([hidden])) .szene,main:has(#ios:not([hidden])) .szene{width:min(60%,32svh)}.gross{grid-column:2;grid-row:1/-1}.gross b{font-size:34px}.gross small{font-size:24px}.fahne{right:auto;left:max(12px,env(safe-area-inset-left))}}
 </style>
