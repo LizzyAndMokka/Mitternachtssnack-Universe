@@ -13,7 +13,7 @@ let zug0=null;addEventListener('touchstart',e=>{const t=e.touches[0];zug0=e.touc
 addEventListener('touchmove',e=>{if(!zug0||!e.cancelable||!document.querySelector('.duel')||e.target.closest?.('.log'))return;const t=e.touches[0],x=t.clientX-zug0[0],y=t.clientY-zug0[1];if(y<=0||y<Math.abs(x))return;for(let n=e.target;n?.nodeType===1;n=n.parentNode)if(n.scrollTop>0)return;e.preventDefault()},{passive:false});
 addEventListener('contextmenu',e=>{if(e.pointerType!=='mouse'&&!e.target.closest?.('input,.stgross'))e.preventDefault()});
 // Bei jeder Änderung hochzählen
-const VERSION='1.61.2',STAND='29.12.2026';
+const VERSION='1.61.3',STAND='29.12.2026';
 const SAVE='mokka-karten';
 /* Freundschaft. Nach FREUND Duellen (egal ob gewonnen) gibt es je ein Herz: neuer Gruß, Nüsse, Foto fürs Poesiebuch, Booster und zuletzt ein Geschenk fürs Baumhaus. GABEN in der Reihenfolge der Kampagnen: n Geschenk, w was das Tier dazu sagt, g die Grüße ab dem ersten und ab dem fünften Herz. Bilder und Plätze: STUBE in motive.js */
 const FREUND=[1,3,6,10,15],HERZNUSS=15,GABEN={
@@ -1150,7 +1150,7 @@ const bfDeck=d=>`<div class="bf-deck">${Array.from({length:DECK},(_,i)=>d[i]?`<b
 function buffetseite(){const b=S.bf,n=b?b.d.length/2:0,rekord=S.bb?`<p class="leis">${T`Dein Rekord: ${S.bb} Siege`}</p>`:'';
  if(!b)return`<section class="hero bf-hero"><div class="bf-tisch">${['maki_1','super','inari_3'].map(k=>`<span>${img(k)}</span>`).join('')}</div><h2>${T`Es ist angerichtet`}</h2><p>${T`Such dir dein Deck Brettchen für Brettchen zusammen. Dann stehen die Gegner Schlange. Wie viele schaffst du?`}</p>${rekord}<button class="go" data-a="bfneu">${T`Ans Buffet`}</button></section>`;
  if(b.o)return`<section class="bf-wahl"><div class="bf-kopf"><h2>${T`Brettchen ${n+1} von ${RUNDEN}`}</h2><button data-a="bfauto">${T`Automatisch`}</button></div><div class="bf-tafel">${b.o.map((t,i)=>`<div class="bf-brett"><button class="bf-teller" data-a="bfteller:${i}" aria-label="${T`Brettchen mit ${name(t[0])} und ${name(t[1])}`}">${t.map(k=>card(k,{foil:bfgl(k)})).join('')}</button><button class="bf-reis" data-a="bfnimm:${i}" aria-label="${T`Brettchen ${i+1} sofort nehmen`}"></button></div>`).join('')}</div></section>${bfDeck(b.d)}`;
- const f=bfGegner();return`<section class="hero bf-hero"><h2>${b.w?T`Siege: ${b.w}`:T`Dein Deck ist fertig`}</h2><p>${b.s?T`Dein Duell gegen ${f.n} läuft noch.`:T`Als Nächstes: ${f.n} mit ${f.life} Leben. Die Nächsten klappern schon mit dem Besteck.`}</p>${rekord}${bfTafel()}<button class="go" data-a="bfspiel">${b.s?T('Fortsetzen'):T('Zum Duell')}</button></section>${bfDeck(b.d)}`}
+ const f=bfGegner();return`<section class="hero bf-hero"><h2>${b.w?T`Siege: ${b.w}`:T`Dein Deck ist fertig`}</h2><p>${b.s?T`Dein Duell gegen ${f.n} läuft noch.`:T`Als Nächstes: ${f.n} mit ${f.life} Leben. Die Nächsten klappern schon mit den Stäbchen.`}</p>${rekord}${bfTafel()}<button class="go" data-a="bfspiel">${b.s?T('Fortsetzen'):T('Zum Duell')}</button></section>${bfDeck(b.d)}`}
 function carryOn(s,l){diary=l||[];talk=null;quiet=0;G=K.clone(s);traits();match++;sel=-1;busy=false;note=T('Weiter geht’s!');render();if(G.p[0].fresh)opening();else if(G.who===1)rival()}
 // Sonderregel eines Gegners als kurzer Text
 const law=(r,long)=>r?long?`<b>${K.RULES[r][0]}:</b> ${K.RULES[r][1]}`:K.RULES[r][0]:'';
@@ -1944,9 +1944,8 @@ function dachbilder(){const mal=(v,w,h,f)=>{const c=document.createElement('canv
  mal('--staebchen',14,196,r=>{const st=(a,b,z)=>{for(let y=z;y<194;y++){const t=(y-z)/(194-z),x=Math.round(a+(b-a)*t),w=t>.93?1:t>.55?2:3;r('#1b0d1c55',x+w,y+1);
    if(y-z<50){const k=y-z;r('#e9b93f',x,y,w);r('#fff0a8',x,y);r('#b07a1e',x+w-1,y);if(k===0||k===49||k===46||k===5||k===8)r('#8f5c14',x,y,w);if(k>9&&k<45&&k%6<2)r('#c8922a',x+1,y)}
    else{r('#8e2436',x,y,w);if(w>1)r('#c94a57',x,y);if(w>2)r('#5e1526',x+2,y)}}};st(1,9,0);st(10,2,2)});
- mal('--gabel',7,18,r=>{for(const x of[0,3,6]){r('#e6edf5',x,0,1,6);}r('#e6edf5',0,5,7,2);r('#aebccd',5,5,2,2);r('#aebccd',1,7,5);r('#e6edf5',2,7,2);r('#e6edf5',3,8,1,10);r('#aebccd',4,8,1,10)});
- mal('--loeffel',7,18,r=>{r('#e6edf5',2,0,3);r('#e6edf5',1,1,5,5);r('#c3cfdc',2,2,3,3);r('#ffffff',2,1,1,3);r('#aebccd',5,2,1,4);r('#aebccd',2,6,3);r('#e6edf5',3,7,1,11);r('#aebccd',4,7,1,11)});
- mal('--gedeck',24,7,r=>{r('#0003',2,6,20);r('#f7f9fb',2,0,20);r('#f7f9fb',0,1,24,3);r('#5b93c4',1,1,22,1);r('#dfe7ee',4,2,16,1);r('#c3d0db',1,4,22);r('#a9b9c7',4,5,16)});
+ mal('--staebchen1',4,22,r=>{/* aufrecht gehalten: Spitze oben, Goldgriff unten */r('#d8606c',1,0,1,5);r('#d8606c',1,5,2,10);r('#a5303f',2,5,1,10);r('#e9b93f',1,14,2,8);r('#fff0a8',1,14,1,8);r('#8f5c14',1,14,2);r('#8f5c14',1,17,2)});
+ mal('--gedeck',26,8,r=>{r('#0003',1,7,22);r('#d3a066',1,0,20,4);r('#d3a066',0,1,22,3);r('#ecc894',1,0,20);r('#c48f55',3,2,8);r('#ddb07a',13,2,6);r('#a8733c',0,4,22,2);r('#a8733c',1,6,20);r('#d3a066',22,1,4,3);r('#ecc894',22,1,3);r('#a8733c',22,4,4);r('#5b3a22',23,2,2)});
  /* Tafel von vorn: helle Tischplatte, darunter hängt das Tuch mit Bogenkante */
  mal('--tafel',24,14,r=>{r('#a83f58',0,0,24,14);r('#c4566c',0,0,24,1);r('#b34a62',0,1,24,3);r('#7a2a40',0,8,24,6);r('#f2dcc4',0,8,24,1);for(let x=0;x<24;x++){const y=9+Math.round(2.4*Math.sin((x%12+.5)/12*Math.PI));r('#f2dcc4',x,9,1,y-9);r('#5e2136',x,y+0,1)}for(const x of[5,17])r('#c4566c',x,9,2)});
  mal('--griff',14,14,r=>{r('#a8733c',0,3,11,10);r('#a8733c',11,4,2,8);r('#d3a066',0,3,11,8);r('#d3a066',11,4,2,6);r('#ddb07a',0,3,11);r('#5b3a22',7,5,3,4);r('#1b0d1c',8,6,2,3)});
