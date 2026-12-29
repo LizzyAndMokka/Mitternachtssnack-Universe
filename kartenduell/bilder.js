@@ -16,7 +16,7 @@ window.BILDER={
 "n":["Walnuss","Harte Schale, wenig Rücksicht.",0,22,16],
 "u":["Dose","Inhalt unbekannt, Schwung beachtlich.",0,32,16],
 "soup":["Tomatensuppe","Mit Crackern zum Draufhüpfen.",0,22,16],
-"trap":["Mausefalle","Der Tofu ist es nicht wert.",0,22,16],
+"trap":["Mausefalle","Die Erdnuss ist es nicht wert.",0,22,16],
 "cheese":["Tofu","Acht Stück, und alle für eine kleine Maus.",0,16,16],
 "bee":["Hummel","Rund, flauschig, leicht reizbar.",1,22,16],
 "ball":["Fußball","Ein Platz für Katzen mit gutem Gleichgewicht.",1,22,16],
