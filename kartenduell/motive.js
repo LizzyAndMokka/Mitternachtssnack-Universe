@@ -356,7 +356,7 @@ function innen(wer){const c=document.createElement('canvas'),x=c.getContext('2d'
  rund('#0002',64,134,43,11);rund('#ff6b4a',64,133,43,11);rund('#ffd0b8',64,133,38,9);rund('#ff6b4a',64,133,35,8);rund('#e2523a',64,133,20,4);
  // Dach mit Lichterkette, Blätter und Äpfel
  for(let X=0;X<128;X++){const d=dach(X);b('#2f7c85',X,d-5,1,5);b(X%8<1?'#246670':'#3f9aa3',X,d-5,1,3);b('#8f5f36',X,d,1,2);b('#f3d6a5',X,d+2,1,1)}
- for(let X=6;X<124;X+=2){if(X>104)break;const y=dach(X)+4+Math.round(Math.sin(X/18*3.14)**2*3);b('#6b4a3a',X,y,2,1);if(X%12===0){const f=['#ffd35c','#ff8f76','#8fe08a','#9fd8ff'][X/12%4];b(f,X,y+1,2,3);b('#fffaf0',X,y+1)}}
+ /* Lichterkette: an Nägeln im Dachbalken, dazwischen hängt sie in Bögen durch */const NAGEL=[5,21,37,53,75,91,105];let lampe=0;for(let n=0;n<NAGEL.length-1;n++){const a=NAGEL[n],e=NAGEL[n+1],ya=dach(a)+2,ye=dach(e)+2;for(let X=a;X<=e;X++){const k=(X-a)/(e-a),y=Math.round(ya+(ye-ya)*k+4*(e-a>16?7:5)*k*(1-k));b('#6b4a3a',X,y);if(X-a===Math.round((e-a)*.28)||X-a===Math.round((e-a)*.72)){const f=['#ffd35c','#ff8f76','#8fe08a','#9fd8ff'][lampe++%4];b(f,X-1,y+1,2,3);b('#fffaf0',X-1,y+1)}}}for(const X of NAGEL){b('#6b4a3a',X,dach(X)+1,1,2);b('#dfe8f2',X,dach(X)+1)}
  for(const[X,Y,r]of[[118,26,11],[106,20,7],[125,42,8],[3,24,7]]){rund('#2c6a35',X,Y,r,r-2);rund('#3f8a47',X-1,Y-2,r-3,r-5);b('#55a458',X-4,Y-4,4,2)}for(const[X,Y]of[[110,27],[122,32],[104,22],[124,47],[4,28]]){b('#ff6b4a',X,Y,4,4);b('#ffb39e',X,Y,2,1);b('#6b4226',X+2,Y-1)}
  // Haken und Schnüre, dann die Geschenke; Lampen leuchten
  const schein=(X,Y,r)=>{x.globalCompositeOperation='lighter';for(const[q,a]of[[r,.05],[r*.7|0,.07],[r*.45|0,.09]]){x.globalAlpha=a;rund('#ffb84a',X,Y,q)}x.globalAlpha=1;x.globalCompositeOperation='source-over'};
