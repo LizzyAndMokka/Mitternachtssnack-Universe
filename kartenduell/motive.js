@@ -655,12 +655,14 @@ function dachmoos(){const o=flaeche(168,9),{b}=o,F=['#4a6334','#6b8740','#8ba552
 /* Dachfenster mit Kürbislaterne */
 function lukekuerbis(){const o=flaeche(20,19),{b}=o;b('#161c3f',0,1,20,18);b('#5868b0',1,0,18,2);b('#7484cc',2,0,14,1);b('#4d5ca2',1,2,18,15);b('#2a2350',4,5,12,10);b('#4a3158',4,9,12,6);b('#6d7dc6',1,17,18,1);b('#8f9ee0',2,15,16,1);
  b('#b85a22',5,9,10,6);b('#d9702a',6,8,8,7);b('#ef9440',6,9,2,4);b('#ef9440',9,8,2,2);b('#b85a22',8,8,1,7);b('#b85a22',11,8,1,7);b('#7f9a45',9,6,2,2);b('#ffe58a',7,10,2,2);b('#ffe58a',11,10,2,2);b('#ffe58a',7,13,6,1);b('#ffc94a',8,14,4,1);b('#d9702a',9,13);return o.c}
-/* Drachen am Baumhaus, 4 Bilder: er steigt und sinkt, der Schwanz weht */
-function drachen(tief){const w=74,h=44,o=flaeche(w*4,h);for(let n=0;n<4;n++){const dy=[0,1,2,1][n],b=(f,X,Y,a=1,c=1)=>o.b(f,n*w+X,Y,a,c),cx=16,cy=(tief?21:12)+dy;
- for(let X=cx+1;X<w-1;X++){const t=(X-cx)/(w-2-cx),Y=Math.round(cy+(35-cy)*t+Math.sin(t*3.14)*(6-dy));b('#8f9cc8',X,Y)}
- for(let y=-8;y<=10;y++){const v=Math.round(y<0?(8+y)*.9:(10-y)*.72);for(let x=-v;x<=v;x++)b(x<0?(y<0?'#e8694a':'#f0b04c'):(y<0?'#f0b04c':'#e8694a'),cx+x,cy+y)}
- b('#fff3d6',cx,cy-8,1,1);b('#4a2230',cx-3,cy-2,1,2);b('#4a2230',cx+3,cy-2,1,2);b('#4a2230',cx-1,cy+2,3,1);b('#4a2230',cx-2,cy+1);b('#4a2230',cx+2,cy+1);b('#ffb9a0',cx-5,cy+1,2,1);b('#ffb9a0',cx+4,cy+1,2,1);
- for(let i=0;i<13;i++){const X=cx-Math.round(i*.55)+Math.round(Math.sin(i*.8+n*1.57)*1.4),Y=cy+11+i;if(Y>=h)break;b('#c9b8e8',X,Y);if(i%5===3){const f=['#7fd0c4','#f0b04c','#e8694a'][i/5|0];b(f,X-2,Y-1,2,1);b(f,X-2,Y,1,1);b(f,X+1,Y-1,2,1);b(f,X+2,Y,1,1)}}}return o.c}
+/* Drachen am Baumhaus: 12 Bilder Gleiten, dann 20 Bilder Looping; tief = unter dem Banner auf kleinen Handys, dort geht der Looping nach unten */
+function drachen(tief){if(!SAISON.he)return flaeche(1,1).c;const w=86,h=80,o=flaeche(w*32,h),S=Math.sin,C=Math.cos,V=6.2832,bx=28,by=tief?43:34,ex=84,ey=57;
+ const gleit=q=>({x:bx+S(q*V)*1.6,y:by+S(q*V*2)*.6+(1-C(q*V))*1.3,r:S(q*V)*.17}),bogen=q=>{const e=q<=0?0:q>=1?1:q*q*(3-2*q),a=e*V,s=tief?1:-1;return{x:bx+S(a)*10,y:by+s*(1-C(a))*10,r:tief?a:-a}};
+ for(let n=0;n<32;n++){const f=n<12?gleit:bogen,q=n<12?n/12:(n-12)/20,b=(c,X,Y)=>{X=Math.round(X);Y=Math.round(Y);X>=0&&X<w&&Y>=0&&Y<h&&o.b(c,n*w+X,Y)},{x,y,r}=f(q),c=C(r),s=S(r),d=Math.hypot(ex-x,ey-y),hang=Math.max(1,6+(58-d)*.35),dreh=(u,v)=>[x+u*c-v*s,y+u*s+v*c];
+  for(let i=0,m=Math.ceil(d*1.3);i<=m;i++){const k=i/m;b('#8f9cc8',x+(ex-x)*k,y+(ey-y)*k+S(k*3.1416)*hang)}
+  for(let i=0,P=null;i<14;i++){const l=f(n<12?q:q-i*.011),R=l.r,u=S(i*.75-(n<12?q*V*2:q*V*3))*(.5+i*.11),v=11+i,X=x+u*C(R)-v*S(R),Y=y+u*S(R)+v*C(R);P&&b('#c9b8e8',(X+P[0])/2,(Y+P[1])/2);b('#c9b8e8',X,Y);P=[X,Y];if(i%5===3){const g=['#7fd0c4','#f0b04c','#e8694a'][i/5|0];for(const[U,W]of[[-2,-1],[-1,-1],[-2,0],[1,-1],[2,-1],[2,0]])b(g,X+U*C(R)-W*S(R),Y+U*S(R)+W*C(R))}}
+  /* Drachen: Punkt für Punkt zurückgedreht, dadurch ohne Löcher */
+  for(let Y=-12;Y<=12;Y++)for(let X=-12;X<=12;X++){const px=Math.round(x)+X,py=Math.round(y)+Y,u=Math.round(X*c+Y*s),v=Math.round(-X*s+Y*c),B=v<0?Math.round((8+v)*.9):Math.round((10-v)*.72);if(v<-8||v>10||Math.abs(u)>B)continue;const G=v===-8?'#fff3d6':Math.abs(u)===3&&(v===-2||v===-1)||v===2&&Math.abs(u)<2||v===1&&Math.abs(u)===2?'#4a2230':v===1&&(Math.abs(u)===4||Math.abs(u)===5)?'#ffb9a0':(u<0)===(v<0)?'#e8694a':'#f0b04c';b(G,px,py)}}return o.c}
 /* Bodennebel: ein Teppich aus Dunst wie die zarten Hügel hinter dem Blumengarten, zwei breite flache Wellen, nahtlos in der Breite; unten läuft er weich aus */
 function dunst(k){const w=240,h=34,o=flaeche(w,h),{b}=o,S=Math.sin,p=k?2.6:.4;for(let x=0;x<w;x++){const u=x/w*6.283,oben=[8+S(u+p)*4+S(u*2+p*2)*2.6,15+S(u+p+2.2)*3+S(u*2+p+1)*2.2];oben.forEach((y,j)=>{y=Math.round(y);for(let n=0;n<3;n++){const e=Math.round(h-n*2.6-j*1.5-3-S(u*2+p*3+j)*2-S(u*3+p+n*.4)*1.2);if(e>y)b(j?'rgba(206,218,244,.06)':'rgba(176,193,228,.075)',x,y,1,e-y)}})}return o.c}
 /* Feiner Efeu wie an der Monduhr, klettert an den Dachseiten hoch. s = andere Seite */
