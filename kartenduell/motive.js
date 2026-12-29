@@ -435,6 +435,16 @@ function heimat(nur){const o=flaeche(54,34),{x,b,rund}=o;if(!nur){b('#2f6b45',0,
  for(const[X,Y]of[[14,11],[21,3],[37,4],[45,12],[41,8]]){b('#ff6b4a',X,Y,2,2);b('#ffb39e',X,Y)}return o.c}
 /* vier Plätze: oben zwei Töpfe, unten die Halstücher */const REGAL=[[25,52],[58,52],[25,86],[58,86]];
 const Z={A:'010101111101101',U:'101101101101111',S:'111100111001111',V:'101101101101010',E:'111100110100111',R:'110101110101101',K:'101110100110101',F:'111100110100100',T:'111010010010010',O:'111101101101111',L:'100100100100111',D:'110101101101110','-':'000000110000000'};
+/* Holzscheite unter dem Kessel, aus = verkohlt */
+function scheite(b,aus){const[h,d,l]=aus?['#4a4048','#332c36','#7d7480']:['#9a6236','#6b4024','#e0b071'];b(d,97,127,16,1);b(h,98,126,14,1);b(h,96,129,18,1);b(d,96,130,18,2);for(const X of[96,111]){b(l,X,129,3,3);b(d,X+1,130)}b(l,97,126,2,2)}
+/* züngelnde Flammen, vier Bilder nebeneinander, je 20×13 */
+function feuer(){const o=flaeche(80,13),{b}=o;[[6,11,7,9,4],[4,8,11,6,7],[7,6,9,11,5],[5,10,6,8,8]].forEach((H,n)=>{const zunge=(f,k,b0)=>H.forEach((g,i)=>{const t=Math.round(g*k),c=2+i*4;for(let y=0;y<t;y++){const w=Math.max(1,Math.round(b0*(1-(y/t)**1.6))),s=y>t*.45?[1,-1,1,0][(n+i)%4]:0;b(f,n*20+Math.min(19-w,Math.max(0,c-(w>>1)+s)),12-y,w,1)}});zunge('#f0643a',1,6);zunge('#ffa53d',.72,4);zunge('#ffe08a',.42,3)});return o.c}
+/* Kekse auf ihrem Teller: n Stück, am obersten biss = 0 bis 3 */
+const KEKSE=[[10,91],[17,91],[14,86]];
+function kekse(n,biss){const o=flaeche(128,132),{b}=o;b('#3f6f9e',9,99,17,1);b('#5b93c4',6,96,23,2);b('#4a7fb0',8,98,19,1);b('#dcebf5',8,96,19,1);b('#8fbbe0',6,96,2,1);b('#8fbbe0',27,96,2,1);
+ KEKSE.slice(0,n).forEach(([X,Y],i)=>{const weg=i===n-1?biss*2:0;for(let y=0;y<6;y++)for(let x=0;x<8;x++){const rand=(x===0||x===7)&&(y===0||y===5);if(rand||x>=8-weg-(y%2&&weg?1:0))continue;b(y>4?'#a9682a':y<1?'#f0c08a':'#d9a066',X+x,Y+y);if([[2,2],[5,1],[4,4],[6,3],[1,3]].some(q=>q[0]===x&&q[1]===y))b('#5a2f1c',X+x,Y+y)}});
+ if(n<3||biss)for(const[X,Y]of[[8,95],[22,95],[13,96],[26,96],[18,96]].slice(0,(3-n)*2+(biss?1:0)))b('#d9a066',X,Y);return o.c}
+function loeffel(){const o=flaeche(128,132),{b}=o;for(let i=0;i<16;i++){b('#a8713c',114+(i>>1),109-i,2,1);b('#c98f57',114+(i>>1),109-i,1,1)}return o.c}
 /* kleines Holzschild auf einem leeren Platz im Regal, Mitte X, Unterkante Y */
 function schildchen(b,X,Y,l,beine){const w=Math.max(...l.map(q=>q.length*4-(q.endsWith('-')?2:1)))+4,h=l.length*6+3,x=X-Math.ceil(w/2),y=Y-h-beine;if(beine){b('#7a4a26',x+4,Y-beine,2,beine);b('#7a4a26',x+w-6,Y-beine,2,beine)}b('#7a4a26',x,y,w,h);b('#d9a066',x+1,y+1,w-2,h-2);b('#f0c08a',x+1,y+1,w-2,1);l.forEach((q,n)=>{const a=x+Math.round((w-(q.length*4-1))/2)+(q.endsWith('-')?1:0);[...q].forEach((c,i)=>[...Z[c]||''].forEach((v,j)=>+v&&b('#5a2f1c',a+i*4+j%3,y+2+n*6+(j/3|0))))})}
 function laden(da,wahl,nori,tep){const o=flaeche(128,132),{x,b,rund}=o;b('#a9d8ee',0,0,128,132);for(let Y=0;Y<100;Y+=12)for(let X=0;X<128;X+=20){b('#bfe5f5',X+(Y%24?10:0),Y,19,11);b('#e4f6ff',X+(Y%24?10:0),Y,19,1);b('#94c8e2',X+(Y%24?10:0),Y+11,20,1)}
@@ -451,15 +461,13 @@ function laden(da,wahl,nori,tep){const o=flaeche(128,132),{x,b,rund}=o;b('#a9d8e
  /* Kreidetafel über Nori, die Schrift darauf ist echter Text */b('#7a4a26',81,33,45,24);b('#b97b45',81,33,45,1);b('#b97b45',81,33,1,24);b('#24403c',83,35,41,20);b('#2d4d48',85,37,12,1);b('#2d4d48',106,52,15,1);b('#7a4a26',86,57,35,2);b('#fffaf0',90,56,4,1);b('#ffc1d0',97,56,3,1);
  // Nori und Theke
  const vorn=flaeche(128,132);{const{x,b}=vorn;x.imageSmoothingEnabled=false;b('#5f9ab8',0,98,128,34);b('#f4fcff',0,96,128,5);b('#c9e8f5',0,100,128,2);for(let X=0;X<128;X+=16){b('#75aec9',X+2,106,12,20);b('#8fc2d9',X+2,106,12,2);b('#5289a6',X+2,124,12,2)}
- for(const[X,Y,k]of[[12,97],[20,97],[16,92]]){b('#d9a066',X,Y-4,6,4);b('#f0c08a',X+1,Y-4,2,1);b('#a9682a',X+3,Y-2,1,1)}
  /* Teppich der Woche über der Theke, daneben der Farbkessel */
  if(tep.rolle){x.drawImage(tep.rolle,6,104);b('#7a5a36',40,102,1,3);b('#fffaf0',35,97,12,7);b('#d8c9a4',35,103,12,1);for(const X of[37,40,43])b('#b8503c',X,99,2,3)}
  else{const w=tep.schild.length*4+5,X=Math.round(36-w/2);b('#7a4a26',X+5,118,2,13);b('#7a4a26',X+w-7,118,2,13);b('#7a4a26',X,108,w,13);b('#d9a066',X+1,109,w-2,11);b('#f0c08a',X+1,109,w-2,1);[...tep.schild].forEach((l,i)=>[...Z[l]||''].forEach((v,j)=>+v&&b('#5a2f1c',X+3+i*4+j%3,112+(j/3|0))))}
  for(const[y,l,q]of[[109,90,120],[110,89,121],[111,89,121],[112,90,120],[113,91,119],[114,90,120],[115,89,121],[116,89,121],[117,88,122],[118,88,122],[119,88,122],[120,88,122],[121,89,121],[122,89,121],[123,90,120],[124,91,119],[125,93,117],[126,95,115]]){b('#2b2f45',l,y,q-l,1);b(y>113?'#4b5272':'#5d6588',l+2,y,4,1)}
  b('#1d2033',93,127,3,4);b('#1d2033',114,127,3,4);
- if(tep.voll){b('#75609c',92,109,26,1);b('#8a74b4',91,110,28,1);b('#75609c',91,111,28,1);for(const[X,Y,w]of[[96,108,3],[104,107,4],[112,109,3],[100,105,2],[109,104,1]]){b('#a18bc9',X,Y,w,w>1?2:1);b('#d3c4ec',X,Y,1,1)}b('#8a74b4',94,112,2,6);b('#8a74b4',107,112,2,4);b('#a18bc9',94,117,2,1);b('#ffb347',98,129,14,2);b('#ffe08a',101,128,3,2);b('#ff8a4a',107,127,2,3)}
- else{b('#14172a',92,109,26,3);b('#5a4a42',98,129,14,2);b('#7d6a5e',101,128,4,1)}
- for(let i=0;i<16;i++){b('#a8713c',114+(i>>1),109-i,2,1);b('#c98f57',114+(i>>1),109-i,1,1)}
+ if(tep.voll){b('#75609c',92,109,26,1);b('#8a74b4',91,110,28,1);b('#75609c',91,111,28,1);for(const[X,Y,w]of[[96,108,3],[104,107,4],[112,109,3],[100,105,2],[109,104,1]]){b('#a18bc9',X,Y,w,w>1?2:1);b('#d3c4ec',X,Y,1,1)}b('#8a74b4',94,112,2,6);b('#8a74b4',107,112,2,4);b('#a18bc9',94,117,2,1);scheite(b,0)}
+ else{b('#14172a',92,109,26,3);scheite(b,1)}
  /* Farbkleckse vom letzten Färben */if(tep.klecks){const[A,B]=tep.klecks;for(const[F,...l]of[[A,[95,111,2,8],[96,119,1,2],[103,112,3,2],[104,114,1,3],[116,117,3,2],[85,129,3,1],[122,130,2,1]],[B,[110,112,2,5],[111,117,1,3],[99,117,2,2],[106,121,3,2],[90,116,1,2],[88,131,2,1],[119,129,3,1]]])for(const q of l)b(F,...q)}
  /* Kasse: Anzeige, Tasten, Schublade */b('#24485c',67,97,18,1);b('#a34f63',68,89,16,8);b('#bf6a7b',68,89,16,1);b('#7f3a4d',68,96,16,1);b('#a34f63',70,85,12,4);b('#bf6a7b',70,85,12,1);for(const X of[71,74,77,80])for(const Y of[86,88])b(Y>87&&X>79?'#ffd35c':'#fff0d8',X,Y,2,1);b('#d9a94e',71,79,10,6);b('#f6dc94',71,79,10,1);b('#1d3a40',72,80,8,4);b('#d9a066',75,81,2,2);b('#f0c08a',75,81,1,1);b('#8c4055',69,91,14,4);b('#ffd35c',75,93,2,1)}
  return{hinten:o.c,vorn:vorn.c}}
@@ -537,7 +545,7 @@ function korb(l){const o=flaeche(56,40),{b}=o,vorn=k=>/^(flieg|stein|leucht)$/.t
 const SICHEL=['....hhhhhh....','..hhwwwwwwhh..','.hwwwhhhhwwwh.','.hww......hwwh','hww........hww','hw..........ww','h...........ww','............wh','...........wwh','..........wwh.','.........nnh..','........nnN...','........nN....','.......nnN....','.......nN.....'],SF={h:'#8ea4bd',w:'#f1f6fc',n:'#c2703f',N:'#7a4826'};
 const sichel=(b,X,Y)=>SICHEL.forEach((z,j)=>[...z].forEach((q,i)=>SF[q]&&b(SF[q],X+i,Y+j)));
 const sichelbild=()=>{const o=flaeche(14,15);sichel(o.b,0,0);return o.c};
-return{topfton(f){topfton=f},korb,sichelbild,lichtung,turmklein,waldrand,/* wo die Pilze unterm Baumhaus stehen */PILZE:[[117,112],[125,115],[133,112]],hand,PLATZ,BODEN,ARTEN,REGAL,TON,topfbild,blume,kannenbild,tuete,land,huegel,heimat,reihe,laden,film,DAUER,runde,RUNDE}})();
+return{topfton(f){topfton=f},korb,sichelbild,lichtung,turmklein,waldrand,/* wo die Pilze unterm Baumhaus stehen */PILZE:[[117,112],[125,115],[133,112]],hand,PLATZ,BODEN,ARTEN,REGAL,TON,topfbild,blume,kannenbild,tuete,land,huegel,heimat,reihe,laden,feuer,kekse,loeffel,film,DAUER,runde,RUNDE}})();
 /* Bilder für das Märchenbuch, 84×78 Punkte. Alles liegt im selben Raster wie die Spielfiguren (nichts vergrößert), Verläufe sind gerastert */
 window.MALE = (Q => {
   const W = 84, H = 78, B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
