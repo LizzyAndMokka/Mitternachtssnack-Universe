@@ -46,7 +46,7 @@ nnnnnGgggggggggggggnnnnn
 NNNNNNNGGGGGGGGGGNNNNNNN
 NNNNN666666666NNNNNNNNNN
 NNNNNNNNNNNNNNNN666666NN`],
-elster:['Elster','Sie wollte nur mal gucken. Mit dem Schnabel.',`
+elster:['Streusel','Elster. Wollte nur mal gucken. Mit dem Schnabel.',`
 2222222222222V2222222222
 222222822VVVVVVVVV222282
 2222222VVVVVVVVVVVVV2222

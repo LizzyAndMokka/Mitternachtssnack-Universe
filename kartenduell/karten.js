@@ -37,6 +37,7 @@ D.taschenuhr=['Z',3,0,0,3,'',[['uhr',6]]];
 // Elster: Belohnung für alle Glitzerkarten, sonst nirgends zu bekommen
 D.elster=['F',4,3,4,3,'',[['draw',1],['peck',1]]];
 // Die drei Pilze aus dem Pilzkreis: Belohnung für die ersten drei Siege über den Erzfeind, sonst nirgends zu bekommen
+D.glitzer=['F',4,0,10,3,'funkel'];/* Glas voller Glitzer: gibt es nur auf dem Mitternachtsbuffet */
 D.tuepfel=['F',3,3,4,3,'',[['all',1]]];D.stoepsel=['F',3,1,8,3,'shield'];D.schirmchen=['F',3,1,5,3,'pflege'];
 // Die drei Tiere aus der alten Eiche, ebenso
 D.wurm=['F',3,5,5,3,'tauch wood'];D.fuessler=['F',3,3,6,3,'regen wood'];D.kaefer=['F',3,2,7,3,'reflekt wood'];
@@ -47,9 +48,9 @@ const flips=k=>D[k][8]||[],group=k=>D[k][7]||'';
 const FORM={nigiri:[1,[['a',2]]],temaki:[1,[['h',3]]],maki:[1,[['a',1],['h',1]]],insideout:[2,[['a',2],['h',2]]],inari:[1,[['sh']]]};
 const SORT=[[0,['heal',1]],[1,['a',1]],[0,['face',1]],[1,['hit',2]],[1,['draw',1]]];
 for(const f in FORM)SORT.forEach(([c,o],i)=>D[f+'_'+i]=['O',FORM[f][0]+c,0,0,f==='insideout'||i===4?2:1,'',o[0]==='a'&&FORM[f][1][0][0]==='a'?[['a',FORM[f][1][0][1]+1],...FORM[f][1].slice(1)]:[...FORM[f][1],o]]);
-const KW={roll:['Rollt drüber','Überschüssiger Schaden trifft die Gegenseite.'],slip:['Huscht vorbei','Greift immer direkt die Gegenseite an.'],wander:['Wandert','Zieht nach dem Angriff auf einen freien Nachbarplatz.'],tangle:['Verheddert','Wer den Treffer überlebt, setzt seinen nächsten Angriff aus.'],shield:['Schild','Fängt den ersten Treffer oder Streich ganz ab.'],spiky:['Stachelig','Wer hier angreift, verliert 1 Leben.'],cuddle:['Kuschelt','Katzen direkt daneben haben +1 Angriff.'],rudel:['Rudel','+1 Angriff für jedes andere offene Waldtier bei dir.'],hoard:['Hamstert','Bis zu 2 übrige Häppchen behältst du für deinen nächsten Zug.'],lurk:['Nachtaktiv','Verdeckt gelegt, bekommt sie beim Aufdecken +1 Angriff und +2 Leben.'],pflege:['Umsorgt','Zu Beginn deines Zuges bekommen deine anderen offenen Figuren 1 Leben.'],tauch:['Taucht ab','Ist nach jedem Angriff einen Zug lang unter der Erde. Dort greift er nicht an und nimmt nur halben Schaden.'],regen:['Wächst nach','Zu Beginn deines Zuges heilt sich die Figur um 2 Leben.'],reflekt:['Wirft zurück','Wer hier angreift, bekommt die Hälfte seines Schadens selbst ab.'],wood:['Waldtier','Zählt für alle Karten, die Waldtiere brauchen.']};
+const KW={roll:['Rollt drüber','Überschüssiger Schaden trifft die Gegenseite.'],slip:['Huscht vorbei','Greift immer direkt die Gegenseite an.'],wander:['Wandert','Zieht nach dem Angriff auf einen freien Nachbarplatz.'],tangle:['Verheddert','Wer den Treffer überlebt, setzt seinen nächsten Angriff aus.'],shield:['Schild','Fängt den ersten Treffer oder Streich ganz ab.'],spiky:['Stachelig','Wer hier angreift, verliert 1 Leben.'],cuddle:['Kuschelt','Katzen direkt daneben haben +1 Angriff.'],rudel:['Rudel','+1 Angriff für jedes andere offene Waldtier bei dir.'],hoard:['Hamstert','Bis zu 2 übrige Häppchen behältst du für deinen nächsten Zug.'],lurk:['Nachtaktiv','Verdeckt gelegt, bekommt sie beim Aufdecken +1 Angriff und +2 Leben.'],pflege:['Umsorgt','Zu Beginn deines Zuges bekommen deine anderen offenen Figuren 1 Leben.'],tauch:['Taucht ab','Ist nach jedem Angriff einen Zug lang unter der Erde. Dort greift er nicht an und nimmt nur halben Schaden.'],regen:['Wächst nach','Zu Beginn deines Zuges heilt sich die Figur um 2 Leben.'],reflekt:['Wirft zurück','Wer hier angreift, bekommt die Hälfte seines Schadens selbst ab.'],funkel:['Verstreut Glitzer','Solange die Figur offen liegt, haben deine anderen Figuren +2 Angriff und verlieren bei jedem Treffer 1 Leben weniger.'],wood:['Waldtier','Zählt für alle Karten, die Waldtiere brauchen.']};
 // Sonderregeln: Ab Runde 2 und ab dem sechsten Duell der Endlosnacht hat etwa jedes zweite Duell (ODDS) eine zufällige. Sie gelten im ganzen Duell für beide Seiten: [Name, Erklärung]
-const RULES={two:['Volle Näpfe','Beide ziehen pro Zug zwei Karten.'],slow:['Müde Pfoten','Figuren greifen einen Zug später an.'],turn:['Neugierige Nasen','Gegnerische Figur umdrehen für 2 Häppchen.'],feast:['Mitternachtsbuffet','Ein Häppchen mehr pro Zug.'],moon:['Vollmond','Alle Figuren haben +1 Angriff.']},LAWS=Object.keys(RULES),ODDS=.5;
+const RULES={two:['Volle Näpfe','Beide ziehen pro Zug zwei Karten.'],slow:['Müde Pfoten','Figuren greifen einen Zug später an.'],turn:['Neugierige Nasen','Gegnerische Figur umdrehen für 2 Häppchen.'],feast:['Extraportion','Ein Häppchen mehr pro Zug.'],moon:['Vollmond','Alle Figuren haben +1 Angriff.']},LAWS=Object.keys(RULES),ODDS=.5;
 // Besondere Teppiche: In etwa jedem zweiten Duell (RUGODDS) liegen welche aus, mal auf beiden Seiten, mal nur auf einer (BOTH). Art und Platz werden je Seite einzeln ausgelost: p.rug = {k Art, i Platz, used schon verbraucht}
 const RUGS={claw:['Kratzteppich','Die Figur darauf hat +1 Angriff.'],fluff:['Flauschteppich','Eine Figur, die hier gelegt wird, bekommt +2 Leben.'],blanket:['Kuscheldecke','Die erste Figur, die hier gelegt wird, bekommt einen Schild.'],crumb:['Krümelteppich','Wer hier eine Figur legt, bekommt 1 Häppchen zurück.'],sun:['Sonnenfleck','Liegt hier zu Beginn deines Zuges eine offene Figur, bekommst du 1 Leben.'],find:['Fundstück','Für die erste Figur, die hier gelegt wird, gibt es eine Karte.'],slide:['Rutschiger Läufer','Nach dem Angriff rutscht die Figur auf den Nachbarplatz, wenn er frei ist.'],wet:['Nasser Teppich','Die Figur darauf hat 1 Angriff weniger.'],fly:['Fliegender Teppich','Die Figur darauf huscht vorbei und trifft direkt die Gegenseite.']},RUGODDS=.5,BOTH=.6;
 // Eigenheiten der Gegnerinnen und Gegner: wirken zu Beginn jedes dritten eigenen Zuges (QUIRKY) oder seltener. [Name, Erklärung, Abstand]. s.p[1].quirk = Schlüssel des Gegners
@@ -79,7 +80,9 @@ function make(k){const[,,a,h,,kw]=D[k],w=(kw||'').split(' ').filter(Boolean);ret
 const open=(p,i)=>p.board[i]&&!p.board[i].down?p.board[i]:null;
 // Liegt auf Platz i der Teppich k?
 const on=(p,i,k)=>p.rug?.i===i&&p.rug.k===k;
-function atk(p,i){const f=p.board[i];return Math.max(0,f.a+(p.moon||0)-(p.spore||0)+(on(p,i,'claw')?1:on(p,i,'wet')?-1:0)+(cat(f.k)?[i-1,i+1].filter(j=>open(p,j)&&has(p.board[j],'cuddle')).length:0)+(has(f,'rudel')?[0,1,2].filter(j=>j!==i&&open(p,j)&&has(p.board[j],'wood')).length:0))}
+// Glitzer: wie viele andere offene Figuren gerade für Platz i welchen verstreuen
+const glanz=(p,i)=>[0,1,2].filter(j=>j!==i&&open(p,j)&&has(p.board[j],'funkel')).length;
+function atk(p,i){const f=p.board[i];return Math.max(0,f.a+2*glanz(p,i)+(p.moon||0)-(p.spore||0)+(on(p,i,'claw')?1:on(p,i,'wet')?-1:0)+(cat(f.k)?[i-1,i+1].filter(j=>open(p,j)&&has(p.board[j],'cuddle')).length:0)+(has(f,'rudel')?[0,1,2].filter(j=>j!==i&&open(p,j)&&has(p.board[j],'wood')).length:0))}
 // Friedhof: besiegte und ersetzte Figuren und alles, was nur einmal wirkt. Verdeckt Ersetztes bleibt geheim (?)
 const bury=(p,k)=>(p.grave??=[]).push(k);
 const ev=(s,...e)=>s.ev&&s.ev.push(e);
@@ -108,7 +111,7 @@ function stampf(s){const p=s.p[1],o=s.p[0],q=p.riese,z=naechster(s);if(!z)return
 function hurt(s,w,i,n){if(gross(s.p[w])){face(s,w,n);return 0}const m=treffer(s,w,i,n);summe(s.p[w]);return m}
 // Nashornkäfer: Die Hälfte des Schadens n geht zurück an den Angreifer auf Seite w, Platz i (-1 = die Riesenfigur)
 function prall(s,w,i,f,n){const m=has(f,'reflekt')?Math.floor(n/2):0;if(m<1)return;ev(s,'prall',1-w,-1,m,f.k);i<0?face(s,w,m):hurt(s,w,i,m)}
-function treffer(s,w,i,n){const f=open(s.p[w],i);if(!f||n<1)return 0;if(f.sh){f.sh=false;ev(s,'block',w,i,0,f.k);return 0}if(f.unten)n=Math.ceil(n/2);f.h-=n;ev(s,'hit',w,i,n,f.k);if(f.h<=0){s.p[w].board[i]=null;bury(s.p[w],f.k);ev(s,'gone',w,i,f.k);return-f.h}return 0}
+function treffer(s,w,i,n){const f=open(s.p[w],i);if(f)n-=glanz(s.p[w],i);if(!f||n<1)return 0;if(f.sh){f.sh=false;ev(s,'block',w,i,0,f.k);return 0}if(f.unten)n=Math.ceil(n/2);f.h-=n;ev(s,'hit',w,i,n,f.k);if(f.h<=0){s.p[w].board[i]=null;bury(s.p[w],f.k);ev(s,'gone',w,i,f.k);return-f.h}return 0}
 // guard: Letztes Licht brennt und fängt den Schlag ab, der die Seite sonst besiegt hätte
 function face(s,w,n){if(n<1)return;const p=s.p[w];if(p.riese){if(p.riese.z){const j=[0,1,2].filter(j=>open(p,j)).sort((a,b)=>p.board[a].h-p.board[b].h)[0];if(j!==undefined)hurt(s,w,j,n);return}n=Math.min(n,p.life);p.life-=n;ev(s,'face',w,-1,n);if(p.life<1)zerfall(s,w);return}
  const g=p.guard&&p.life-n<1;if(g){n=p.life-1;delete p.guard}p.life-=n;if(n>0)ev(s,'face',w,-1,n);if(g)ev(s,'save',w,-1)}
@@ -186,7 +189,7 @@ function strike(s,w,i){
  const a=atk(p,i),g=open(o,i);if(!a)return false;ev(s,'go',w,i,0,f.k);
  if(!g||has(f,'slip')||on(p,i,'fly')){face(s,1-w,a);return true}
  const spiky=has(g,'spiky'),h=g.sh?0:g.h,over=hurt(s,1-w,i,a);if(over>0&&has(f,'roll'))face(s,1-w,over);
- if(o.board[i]&&has(f,'tangle'))o.board[i].tg=true;if(spiky)hurt(s,w,i,1);prall(s,w,i,g,Math.min(h,g.unten?Math.ceil(a/2):a));return true;
+ if(o.board[i]&&has(f,'tangle'))o.board[i].tg=true;if(spiky)hurt(s,w,i,1);prall(s,w,i,g,Math.min(h,(b=>g.unten?Math.ceil(b/2):b)(Math.max(0,a-glanz(o,i)))));return true;
 }
 function drift(s,w){const b=s.p[w].board,done=new Set();for(let i=0;i<LANES;i++){const f=b[i];if(!f||f.down||done.has(f)||fest(s.p[w],i)||!has(f,'wander')&&!on(s.p[w],i,'slide'))continue;const j=[i+1,i-1].find(j=>j>=0&&j<LANES&&!b[j]);if(j!==undefined){b[j]=f;b[i]=null;done.add(f)}}pairUp(s,w);for(let i=0;i<LANES;i++){const f=b[i];if(f&&!f.down&&has(f,'tauch')&&!fest(s.p[w],i)){f.unten=!f.unten;ev(s,'tauch',w,i,f.unten,f.k)}}const p=s.p[w],n=Math.min(2,p.e),h=[0,1,2].find(i=>open(p,i)&&has(b[i],'hoard'));if(n>0&&h!==undefined){p.e-=n;later(p,n,'h:'+b[h].k);ev(s,'spar',w,h,n,b[h].k)}}
 // Eigenheit des Gegners auslösen. ice = eingefrorener Platz, less = im nächsten Zug fehlende Häppchen
@@ -276,7 +279,7 @@ function feind(deck,life,st=0,k='pilz'){const t=stufen(k)[st],s=duel(deck,[],lif
 // CURVE: gewünschte Zahl je Preis (bis 1, 2, 3, 4, ab 5 Häppchen), FIGS: gewünschte Zahl an Figuren
 const CURVE=[4,6,5,4,1],FIGS=14,slotOf=k=>Math.max(0,Math.min(4,cost(k)-1));
 const WORTH={uhr:.65,peck:1,guard:4.5,hit:1.1,face:.8,heal:.4,draw:1.7,nrg:1,all:2.2,quake:.8,a:1.2,h:.7,sh:1.6,tgall:3.5,bounce:3,weak:1.2,steal:2.4,allbuff:3,allsh:3.5,party:2.5,give:1.5,cure:1.5,kh:1,kina:1.6,kin:3,stash:1,feed:3,wake:1.5,gheal:1.2,ghit:1.7,gbuff:3.5,dig:1.5,mill:.2};
-const PERK={roll:.8,slip:1.2,wander:.2,tangle:1.2,shield:1.8,pflege:1.8,tauch:-1,regen:1.5,reflekt:1.5,spiky:1,cuddle:.6,rudel:1.2,hoard:.8,lurk:1.2};
+const PERK={funkel:5,roll:.8,slip:1.2,wander:.2,tangle:1.2,shield:1.8,pflege:1.8,tauch:-1,regen:1.5,reflekt:1.5,spiky:1,cuddle:.6,rudel:1.2,hoard:.8,lurk:1.2};
 const merit=k=>{const[t,c,a,h,,kw,ops=[]]=D[k];return(t==='F'?a*1.3+h*.8:0)+(kw||'').split(' ').reduce((n,w)=>n+(PERK[w]||0),0)+ops.reduce((n,[o,v])=>n+WORTH[o]*(typeof v==='number'?v:1),0)+flips(k).reduce((n,[o,v])=>n+WORTH[o]*v*.6,0)-c*1.7};
 const mouse=k=>(D[k][5]||'').includes('cuddle');
 function fill(deck,have){

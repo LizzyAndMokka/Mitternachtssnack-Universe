@@ -104,7 +104,7 @@ const folie=k=>{const w=lo.canvas.width,Z=KRABBEL[k]?LANG:N,g=neu(w*Z);for(let n
  c.fillStyle='#fff';[[w-8,7,2],[7,38,2],[7,8,1],[w-8,37,1]].forEach(([a,b,r],i)=>{r=puls(t,i,r);if(r>=0){c.fillRect(a-r,b,r*2+1,1);c.fillRect(a,b-r,1,r*2+1)}});g.drawImage(c.canvas,n*w,0)}return g.canvas};
 // Folie der normalen Glitzerkarten, im selben Stil: ein Film je Grund, einer für den Rand und einer für Lichtstreif und Funkeln über dem Motiv.
 // tief: Karten mit dunklem Grund. Für jede wurde gemessen, auf welchem Grund sich der Rand des Motivs besser abhebt
-window.GLITZER={tief:new Set('taschenuhr licht stag wurm kaefer tuepfel stoepsel schirmchen p c e w milk suds u soup trap cheese bee brook spud basket cone gauze wash cat0 cat2 cat3 mouse0 mouse1 mouse2 mouse4 hero1 hero2 hero3 friend1 friend2 friend3 super nut cup tarot ninth den gift helm feast thief clean party deer hamster acorn badger owl lynx bolete amanita nigiri_0 nigiri_1 nigiri_2 nigiri_3 nigiri_4 maki_0 maki_1 maki_2 maki_3 maki_4 insideout_0 insideout_1 insideout_2 insideout_3 insideout_4 inari_0 inari_1 inari_2 inari_3 inari_4'.split(' ')),stil(){const w=30,h=29,HELL={F:'#bfdcd8',X:'#f3cdc6',O:'#dbe8b4',Z:'#dccbea',G:'#f4cf6e'},DUNKEL={F:'#23566e',X:'#7a2f4c',O:'#2f5a3a',Z:'#4a2f7a',G:'#5a2f6a'};
+window.GLITZER={tief:new Set('glitzer elster taschenuhr licht stag wurm kaefer tuepfel stoepsel schirmchen p c e w milk suds u soup trap cheese bee brook spud basket cone gauze wash cat0 cat2 cat3 mouse0 mouse1 mouse2 mouse4 hero1 hero2 hero3 friend1 friend2 friend3 super nut cup tarot ninth den gift helm feast thief clean party deer hamster acorn badger owl lynx bolete amanita nigiri_0 nigiri_1 nigiri_2 nigiri_3 nigiri_4 maki_0 maki_1 maki_2 maki_3 maki_4 insideout_0 insideout_1 insideout_2 insideout_3 insideout_4 inari_0 inari_1 inari_2 inari_3 inari_4'.split(' ')),stil(){const w=30,h=29,HELL={F:'#bfdcd8',X:'#f3cdc6',O:'#dbe8b4',Z:'#dccbea',G:'#f4cf6e'},DUNKEL={F:'#23566e',X:'#7a2f4c',O:'#2f5a3a',Z:'#4a2f7a',G:'#5a2f6a'};
  const lw=(b,z)=>{const c=document.createElement('canvas');c.width=b;c.height=z;return c.getContext('2d')},film=(b,z,f)=>{const c=lw(b*N,z);for(let n=0;n<N;n++){c.save();c.translate(n*b,0);c.beginPath();c.rect(0,0,b,z);c.clip();f(c,n/N,n);c.restore()}return`url(${c.canvas.toDataURL()})`};
  const flut=[];for(let n=0;n<N;n++){const c=lw(w,h);for(let y=0;y<h;y++)for(let i=0;i<w;i++){c.fillStyle=band(i,y,n/N,0);c.fillRect(i,y,1,1)}flut.push(c.canvas)}
  const boden=(a,t)=>{const c=lw(w,h);c.fillStyle=(t?DUNKEL:HELL)[a];c.fillRect(0,0,w,h);if(a==='G'){c.fillStyle=t?'#73408a':'#ffe9a3';for(let y=0;y<h;y++)for(let i=0;i<w;i++)if(Math.floor((Math.atan2(y-h/2,i-w/2)/Math.PI+1)*6)%2)c.fillRect(i,y,1,1)}if(!t){c.fillStyle='#4a3f8a61';c.fillRect(0,0,w,h)}return c.canvas};
@@ -167,7 +167,8 @@ const zerfall=(st=0)=>{MOOS=MOOSE[st];const c=C(84,36),x=c.getContext('2d');nach
 /* frei = ohne Hintergrund, für die Glitzerkarten */const klein=(k,frei)=>{const c=C(24,20),x=c.getContext('2d');if(!frei){nacht(x,24,20,false);boden(x,24,20)}
  if(k===0)pilz(x,12,18,20,9,10,7,'rot',{g:1,gy:0,e:1,p:[[-7,4,3,2],[-2,1,3,2],[3,4,3,2],[7,6,2,1],[-3,6,2,1]]});
  if(k===1)pilz(x,12,18,20,6,14,8,'braun',{g:1,gy:1,e:2});
- if(k===2)pilz(x,12,18,16,11,8,6,'lila',{spitz:1,g:1,gy:0,e:1,p:[[-3,6,2,1],[1,4,1,1],[2,8,2,1],[-1,8,1,1],[-6,9,1,1]]});return c};
+ if(k===2)pilz(x,12,18,16,11,8,6,'lila',{spitz:1,g:1,gy:0,e:1,p:[[-3,6,2,1],[1,4,1,1],[2,8,2,1],[-1,8,1,1],[-6,9,1,1]]});
+ /* Gras wie an den Rändern der Bereiche: dichte Halme mit hellen Spitzen, für jeden Pilz in eigener Farbe */if(frei){const[sp,g1,g2]=[['#ffc2b0','#a83248','#c4485a'],['#ffe08a','#8a6420','#a87c2c'],['#b6f5ec','#1f7f8c','#2b9aa3']][k],H=[3,5,2,6,4,3,7,4,2,5,3,6],b=[5,7,4][k];for(let i=0;i<24;i++){const m=Math.min(i,23-i),v=Math.max(2,Math.min(H[(i*5+k*4)%12],m<2?m+2:9,Math.abs(i-11.5)<b+.6?1+(i*7+k)%3:9));R(x,i%2?g1:g2,i,20-v,1,v);R(x,sp,i,20-v)}}return c};
 const kopf=st=>{const f=feind({st}),c=C(38,38);c.getContext('2d').drawImage(f,23,0,38,36,0,1,38,36);return c};
 return{tanz:st=>Array.from({length:12},(_,t)=>feind({t,st}).toDataURL()),alle:()=>({...Object.fromEntries(['','-2','-3','-gl'].flatMap((n,st)=>[['pilz'+n,kopf(st)],['pilz-gross'+n,feind({st})],['pilz-fall'+n,zerfall(st)]])),'pilz-zu':zu(),'tuepfel-gl':klein(0,1),'stoepsel-gl':klein(1,1),'schirmchen-gl':klein(2,1),tuepfel:klein(0),stoepsel:klein(1),schirmchen:klein(2)})}})();
 
@@ -774,6 +775,7 @@ const LEBEN=(()=>{const W='#ffffff',zu=(q,Y,...X)=>X.map(x=>['='+q,x,Y,2,1]);
  const hut=[['V',2,2,20,9,0,-1,0],['=7,13',7,10,8,1],['=15,13',15,10,2,1]],hut2=[['V',2,4,20,6,0,-1,0],['=5,12',5,9,11,1],['=17,12',16,9,3,1]];
  const STICH=(a,b)=>[[W,a,b]],uhr=[['=10,16',13,8,1,1],['=10,16',13,10,1,1],['=10,16',12,9,1,1],['=10,16',14,9,1,1]];
  const B={
+  glitzer:[0,1,2,3,4,5].map(n=>[260,()=>GLITZERGLAS(n)]),
   stag:[[2200],[110,zu('6,8',8,4,10)],[1300],[90,[[W,4,0],[W,11,0]]],[90,[[W,4,2],[W,11,2]]],[90,[[W,3,3],[W,12,3]]],[90,[[W,5,4],[W,10,4]]],[900],[110,zu('6,8',8,4,10)],[140],[110,zu('6,8',8,4,10)]],
   licht:[[260],[200,[['=11,2',12,2],['#ff9a3d',13,3]]],[240,[['#ffb35c',12,2],['#ffe58a',13,5]]],[180,[['=11,2',12,2],['#ff9a3d',11,3],['=3,3',5,2]]],[260,[['#ffe58a',12,3],['=3,5',3,8]]],[200,[['=11,2',12,2,1,1],[W,12,6]]]],
   taschenuhr:[[1500],[140,uhr],[140,[...uhr,[W,13,9]]],[140,[[W,13,9]]],[300,[[W,13,9],['#fff6cf',13,7],['#fff6cf',13,11],['#fff6cf',11,9],['#fff6cf',15,9]]],[140,[[W,13,9]]],[1100],[150,[[W,4,7],[W,4,8]]],[150,[[W,5,5],[W,6,5]]],[150,[[W,9,4],[W,10,4]]]],
@@ -784,7 +786,7 @@ const LEBEN=(()=>{const W='#ffffff',zu=(q,Y,...X)=>X.map(x=>['='+q,x,Y,2,1]);
   wurm:[[1400],[170,[['V',19,10,3,4,1,0,23]]],[170],[170,[['V',19,10,3,4,-1,0,23]]],[170],[170,[['V',19,10,3,4,1,0,23]]],[1100],[110,zu('8,5',6,5,10)],[500],[260,[['=7,9',8,8]]]],
   fuessler:[[1300],...[0,1,2].flatMap(()=>[[190,[3,11,18].map(x=>['V',x,16,2,2,0,-1,0])],[190,[6,15,20].map(x=>['V',x,16,2,2,0,-1,0])]]),[900],[110,zu('6,8',9,3,7)],[400],[200,[['V',2,2,2,1,-1,0,0],['V',8,2,2,1,1,0,0]]]],
   kaefer:[[1700],[110,zu('6,11',12,3,7)],[1200],[90,[['#d9f7f5',10,8,1,2]]],[90,[['#d9f7f5',12,7,1,3]]],[90,[['#d9f7f5',16,7,1,4]]],[90,[['#d9f7f5',18,8,1,4]]],[600],[130,[['V',8,17,2,2,0,-1,0]]],[130],[130,[['V',14,17,2,2,0,-1,0]]]]};
- const bild=(q,l=[])=>{const c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true}),D=q.getContext('2d').getImageData(0,0,q.width,q.height).data,p=(X,Y)=>{const i=(Y*q.width+X)*4;return D[i+3]?`rgba(${D[i]},${D[i+1]},${D[i+2]},${D[i+3]/255})`:''},f=(k,X,Y,w,h)=>{x.clearRect(X,Y,w,h);if(k){x.fillStyle=k;x.fillRect(X,Y,w,h)}};c.width=q.width;c.height=q.height;x.drawImage(q,0,0);
+ const bild=(q,l=[])=>{if(typeof l==='function')return l();const c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true}),D=q.getContext('2d').getImageData(0,0,q.width,q.height).data,p=(X,Y)=>{const i=(Y*q.width+X)*4;return D[i+3]?`rgba(${D[i]},${D[i+1]},${D[i+2]},${D[i+3]/255})`:''},f=(k,X,Y,w,h)=>{x.clearRect(X,Y,w,h);if(k){x.fillStyle=k;x.fillRect(X,Y,w,h)}};c.width=q.width;c.height=q.height;x.drawImage(q,0,0);
   for(const[k,X,Y,w=1,h=1,dx,dy,s]of l)if(k==='V'){for(let y=0;y<h;y++)f(p(s,Y+y),X,Y+y,w,1);for(let y=0;y<h;y++)for(let i=0;i<w;i++){const u=p(X+i,Y+y);if(u&&u!==p(s,Y+y))f(u,X+i+dx,Y+y+dy,1,1)}}else f(k[0]==='='?p(...k.slice(1).split(',').map(Number)):k,X,Y,w,h);return c};
  // PNG-Stücke lesen und zu einem bewegten PNG zusammensetzen
  const T=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^n>>>1:n>>>1;return n>>>0}),z4=n=>[n>>>24,n>>>16&255,n>>>8&255,n&255],z2=n=>[n>>8,n&255];
@@ -793,3 +795,14 @@ const LEBEN=(()=>{const W='#ffffff',zu=(q,Y,...X)=>X.map(x=>['='+q,x,Y,2,1]);
  function film(q,l){const g=l.map(([,a])=>lesen(bild(q,a).toDataURL())),kopf=g[0].IHDR+'';if(g.some(o=>o.IHDR+''!==kopf||o.PLTE))return q.toDataURL();let n=0;const aus=[137,80,78,71,13,10,26,10,...stueck('IHDR',g[0].IHDR),...stueck('acTL',[...z4(g.length),0,0,0,0])];
   g.forEach((o,i)=>{aus.push(...stueck('fcTL',[...z4(n++),...z4(q.width),...z4(q.height),...z4(0),...z4(0),...z2(l[i][0]),...z2(1000),0,0]),...i?stueck('fdAT',[...z4(n++),...o.IDAT]):stueck('IDAT',o.IDAT))});aus.push(...stueck('IEND',[]));let s='';for(const b of aus)s+=String.fromCharCode(b);return'data:image/png;base64,'+btoa(s)}
  return{B,film,bild}})();
+// Glas voller Glitzer, 24×25 Punkte, n = Bild 0 bis 5: Der Glitzer schwappt
+window.GLITZERGLAS=n=>{const N='#1b1520',W='#fffaf0';const c=document.createElement('canvas'),x=c.getContext('2d'),r=(f,X,Y,w=1,h=1)=>{x.fillStyle=f;x.fillRect(X,Y,w,h)};c.width=24;c.height=25;
+ r('#a8692e',6,1,12,4);r('#d9a066',6,1,12,2);r('#f0c896',7,1,5,1);r('#8a5224',6,4,12,1);
+ r('#8fd0ea',5,5,14,1);r('#8fd0ea',3,7,18,16);r('#8fd0ea',4,6,16,18);r('#5fa8cc',5,24,14,1);r('#d6f2fb',4,7,16,16);
+ const F=['#ffb3d6','#ffc9a0','#ffe08a','#b9efb0','#a9d8ff','#cdbcff'];for(let y=10;y<24;y++)for(let X=4;X<20;X++){const wl=Math.round(Math.sin((X+n*2)/2.6)*1.1),i=y-10-wl;if(i<0)continue;r(F[Math.min(5,Math.floor(i*6/14))],X,y)}
+ r('#d6f2fb',4,23,1,1);r('#d6f2fb',19,23,1,1);
+ const P=[[6,12],[16,13],[9,20],[14,21],[18,18],[5,17],[12,11],[17,22],[7,22]];P.forEach(([X,Y],i)=>{if((i+n)%3)r(W,X,Y)});for(const[X,Y]of[[8,8],[13,9],[16,7]])r((X+n)%2?'#ffd35c':'#ffb3d6',X,Y-(n%2));
+ r(W,5,8,1,7);r(W,5,16,1,2);
+ {for(const X of[7,15]){r(N,X,14,2,3);r(W,X,14)}r('#ff8f8f',5,17,2,1);r('#ff8f8f',17,17,2,1);r(N,10,17);r(N,13,17);r(N,11,18,2,1)}
+ for(const[X,Y,f]of[[1,5,W],[22,10,'#ffd35c'],[21,3,'#ffb3d6']])if((X+n)%3){r(f,X,Y);if((X+n)%3===1){r(f,X-1,Y);r(f,X+1,Y);r(f,X,Y-1);r(f,X,Y+1)}}return c};
+BILDER.glitzer=['Glas voller Glitzer','Geht nie wieder ganz vom Teppich ab.',5];

@@ -161,6 +161,11 @@ button.pet:hover{background:#d4ebe7}.pet.on{border-color:var(--gold)}.pet.show{w
 .modes{display:grid;grid-template-columns:repeat(4,minmax(max-content,1fr));gap:6px}.modes button{position:relative;display:grid;justify-items:center;gap:4px;padding:8px 2px 9px;line-height:1;font-size:18px}
 .genadelt::after{content:"";position:absolute;right:-7px;top:-10px;width:26px;height:24px;background:var(--kugelnadel) 0 0/100% 100%;image-rendering:pixelated;pointer-events:none}nav .genadelt::after{right:-3px;top:-16px}.genadelt:has(b)::after{right:20px}
 /* Deckseite: eine schmale Leiste mit allem, was man mit dem Deck machen kann */.werk{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;width:100%;max-width:560px;margin:0 auto}.werk button{display:grid;justify-items:center;align-content:start;gap:5px;min-height:72px;padding:9px 1px 8px;font-size:17px;line-height:.92;text-align:center;hyphens:manual}.werk i{width:26px;height:24px;background:0 0/100% 100%;image-rendering:pixelated}@media(max-width:374px){.werk{gap:3px}.werk button{font-size:15px}}
+/* Mitternachtsbuffet */.camp.bf{--bd:#8a3148;--bk:#54192b;--bn:#ffd9a0}.wiese.gedeckt{background:#2e1420 var(--kacheln) 50% 0/144px 144px}.wiese.gedeckt::before,.wiese.gedeckt::after{background-image:var(--g-tisch)}
+.bf-hero{background:linear-gradient(#142042,#26305c 70%,#8a3148 0 calc(70% + 4px),#5e2136 0)!important}.bf-hero::before{content:none!important}.bf-hero p{text-wrap:balance}.camp.bf small{white-space:nowrap}@media(max-width:440px){.camp.bf .band{font-size:23px;padding-inline:36px}.camp.bf small{font-size:17px}}.bf-tisch{display:flex;gap:10px;justify-content:center;width:100%}.bf-tisch span{width:min(27%,104px);aspect-ratio:1.5;border-radius:50%;background:#fffaf0;box-shadow:inset 0 0 0 5px #d5dbe6,0 5px 0 #0005;display:grid;place-items:center}.bf-tisch img{width:52%;height:64%;object-fit:contain;translate:0 -12%}.bf-gast img{width:96px;height:96px;object-fit:contain;display:block}
+.bf-wahl{display:grid;gap:12px;justify-items:center;width:min(100%,460px);margin:0 auto}.bf-wahl h2{margin:0;font-size:24px}.bf-teller,.bf-teller:hover{display:flex;justify-content:center;gap:12px;width:100%;padding:12px 34px 16px;border-radius:80px;background:#fffaf0;box-shadow:inset 0 0 0 5px #d5dbe6,0 6px 0 #0006}.bf-teller:hover,.bf-teller:focus-visible{background:#fff0c9}.bf-teller:active{translate:0 3px}.bf-teller .card{width:min(38%,112px);text-align:center}
+.bf-deck{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;width:min(100%,460px);margin:4px auto 0}.bf-deck button,.bf-deck i{aspect-ratio:1;min-width:0;min-height:0;padding:3px;background:#5a2c3d;box-shadow:none;display:grid;place-items:center}.bf-deck i{background:#43202e}.bf-deck img{width:100%;height:100%;object-fit:contain;min-width:0;min-height:0}.bf-weg{justify-self:center;font-size:17px}
+.bf-paar{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(340px,calc(100vw - 70px))}.bf-paar>div{display:grid;gap:7px;justify-items:center;align-content:start}#box .bf-paar .card{width:min(100%,124px)}#box .bf-paar h3{margin:0;font-size:18px;line-height:1.05}#box .bf-paar p{margin:0;font-size:17px;line-height:1.1}
 /* Optionen: vorne vier Kacheln, dahinter Schalterzeilen */.optk.zwei{grid-template-columns:repeat(2,minmax(0,1fr))}.optk.zwei button{min-height:78px;font-size:18px}.op-zur{position:absolute;left:0;top:0;display:flex;align-items:center;gap:7px;padding:9px 13px 12px 10px;line-height:1}#dlg #box .op-zur>*{width:9px;height:14px;margin:0;object-fit:contain;scale:-1 1}#box .op-h{margin-top:44px}
 .op-l{display:grid;gap:7px;width:min(290px,calc(100vw - 80px))}.op-z{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:8px 12px 10px;font-size:19px;line-height:1;text-align:left}.op-z span:first-letter{text-transform:uppercase}.op-z span{display:block}.op-z s{flex:none;width:44px;height:22px;background:#0a2226;position:relative}.op-z s:after{content:'';position:absolute;left:3px;top:3px;width:16px;height:16px;background:var(--soft)}.op-z[aria-checked=true] s{background:var(--gold)}.op-z[aria-checked=true] s:after{left:25px;background:#2b1a08}.op-z b{display:flex;align-items:center;gap:8px;font-weight:400;color:var(--gold)}#dlg #box .op-z img{width:25px;height:15px;margin:0}
 #box .op-u{margin:4px 0 -6px;font:400 18px/1 inherit;color:var(--soft)}.ruhw button small{display:block;font-size:15px;line-height:1;opacity:.8}.op-neu{display:flex;align-items:center;gap:9px}#dlg #box .op-neu>*{width:22px;height:22px;margin:0}
@@ -361,7 +366,7 @@ html[lang=en] .hand:empty::before{content:"No cards in hand"}
 .veil{background:#5a4a94;color:#fff6e0;font-size:19px;line-height:1;padding:8px 10px;flex:none}.veil img{width:18px;height:15px;object-fit:contain;image-rendering:pixelated;vertical-align:-2px}.veil:hover{background:#6d5cab}
 .r3 .co{box-shadow:inset 0 0 0 max(2px,3cqw) #e0b44c}.veiled .co{background:#5a4a94;color:#fff6e2;box-shadow:none}.no .co{filter:grayscale(1) brightness(.62)}
 .sg{--s:#4a5568;background:var(--s);image-rendering:pixelated;object-fit:contain!important}
-.s-doze{--s:#26303f}.s-roll{--s:#b0461f}.s-slip{--s:#23737f}.s-wander{--s:#4b7a2c}.s-tangle{--s:#7a4a96}.s-shield{--s:#2b67a8}.s-spiky{--s:#5b4632}.s-cuddle{--s:#c2405f}.s-wood{--s:#2f6b2c}.s-rudel{--s:#8a3f22}.s-hoard{--s:#8f6212}.s-lurk{--s:#43325f}.s-pflege{--s:#5d3f94}.s-tauch{--s:#7a4a2c}.s-regen{--s:#a5305a}.s-reflekt{--s:#28606c}
+.s-doze{--s:#26303f}.s-roll{--s:#b0461f}.s-slip{--s:#23737f}.s-wander{--s:#4b7a2c}.s-tangle{--s:#7a4a96}.s-shield{--s:#2b67a8}.s-spiky{--s:#5b4632}.s-cuddle{--s:#c2405f}.s-wood{--s:#2f6b2c}.s-rudel{--s:#8a3f22}.s-hoard{--s:#8f6212}.s-lurk{--s:#43325f}.s-pflege{--s:#5d3f94}.s-tauch{--s:#7a4a2c}.s-funkel{--s:#b0457f}.s-regen{--s:#a5305a}.s-reflekt{--s:#28606c}
 .sgs{position:absolute;z-index:1;display:flex;gap:2px}
 .fig .pi .sgs{left:3px;right:3px;top:3px;flex-wrap:wrap}.fig .pi .sg{flex:none;width:22px;height:22px;padding:2px;opacity:1}
 .art{position:relative}.art .sgs{right:3cqw;bottom:2cqw;gap:1.5cqw}.art .sg{width:max(15px,17cqw);height:max(15px,17cqw);padding:max(1px,2cqw)}
@@ -793,11 +798,11 @@ nav .schwamm{position:absolute;z-index:-1;bottom:calc(100% - 6px);width:44px;hei
 <script>window.LADEN=performance.now();/* Eigene Katze und Maus statt der Grundfarben, vom letzten Besuch gemerkt */try{const[h,t,still]=JSON.parse(localStorage['mokka-laden']);if(still)document.documentElement.classList.add('still');document.querySelector('.mische').innerHTML=h;document.querySelector('.laden h2').textContent=t}catch(e){}</script>
 <div id="toast" popover="manual" role="status"></div>
 <dialog id="dlg" aria-live="polite"><div id="box"></div><button id="shut" data-a="shut">×</button></dialog>
-<script src="bilder.js?v=1.59.1"></script>
-<script src="wald.js?v=1.59.1"></script><script src="motive.js?v=1.59.1"></script>
-<script src="sprache.js?v=1.59.1"></script>
-<script src="karten.js?v=1.59.1"></script>
-<script src="musik.js?v=1.59.1"></script>
-<script src="spiel.js?v=1.59.1"></script>
+<script src="bilder.js?v=1.60.0"></script>
+<script src="wald.js?v=1.60.0"></script><script src="motive.js?v=1.60.0"></script>
+<script src="sprache.js?v=1.60.0"></script>
+<script src="karten.js?v=1.60.0"></script>
+<script src="musik.js?v=1.60.0"></script>
+<script src="spiel.js?v=1.60.0"></script>
 </body>
 </html>
