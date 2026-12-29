@@ -13,7 +13,7 @@ let zug0=null;addEventListener('touchstart',e=>{const t=e.touches[0];zug0=e.touc
 addEventListener('touchmove',e=>{if(!zug0||!e.cancelable||!document.querySelector('.duel')||e.target.closest?.('.log'))return;const t=e.touches[0],x=t.clientX-zug0[0],y=t.clientY-zug0[1];if(y<=0||y<Math.abs(x))return;for(let n=e.target;n?.nodeType===1;n=n.parentNode)if(n.scrollTop>0)return;e.preventDefault()},{passive:false});
 addEventListener('contextmenu',e=>{if(e.pointerType!=='mouse'&&!e.target.closest?.('input,.stgross'))e.preventDefault()});
 // Bei jeder Änderung hochzählen
-const VERSION='1.60.3',STAND='29.12.2026';
+const VERSION='1.60.4',STAND='29.12.2026';
 const SAVE='mokka-karten';
 /* Freundschaft. Nach FREUND Duellen (egal ob gewonnen) gibt es je ein Herz: neuer Gruß, Nüsse, Foto fürs Poesiebuch, Booster und zuletzt ein Geschenk fürs Baumhaus. GABEN in der Reihenfolge der Kampagnen: n Geschenk, w was das Tier dazu sagt, g die Grüße ab dem ersten und ab dem fünften Herz. Bilder und Plätze: STUBE in motive.js */
 const FREUND=[1,3,6,10,15],HERZNUSS=15,GABEN={
