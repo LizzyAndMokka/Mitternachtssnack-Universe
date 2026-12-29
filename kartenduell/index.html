@@ -4,18 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mitternachtssnack Kartenduell</title>
-<link rel="icon" type="image/png" sizes="16x16" href="../app/tab-16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="../app/tab-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="../app/tab-192.png">
-<link rel="apple-touch-icon" href="../app/symbol-180.png">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Mitternachtssnack Kartenduell">
-<meta property="og:description" content="Ein kleines Kartenspiel mit Katze und Maus, direkt im Browser.">
-<meta property="og:url" content="https://lizzyandmokka.github.io/Mitternachtssnack-Universe/kartenduell/">
-<meta property="og:image" content="https://lizzyandmokka.github.io/Mitternachtssnack-Universe/app/vorschau-karten.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Ein kleines Sammelkartenspiel (Trading Card Game) im Browser zum Katzenspiel Mitternachtssnack. Man öffnet Booster mit seltenen Glitzerkarten, sammelt 89 Pixelkarten mit Katzen, Mäusen, Sushi und rollenden Küchengeräten, wählt ein Talent für die Katze, baut ein Deck aus 20 bis 30 Karten, tauscht Doppelte und duelliert sich auf drei Teppichen gegen fünf Gegnerinnen und Gegner bis zu Pinguin Nori, mit immer stärkeren Runden und einer Endlosnacht mit Bestenliste. Petrolblaue Nachtküche, cremefarbene Karten, Pixelschrift.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=VT323&display=swap">
 <style>
@@ -842,6 +830,7 @@ nav .schwamm{position:absolute;z-index:-1;bottom:calc(100% - 6px);width:44px;hei
 #lehre p::before{content:'';position:absolute;left:-10px;top:50%;margin-top:-10px;border:10px solid transparent;border-right-color:#fffaf0;border-left:0}
 #lehre small{display:block;text-align:right;color:#7a5cc0;font-size:17px;margin-top:4px}
 #lehre button{position:absolute;right:10px;top:58px;pointer-events:auto}
+/* Regenschauer */.schirm{position:absolute;pointer-events:none;background:0 0/100% 100% no-repeat;image-rendering:pixelated}.schirm.s0{left:-22%;width:158%;top:-36%;height:133%}.schirm.s1{left:-20%;width:150%;top:-54%;height:141%}.schauer .bl:not(.uhrbl) .bl-platz .wer:not(.schwamm2){translate:0 26%}.schauer .bl:not(.uhrbl) .bl-platz .wer.kr{translate:0 30%}.schauer .bl:not(.uhrbl) .bl-unten{padding-top:16px}.schauer .bl::before,.schauer .bl::after,.schauer .dach::after{inset:-288px 0 0;background:var(--tropf0) 0 0/288px 288px;animation:regnet 1.5s linear infinite;opacity:1}.schauer .bl::after{background:var(--tropf1) 0 0/288px 288px;animation:regnet 1.05s linear infinite}.schauer .dach::before{background:var(--regenwolken) 50% 0/378px 270px repeat-x #3e5271;animation:none;opacity:1}@keyframes regnet{to{transform:translateY(288px)}}.schauer .haube b{display:none}.schauer .kanne{display:none}.pfuetze{padding:0;background:var(--pfuetze) 0 0/400% 100%;image-rendering:pixelated;box-shadow:none;animation:ringel 1.2s step-end infinite}.pfuetze.zwei{animation-delay:-.6s}.pfuetze.platscht{animation-duration:.3s}.pfuetze.platscht::before{content:"";position:absolute;left:35%;bottom:40%;width:30%;height:130%;background:radial-gradient(circle 2px,#d8f0ff 98%,#0000) 0 0/9px 11px;animation:spritzt .5s ease-out forwards}@keyframes ringel{0%{background-position-x:0}25%{background-position-x:33.333%}50%{background-position-x:66.667%}75%{background-position-x:100%}}@keyframes spritzt{0%{transform:translateY(40%) scale(.5)}to{transform:translateY(-30%) scale(1.5);opacity:0}}.schauer .bl-unten .seemond{display:none}.schauer .seeglanz::before,.schauer .seeglanz::after{background-image:var(--seetropf);background-size:calc(var(--q)*240) calc(var(--q)*120);opacity:.5;animation-duration:.8s}.schauer .seeglanz::after{background-position:calc(var(--q)*97) calc(var(--q)*43);animation-delay:-.8s}.ruhig .pfuetze{animation:none}@media(prefers-reduced-motion:reduce){.schauer .bl::before,.schauer .bl::after,.schauer .dach::after,.pfuetze,.pfuetze.platscht::before{animation:none}}
 </style>
 </head>
 <body>
@@ -849,11 +838,11 @@ nav .schwamm{position:absolute;z-index:-1;bottom:calc(100% - 6px);width:44px;hei
 <script>window.LADEN=performance.now();/* Eigene Katze und Maus statt der Grundfarben, vom letzten Besuch gemerkt */try{const[h,t,still]=JSON.parse(localStorage['mokka-laden']);if(still)document.documentElement.classList.add('still');document.querySelector('.mische').innerHTML=h;document.querySelector('.laden h2').textContent=t}catch(e){}</script>
 <div id="toast" popover="manual" role="status"></div>
 <dialog id="dlg" aria-live="polite"><div id="box"></div><button id="shut" data-a="shut">×</button></dialog>
-<script src="bilder.js?v=1.67.5"></script>
-<script src="wald.js?v=1.67.5"></script><script src="motive.js?v=1.67.5"></script>
-<script src="sprache.js?v=1.67.5"></script>
-<script src="karten.js?v=1.67.5"></script>
-<script src="musik.js?v=1.67.5"></script>
-<script src="spiel.js?v=1.67.5"></script>
+<script src="bilder.js"></script>
+<script src="wald.js"></script><script src="motive.js"></script>
+<script src="sprache.js"></script>
+<script src="karten.js"></script>
+<script src="musik.js"></script>
+<script src="spiel.js"></script>
 </body>
 </html>
