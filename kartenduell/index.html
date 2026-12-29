@@ -196,7 +196,7 @@ dialog.nachtblau{background:linear-gradient(#171a4a,#2a2765 60%,#3a3178)}.chroni
 /* Kampflog */
 .log{width:100%;max-height:min(56dvh,440px);overflow-y:auto;overscroll-behavior:contain;text-align:left;background:var(--paper);color:var(--brown);padding:8px 10px;display:grid;gap:4px;align-content:start;line-height:1.05}.log p{padding:2px 0 3px 8px;border-left:4px solid #b8503c}.log .by1{border-color:#2f6d7a}.log .turnline{border:0;padding:8px 0 1px;color:#6d5442;border-bottom:2px solid #cdb98f}.log .s0{color:#a3321c}.log .s1{color:#1c5a68}
 .who .icb{padding:3px 4px 7px;display:flex}.icb .ic{width:28px!important;height:28px!important}
-@media(max-height:600px){.book li{font-size:16px;line-height:1.02}.book ul{gap:4px}.book img{height:44px}}
+
 /* Noch nicht gekauft: grau, mit Preisschild darüber */
 .pet.shut,.card.back.shut{position:relative}.pet.shut,button.pet.shut:hover{background:#5d6b6d;border-color:#465355}.pet.shut>img:not(.mk),.card.back.shut .in{filter:grayscale(1) brightness(.9);opacity:.65}
 .price{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);display:flex;align-items:center;gap:5px;padding:4px 8px;font-size:20px;line-height:1;white-space:nowrap;background:#0b2529;color:var(--ink);border:3px solid #5d7b7e}.pet .price img,.card .price img,.card .price .ic{min-width:0;width:20px;height:18px;object-fit:contain;padding:0}.price.can{background:var(--gold);color:#2b1a08;border-color:#fff3c4}
@@ -204,6 +204,15 @@ dialog.nachtblau{background:linear-gradient(#171a4a,#2a2765 60%,#3a3178)}.chroni
 /* Mond im Farbenmenü: geht hinter dem Boden unter und ragt rechts aus dem Bild */
 .hero.pets::before,.hero.start::before{content:none}.start .fan::before{content:"";position:absolute;right:-13%;top:-8%;width:43%;aspect-ratio:1;background:var(--mond) 0 0/100% 100%;image-rendering:pixelated}.start h2{z-index:1}
 /* Geschichte */
+/* Regeln zum Nachschlagen */.regeln{height:calc(100dvh - 24px);max-height:var(--rmax,760px);overflow:hidden}.regeln #box{flex:1;min-height:0;grid-template-rows:auto auto minmax(0,1fr) auto;align-content:start;gap:11px}.regeln h2{margin:0}
+.rtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;width:100%}.rtabs button{display:grid;justify-items:center;gap:3px;padding:7px 2px 8px;font-size:18px;line-height:1;background:var(--mid);color:var(--soft)}.rtabs button[aria-pressed=true]{background:var(--rug);color:#fff;box-shadow:inset 0 -4px 0 var(--gold)}#dlg #box .rtabs img,#dlg #box .rtabs svg{width:26px;height:26px;object-fit:contain}.rtabs .ic{filter:none}
+.rgtext{width:100%;height:100%;min-height:0;overflow:hidden auto;scrollbar-width:thin;scrollbar-color:var(--rug) #0000}.rliste{list-style:none;margin:0;padding:0;display:grid;gap:11px;text-align:left;width:100%}.rliste li{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start}.rliste b,.rarten b{font-weight:400;color:var(--gold);font-size:21px;line-height:1}.rliste p{margin:2px 0 0;line-height:1.06;font-size:19px;max-width:none}
+.rgp{display:grid;place-items:center;width:36px;height:36px}#dlg #box .rgp img{width:32px;height:32px;object-fit:contain;padding:0}#dlg #box .rgp .sg{width:30px;height:30px;padding:4px;margin:0}.rgk{display:flex;width:27px;height:37px}#dlg #box .rgp .rgz{display:grid;place-items:center;width:30px;height:30px;background:var(--paper);color:var(--brown);box-shadow:inset 0 0 0 3px var(--rug);font-size:21px;padding-bottom:3px}.rliste.kniffe{gap:9px}
+.rkarte{display:grid;grid-template-columns:1fr 122px 1fr;gap:12px;align-items:stretch;width:100%}#dlg #box .rkarte .card{width:122px;margin:0}.rkarte ul{list-style:none;margin:0;padding:4px 0 3px;display:flex;flex-direction:column;justify-content:space-between;line-height:1;font-size:18px;color:var(--gold)}.rgl{text-align:right}.rgr{text-align:left}.rgr li:first-child{margin-top:60px}.rkarte li{position:relative}.rgl li::after,.rgr li::before{content:"";position:absolute;top:8px;width:9px;height:3px;background:#9ed2cf}.rgl li::after{right:-11px}.rgr li::before{left:-11px}
+.rarten{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;text-align:left}.rarten li{display:grid;grid-template-columns:52px 1fr;gap:0 10px;align-content:start}.rbild{grid-row:1/3;display:grid;place-items:center;width:52px;height:52px;border:4px solid #2f7f94;background:#c3dedb}.rbild.O{border-color:#5b8c3a;background:#f6e3a4}.rbild.X{border-color:#a8405c;background:#f1cfd2}.rbild.Z{border-color:#7a4b9e;background:#e0d2ee}#dlg #box .rbild img{width:38px;height:36px;object-fit:contain}.rarten p{margin:2px 0 0;font-size:18px;line-height:1}@media(max-height:620px){.regeln h2{display:none}.regeln .rtabs{padding-right:34px}.rueb{display:none}.rtabs button{font-size:16px!important}}.rfuss{margin:14px 0 0!important;font-size:18px;line-height:1.05;color:var(--soft);max-width:none}.rueb{font-size:19px;min-height:0;padding:7px 14px 10px;align-self:end}
+.rtabs button{align-content:start}#dlg #box .rtabs button>*{margin:0;vertical-align:0}#dlg #box .rtabs button>:first-child{display:block;width:26px!important;height:26px!important;padding:0;box-sizing:border-box}#dlg #box .rtabs .sg{padding:3px!important}@media(max-width:350px){.rarten{grid-template-columns:1fr}.rkarte{grid-template-columns:1fr 106px 1fr}#dlg #box .rkarte .card{width:106px}}
+.rzl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}.rzl button{display:grid;grid-template-columns:28px 1fr;gap:9px;align-items:center;width:100%;height:100%;min-height:46px;padding:6px 8px 9px;text-align:left;font-size:19px;line-height:1;background:var(--mid)}#dlg #box .rzl .sg{width:28px;height:28px;padding:4px;margin:0}.rzl button[aria-expanded=true]{background:var(--rug);box-shadow:inset 0 -4px 0 var(--gold)}
+.rza{position:relative;grid-column:1/-1;background:var(--rug);padding:10px 12px 12px;text-align:left;line-height:1.08;font-size:20px}.rza::before{content:"";position:absolute;left:25%;top:-8px;width:12px;height:8px;margin-left:-6px;background:var(--rug)}.rza.re::before{left:75%}
 /* Märchenbuch: ganzer Bildschirm */dialog.maerchen{width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;outline:0!important;background:#0b1238;overflow:hidden}.maerchen #box{flex:1;display:block}.maerchen #shut{display:none}#mbuch{position:absolute;inset:0}#dlg .mb a img{width:auto!important;height:calc(9*var(--z))!important}
 .btn{display:inline-flex;align-items:center;gap:8px}a.btn{min-height:44px;padding:6px 14px 10px;background:var(--mid);color:var(--ink);text-decoration:none;box-shadow:inset 0 -4px 0 #0003}a.btn:hover{filter:brightness(1.15)}.btn img,.book .btn img{display:block;width:28px;height:26px;object-fit:contain}.tale+.pager button:last-child:not(:disabled){background:var(--gold);color:#2b1a08}
 /* Sprache */
@@ -377,14 +386,10 @@ p .sg{width:21px;height:21px;padding:2px;vertical-align:-5px;margin-right:5px}
 .hand:empty::before{content:"Keine Karten auf der Hand";color:var(--soft)}
 
 dialog{width:min(540px,calc(100% - 24px));max-height:calc(100dvh - 24px);background:var(--deep);color:var(--ink);border:9px solid var(--rug);outline:2px dashed #9ed2cf!important;outline-offset:-6px;padding:16px;text-align:center}
-dialog[open]{display:flex;flex-direction:column}#box{flex:none}#shut{order:-1;position:sticky;top:-10px;z-index:6;align-self:end;flex:none;width:40px;min-height:40px;height:40px;margin:-9px -9px -31px;padding:0 0 5px;font-size:32px;line-height:1}#shut[hidden]{display:none}#box:has(~#shut:not([hidden]))>h2:first-child,.book h2{padding-inline:32px}.quirk p>b::before{content:"";float:right;width:30px;height:22px}.opts button:nth-child(4){grid-column:auto}@media(max-width:340px){.opts button{gap:5px;padding-inline:5px;font-size:17px}.opts .ic{width:26px;height:26px}}
+dialog[open]{display:flex;flex-direction:column}#box{flex:none}#shut{order:-1;position:sticky;top:-10px;z-index:6;align-self:end;flex:none;width:40px;min-height:40px;height:40px;margin:-9px -9px -31px;padding:0 0 5px;font-size:32px;line-height:1}#shut[hidden]{display:none}#box:has(~#shut:not([hidden]))>h2:first-child{padding-inline:32px}.quirk p>b::before{content:"";float:right;width:30px;height:22px}.opts button:nth-child(4){grid-column:auto}@media(max-width:340px){.opts button{gap:5px;padding-inline:5px;font-size:17px}.opts .ic{width:26px;height:26px}}
 dialog::backdrop{background:#06181ce0}dialog.start::backdrop{background:#06181c80}
 dialog>div{display:grid;gap:14px;justify-items:center}
 dialog ol{margin:0;padding-left:1.2em;text-align:left;display:grid;gap:8px}
-.book{display:grid;width:100%}.book section{grid-area:1/1;visibility:hidden;display:grid;gap:10px;justify-items:center;align-content:start}.book .on{visibility:visible}
-.book img{width:60px;height:56px;object-fit:contain}.book i{display:flex;width:44px;height:60px;margin:-2px}
-.book ul{margin:0;padding-left:1.1em;text-align:left;display:grid;gap:8px;width:100%}
-@media(max-height:600px){.book img,.book i{display:none}}
 .pager{display:flex;align-items:center;gap:14px;font-size:24px;color:var(--gold)}.pager button{min-width:56px;font-size:26px;line-height:1}
 dialog .fl{color:var(--gold)}
 .big.small{width:min(170px,38vw,24dvh)}
@@ -757,11 +762,11 @@ nav .schwamm{position:absolute;z-index:-1;bottom:calc(100% - 6px);width:44px;hei
 <script>window.LADEN=performance.now();/* Eigene Katze und Maus statt der Grundfarben, vom letzten Besuch gemerkt */try{const[h,t]=JSON.parse(localStorage['mokka-laden']);document.querySelector('.mische').innerHTML=h;document.querySelector('.laden h2').textContent=t}catch(e){}</script>
 <div id="toast" popover="manual" role="status"></div>
 <dialog id="dlg" aria-live="polite"><div id="box"></div><button id="shut" data-a="shut">×</button></dialog>
-<script src="bilder.js?v=1.53.0"></script>
-<script src="wald.js?v=1.53.0"></script><script src="motive.js?v=1.53.0"></script>
-<script src="sprache.js?v=1.53.0"></script>
-<script src="karten.js?v=1.53.0"></script>
-<script src="musik.js?v=1.53.0"></script>
-<script src="spiel.js?v=1.53.0"></script>
+<script src="bilder.js?v=1.53.1"></script>
+<script src="wald.js?v=1.53.1"></script><script src="motive.js?v=1.53.1"></script>
+<script src="sprache.js?v=1.53.1"></script>
+<script src="karten.js?v=1.53.1"></script>
+<script src="musik.js?v=1.53.1"></script>
+<script src="spiel.js?v=1.53.1"></script>
 </body>
 </html>
