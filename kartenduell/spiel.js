@@ -13,7 +13,7 @@ let zug0=null;addEventListener('touchstart',e=>{const t=e.touches[0];zug0=e.touc
 addEventListener('touchmove',e=>{if(!zug0||!e.cancelable||!document.querySelector('.duel')||e.target.closest?.('.log'))return;const t=e.touches[0],x=t.clientX-zug0[0],y=t.clientY-zug0[1];if(y<=0||y<Math.abs(x))return;for(let n=e.target;n?.nodeType===1;n=n.parentNode)if(n.scrollTop>0)return;e.preventDefault()},{passive:false});
 addEventListener('contextmenu',e=>{if(e.pointerType!=='mouse'&&!e.target.closest?.('input,.stgross'))e.preventDefault()});
 // Bei jeder Änderung hochzählen
-const VERSION='1.53.2',STAND='29.12.2026';
+const VERSION='1.53.3',STAND='29.12.2026';
 const SAVE='mokka-karten';
 /* Freundschaft. Nach FREUND Duellen (egal ob gewonnen) gibt es je ein Herz: neuer Gruß, Nüsse, Foto fürs Poesiebuch, Booster und zuletzt ein Geschenk fürs Baumhaus. GABEN in der Reihenfolge der Kampagnen: n Geschenk, w was das Tier dazu sagt, g die Grüße ab dem ersten und ab dem fünften Herz. Bilder und Plätze: STUBE in motive.js */
 const FREUND=[1,3,6,10,15],HERZNUSS=15,GABEN={
@@ -1762,8 +1762,12 @@ function welcome(){if(!S.seen){S.seen=true;save()}if(!S.m)talent();else if(secon
   mk(130,90,b=>{for(const[f,l,o]of[['#1d4433',[[8,60],[30,72],[52,56],[74,70],[97,62],[119,74]],14],['#17382b',[[18,50],[42,44],[64,52],[86,42],[108,50],[129,46],[-1,46]],0]])for(const[x,h]of l)for(let i=0;i<h;i++){const w=Math.round((i%8+3)*(.4+i/h*.8));b(f,x-w,90-h-o+i,w*2+1,1)}b('#17382b',0,86,130,4);b('#1d4433',0,76,130,1)},'--tann');
   mk(130,130,b=>{for(const[x,y]of[[12,20],[47,8],[88,33],[115,70],[30,75],[66,98],[101,115],[9,118]]){b('#e6f58a66',x-1,y,3,1);b('#e6f58a66',x,y-1,1,3);b('#f7ffb8',x,y)}},'--glueh')}
  for(const[v,n,z]of[['--st1',46,7],['--st2',13,3]]){const c=document.createElement('canvas'),g=c.getContext('2d');c.width=c.height=130;let q=z*9973;const d=m=>(q=(q*1103515245+12345)%2147483648)/2147483648*m|0;for(let i=0;i<n;i++){const x=2+d(126),y=2+d(126),f=['#8fa6ff','#e8ecff','#c5d0ee','#ffd35c'][d(4)];g.fillStyle=f;g.globalAlpha=v==='--st2'?1:.45+d(4)*.15;g.fillRect(x,y,1,1);if(v==='--st2'&&i%2){g.globalAlpha=.55;g.fillRect(x-1,y,3,1);g.fillRect(x,y-1,1,3)}}document.documentElement.style.setProperty(v,`url(${c.toDataURL()})`)}
- // Sternschnuppe, 24×12 Punkte, Kopf unten links
- {const c=document.createElement('canvas'),g=c.getContext('2d');c.width=24;c.height=12;for(let i=0;i<12;i++){g.globalAlpha=(1-i/12)**1.4;g.fillStyle=i<3?'#fffaf0':'#c5d0ee';g.fillRect(i*2,11-i,2,1)}g.globalAlpha=1;g.fillStyle='#fffaf0';g.fillRect(0,10,3,2);document.documentElement.style.setProperty('--schn',`url(${c.toDataURL()})`)}
+ // Sternschnuppe, 48×25 Punkte: heller Stern unten links, der Schweif wird nach oben rechts schmaler und läuft aus
+ {const c=document.createElement('canvas'),g=c.getContext('2d');c.width=48;c.height=25;const p=(f,a,x,y,w=1,h=1)=>{g.fillStyle=f;g.globalAlpha=a;g.fillRect(x,y,w,h)};
+ for(let i=0;i<20;i++){const a=(1-i/20)**1.3,x=6+i*2,y=19-i;if(i<11)p('#8fa6ff',a*.55,x,y-1,2,1),p('#8fa6ff',a*.55,x+1,y+1,2,1);p(i<5?'#fffaf0':i<11?'#ffe9a0':'#c5d0ee',a,x,y,2,1)}
+ for(const[x,y,a]of[[21,16,.8],[17,7,.7],[31,11,.55],[28,4,.5],[41,6,.35]])p('#ffe9a0',a,x,y);
+ p('#ffe9a0',.9,5,15,1,9);p('#ffe9a0',.9,1,19,9,1);p('#ffe9a0',1,3,17,5,5);p('#fffaf0',1,4,16,3,7);p('#fffaf0',1,2,18,7,3);
+ document.documentElement.style.setProperty('--schn',`url(${c.toDataURL()})`)}
  // Puzzleteil mit Pfote für die Puzzle-Rückseite
  {const c=document.createElement('canvas'),g=c.getContext('2d');c.width=c.height=22;const W=[1,1,2,2],nose=(d,t)=>d>=0&&d<4&&Math.abs(t-7.5)<=W[d]+.5,ist=(x,y)=>{x-=1;y-=5;/* Körper 16×16, Nasen oben und rechts, Buchten links und unten */if(x>=0&&x<16&&y>=0&&y<16)return!nose(x,y)&&!nose(15-y,x);return nose(-1-y,x)||nose(x-16,y)};
   for(let y=0;y<22;y++)for(let x=0;x<22;x++)if(ist(x,y)){const lo=!ist(x,y+1)||!ist(x+1,y),hi=!ist(x,y-1)||!ist(x-1,y);g.fillStyle=lo?'#2f4596':hi?'#a9bdff':'#5b78d8';g.fillRect(x,y,1,1)}
