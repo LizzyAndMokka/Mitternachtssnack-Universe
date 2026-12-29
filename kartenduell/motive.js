@@ -405,7 +405,8 @@ function tuete(wald){const o=flaeche(24,30),{x,b}=o,[h,m,d,q]=wald?['#5b8f74','#
  for(let X=3;X<21;X+=2)b(h,X,2,1,2);b(wald?'#e9d9b4':q,3,5,18,3);for(let X=4;X<20;X+=3)b(wald?'#b99f6d':'#ffd0b8',X,6,1,1);
  b(wald?'#27463f':'#dff0e4',6,10,12,13);if(wald){pf(x,'glocke',12,23)}else pf(x,'marg',12,22);b(wald?'#e9d9b4':'#a86f3e',7,25,10,1);
  return o.c}
-function topf(o,X,Y,art){const{b}=o,r=(f,x,y,w=1,h=1)=>b(f,X-8+x,Y-14+y,w,h),[h,m,d,g]={ton:['#e8946a','#c96f43','#a3562f','#f2c9a0'],petrol:['#7fc4bd','#4f9a9c','#336f74','#e6f5ef'],eis:['#e4f6ff','#a9d8ee','#78b0d0','#ffffff'],mond:['#5a6fae','#34478a','#222f66','#ffe08a'],tasse:['#ffffff','#fff6e8','#dccdb8','#4fa3a5']}[art];
+/* gefärbte Töpfe: spiel.js sagt, welche Farben gelten */let topfton=()=>null;
+function topf(o,X,Y,art){const{b}=o,r=(f,x,y,w=1,h=1)=>b(f,X-8+x,Y-14+y,w,h),TT={ton:['#e8946a','#c96f43','#a3562f','#f2c9a0'],petrol:['#7fc4bd','#4f9a9c','#336f74','#e6f5ef'],eis:['#e4f6ff','#a9d8ee','#78b0d0','#ffffff'],mond:['#5a6fae','#34478a','#222f66','#ffe08a'],tasse:['#ffffff','#fff6e8','#dccdb8','#4fa3a5']};const[h,m,d,g]=topfton(art)||TT[art];
  b('#0003',X-7,Y,15,1);
  if(art==='tasse'){r(d,15,4,2,1);r(m,16,5,2,1);r(m,17,6,1,3);r(d,15,9,2,1);r(m,0,1,16,3);r(h,0,1,16,1);r(m,1,4,14,5);r(m,2,9,12,3);r(h,1,3,2,6);r(d,12,4,3,5);r(d,11,9,3,3);r(g,1,5,14,1);r(g,1,7,14,1);r(d,3,12,10,1);r(m,0,13,16,1);r('#5b3a28',1,1,14,1);return}
  r(d,0,1,17,4);r(m,0,1,17,3);r(h,0,1,15,1);r('#5b3a28',2,1,13,1);r(m,2,5,13,4);r(m,3,9,11,5);r(d,2,5,13,1);r(h,3,6,2,3);r(h,4,9,1,4);r(d,12,6,3,3);r(d,11,9,3,5);
@@ -432,7 +433,7 @@ function heimat(nur){const o=flaeche(54,34),{x,b,rund}=o;if(!nur){b('#2f6b45',0,
  b('#a86f3e',18,22,1,9);b('#a86f3e',22,22,1,9);for(let y=23;y<31;y+=2)b('#c98f57',19,y,3,1);
  for(const[X,Y]of[[14,11],[21,3],[37,4],[45,12],[41,8]]){b('#ff6b4a',X,Y,2,2);b('#ffb39e',X,Y)}return o.c}
 const REGAL={petrol:[25,52],eis:[58,52],mond:[25,86],tasse:[58,86]};
-function laden(da,wahl,nori){const o=flaeche(128,132),{x,b,rund}=o;b('#a9d8ee',0,0,128,132);for(let Y=0;Y<100;Y+=12)for(let X=0;X<128;X+=20){b('#bfe5f5',X+(Y%24?10:0),Y,19,11);b('#e4f6ff',X+(Y%24?10:0),Y,19,1);b('#94c8e2',X+(Y%24?10:0),Y+11,20,1)}
+function laden(da,wahl,nori,tep){const o=flaeche(128,132),{x,b,rund}=o;b('#a9d8ee',0,0,128,132);for(let Y=0;Y<100;Y+=12)for(let X=0;X<128;X+=20){b('#bfe5f5',X+(Y%24?10:0),Y,19,11);b('#e4f6ff',X+(Y%24?10:0),Y,19,1);b('#94c8e2',X+(Y%24?10:0),Y+11,20,1)}
  for(let X=0;X<128;X+=5){const h=4+X*7%9;b('#f4fcff',X,0,4,h);b('#d3eefa',X+1,h,2,3)}b('#ffffff',0,0,128,4);
  // Regal
  b('#2f5a78',6,18,72,76);b('#3f7391',8,20,68,72);b('#28506c',8,20,68,2);
@@ -441,9 +442,21 @@ function laden(da,wahl,nori){const o=flaeche(128,132),{x,b,rund}=o;b('#a9d8ee',0
  // Laterne, Schild
  b('#28506c',103,0,1,14);glanz(o,103,20,13);b('#b8693a',99,14,9,2);b('#ffe690',100,16,7,8);b('#fff6cf',101,17,3,5);b('#b8693a',99,24,9,2);
  // Nori und Theke
- x.imageSmoothingEnabled=false;x.drawImage(nori,86,101-Math.round(nori.height*34/nori.width),34,Math.round(nori.height*34/nori.width));b('#5f9ab8',0,98,128,34);b('#f4fcff',0,96,128,5);b('#c9e8f5',0,100,128,2);for(let X=0;X<128;X+=16){b('#75aec9',X+2,106,12,20);b('#8fc2d9',X+2,106,12,2);b('#5289a6',X+2,124,12,2)}
+ const vorn=flaeche(128,132);{const{x,b}=vorn;x.imageSmoothingEnabled=false;b('#5f9ab8',0,98,128,34);b('#f4fcff',0,96,128,5);b('#c9e8f5',0,100,128,2);for(let X=0;X<128;X+=16){b('#75aec9',X+2,106,12,20);b('#8fc2d9',X+2,106,12,2);b('#5289a6',X+2,124,12,2)}
  for(const[X,Y,k]of[[12,97],[20,97],[16,92]]){b('#d9a066',X,Y-4,6,4);b('#f0c08a',X+1,Y-4,2,1);b('#a9682a',X+3,Y-2,1,1)}
- return o.c}
+ /* Teppich der Woche über der Theke, daneben der Farbkessel */
+ if(tep.rolle){x.drawImage(tep.rolle,6,104);b('#7a5a36',40,102,1,3);b('#fffaf0',35,97,12,7);b('#d8c9a4',35,103,12,1);for(const X of[37,40,43])b('#b8503c',X,99,2,3)}
+ else{const Z={A:'010101111101101',U:'101101101101111',S:'111100111001111',V:'101101101101010',E:'111100110100111',R:'110101110101101',K:'101110100110101',F:'111100110100100',T:'111010010010010',O:'111101101101111',L:'100100100100111',D:'110101101101110'},w=tep.schild.length*4+5,X=Math.round(36-w/2);b('#7a4a26',X+5,118,2,13);b('#7a4a26',X+w-7,118,2,13);b('#7a4a26',X,108,w,13);b('#d9a066',X+1,109,w-2,11);b('#f0c08a',X+1,109,w-2,1);[...tep.schild].forEach((l,i)=>[...Z[l]||''].forEach((v,j)=>+v&&b('#5a2f1c',X+3+i*4+j%3,112+(j/3|0))))}
+ for(const[y,l,q]of[[109,90,120],[110,89,121],[111,89,121],[112,90,120],[113,91,119],[114,90,120],[115,89,121],[116,89,121],[117,88,122],[118,88,122],[119,88,122],[120,88,122],[121,89,121],[122,89,121],[123,90,120],[124,91,119],[125,93,117],[126,95,115]]){b('#2b2f45',l,y,q-l,1);b(y>113?'#4b5272':'#5d6588',l+2,y,4,1)}
+ b('#1d2033',93,127,3,4);b('#1d2033',114,127,3,4);
+ if(tep.voll){b('#75609c',92,109,26,1);b('#8a74b4',91,110,28,1);b('#75609c',91,111,28,1);for(const[X,Y,w]of[[96,108,3],[104,107,4],[112,109,3],[100,105,2],[109,104,1]]){b('#a18bc9',X,Y,w,w>1?2:1);b('#d3c4ec',X,Y,1,1)}b('#8a74b4',94,112,2,6);b('#8a74b4',107,112,2,4);b('#a18bc9',94,117,2,1);b('#ffb347',98,129,14,2);b('#ffe08a',101,128,3,2);b('#ff8a4a',107,127,2,3)}
+ else{b('#14172a',92,109,26,3);b('#5a4a42',98,129,14,2);b('#7d6a5e',101,128,4,1)}
+ for(let i=0;i<16;i++){b('#a8713c',114+(i>>1),109-i,2,1);b('#c98f57',114+(i>>1),109-i,1,1)}
+ const rahmen=(X,Y,w,h)=>{for(let i=0;i<w;i++)if(i%4<2){b('#fff6cf',X+i,Y);b('#fff6cf',X+i,Y+h-1)}for(let i=0;i<h;i++)if(i%4<2){b('#fff6cf',X,Y+i);b('#fff6cf',X+w-1,Y+i)}};
+ if(wahl==='teppich')rahmen(3,95,68,37);if(wahl==='kessel')rahmen(85,91,41,41);
+ /* Farbkleckse vom letzten Färben */if(tep.klecks){const[A,B]=tep.klecks;for(const[F,...l]of[[A,[95,111,2,8],[96,119,1,2],[103,112,3,2],[104,114,1,3],[116,117,3,2],[85,129,3,1],[122,130,2,1]],[B,[110,112,2,5],[111,117,1,3],[99,117,2,2],[106,121,3,2],[90,116,1,2],[88,131,2,1],[119,129,3,1]]])for(const q of l)b(F,...q)}
+ /* Kasse: Anzeige, Tasten, Schublade */b('#24485c',67,97,18,1);b('#a34f63',68,89,16,8);b('#bf6a7b',68,89,16,1);b('#7f3a4d',68,96,16,1);b('#a34f63',70,85,12,4);b('#bf6a7b',70,85,12,1);for(const X of[71,74,77,80])for(const Y of[86,88])b(Y>87&&X>79?'#ffd35c':'#fff0d8',X,Y,2,1);b('#d9a94e',71,79,10,6);b('#f6dc94',71,79,10,1);b('#1d3a40',72,80,8,4);b('#d9a066',75,81,2,2);b('#f0c08a',75,81,1,1);b('#8c4055',69,91,14,4);b('#ffd35c',75,93,2,1)}
+ return{hinten:o.c,vorn:vorn.c}}
 
 /* Ein Topf mit allem, was darin steht, 21×32: p = Pflanze, s = 0 bis 3 (Keim, größerer Keim, Knospe, Blüte), wald = Farbe des Schilds */
 function topfbild(art,p,ton,s,wald,nass){const o=flaeche(21,32);if(p){if(s<3){o.b('#c98f57',14,13,1,6);o.b('#8f5f36',14,18,1,1);o.b(wald?'#3f7060':'#fff6e0',12,10,5,4);o.b(wald?'#e9d9b4':'#ff7d5c',12,10,5,1)}if(s===1)o.b('#5da348',9,16,1,2);pf(o.x,s>2?p:s>1?'knospe':'keim',9,s===1?16:19,ton)}topf(o,9,31,art);if(p&&s<3){const l=art==='tasse'?[2,14]:[3,13];o.b(nass?'#2b1a14':'#a87b52',l[0],17,l[1],2);if(nass){for(const X of[4,9,13])o.b('#8fd0ee',X,17,2,1);for(const X of[1,14])o.b('#8fd0ee',X,30,3,1);o.b('#d6f1ff',2,30);o.b('#d6f1ff',15,30)}else for(const X of[5,9,12])o.b('#7d5636',X,18);pf(o.x,s>1?'knospe':'keim',9,s===1?16:19,ton)}return o.c}
@@ -459,7 +472,7 @@ function land(W,H,L,D){const o=flaeche(W,H),{x,b,rund}=o,G=102+D,zuf=k=>{const v
 /* Kartenbild: Hügel als Kachel und die Töpfe im Kleinen, l[i] = [Topf, Stand, Blütenfarbe] */
 function huegel(){const o=flaeche(126,34),{b}=o,w=Math.PI*2/126;for(let X=0;X<126;X++){const h=18+Math.round(Math.sin(X*w*2+.6)*3),q=24+Math.round(Math.sin(X*w*3+2.4)*2);b('#1f4660',X,h,1,30-h);b('#23564f',X,q,1,30-q)}b('#2f6b45',0,29,126,5);b('#3f8050',0,29,126,1);for(let i=0;i<16;i++)b('#28603c',i*31%124,31+i%3,2,1);return o.c}
 const KLEIN={ton:['#c96f43','#a3562f'],petrol:['#4f9a9c','#336f74'],eis:['#a9d8ee','#78b0d0'],mond:['#4a5fa6','#2c3d7a'],tasse:['#fff6e8','#dccdb8']},FARBE={tulpe:['#ee8db4'],sonne:['#ffd35c','#6b4226'],marg:['#fff8ea','#ffd35c'],mohn:['#e8543f','#33202c'],lav:['#a68be6'],glocke:['#8cb8f2'],verg:['#5a83cf','#ffd35c'],mond:['#dfe6ff','#ffd35c']};
-function reihe(l){const o=flaeche(42,20),{b}=o;for(let i=0;i<5;i++){const X=2+i*8,t=l[i];if(t===0)continue;b('#a3562f',X-1,17,7,1);b('#d98a5c',X,16,5,1);if(!t)continue;const[m,d]=KLEIN[t[0]],[p,s,ton]=[t[1],t[2],t[3]];b(m,X-1,11,7,2);b(d,X,13,5,4);b(m,X,13,3,4);if(!p)continue;b('#5da348',X+2,s>1?5:8,1,s>1?6:3);b('#6cbf4f',X+1,9);b('#6cbf4f',X+3,8);if(s===2)b('#6cbf4f',X+1,4,3,2);if(s>2){const[f,g]=FARBE[p];b(TON[ton]?.m||f,X+1,2,3,3);if(g)b(g,X+2,3)}}return o.c}
+function reihe(l){const o=flaeche(42,20),{b}=o;for(let i=0;i<5;i++){const X=2+i*8,t=l[i];if(t===0)continue;b('#a3562f',X-1,17,7,1);b('#d98a5c',X,16,5,1);if(!t)continue;const[m,d]=topfton(t[0])?.slice(1,3)||KLEIN[t[0]],[p,s,ton]=[t[1],t[2],t[3]];b(m,X-1,11,7,2);b(d,X,13,5,4);b(m,X,13,3,4);if(!p)continue;b('#5da348',X+2,s>1?5:8,1,s>1?6:3);b('#6cbf4f',X+1,9);b('#6cbf4f',X+3,8);if(s===2)b('#6cbf4f',X+1,4,3,2);if(s>2){const[f,g]=FARBE[p];b(TON[ton]?.m||f,X+1,2,3,3);if(g)b(g,X+2,3)}}return o.c}
 /* Tüte fliegt zum Topf, reißt auf, die Maus klopft die Erde fest, die Katze gießt. t in ms, X = Mitte des Topfs. Die Leinwand ist viermal so fein, damit die Tiere scharf bleiben */
 const tanne=(b,X,Y,h,f,g)=>{for(let j=0;j<h;j++){const w=Math.max(1,Math.round((j%9+2+j*.32)*h/60));b(j%9>6?g:f,X-w,Y-h+j,w*2,1)}};
 function lichtung(W,H,L,D,k){const o=flaeche(W,H),{x,b}=o,G=D+313,M=L+100,zuf=k=>{const v=Math.sin(k*127.1+3.7)*43758.5;return v-Math.floor(v)};x.imageSmoothingEnabled=false;
@@ -518,7 +531,7 @@ function korb(l){const o=flaeche(56,40),{b}=o,vorn=k=>/^(flieg|stein|leucht)$/.t
 const SICHEL=['....hhhhhh....','..hhwwwwwwhh..','.hwwwhhhhwwwh.','.hww......hwwh','hww........hww','hw..........ww','h...........ww','............wh','...........wwh','..........wwh.','.........nnh..','........nnN...','........nN....','.......nnN....','.......nN.....'],SF={h:'#8ea4bd',w:'#f1f6fc',n:'#c2703f',N:'#7a4826'};
 const sichel=(b,X,Y)=>SICHEL.forEach((z,j)=>[...z].forEach((q,i)=>SF[q]&&b(SF[q],X+i,Y+j)));
 const sichelbild=()=>{const o=flaeche(14,15);sichel(o.b,0,0);return o.c};
-return{korb,sichelbild,lichtung,turmklein,waldrand,/* wo die Pilze unterm Baumhaus stehen */PILZE:[[117,112],[125,115],[133,112]],hand,PLATZ,BODEN,ARTEN,REGAL,TON,topfbild,blume,kannenbild,tuete,land,huegel,heimat,reihe,laden,film,DAUER,runde,RUNDE}})();
+return{topfton(f){topfton=f},korb,sichelbild,lichtung,turmklein,waldrand,/* wo die Pilze unterm Baumhaus stehen */PILZE:[[117,112],[125,115],[133,112]],hand,PLATZ,BODEN,ARTEN,REGAL,TON,topfbild,blume,kannenbild,tuete,land,huegel,heimat,reihe,laden,film,DAUER,runde,RUNDE}})();
 /* Bilder für das Märchenbuch, 84×78 Punkte. Alles liegt im selben Raster wie die Spielfiguren (nichts vergrößert), Verläufe sind gerastert */
 window.MALE = (Q => {
   const W = 84, H = 78, B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
@@ -675,3 +688,47 @@ window.MAERCHEN=(host,{Q,titel,seiten,knopf,calm,blatt,ende})=>{
  raum.onpointerup=e=>{if(!zug)return;const q=zug,d=e.clientX-q.x;zug=null;w.classList.remove('zieht');void buch.offsetWidth;if(!q.d)return Math.hypot(d,e.clientY-q.y)<12&&geh(n&&e.clientX-w.getBoundingClientRect().left<w.clientWidth*.3?-1:1);const flott=d*q.d<-24&&Math.abs(d)/(e.timeStamp-q.t)>.15;flott||Math.abs(d)>buch.clientWidth*.18&&d*q.d<0?geh(q.d):setz()};
  raum.onpointercancel=()=>{zug=null;w.classList.remove('zieht');setz()};
  addEventListener('keydown',tast,true);addEventListener('resize',mass);mass();requestAnimationFrame(()=>{mass();lauf(0)});w.tabIndex=-1;w.style.outline='none';w.focus({preventScroll:true});return{geh,w}};
+/* Noris Teppiche: jedes Muster wird Masche für Masche gemalt, in jeder Farbe. bild(Muster, Farbe, Seite 0 du 1 Gegenseite) */
+const WEB=(()=>{const zeichne=(name,q,W,H,fig)=>{const c=document.createElement('canvas'),g=c.getContext('2d');c.width=W;c.height=H;const r=(f,x,y,w=1,h=1)=>{g.fillStyle=f;g.fillRect(x,y,w,h)};r(q.m,0,0,W,H);
+ const spitze=()=>{for(let x=0;x<W;x++){const k=x%8;for(const o of[0,1]){const Y=y=>o?H-1-y:y,t=[2,3,4,4,4,4,3,2][k];for(let y=0;y<t;y++)r(q.a,x,Y(y));if(k===3||k===4)r(q.m,x,Y(1))}}};
+ const D={
+ glatt(){for(const y of[0,H-2])for(let x=0;x<W;x+=4)r(q.a,x,y,2,2)},
+ seil(){/* Wellenteppich nach Vorbild: dicke Wollschnüre, ein Bild über alle drei Plätze */
+  const f=(u,o,a)=>H*(o+a*(Math.sin((u*1.15+.06)*Math.PI*2)*.5)),A=[x=>f(x/W,.36,-.17),x=>f(x/W,.43,-.17),x=>f(x/W,.57,-.18),x=>f(x/W,.68,-.19)],F=q.w,T=5;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const l=A.map(g=>g(x));let z=l.filter(v=>y>=v).length,d,s=x;
+   if(z===0){d=l[0]-y;const e=Math.hypot(x-W*.80,(y+H*.06)*1.05),R=W*.30;if(e<R&&d>T){d=e+1;s=Math.atan2(y,x-W*.80)*e}}
+   else if(z===4){d=y-l[3];const e=Math.hypot(x-W*.17,(y-H*1.05)*1.05),R=W*.23;if(e<R&&d>T){d=e+1;s=Math.atan2(y-H,x-W*.17)*e}}
+   else d=y-l[z-1];
+   const n=Math.floor(d/T),i=((d%T)+T)%T;let c=F[z][0];if(i<1)c=F[z][2];else if(((Math.floor(s)+n*4)%9+9)%9===0&&i>1&&i<4)c=F[z][1];else if(i>=2&&i<3.2)c=F[z][((Math.floor(s)+n*4)%9+9)%9<5?3:0];r(c,x,y)}},
+ muschel(){const mu=(X,Y)=>{for(let y=0;y<8;y++)for(let x=-8;x<8;x++){const a=x+.5,e=7.5-y,d=Math.hypot(a,e);if(d>8.3)continue;let f=d>6.9?q.l:q.m;if(d<=6.9&&d>2.2)for(const w of[30,60,90,120,150])if(Math.abs(a*Math.sin(w/57.3)-e*Math.cos(w/57.3))<.55)f=q.d;if(d<=2.2)f=q.c;r(f,X+x,Y+y)}};for(let Y=-8,k=0;Y<H;Y+=8,k++)for(let X=k%2*8-2;X<W+9;X+=16)mu(X,Y);spitze()},
+ zopf3(){for(let y=0;y<H;y++)for(let x=0;x<W;x++){r(q.d,x,y);if((x+y)%2===0&&y%2)r(q.m,x,y)}
+  const strang=(X,P0)=>{const A=5.2,B=4,P=34;for(let y=0;y<H;y++){const l=[];for(let i=0;i<3;i++){const t=2*Math.PI*((y+P0)/P+i/3);l.push([Math.sin(t)*A,Math.sin(2*t),Math.cos(t)])}l.sort((a,b)=>a[1]-b[1]);for(const[a,z,v]of l){const c=Math.round(X+a);for(let u=-B;u<=B;u++){const e=Math.abs(u),m=(y+(v>0?-u:u)+99)%5;r(e===B?q.d:e===B-1?q.m:m===0?q.c:m===3?q.m:q.l,c+u,y)}}}};
+  strang(9.5,0);strang(29.5,0);strang(49.5,0);
+  for(const o of[0,1]){const Y=y=>o?H-1-y:y;for(let x=0;x<W;x++)for(let y=0;y<6;y++)r(x%4<2?q.l:q.d,x,Y(y));for(let x=0;x<W;x++){r(q.a,x,Y(0));if(x%4<2)r(q.c,x,Y(5))}}},
+ mond2(){for(let y=0;y<H;y++)for(let x=0;x<W;x++)if((x+(y>>1)*2)%4===0&&y%2)r(q.d,x,y);
+  /* Metallfaden: liegt in Stichen über dem Gewebe, dazwischen blitzt der Grund durch */const faden=(x,y,rand)=>{const v=(x+(y%2)*3)%6;if(!rand&&v===0)return;r(rand?q.f2:v===3?q.f3:y%2?q.f1:q.f2,x,y)};
+  const cx=W/2-1,cy=H/2,R=25;for(let y=-R;y<=R;y++)for(let x=-R;x<=R;x++){const d=Math.hypot(x+.5,y+.5),e=Math.hypot(x+.5-10,y+.5+4);if(d<=R&&e>19.5)faden(Math.round(cx+x),Math.round(cy+y),d>R-1.1||e<20.6)}
+  const sx=Math.round(cx+10),sy=Math.round(cy-4);for(let y=-13;y<=13;y++)for(let x=-13;x<=13;x++){const a=Math.abs(x),b=Math.abs(y);if(a*b<=5&&a+b<=13||a===b&&a<6)faden(sx+x,sy+y,a+b<2)}
+  spitze()},
+ tulpe(){/* gestrickte Maschen, Quasten hängen draußen */for(let y=0;y<H;y++)for(let x=0;x<W;x++){const k=x%6,v=(y+(k<3?k:5-k))%4;if(v===0)r(q.d,x,y);else if(v===2&&(k===1||k===4))r(q.l,x,y)}for(let y=10;y<H-6;y+=16)for(let x=0;x<W;x++)if(x%6!==2&&x%6!==3)r(q.c,x,y);r(q.a,0,0,W,1);r(q.c,0,1,W,1);r(q.a,0,H-1,W,1);r(q.c,0,H-2,W,1)},
+ buch(){for(let y=0;y<H;y++)for(let x=0;x<W;x++)if((x+(y>>1)*2)%4===0&&y%2)r(q.d,x,y);/* gestrichelte Goldnaht */for(let x=4;x<W-4;x++)if(x%5<3){r(q.c,x,8);r(q.c,x,H-9)}for(let y=8;y<H-8;y++)if(y%5<3){r(q.c,4,y);r(q.c,W-5,y)}for(const[X,Y]of[[9,13],[W-10,13],[9,H-14],[W-10,H-14]])for(const[i,j]of[[0,0],[1,0],[-1,0],[0,1],[0,-1],[2,0],[-2,0],[0,2],[0,-2]])r(q.c,X+i,Y+j);const cx=W/2-.5,cy=H/2-.5;for(let i=0;i<150;i++){const a=i/150*Math.PI*2;if(i%5<3)r(q.c,Math.round(cx+Math.cos(a)*21.5),Math.round(cy+Math.sin(a)*21.5))}
+  const F=fig.map(m=>{const k=document.createElement('canvas');k.width=m.width;k.height=m.height;const z=k.getContext('2d');z.drawImage(m,0,0);return[z.getImageData(0,0,m.width,m.height),m.width,m.height]});const by=Math.round(cy+10);let X=Math.round(cx-15);for(const[d,w,h]of F){for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4;if(d.data[i+3]<99)continue;const l=(d.data[i]*3+d.data[i+1]*6+d.data[i+2])/2550;r(l<.3?q.d:l<.62?q.l:q.c,X+x,by-h+y)}X+=w+2}for(let x=Math.round(cx-17);x<cx+18;x++)if(x%4<3)r(q.c,x,by);for(const[x,y]of[[-9,-13],[-2,-16],[4,-11],[10,-14]])r(q.a,Math.round(cx+x),Math.round(cy+y));spitze()},
+ korb2(){for(let Y=0,k=0;Y<H;Y+=20,k++)for(let X=0;X<W;X+=20){const quer=(X/20+k)%2;for(let i=0;i<20;i++)for(let j=0;j<20;j++){const u=quer?j:i,v=quer?i:j,s=u%5;let f=s===0?q.d:s===2?q.l:q.m;if(v<1||v>18)f=s?q.m:q.d;else if(s&&(v+(u/5|0)*3)%8===7)f=q.d;r(f,X+i,Y+j)}}for(const y of[0,H-1])r(q.a,0,y,W,1);for(const y of[1,H-2])r(q.c,0,y,W,1)},
+ gras(){/* Grasbüschelfransen wie an den Rändern der Seiten, fig = versetzt */g.clearRect(0,0,W,H);const hl=x=>[3,5,2,6,4,3,7,4,2,5,3,6][((x+48)%48*5+((x+48)%48>>2))%12],h=x=>hl((x+(fig?7:0))%48)+2;for(let x=0;x<W;x++){const l=h(x);r(x%2?q.l:q.m,x,0,1,l);r(q.a,x,l-1,1,2);if(l>5)r(q.c,x,l-2)}},
+ mini(){g.clearRect(0,0,W,H);for(let x=fig?1:0;x<W;x+=2){const l=[6,5,6,7,5][(x>>1)%5];r(q.c,x,0,1,l);r(q.a,x,l-1)}}};
+ D[name]();if(!(name==='glatt'&&(q.m==='#b8503c'||q.m==='#2f6d7a'))){const z=g.getImageData(0,0,c.width,c.height),v=z.data,hx=f=>[1,3,5].map(i=>parseInt(f.slice(i,i+2),16)),M=hx(q.m),P=hx(q.P),k=name==='mond2'||name==='seil'?.34:.2;for(let i=0;i<v.length;i+=4)if(v[i+3])for(let j=0;j<3;j++)v[i+j]=(v[i+j]*(1-k)+M[j]*k)*.8+P[j]*.2;g.putImageData(z,0,0)}return c};
+ const hx=f=>[1,3,5].map(i=>parseInt(f.slice(i,i+2),16)),mix=(f,g,t)=>{const A=hx(f),B=hx(g);return'#'+A.map((v,i)=>Math.round(v*(1-t)+B[i]*t).toString(16).padStart(2,'0')).join('')},gold={f1:'#e2b75c',f2:'#c9943f',f3:'#f6dc94'},silber={f1:'#b4c6d2',f2:'#86a3b3',f3:'#e6f0f5'};
+ const pal=(m,warm)=>{const d=mix(m,'#101820',.13),l=mix(m,'#fff0d8',.11),h=warm?'#ffe6c4':'#dcefe8',c=mix(m,h,.34),a=mix(m,h,.68),w=(v,t)=>[mix(m,v,t),mix(m,v,Math.max(0,t-.06)),mix(mix(m,v,t),'#101820',.16),mix(mix(m,v,t),h,.22)];return{m,d,l,c,a,P:mix(mix(m,h,.5),'#b0aaa0',.55),n:'#10383f',g:'#ffd35c',...(warm?gold:silber),w:[w(h,.52),w('#101820',.17),w(h,.16),w(h,.54),w('#101820',.24)]}};
+ const FARBEN=[['#2f6d7a','#b8503c'],['#4f7350','#994a68'],['#3d4a80','#c08a3a'],['#75609c','#c9705a'],['#5284a6','#bd6c80'],['#74907a','#96603f'],['#566470','#b29468'],['#2f6350','#a45a34'],['#694868','#c4a582']],FRANSEN={tulpe:'gras',korb2:'mini'},HELL={f1:'#fff0c4',f2:'#ecd295',f3:'#fffaf0'},cache={};
+ const farbe=(f,w)=>f>8?farbe(f-9,w?0:1):f?{...pal(FARBEN[f][w?0:1],w?0:1),...f===2&&!w?HELL:{}}:w?{...pal('#2f6d7a',0),P:'#9fb8b8'}:{...pal('#b8503c',1),P:'#d9bfa9',a:'#ecc99a'};
+ const bild=(k,f,w,H,fig)=>{const n=[k,f,w,H].join();return cache[n]||(cache[n]=zeichne(k,farbe(f,w),k==='seil'?180:60,H,fig))};
+ const saum=(k,f,w,W)=>{const n=['s',k,f,w,W].join();return cache[n]||(cache[n]=zeichne(FRANSEN[k],farbe(f,w),W,9,w))};
+ const stueck=(k,f,w,H,fig)=>{const R=FRANSEN[k]?9:0,c=document.createElement('canvas'),x=c.getContext('2d');c.width=60;c.height=H;const t=bild(k,f,w,H-2*R,fig);x.drawImage(t,k==='seil'?72:0,0,60,H-2*R,0,R,60,H-2*R);if(R){const s=saum(k,f,w,60);x.drawImage(s,0,H-R);x.save();x.translate(0,R);x.scale(1,-1);x.drawImage(s,0,0);x.restore()}return c};
+ /* oben die Gegenseite, unten du */const paar=(k,f,beide,H,fig)=>{const n=['p',k,f,beide,H].join();if(cache[n])return cache[n];const c=document.createElement('canvas'),x=c.getContext('2d');c.width=60;c.height=2*H+3;x.drawImage(stueck(beide?k:'glatt',f,1,H,fig),0,0);x.drawImage(stueck(k,f,0,H,fig),0,H+3);return cache[n]=c.toDataURL()};
+/* halb aufgerollt: hinten die Rolle mit hellem Rücken, vorn liegt ein Stück mit Muster und Fransen */
+ const rolle=(k,f,fig)=>{const c=document.createElement('canvas'),x=c.getContext('2d'),q=farbe(f,0),b=(F,X,Y,w=1,h=1)=>{x.fillStyle=F;x.fillRect(X,Y,w,h)},t=bild(k,f,0,78,fig),sx=k==='seil'?72:5,R=6.5,rueck='#f1dcc0',naht='#8a4a3c';c.width=62;c.height=28;
+  /* das ausgerollte Stück wird nach vorn breiter */for(let y=0;y<13;y++){const e=y>>2,w=50+e*2;x.drawImage(t,sx,(k==='buch'?30:k==='seil'?28:22)+y*1.6|0,50,1,4-e,12+y,w,1)}b('#10182040',4,12,50,2);
+  for(let i=0;i<56;i+=2){b(q.a,1+i,25,1,2+(i%6?0:1));b(q.c,2+i,25)}b(q.a,1,24,56,1);
+  /* Rolle */for(let y=0;y<13;y++)x.drawImage(t,sx,y+4,46,1,4,y,46,1);b('#ffffff38',4,1,46,2);b('#ffffff1c',4,3,46,2);b('#10182022',4,9,46,2);b('#1018204a',4,11,46,2);
+  for(let y=0;y<13;y++)for(let X=-5;X<=5;X++){const d=Math.hypot(X/.8,y+.5-R);if(d>6.7)continue;const v=(d-Math.atan2(y+.5-R,X/.8)/Math.PI*1.5+9)%3;b(d>5.7?q.c:v<1.05?naht:rueck,51+X,y)}return c};
+ return{FARBEN,FRANSEN,bild,saum,stueck,paar,rolle,hell:c=>mix(c,'#fff0d8',.22),/* Topf in einem Farbpaar: der Bauch in der einen, das Muster in der anderen Farbe */topfton(f){const p=FARBEN[f%9],v=f>8?1:0,c=p[v?0:1],e=p[v?1:0];return[mix(c,'#fff0d8',.36),mix(c,'#fff0d8',.06),mix(c,'#101820',.3),mix(e,'#fff0d8',.42)]}}})();
