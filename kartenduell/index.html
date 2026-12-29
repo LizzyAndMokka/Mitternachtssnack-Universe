@@ -204,7 +204,7 @@ dialog.nachtblau{background:linear-gradient(#171a4a,#2a2765 60%,#3a3178)}.chroni
 /* Mond im Farbenmenü: geht hinter dem Boden unter und ragt rechts aus dem Bild */
 .hero.pets::before,.hero.start::before{content:none}.start .fan::before{content:"";position:absolute;right:-13%;top:-8%;width:43%;aspect-ratio:1;background:var(--mond) 0 0/100% 100%;image-rendering:pixelated}.start h2{z-index:1}
 /* Geschichte */
-.tale section{gap:12px}.tale canvas{width:100%;max-width:360px;image-rendering:pixelated;border:4px solid var(--rug)}.tale p{max-width:36ch}
+/* Märchenbuch: ganzer Bildschirm */dialog.maerchen{width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;outline:0!important;background:#0b1238;overflow:hidden}.maerchen #box{flex:1;display:block}.maerchen #shut{display:none}#mbuch{position:absolute;inset:0}#dlg .mb a img{width:auto!important;height:calc(9*var(--z))!important}
 .btn{display:inline-flex;align-items:center;gap:8px}a.btn{min-height:44px;padding:6px 14px 10px;background:var(--mid);color:var(--ink);text-decoration:none;box-shadow:inset 0 -4px 0 #0003}a.btn:hover{filter:brightness(1.15)}.btn img,.book .btn img{display:block;width:28px;height:26px;object-fit:contain}.tale+.pager button:last-child:not(:disabled){background:var(--gold);color:#2b1a08}
 /* Sprache */
 .lang{display:grid;place-items:center}.lang img{width:30px;height:18px;box-shadow:0 0 0 2px #0006}
@@ -757,11 +757,11 @@ nav .schwamm{position:absolute;z-index:-1;bottom:calc(100% - 6px);width:44px;hei
 <script>window.LADEN=performance.now();/* Eigene Katze und Maus statt der Grundfarben, vom letzten Besuch gemerkt */try{const[h,t]=JSON.parse(localStorage['mokka-laden']);document.querySelector('.mische').innerHTML=h;document.querySelector('.laden h2').textContent=t}catch(e){}</script>
 <div id="toast" popover="manual" role="status"></div>
 <dialog id="dlg" aria-live="polite"><div id="box"></div><button id="shut" data-a="shut">×</button></dialog>
-<script src="bilder.js?v=1.52.0"></script>
-<script src="wald.js?v=1.52.0"></script><script src="motive.js?v=1.52.0"></script>
-<script src="sprache.js?v=1.52.0"></script>
-<script src="karten.js?v=1.52.0"></script>
-<script src="musik.js?v=1.52.0"></script>
-<script src="spiel.js?v=1.52.0"></script>
+<script src="bilder.js?v=1.53.0"></script>
+<script src="wald.js?v=1.53.0"></script><script src="motive.js?v=1.53.0"></script>
+<script src="sprache.js?v=1.53.0"></script>
+<script src="karten.js?v=1.53.0"></script>
+<script src="musik.js?v=1.53.0"></script>
+<script src="spiel.js?v=1.53.0"></script>
 </body>
 </html>

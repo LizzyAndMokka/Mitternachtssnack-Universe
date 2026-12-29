@@ -13,7 +13,7 @@ let zug0=null;addEventListener('touchstart',e=>{const t=e.touches[0];zug0=e.touc
 addEventListener('touchmove',e=>{if(!zug0||!e.cancelable||!document.querySelector('.duel')||e.target.closest?.('.log'))return;const t=e.touches[0],x=t.clientX-zug0[0],y=t.clientY-zug0[1];if(y<=0||y<Math.abs(x))return;for(let n=e.target;n?.nodeType===1;n=n.parentNode)if(n.scrollTop>0)return;e.preventDefault()},{passive:false});
 addEventListener('contextmenu',e=>{if(e.pointerType!=='mouse'&&!e.target.closest?.('input,.stgross'))e.preventDefault()});
 // Bei jeder Änderung hochzählen
-const VERSION='1.52.0',STAND='29.12.2026';
+const VERSION='1.53.0',STAND='29.12.2026';
 const SAVE='mokka-karten';
 /* Freundschaft. Nach FREUND Duellen (egal ob gewonnen) gibt es je ein Herz: neuer Gruß, Nüsse, Foto fürs Poesiebuch, Booster und zuletzt ein Geschenk fürs Baumhaus. GABEN in der Reihenfolge der Kampagnen: n Geschenk, w was das Tier dazu sagt, g die Grüße ab dem ersten und ab dem fünften Herz. Bilder und Plätze: STUBE in motive.js */
 const FREUND=[1,3,6,10,15],HERZNUSS=15,GABEN={
@@ -245,7 +245,7 @@ function behind(k,gl){const[n,p,q,at]=BACKS[k],page=deep(k)||k==='puzzle'||BOSS[
  ${o>1?`<button class="foilbtn" role="switch" aria-checked="${o===2}" data-a="backfoil:${k}"><i></i>${T`Glitzer ist ${o===2?T('an'):T('aus')}`}</button>`:''}<div class="row mid">${o&&S.bk!==k?`<button class="gold" data-a="useback:${k}">${T`Benutzen`}</button>`:''}<button class="go" data-a="close">${T`Fertig`}</button></div>`)}
 let tab='start',filter='all',fach='all',/* bei Nur Glitzer auch die Karten zeigen, die noch nicht glitzern */luecken=false,pulled=null,shownUp=[],charged=false;
 // Das X oben rechts bricht ab. Bei der Starthand bricht es das ganze Duell ab. Es fehlt nur, wo erst eine Entscheidung nötig ist: Tarotkarte, Gerät weitergeben und erstes Talent
-function dialog(html){$('box').innerHTML=html;$('dlg').classList.toggle('start',!!swapSel);$('dlg').classList.toggle('rolle',html.includes('id="log"'));$('dlg').classList.toggle('nachtblau',html.includes('class="chronik"'));$('dlg').classList.toggle('uhrnacht',html.includes('id="monduhr"'));$('shut').hidden=!!(omen||shade)||!S.m&&html.includes('data-a="talent:');$('shut').ariaLabel=swapSel?T('Duell abbrechen'):T('Schließen');if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
+function dialog(html){$('box').innerHTML=html;$('dlg').classList.toggle('start',!!swapSel);$('dlg').classList.toggle('rolle',html.includes('id="log"'));$('dlg').classList.toggle('nachtblau',html.includes('class="chronik"'));$('dlg').classList.toggle('uhrnacht',html.includes('id="monduhr"'));$('dlg').classList.toggle('maerchen',html.includes('id="mbuch"'));$('shut').hidden=!!(omen||shade)||!S.m&&html.includes('data-a="talent:');$('shut').ariaLabel=swapSel?T('Duell abbrechen'):T('Schließen');if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
 const close=()=>$('dlg').open&&$('dlg').close();
 
 // Welche Musik gerade passt: im Duell die des Gegners, in höheren Runden etwas schneller, sonst die Menümusik. Bei der letzten Chance ist es still
@@ -762,26 +762,18 @@ function tasse(wo){const c=document.createElement('canvas'),x=c.getContext('2d')
  if(wo==='wald'){r('#6b4326',0,6,16,2);r('#e0b77e',0,6,16,1);r('#a8703e',1,8,14,2);r('#a8703e',2,10,12,2);r('#8a5a30',4,12,8,1);r('#6b4326',5,13,6,1);r('#c98f55',2,8,3,1);r('#c98f55',3,9,1,2);for(const[a,b]of[[5,9],[8,8],[7,11],[11,9],[10,11],[13,8]])r('#6b4326',a,b,1,1+(a%2));r('#4f9a45',12,5,3,1);r('#6cbf4f',13,4,3,1);return c.toDataURL()}
  if(wo==='grimm'){r('#b8ec6a',2,4,12,2);r('#e6ffb0',4,4,2,1);r('#e6ffb0',10,4,1,1);r('#5b5470',1,5,14,2);r('#8a82a6',1,5,14,1);r('#3d3850',1,7,14,4);r('#3d3850',2,11,12,1);r('#3d3850',3,12,10,1);r('#5b5470',2,8,2,3);r('#77709a',2,8,1,1);r('#2a2638',12,7,3,4);r('#b8ec6a',5,6,1,3);r('#b8ec6a',11,6,1,2);r('#5b5470',0,7,1,2);r('#5b5470',15,7,1,2);r('#2a2638',3,13,2,1);r('#2a2638',11,13,2,1);return c.toDataURL()}
  r('#cfc4b4',2,13,14,1);r('#fffaf0',14,8,2,1);r('#fffaf0',15,9,1,2);r('#fffaf0',13,11,2,1);r('#fffaf0',2,6,12,2);r('#e6ddd0',3,8,10,3);r('#4fa3a5',3,9,10,1);r('#cfc4b4',4,11,8,2);return c.toDataURL()}
-const TALE=['Mokka ist die rundeste Katze der Nachbarschaft und hat nachts immer Hunger.',
+const TALE=['eine sehr runde Katze. Sie hieß Mokka und hatte jede Nacht Hunger.',
  'Eines Abends saß in der Küche eine winzige Maus. Sie hockte in einer leeren Teetasse und fror.',
- 'Statt sie zu jagen, rollte Mokka sich um sie herum, bis ihr warm war. So wurden Mokka und Krümel Freundinnen.',
- 'Seitdem sind die beiden unzertrennlich und suchen jede Nacht zusammen einen Mitternachtssnack. Davon erzählt das erste Spiel.',
- 'Aus ihren Fundstücken und Freunden sind Karten geworden. Jetzt will die ganze Nachbarschaft mitspielen und fordert die beiden zum Duell!'];
-function story(){dialog(`<h2>${T`Wie alles begann`}</h2><div class="book tale">${TALE.map((t,i)=>`<section><canvas width="120" height="66" aria-hidden="true"></canvas><p>${t}</p>${i===3?firstGame():''}</section>`).join('')}</div>${pager()}<button class="go" data-a="told" id="told"></button>`);leaf=0;turnLeaf(0);document.querySelectorAll('.tale canvas').forEach(paint)}
-// Die Bilder dazu, 120×66 Punkte: [Figur, Mitte, Fuß, Größe, gespiegelt]
-function paint(c,i){const x=c.getContext('2d');x.imageSmoothingEnabled=false;const box=(f,a,b,w,h)=>{x.fillStyle=f;x.fillRect(a,b,w,h)},put=(k,a,b,z=1,flip)=>{const m=cans[k],w=Math.round(m.width*z),h=Math.round(m.height*z);x.save();x.translate(Math.round(a),Math.round(b-h));if(flip)x.scale(-1,1);x.drawImage(m,-Math.round(w/2),0,w,h);x.restore()};
- box('#142f55',0,0,120,66);box('#1a3f60',0,20,120,46);for(let s=0;s<22;s++)box(s%4?'#6f94b5':'#fff3c4',(s*37+i*13)%120,(s*23+i*7)%38,1,1);
- if(i===1||i===2){box('#1d4c55',0,0,120,66);for(let a=0;a<120;a+=12)for(let b=0;b<48;b+=12)if((a+b)/12%2)box('#215761',a,b,12,12);box('#a9682a',44,6,34,28);box('#142f55',47,9,28,22);x.save();x.beginPath();x.rect(47,9,28,22);x.clip();put('mond',68,32,.5);x.restore();box('#a9682a',60,9,2,22)}
- else put('mond',i===4?60:96,i===4?52:44,i===4?1.2:1);
- box('#7a4731',0,50,120,3);box('#5b3327',0,53,120,13);const shade=(a,w)=>box('#0004',Math.round(a-w/2),59,w,2);
- if(i===0){shade(44,44);put('cat0',44,60,2);put('cheese',98,60,1)}
- if(i===1){shade(60,40);put('mouse0',60,46,1.5);put('cup',60,60,2)}
- if(i===2){shade(60,60);put('cat0',56,60,2.4);put('mouse0',74,62,1.2);put('heart',92,20,1);put('heart',102,30,.7)}
- if(i===3){shade(42,40);shade(80,20);put('cat0',42,60,1.8);put('mouse0',80,60,1.2);put('super',106,60,1)}
- if(i===4){[['friend2',10],['hero3',27],['eddi',65],['hero2',93],['hero1',110]].forEach(([k,a])=>put(k,a,51,1));put('cat0',45,63,1.3);put('mouse0',82,63,1.1)}}
+ 'Mokka jagte sie nicht. Mokka rollte sich um sie herum, bis ihr warm war. So wurden Mokka und Krümel Freundinnen.',
+ 'Von da an schlichen die beiden jede Nacht los und suchten zusammen einen Mitternachtssnack.',
+ 'Bald wollte die ganze Nachbarschaft dabei sein. Aus Snacks und Freunden wurden Karten.',
+ 'Und wenn sie nicht schlafen, dann spielen sie noch heute.'];
+// Das Märchenbuch selbst (Bilder und Umblättern) steckt in motive.js
+function story(){dialog('<div id="mbuch"></div>');MAERCHEN($('mbuch'),{Q:cans,calm,titel:T`Mokka & Krümel<small>Wie alles begann</small>`,knopf:S.st?T('Schließen'):T('Überspringen'),blatt:d=>tone(d>0?600:520,d>0?820:690,.06),ende:()=>ACT.told(),
+ seiten:TALE.map((t,i)=>[i,`<p>${i?'':`<b>${T`Es war einmal …`}</b>`}${t}</p>${i===3?firstGame():i===5?`<button class="mb-los" data-a="told">${S.st?T('Schließen'):T('Los geht’s')}</button>`:''}`])});const w=document.querySelector('.mb-weg');w.id='told';w.dataset.a='told';w.onclick=null}
 const help=()=>{leaf=0;dialog(`<div class="book">${RULEBOOK.map(([t,k,l])=>`<section><h2>${t}</h2>${k?img(k):`<i>${rear(0)}</i>`}<ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></section>`).join('')}</div>${pager()}<button class="go" data-a="close">${T`Alles klar`}</button>${G||!S.m?'':`<button data-a="ueben">${T`Übungskampf`}</button>`}`);turnLeaf(0)};
 const pager=()=>`<div class="pager"><button data-a="leaf:-1" aria-label="${T`Vorige Seite`}">‹</button><span id="leaf" aria-live="polite"></span><button data-a="leaf:1" aria-label="${T`Nächste Seite`}">›</button></div>`;
-function turnLeaf(d){const tale=$('told'),n=tale?TALE.length:RULEBOOK.length;leaf=Math.max(0,Math.min(n-1,leaf+d));document.querySelectorAll('.book section').forEach((e,i)=>e.classList.toggle('on',i===leaf));const l=$('leaf');l.textContent=`${leaf+1}/${n}`;l.setAttribute('aria-label',T`Seite ${leaf+1} von ${n}: ${tale?T('Wie alles begann'):RULEBOOK[leaf][0]}`);const[a,b]=document.querySelectorAll('.pager button');a.disabled=!leaf;b.disabled=leaf===n-1;if(tale){const end=leaf===n-1;tale.textContent=S.st?T('Schließen'):end?T('Los geht’s'):T('Überspringen');tale.classList.toggle('go',!!S.st||end)}}
+function turnLeaf(d){const n=RULEBOOK.length;leaf=Math.max(0,Math.min(n-1,leaf+d));document.querySelectorAll('.book section').forEach((e,i)=>e.classList.toggle('on',i===leaf));const l=$('leaf');l.textContent=`${leaf+1}/${n}`;l.setAttribute('aria-label',T`Seite ${leaf+1} von ${n}: ${RULEBOOK[leaf][0]}`);const[a,b]=document.querySelectorAll('.pager button');a.disabled=!leaf;b.disabled=leaf===n-1}
 document.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d&&$('dlg').open&&document.querySelector('.book'))turnLeaf(d)});
 
 /* Sprüche der Gegner. chat zwischendurch, ouch nach einem harten Treffer von dir, hit nach einem eigenen, win und lose am Ende (aus Sicht des Gegners) */
@@ -1246,7 +1238,7 @@ function stats(){const z=S.sz,row=(i,n,v)=>`<li>${i}<span>${n}</span><b>${v}</b>
  dialog(`<h2>${T`Statistik`}</h2><div class="stat">${teil(T`Duelle`,[row(icon('crown'),T`Siege`,z.w),row(icon('broken'),T`Niederlagen`,z.l),row(icon('flag'),T`Aufgegeben`,z.a),row(icon('moon'),T`Rekord in der Endlosnacht`,S.nb),row(icon('pals'),T`Duelle zu zweit`,z.z)])}${teil(T`Gekaufte Booster`,[row(img('super'),T`Mitternachtssnack`,z.b),row(img('wolf'),T`Waldtierchen`,z.h)])}${teil(T`Gesammelt`,[row(icon('cards'),T`Verschiedene Karten`,`${got()}/${KEYS.length}`),row(icon('puzzle'),T`Gelöste Rätsel`,`${quizzed()+quizzed(1)}/${K.RIDDLES.length+K.GROVES.length}`),row(icon('pokal'),T`Gewonnene Pokale`,`${Object.keys(CUPS).filter(k=>S.tp[k]).length}/${Object.keys(CUPS).length}`)])}</div>${z.ab?`<p class="fl">${T`Deine Kampagnensiege und dein Rekord von früher sind schon dabei. Alles andere bei Duellen und Boostern zählt seit dem ${new Date(z.ab+'T12:00').toLocaleDateString(S.la==='en'?'en-GB':'de-DE')}.`}</p>`:''}<button class="go" data-a="options">${T`Zurück`}</button>`)}
 // Spielchronik hinter der Versionsnummer: neuester Tag oben, [Tag, Überschrift, Stichworte]. Bei jeder größeren Neuerung ergänzen, dabei keine Überraschungen verraten. PLAN steht ausgegraut darüber
 const PLAN=['Kampagne „Der Friedhof“','Dritter Erzfeind','Mehr Talente'],CHRONIK=[
- ['29.12.2026','Post und Poesie',['Übungskampf','Blumengarten','Pilze','Monduhr','Noris kaltes Lädchen','Baumhaus','Freundschaft','Poesiebuch','Einzigartige Karten','Decks verschicken']],
+ ['29.12.2026','Post und Poesie',['Märchenbuch','Übungskampf','Blumengarten','Pilze','Monduhr','Noris kaltes Lädchen','Baumhaus','Freundschaft','Poesiebuch','Einzigartige Karten','Decks verschicken']],
  ['27.12.2026','Feinschliff und Erzfeinde',['Erzfeinde','Rätsel','Vitrine und Album','Notizbuch','Statistik']],
  ['26.12.2026','Das Spiel wächst',['Der Wald','Endlosnacht','Talente','Glitzerkarten','Zu zweit','Musik']],
  ['25.12.2026','Der Anfang',['Karten','Booster','Fünf Gegner']]];T.list(PLAN,CHRONIK.map(z=>z[2]),CHRONIK);

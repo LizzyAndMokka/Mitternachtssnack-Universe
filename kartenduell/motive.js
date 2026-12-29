@@ -509,3 +509,159 @@ const SICHEL=['....hhhhhh....','..hhwwwwwwhh..','.hwwwhhhhwwwh.','.hww......hwwh
 const sichel=(b,X,Y)=>SICHEL.forEach((z,j)=>[...z].forEach((q,i)=>SF[q]&&b(SF[q],X+i,Y+j)));
 const sichelbild=()=>{const o=flaeche(14,15);sichel(o.b,0,0);return o.c};
 return{korb,sichelbild,lichtung,turmklein,waldrand,/* wo die Pilze unterm Baumhaus stehen */PILZE:[[117,112],[125,115],[133,112]],hand,PLATZ,BODEN,ARTEN,REGAL,TON,topfbild,blume,kannenbild,tuete,land,huegel,heimat,reihe,laden,film,DAUER,runde,RUNDE}})();
+/* Bilder für das Märchenbuch, 84×78 Punkte. Alles liegt im selben Raster wie die Spielfiguren (nichts vergrößert), Verläufe sind gerastert */
+window.MALE = (Q => {
+  const W = 84, H = 78, B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  const neu = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'), o = { c, x };
+    o.b = (f, a, b, w = 1, h = 1) => { x.fillStyle = f; x.fillRect(Math.round(a), Math.round(b), Math.round(w), Math.round(h)); };
+    // Raster: t(x,y) von 0 bis Anzahl Farben - 1, dazwischen entscheidet das Bayer-Muster
+    o.r = (F, X, Y, w, h, t) => { for (let y = Y; y < Y + h; y++) for (let a = X; a < X + w; a++) { const v = t(a, y); if (v < 0) continue; const n = Math.min(F.length - 1, Math.floor(v + (B[(y & 3) * 4 + (a & 3)] + .5) / 16)); if (F[n]) o.b(F[n], a, y); } };
+    o.e = (f, X, Y, u, v) => { for (let y = Math.floor(Y - v); y <= Y + v; y++) for (let a = Math.floor(X - u); a <= X + u; a++) if (((a + .5 - X) / u) ** 2 + ((y + .5 - Y) / v) ** 2 <= 1) o.b(f, a, y); };
+    o.i = (k, a, fuss, um) => { const m = Q[k]; x.save(); if (um) { x.translate(a + m.width, 0); x.scale(-1, 1); x.drawImage(m, 0, fuss - m.height); } else x.drawImage(m, a, fuss - m.height); x.restore(); };
+    o.s = (X, Y, F, z) => z.trim().split('\n').forEach((r, y) => [...r.trim()].forEach((q, a) => F[q] && o.b(F[q], X + a, Y + y)));
+    return o; };
+  // Bewegung: d(o,t) malt je Bild über den ruhigen Grund. an: kurz alle n Sekunden für d Sekunden, versetzt um v
+  const an = (t, n, d, v = 0) => (t + v) % n < d, sin = Math.sin;
+  // Dieselbe Figur mit geschlossenen Augen
+  const zuauge = k => { const m = Q[k], c = document.createElement('canvas'); c.width = m.width; c.height = m.height; const x = c.getContext('2d'); x.drawImage(m, 0, 0); const g = x.getImageData(0, 0, c.width, c.height), p = g.data, f = i => (p[i] << 16 | p[i + 1] << 8 | p[i + 2]).toString(16).padStart(6, '0'), l = [];
+    for (let i = 0; i < p.length; i += 4) if (p[i + 3] && f(i) === (k === 'cat0' ? '7fd4f7' : '1b1520')) l.push([i / 4 % c.width, i / 4 / c.width | 0]);
+    if (k === 'cat0') { const Y = l.map(q => q[1]), u = Math.min(...Y), v = Math.max(...Y), X = l.map(q => q[0]), a = Math.min(...X), b = Math.max(...X); for (let y = u - 1; y <= v + 1; y++) for (let e = a - 1; e <= b + 1; e++) { const i = (y * c.width + e) * 4; if (['7fd4f7', '1b1520', 'fffaf0', 'ffffff'].includes(f(i))) { x.fillStyle = '#4b2e2a'; x.fillRect(e, y, 1, 1); } } for (const e of [a, a + 1, b - 1, b]) { x.fillStyle = '#d8b08c'; x.fillRect(e, v, 1, 1); } }
+    else for (const [a, y] of l) { x.fillStyle = '#5d6378'; x.fillRect(a, y, 1, 1); } return c; };
+  const zz = {}, figur = (o, k, a, y, t, v = 0, um) => { const m = Q[k]; if ((k === 'cat0' || k === 'mouse0') && an(t, 5.3, .22, v)) { zz[k] ??= zuauge(k); o.x.drawImage(zz[k], a, y - m.height); } else o.i(k, a, y, um); };
+  const funkeln = (o, l, t) => l.forEach(([a, y], i) => { const v = (sin(t * 1.1 + i * 2.1) + 1) / 2; o.b(v > .75 ? '#fff3c4' : v > .4 ? '#8ea4dc' : '#4d5aa4', a, y); if (v > .93) for (const [p, q] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) o.b('#6d78c0', a + p, y + q); });
+  const zu = i => { const v = Math.sin(i * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+  const himmel = (o, h, r = 0) => { o.r(['#0b1238', '#141d52', '#1f2c70', '#33438f', '#5560ac', '#8478bd'], 0, 0, W, h, (a, y) => y / h * 5);
+    for (let i = 0; i < 46; i++) { const a = zu(i + r) * W | 0, y = zu(i * 1.7 + r + 9) * h * .72 | 0; o.b(i % 5 ? '#8ea4dc' : '#fff3c4', a, y); if (i % 15 === 0) { o.b('#c9d6ff', a - 1, y); o.b('#c9d6ff', a + 1, y); o.b('#c9d6ff', a, y - 1); o.b('#c9d6ff', a, y + 1); } } };
+  const mond = (o, X, Y) => { o.r([null, '#5a66b4', '#a99fd0'], X - 8, Y - 8, 58, 58, (a, y) => { const d = Math.hypot(a - X - 20.5, y - Y - 20.5); return d < 21 || d > 28 ? 0 : (28 - d) / 7 * 1.3; }); o.x.drawImage(Q.mond, X, Y); };
+  const wolke = (o, X, Y, f, g) => { for (const [a, b, w] of [[4, 0, 6], [2, 1, 13], [0, 2, 19], [3, 3, 20]]) o.b(b > 2 ? g : f, X + a, Y + b, w, 1); };
+  const haus = (o, X, Y, w, d, f, li, k) => { const g = w >> 1; for (let i = 0; i <= g; i++) { o.b(d, X + i - 1, Y - (i >> 1) - 1, w - 2 * i + 2, 1); } o.b(f, X, Y, w, 40); if (k) { o.b(d, X + w - 5, Y - 7, 3, 6); } for (const [a, b, v] of li) { o.b(v ? '#ffb85c' : '#ffd97a', X + a, Y + b, 3, 3); o.b(f, X + a + 1, Y + b, 1, 3); } };
+  // Dach mit runden Ziegeln
+  const dach = (o, y) => { o.b('#8f8fe0', 0, y, W, 1); o.b('#5b5bb0', 0, y + 1, W, 2); o.b('#34347c', 0, y + 3, W, 1); for (let r = 0, Y = y + 4; Y < H; r++, Y += 5) for (let X = -(r % 2) * 4; X < W; X += 8) { const v = zu(r * 31 + X); o.b(v > .75 ? '#5454a8' : v > .3 ? '#46469a' : '#3d3d8c', X, Y, 8, 5); o.b('#2a2a68', X, Y + 4, 8, 1); o.b('#2a2a68', X, Y + 3); o.b('#2a2a68', X + 7, Y, 1, 5); o.b('#6a6ac0', X + 1, Y, 5, 1); } };
+  const schatten = (o, X, Y, w) => { for (let a = 0; a < w; a++) for (let y = 0; y < 2; y++) if ((a + y) % 2 || y === 0 && a > 1 && a < w - 2) o.b('#0b123880', X + a, Y + y); };
+  const kiste = (o, X, Y) => { o.b('#7d4a5c', X, Y, 9, 14); o.b('#965d6e', X, Y, 3, 14); for (let j = 3; j < 14; j += 4) { o.b('#5e3547', X, Y + j, 9, 1); o.b('#5e3547', X + (j % 8 ? 3 : 6), Y + j - 3, 1, 3); } o.b('#b0798a', X - 1, Y - 2, 11, 2); o.b('#5e3547', X - 1, Y, 11, 1); };
+  const kueche = (o, h) => { for (let a = 0; a < W; a += 7) for (let b = 0; b < h; b += 7) { const g = (a / 7 + b / 7) % 2; o.b(g ? '#1f5661' : '#1a4853', a, b, 7, 7); o.b(g ? '#2a6a76' : '#23586a', a, b, 6, 1); } };
+  const C = { a: '#4b2e2a', b: '#ee9d94', c: '#f3dfbd', g: '#d3a97c', f: '#ff6b4a', z: '#d8b08c', i: '#e6cba2' }, M = { a: '#ee9d94', b: '#aeb4c4', d: '#ffd35c', e: '#fffaf0', z: '#5d6378', g: '#969db0' };
+  const SEITEN = [
+    // Mokka allein auf dem Dach
+    () => { const o = neu(); himmel(o, 58); mond(o, 33, 7); haus(o, -4, 47, 17, '#161b4c', '#1d2560', [[7, 4], [11, 4, 1]], 1); haus(o, 16, 50, 13, '#121742', '#1a2158', [[4, 3]]); haus(o, 67, 46, 20, '#161b4c', '#1d2560', [[4, 4, 1], [10, 4]], 1); haus(o, 55, 51, 12, '#121742', '#1a2158', [[5, 2]]);
+      dach(o, 57); kiste(o, 9, 45);
+      schatten(o, 46, 58, 16); return { c: o.c, d(o, t) { funkeln(o, [[8, 9], [23, 5], [79, 14], [28, 30], [5, 32]], t); wolke(o, 2 + Math.round(sin(t * .16) * 4), 20, '#6d78c0', '#4d5aa4'); wolke(o, 61 + Math.round(sin(t * .13 + 1) * 5), 33, '#8f8fd0', '#6d78c0');
+        for (let i = 0; i < 5; i++) { const v = (t * .13 + i / 5) % 1, w = v < .15 ? 2 : v > .8 ? 2 : 4, a = 12 + v * 9 + sin(v * 9 + i) * 1.4, y = 41 - v * 21; o.b(v > .7 ? '#6d78c0' : '#b9b4e0', a, y, w, 2); if (v < .7) o.b('#8f8fd0', a, y + 2, w - 1, 1); }
+        figur(o, 'cat0', 46, 59, t); } }; },
+    // Die Maus in der Teetasse, Mokka schaut um die Ecke
+    () => { const o = neu(); kueche(o, 54);
+      o.b('#7a4a2a', 45, 5, 32, 31); o.b('#b9773c', 45, 5, 31, 30); o.b('#8c5530', 47, 7, 28, 27); o.r(['#0f1846', '#1f2c70', '#3a4a98'], 48, 8, 26, 25, (a, y) => (y - 8) / 25 * 2); for (const [a, b] of [[51, 11], [56, 17], [70, 24], [52, 27], [64, 29]]) o.b('#c9d6ff', a, b); o.e('#d9a441', 67, 15, 5, 5); o.e('#ffd97a', 66.4, 14.4, 4.2, 4.2); o.b('#d9a441', 65, 13, 2, 2); o.b('#b9773c', 60, 7, 2, 27); o.b('#b9773c', 47, 20, 28, 2); o.b('#d99a58', 43, 35, 36, 2); o.b('#7a4a2a', 43, 37, 36, 1);
+      o.b('#a9682a', 3, 21, 32, 2); o.b('#5b3327', 3, 23, 32, 1); for (const [a, h, f, d] of [[5, 9, '#d8705a', '#a84a3c'], [14, 7, '#e8c06a', '#b88a3c'], [22, 10, '#6fa8a0', '#46766f']]) { o.b(f, a, 21 - h, 7, h); o.b(d, a + 5, 21 - h, 2, h); o.b('#fff3cf', a + 1, 21 - h + 3, 4, 3); o.b('#c9a070', a + 1, 20 - h, 5, 1); }
+      // Mondlicht fällt schräg auf den Tisch
+      for (let y = 38; y < H; y++) for (let a = 0; a < W; a++) { const l = 46 - (y - 38) * .55, r = 76 - (y - 38) * .55; if (a > l && a < r && (a + y) % 2 === 0 && y < 54) o.b('#3f8290', a, y); }
+      o.b('#c98a52', 0, 54, W, 1); o.b('#8f5a38', 0, 55, W, 1); for (let y = 56; y < H; y++) for (let a = 0; a < W; a++) { const l = 36 - (y - 56) * .9, r = 72 - (y - 56) * .9, hell = a > l && a < r, f = (y - 56) % 6 === 5 || (y > 56 && a === ((y - 56) / 6 | 0) * 29 % 60 + 12); o.b(hell ? f ? '#5f5a86' : (a + y) % 2 && (a < l + 4 || a > r - 4) ? '#6e4a4a' : '#7d789e' : f ? '#4a2a2c' : zu(a * 3 + (y >> 1) * 57) > .93 ? '#5a3636' : '#6b4038', a, y); }
+      // Mokka am Tischrand, nur bis zur Nase
+      schatten(o, 43, 67, 18); return { c: o.c, d(o, t) { for (let i = 0; i < 12; i++) { const v = (t * (.09 + zu(i) * .05) + zu(i + 4)) % 1, a = Math.round(48 + zu(i + 20) * 25 + sin(t * .7 + i) * 1.2), y = Math.round(8 + v * 24); if (a !== 60 && a !== 61 && a > 47 && a < 74 && y !== 20 && y !== 21) o.b('#e8f0ff', a, y); }
+        const h = an(t, 9, 1.6, 2) ? 3 : 0; o.x.save(); o.x.beginPath(); o.x.rect(0, 0, W, 54); o.x.clip(); figur(o, 'cat0', 8, 59 + h, t, 1); o.x.restore(); o.b('#f3dfbd', 9, 53, 4, 2); o.b('#f3dfbd', 17, 53, 4, 2); o.b('#4b2e2a', 9, 55, 4, 1); o.b('#4b2e2a', 17, 55, 4, 1);
+        const z = an(t, 2.8, 1.1); o.x.save(); o.x.beginPath(); o.x.rect(0, 0, W, 60); o.x.clip(); figur(o, 'mouse0', 45 + (z ? Math.floor(t * 9) % 2 : 0), 62, t, 3); o.x.restore(); o.i('cup', 44, 68);
+        if (z) for (const [a, b] of [[41, 53], [40, 56], [58, 52], [59, 55]]) o.b('#cfe8ff', a, b, 1, 2); } }; },
+    // Am Ofen eingerollt
+    () => { const o = neu(); o.b('#33204a', 0, 0, W, H); for (let a = 0; a < W; a += 8) for (let b = 0; b < 52; b += 8) { o.b('#422a5c', a + 3 + (b / 8 % 2) * 4, b + 3, 2, 2); }
+      o.b('#4a2c3c', 0, 52, W, 26); for (let b = 52; b < H; b += 5) { o.b('#3a2030', 0, b, W, 1); o.b('#3a2030', (b * 7) % 60 + 8, b, 1, 5); o.b('#3a2030', (b * 13) % 70 + 5, b, 1, 5); }
+      // Kamin
+      o.b('#6e5a78', 26, 12, 34, 41); for (let r = 0, y = 12; y < 53; r++, y += 5) for (let a = 26 - (r % 2) * 4; a < 60; a += 8) { const l = Math.max(26, a), e = Math.min(60, a + 7); if (e > l) o.b(zu(r * 9 + a) > .5 ? '#7d688a' : '#8b7698', l, y, e - l, 4); } o.b('#a9682a', 22, 9, 42, 3); o.b('#d99a58', 22, 9, 42, 1); o.b('#5b3327', 22, 12, 42, 1);
+      o.b('#1a0f1e', 33, 26, 20, 27); o.b('#1a0f1e', 35, 24, 16, 2); o.b('#1a0f1e', 37, 23, 12, 1);
+      o.r(['#1a0f1e', '#5a1f22', '#a83a24'], 33, 27, 20, 26, (a, y) => Math.max(0, 2.2 - Math.hypot((a - 43) / 9, (y - 50) / 13) * 1.6));
+      o.i('cup', 28, 9); o.i('cheese', 44, 9, true);  o.b('#ffd97a', 53, 1, 2, 2); o.b('#fff3cf', 53, 3, 2, 6);
+      // Feuerschein und Teppich
+      o.r([null, '#8a4a44', '#b8683e'], 0, 53, W, 25, (a, y) => Math.max(0, 1.9 - Math.hypot((a - 43) / 24, (y - 53) / 15)));
+      o.e('#2f6d7a', 43, 67, 33, 9.5); o.e('#e6f4ee', 43, 67, 30.5, 8); o.e('#ab4936', 43, 67, 29.5, 7.2); o.r([null, '#d9744a'], 14, 58, 58, 17, (a, y) => ((a - 43) / 29) ** 2 + ((y - 67) / 7) ** 2 < 1 ? Math.max(0, 1 - Math.hypot((a - 43) / 24, (y - 58) / 10)) : -1);
+return { c: o.c, d(o, t) {
+        // Flammen: jede Zeile wiegt sich ein wenig, oben mehr als unten
+        const F = { r: '#e8502c', o: '#ff9a3c', y: '#ffe07a', w: '#fff6d0' }, w = Math.floor(t * 7) / 7; '......r......\n......rr.....\n.....rrr.....\n..r..rorr....\n..r.rroor..r.\n..rrroorr.rr.\n.rrooroorrrr.\n.rooooooorror\nrroyyoooyooor\nrroyyyooyyoor\nrooyyyyyyyyor\nroyywwyywyyor\nroyywwwwwyyor\n.oyywwwwwyoo.\n..oyywwwyyo..'.split('\n').forEach((q, y) => { const h = Math.round(sin(w * 5 + y * .75) * (14 - y) / 9); [...q].forEach((f, a) => F[f] && o.b(F[f], 37 + a + h, 32 + y)); }); o.b('#6b3a22', 35, 47, 16, 3); o.b('#8f5230', 35, 47, 16, 1); o.b('#4b2818', 38, 50, 11, 2);
+        for (let i = 0; i < 3; i++) { const v = (t * .35 + i / 3) % 1; if (v < .6) o.b(v < .3 ? '#ffe07a' : '#e8502c', 40 + zu(i + Math.floor(t * .35 + i / 3) * 3) * 7 + sin(v * 8), 38 - v * 20); }
+        const X = 28, Y = 55, atem = sin(t * 1.25), u = atem > .2 ? 1 : 0, v = atem < -.5 ? 1 : 0; o.e(C.g, X + 18, Y + 9, 11.5, 6.5); o.e(C.c, X + 17.6, Y + 8 - (u ? .5 : 0), 10.8, 5.6 + (u ? .4 : 0)); o.e(C.i, X + 20, Y + 10, 6, 3);
+        o.s(X + 12, Y - 1 + u, M, '..aa..aa.\n.baabbaa.\n.bbbbbbb.\n.bbbbbbb.\n.bzzbzzb.\n.bbbabbb.\n.ddddddd.\n.bbbbbeee\nbbbbbbeee');
+        o.s(X, Y - 3 + v, C, '..aa........aa\n..aba......aba\n..abbaccccabba\n..acccccccccca\n..cccaaaaaaccc\n..ccaaaaaaaacc\n..ccazzaazzacc\n..ccaaabbaaacc\n..cccaaaaaaccc\n...ccaaaaaacc.\n...cccccccccc.\n..ffffffffffff');
+      o.b(C.c, X + 3, Y + 9, 10, 5); o.b(C.a, X + 4, Y + 13, 4, 2); o.b(C.a, X + 10, Y + 13, 4, 2); o.b(C.a, X + 24, Y + 11, 5, 3); o.b(C.a, X + 14, Y + 13, 12, 2); o.b(C.a, X + 13, Y + 12, 2, 2);
+        for (const [i, a] of [[0, 57], [1, 23]]) { const p = (t * .11 + i * .5) % 1, y = Math.round(46 - p * 22), x = a + Math.round(sin(p * 7 + i) * 2); if (p < .12 || p > .9) { o.b('#ffa09a', x + 2, y + 2, 2, 1); } else if (i) { o.b('#ffa09a', x, y, 2, 1); o.b('#ffa09a', x + 3, y, 2, 1); o.b('#ffa09a', x, y + 1, 5, 1); o.b('#ffa09a', x + 1, y + 2, 3, 1); o.b('#ffa09a', x + 2, y + 3); } else o.i('heart', x, y + 4); } } }; },
+    // Der offene Kühlschrank
+    () => { const o = neu(); kueche(o, 58); o.b('#0b1238b0', 0, 0, W, H); o.b('#1c2247', 0, 58, W, 20); for (let a = -20; a < W; a += 10) for (let y = 58; y < H; y++) o.b('#141a3a', a + (y - 58) * .5, y); for (let b = 58; b < H; b += 7) o.b('#141a3a', 0, b, W, 1);
+      // Licht
+      o.r([null, '#2f6a70', '#6f9c86', '#c9cf98'], 0, 8, 47, 50, (a, y) => { const l = 47 - a, m = Math.abs(y - 38) / (16 + l * .62); return m > 1 ? 0 : Math.max(0, (1 - l / 52) * 2.6 * (1.15 - m * .6)); });
+      o.r([null, '#4a5a72', '#8f9a86', '#e0d9a0'], 0, 58, 62, 20, (a, y) => { const l = 50 - a, d = y - 58; return a > 50 + d * .3 || a < 50 - 52 + d * .2 ? 0 : Math.max(0, (1 - Math.max(0, l) / 54) * 2.8 - d * .05); });
+      // Kühlschrank
+      o.b('#5e8794', 46, 3, 36, 59); o.b('#8fb9c4', 46, 3, 34, 57); o.b('#fff3cf', 49, 6, 28, 51); o.r(['#fff9e6', '#ffeebb'], 49, 6, 28, 51, (a, y) => (a - 49) / 28); for (const y of [22, 38]) { o.b('#a9c9c8', 49, y, 28, 1); o.b('#dceef0', 49, y + 1, 28, 1); } o.b('#c9dcd4', 49, 48, 28, 9); o.b('#a9c9c8', 49, 48, 28, 1); o.b('#a9c9c8', 62, 48, 1, 9); o.b('#8fb9c4', 55, 51, 4, 1); o.b('#8fb9c4', 68, 51, 4, 1); o.b('#46766f', 48, 60, 5, 2); o.b('#46766f', 73, 60, 5, 2);
+      o.b('#6f9aa8', 78, 3, 6, 59); o.b('#b5d3d8', 78, 3, 1, 57); o.b('#dceef0', 80, 24, 2, 9);
+      o.i('super', 50, 22); o.i('cheese', 66, 22); o.i('nigiri_1', 50, 38); o.i('maki_0', 63, 38); o.b('#d8705a', 51, 43, 5, 5); o.b('#fff3cf', 51, 44, 5, 2); o.b('#a84a3c', 52, 42, 3, 1); o.b('#7ab86a', 66, 45, 8, 3); o.b('#a6d88a', 67, 44, 5, 2);
+      // lange Schatten
+      for (let k = 0; k < 14; k++) { o.b('#141a3a', 14 - k, 70 + k * .35, 6, 2); o.b('#141a3a', 32 - k, 71 + k * .3, 4, 2); }
+      return { c: o.c, d(o, t) { for (let i = 0; i < 9; i++) { const v = (t * .12 + i / 9) % 1; if (v < .8) o.b(v < .4 ? '#e6f4ee' : '#8fb9b0', 48 - v * 22 + sin(i * 4) * 2, 60 + zu(i) * 6 + v * 5, v < .3 ? 3 : 2, 1); }
+        const g = an(t, 4.6, .9) ? Math.abs(sin((t % 4.6) / .9 * Math.PI * 2)) * 2.4 : 0; figur(o, 'cat0', 14, 71, t, 2); figur(o, 'mouse0', 32, 72 - Math.round(g), t, 4); const f = (t % 5) / .8; if (f < 1) { const l = f < .3 || f > .7 ? 1 : 2; o.b('#ffffff', 74 - l, 15, l * 2 + 1, 1); o.b('#ffffff', 74, 15 - l, 1, l * 2 + 1); } } }; },
+    // Die Nachbarschaft spielt mit
+    () => { const o = neu(); himmel(o, 40, 5); o.b('#ffd97a', 11, 7, 5, 1); o.b('#ffd97a', 10, 8, 4, 1); o.b('#ffd97a', 9, 9, 3, 5); o.b('#ffd97a', 10, 14, 4, 1); o.b('#ffd97a', 11, 15, 5, 1);
+      for (let a = 0; a < W; a++) { const h = 28 + Math.sin(a / 6) * 3 + Math.sin(a / 2.3) * 1.5; o.b('#16314a', a, h, 1, 20); } for (let a = 0; a < W; a++) { const h = 34 + Math.sin(a / 5 + 2) * 2; o.b('#1c4450', a, h, 1, 20); }
+      o.r(['#2f7a4c', '#26653f', '#1d4f35', '#173f30'], 0, 38, W, 40, (a, y) => Math.min(3, Math.max(0, Math.hypot((a - 42) / 40, (y - 58) / 22) * 2.2))); for (let i = 0; i < 60; i++) { const a = zu(i + 3) * W | 0, y = 40 + zu(i * 2.3) * 37 | 0; o.b('#4a9a5c', a, y, 1, 2); o.b('#3b8a50', a + 1, y + 1); }
+      // Baum mit Laternen
+      o.b('#4b2e2a', 72, 6, 7, 38); o.b('#6b4226', 73, 6, 3, 38); o.b('#4b2e2a', 70, 42, 11, 3); for (const [a, y, u, v] of [[76, 6, 15, 9], [64, 3, 11, 7], [84, 13, 9, 8]]) { o.e('#1a4a3a', a, y, u, v); o.e('#26653f', a - 1, y - 2, u - 3, v - 3); } for (let i = 0; i < 22; i++) o.b('#3b8a50', 55 + zu(i) * 28, zu(i + 7) * 13, 2, 1);
+      const seil = a => 15 + 7 * Math.sin((a) / 62 * Math.PI); for (let a = 0; a < 62; a++) o.b('#0b1238', a, seil(a)); 
+      // Decke mit Karten
+      o.e('#7e2f2a', 42, 60, 25, 9.5); o.e('#e9c78f', 42, 59, 25, 9.5); o.e('#ab4936', 42, 59, 23.5, 8.4); for (let a = 20; a < 64; a += 4) o.b('#c96a4c', a, 59, 2, 1);
+      for (const [a, y, f] of [[28, 54, '#7fd4f7'], [36, 58, '#ffd35c'], [44, 54, '#ff8fa8'], [52, 57, '#7ab86a']]) { o.b('#2f6d7a', a, y, 7, 8); o.b('#fff6df', a + 1, y + 1, 5, 6); o.b(f, a + 2, y + 2, 3, 3); o.b('#0b123860', a, y + 8, 7, 1); }
+      const L = [['wolf', 15, 50], ['uhu', 33, 47], ['lynx', 53, 50], ['hero3', 1, 61], ['hero2', 69, 61, 1], ['eddi', 4, 74], ['cat0', 20, 77], ['mouse0', 37, 77], ['hero1', 50, 77], ['friend2', 69, 74, 1]]; for (const [k, a, y] of L.slice(0, 5)) schatten(o, a, y - 1, 14);
+      return { c: o.c, d(o, t) { funkeln(o, [[31, 6], [55, 5], [4, 20], [44, 9]], t); for (const [a, f, g] of [[8, '#ff8a5c', '#ffd0a0'], [21, '#ffd35c', '#fff3c4'], [34, '#ff8fa8', '#ffd0dc'], [47, '#7fd4f7', '#dff4ff']]) { const y = seil(a) + 1; const h = Math.round(sin(t * .9 + a) * .8); o.b('#4b2e2a', a - 1, y, 3, 1); o.b(f, a - 2 + h, y + 1, 5, 5); o.b(g, a - 1 + h, y + 2, 2, sin(t * 1.7 + a * 3) > .4 ? 4 : 3); o.b('#4b2e2a', a - 1 + h, y + 6, 3, 1); }
+        L.forEach(([k, a, y, u], i) => figur(o, k, a, y - (an(t, 6.4, .45, i * 2.3) ? 1 : 0), t, i * 1.7, u));
+        for (let i = 0; i < 7; i++) { const v = sin(t * .8 + i * 2.4); if (v > -.2) { const a = 8 + zu(i) * 66 + sin(t * .33 + i * 5) * 5, y = 30 + zu(i + 9) * 32 + sin(t * .47 + i * 3) * 4; o.b(v > .5 ? '#f2ffb0' : '#a8d060', a, y); if (v > .8) o.b('#a8d060', a + 1, y); } } } }; },
+    // Alle auf dem Dach
+    () => { const o = neu(); himmel(o, 58); mond(o, 21, 5); haus(o, -6, 50, 15, '#161b4c', '#1d2560', [[8, 2]]); haus(o, 72, 48, 18, '#161b4c', '#1d2560', [[4, 3, 1]], 1);
+      dach(o, 57); const L = [['hero3', 1], ['eddi', 15], ['cat0', 27], ['mouse0', 41], ['friend2', 52], ['hero2', 62, 1]]; for (const [k, a] of L) schatten(o, a, 58, Q[k].width);
+      return { c: o.c, d(o, t) { funkeln(o, [[10, 7], [76, 13], [68, 36], [14, 34]], t); wolke(o, 1 + Math.round(sin(t * .15) * 4), 12, '#6d78c0', '#4d5aa4'); wolke(o, 63 + Math.round(sin(t * .12 + 2) * 5), 24, '#8f8fd0', '#6d78c0');
+        const p = (t % 9) / 1.1; if (p < 1) for (let i = 0; i < 9; i++) o.b(i < 2 ? '#fff3c4' : i < 5 ? '#ffe9a3' : '#8ea4dc', 80 - p * 26 + i, 2 + p * 15 - i * .6);
+        L.forEach(([k, a, u], i) => figur(o, k, a, 59 - (an(t, 5.6, .45, i * 1.9) ? 1 : 0), t, i * 1.3, u));
+        for (const [a, y, f] of [[38, 53, '#ffd35c'], [50, 54, '#ff8fa8'], [24, 54, '#7fd4f7']]) { o.b('#2f6d7a', a, y, 4, 5); o.b('#fff6df', a + 1, y + 1, 2, 3); o.b(f, a + 1, y + 1, 2, 2); } } }; }
+  ];
+  /* Ein Bild zum Ansehen: c Leinwand, t(s) malt den Augenblick s in Sekunden */
+  const bild = i => { const s = SEITEN[i](), o = neu(); const t = v => { o.x.drawImage(s.c, 0, 0); s.d(o, v); }; t(0.6); return { c: o.c, t }; };
+  /* Einband: Nachtblauer Stoff mit goldener Stickerei. Größe w×h Punkte */
+  const EINBAND = (w, h, quer) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'), b = (f, a, y, u = 1, v = 1) => { x.fillStyle = f; x.fillRect(Math.round(a), Math.round(y), u, v); };
+    b('#26306e', 0, 0, w, h); for (let y = 0; y < h; y++) for (let a = 0; a < w; a++) if ((a + y * 2) % 4 === 0) b('#2d387c', a, y); b('#1a2254', 0, 0, 7, h); for (let y = 0; y < h; y++) if (y % 2) b('#222b64', 2, y, 3, 1); b('#3d4a98', 7, 0, 1, h); b('#141a44', w - 1, 0, 1, h); b('#141a44', 0, h - 1, w, 1);
+    const G = '#ffd35c', D = '#d99a2c'; for (let a = 12; a < w - 5; a++) if (a % 4 < 3) { b(G, a, 4); b(G, a, h - 5); } for (let y = 4; y < h - 4; y++) if (y % 4 < 3) { b(G, 11, y); b(G, w - 5, y); }
+    const stern = (a, y) => { b(G, a, y - 2, 1, 5); b(G, a - 2, y, 5, 1); b('#fff3c4', a, y); }; for (const [a, y] of [[16, 9], [w - 10, 9], [16, h - 10], [w - 10, h - 10]]) stern(a, y);
+    const X = quer ? 48 : (w + 7) >> 1, Y = quer ? h >> 1 : Math.round(h * .56); for (let y = -21; y <= 21; y++) for (let a = -21; a <= 21; a++) { const d = Math.hypot(a, y); if (d <= 21 && d > 19.4 && (a + y + 80) % 3) b(G, X + a, Y + y); }
+    x.drawImage(Q.cat0, X - 12, Y - 5); x.drawImage(Q.mouse0, X + 3, Y + 1); for (let a = -15; a < 16; a++) b(a % 3 ? G : D, X + a, Y + 10); stern(X + 9, Y - 10); b(G, X - 9, Y - 12); b(G, X - 2, Y - 14); b(G, X + 3, Y - 8); return c; };
+  return { SEITEN, bild, EINBAND, W, H };
+});
+/* Märchenbuch zum Blättern: tippen, wischen oder die Seite mit dem Finger ziehen. Q: Figuren als Leinwände, seiten: [[Bild, HTML]], blatt: Ton beim Umblättern. Steht so in beiden Spielen */
+window.MAERCHEN=(host,{Q,titel,seiten,knopf,calm,blatt,ende})=>{
+ const M=MALE(Q),neu=(t,k,...n)=>{const e=document.createElement(t);if(k)e.className=k;e.append(...n);return e},html=t=>{const d=neu('template');d.innerHTML=t;return[...d.content.childNodes]},N=seiten.length;
+ if(!document.getElementById('mbstil')){const s=neu('style');s.id='mbstil';s.textContent=`.mb{position:absolute;inset:0;overflow:hidden;background:#0b1238;color:#3b2f5c;user-select:none;-webkit-user-select:none;touch-action:none;text-align:left;font-family:VT323,ui-monospace,monospace;-webkit-tap-highlight-color:transparent}
+.mb canvas{image-rendering:pixelated;display:block}.mb>canvas{position:absolute;inset:0;width:100%;height:100%}.mb-raum{position:absolute;inset:0;display:grid;place-items:center;perspective:1700px}
+.mb-buch{position:relative;width:calc(var(--mw)*var(--z));height:calc(var(--mh)*var(--z));transform-style:preserve-3d;transition:transform .8s steps(12)}
+.mb-bl{position:absolute;inset:0;transform-origin:0 50%;transform-style:preserve-3d;transition:transform .8s steps(12);cursor:pointer}.mb.zieht .mb-bl{transition:none}
+.mb-s{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}.mb-h{transform:rotateY(180deg)}
+.mb-in .mb-s{inset:calc(3*var(--z)) calc(3*var(--z)) calc(3*var(--z)) 0;background:#f8eed3}.mb-in .mb-h{inset:calc(3*var(--z)) 0 calc(3*var(--z)) calc(3*var(--z))}
+.mb-s::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#5a3a5a55,#5a3a5a22 calc(2*var(--z)),#0000 calc(5*var(--z)));pointer-events:none}.mb-h::after{transform:scaleX(-1)}
+.mb-r{position:absolute;left:calc(2*var(--z));top:calc(2*var(--z));width:calc(86*var(--z));height:calc(80*var(--z));background:#c9b48f;padding:var(--z)}.mb-r canvas{width:100%;height:100%}
+.mb-t{position:absolute;left:calc(5*var(--z));right:calc(5*var(--z));top:calc(84*var(--z));bottom:calc(9*var(--z));display:grid;align-content:center;justify-items:center;gap:calc(3*var(--z));font-size:calc(6.5*var(--z));line-height:1.02}.mb .mb-t p{margin:0;width:100%;max-width:none;color:inherit;font-size:inherit;line-height:inherit;text-align:left}
+.mb-t p b{font:700 calc(7.6*var(--z))/1 "Pixelify Sans",monospace;color:#7a3b8f;display:block;margin-bottom:calc(1.4*var(--z))}
+.mb-n{position:absolute;left:0;right:0;bottom:calc(2.5*var(--z));text-align:center;font-size:calc(4.6*var(--z));line-height:1;color:#8a7458}.mb canvas.mb-e{position:absolute;right:0;bottom:0;width:calc(11*var(--z));height:calc(11*var(--z))}
+.mb .mb-ti{position:absolute;left:calc(14*var(--z));right:calc(7*var(--z));top:calc(17*var(--z));margin:0;padding:0;text-align:center;color:#ffd35c;font:700 calc(10.5*var(--z))/1 "Pixelify Sans",monospace;text-shadow:0 calc(.75*var(--z)) #141a44}.mb-ti small{display:block;font:400 calc(6.5*var(--z))/1 VT323,monospace;color:#c9d6ff;margin-top:calc(3*var(--z));text-shadow:none}
+.mb button,.mb a{font:inherit;border:0;cursor:pointer;min-height:0;box-shadow:none}.mb .mb-weg{position:absolute;right:12px;top:12px;z-index:5;background:#1f2c70;color:#c9d6ff;padding:9px 14px 11px;font-size:19px;line-height:1}
+.mb .mb-los{background:#ff6b4a;color:#3b1420;padding:calc(1.8*var(--z)) calc(6*var(--z)) calc(2.6*var(--z));font-size:calc(6.5*var(--z));line-height:1;box-shadow:inset 0 calc(-1*var(--z)) 0 #0003}
+.mb a{display:inline-flex;align-items:center;gap:calc(2*var(--z));background:#e6d6ae;color:#3b2f5c;padding:calc(1.4*var(--z)) calc(4*var(--z)) calc(2.2*var(--z));font-size:calc(5.8*var(--z));line-height:1;text-decoration:none;box-shadow:inset 0 calc(-.8*var(--z)) 0 #0002}.mb a img,.mb a canvas{width:auto;height:calc(9*var(--z));image-rendering:pixelated}
+.mb.quer .mb-t{left:calc(92*var(--z));right:calc(7*var(--z));top:calc(4*var(--z));bottom:calc(8*var(--z))}.mb.quer .mb-n{left:calc(88*var(--z))}
+@media(prefers-reduced-motion:reduce){.mb-bl,.mb-buch{transition:none}}`;document.head.append(s)}
+ const himmel=neu('canvas'),buch=neu('div','mb-buch'),raum=neu('div','mb-raum',buch),weg=neu('button','mb-weg',knopf),w=neu('div','mb',himmel,weg,raum);himmel.setAttribute('aria-hidden','true');weg.type='button';weg.onclick=()=>ende();host.replaceChildren(w);
+ const malt=(W,H,f)=>{const c=neu('canvas');c.width=W;c.height=H;c.style.cssText='width:100%;height:100%';const x=c.getContext('2d');f((f,a,y,u=1,v=1)=>{x.fillStyle=f;x.fillRect(a,y,u,v)});return c};
+ const vorsatz=(W,H,auf)=>malt(W,H,b=>{b('#26306e',0,0,W,H);b('#3b2a6b',3,3,W-3,H-6);for(let y=8,r=0;y<H-4;y+=12,r++)for(let a=8+r%2*7;a<W-2;a+=14)if((a+r)%3){b('#6a55a8',a,y-1,1,3);b('#6a55a8',a-1,y,3,1)}else{b('#6a55a8',a,y-2,3,1);b('#6a55a8',a-1,y-1,2,3);b('#6a55a8',a,y+2,3,1)}if(auf){b('#26306e',0,0,W,H);b('#d9c59a',0,3,W-2,H-6);b('#b89f78',W-3,3,1,H-6);b('#b89f78',0,H-4,W-2,1)}});
+ const ecke=()=>{const c=malt(11,11,b=>{for(let y=0;y<11;y++)for(let a=0;a<11;a++){const d=a+y;if(d===11)b('#b89f78',a,y);else if(d<11&&d>4&&a>0&&y>0&&d>=10-Math.min(a,y))b(d>8?'#d9c59a':'#e8d8b0',a,y)}});c.style.cssText='';c.className='mb-e';return c};
+ let n=0,z=0,quer=null,B=[],zug=null,vor=0;const bilder=seiten.map(([i])=>M.bild(i));
+ const baue=()=>{const W=quer?178:92,H=quer?86:150;buch.style.setProperty('--mw',W);buch.style.setProperty('--mh',H);w.classList.toggle('quer',quer);const bl=(v,h,k)=>neu('div','mb-bl '+k,neu('div','mb-s',...v),neu('div','mb-s mb-h',...h));
+  const t=neu('h2','mb-ti');t.innerHTML=titel;const e=M.EINBAND(W,H,quer);e.style.cssText='width:100%;height:100%';if(quer)t.style.cssText='left:calc(80*var(--z));top:calc(28*var(--z))';
+  B=[bl([e,t],[vorsatz(W,H)],'')];seiten.forEach(([,h],i)=>{const v=[neu('div','mb-r',bilder[i].c),neu('div','mb-t',...html(h)),neu('span','mb-n',i+1+'')];if(i<N-1)v.push(ecke());B.push(bl(v,[],'mb-in'))});
+  const u=neu('div','',vorsatz(W,H,true));u.style.cssText='position:absolute;inset:0;transform:translateZ(-4px)';buch.replaceChildren(u,...B)};
+ // Aufgeschlagen sind die ersten n Blätter. dreh: Winkel des Blattes, das gerade am Finger hängt
+ const setz=(k=-1,dreh=0)=>{B.forEach((b,i)=>{const um=i<n,o=um?i:B.length-i;b.style.zIndex=o;b.style.transform=`rotateY(${i===k?dreh:um?-180:0}deg) translateZ(${(um?-1:1)*o*.4}px)`;b.inert=i!==n});buch.style.transform=n&&!quer&&w.clientWidth>=184*z+40?`translateX(${46*z}px)`:'';weg.hidden=n===N&&!w.dataset.zu},geh=d=>{const v=Math.max(0,Math.min(N,n+d));if(v!==n){n=v;blatt?.(d);lebe(0,1)}setz()};
+ const mass=()=>{const b=w.clientWidth,h=w.clientHeight;if(!b)return;const q=b>h&&h<470;if(q!==quer){quer=q;baue()}z=Math.max(2,quer?Math.min(Math.floor((b-10)/178),Math.floor((h-8)/86)):Math.min(Math.floor((b-14)/92),Math.floor((h-(h>700?120:62))/150)));w.style.setProperty('--z',z+'px');himmel.width=Math.ceil(b/z);himmel.height=Math.ceil(h/z);const x=himmel.getContext('2d');for(let i=0;i<himmel.width*himmel.height/160;i++){const r=k=>{const v=Math.sin(i*k)*43758.5;return v-Math.floor(v)};x.fillStyle=i%5?'#33438f':'#8ea4dc';x.fillRect(r(12.9)*himmel.width|0,r(78.2)*himmel.height|0,1,1)}setz()};
+ const lebe=(t,sofort)=>{if(!n||calm)return;if(sofort||t-vor>70){vor=sofort?performance.now():t;bilder[n-1].t(vor/1e3)}},lauf=t=>{if(!w.isConnected)return aus();lebe(t);requestAnimationFrame(lauf)};
+ const tast=e=>{if(!w.isConnected)return;const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d||(e.key===' '||e.key==='Enter')&&!e.target.closest?.('.mb button,.mb a')){e.preventDefault();e.stopImmediatePropagation();geh(d||1)}},aus=()=>{removeEventListener('keydown',tast,true);removeEventListener('resize',mass)};
+ raum.onpointerdown=e=>{if(e.button||e.target.closest('button,a'))return;zug={x:e.clientX,y:e.clientY,d:0,t:e.timeStamp};raum.setPointerCapture?.(e.pointerId)};
+ raum.onpointermove=e=>{if(!zug)return;const d=e.clientX-zug.x;if(!zug.d){if(Math.abs(d)<9)return;zug.d=d<0?1:-1;zug.k=zug.d>0?n<N?n:-1:n-1;if(calm)zug.k=-1}zug.weg=d;if(zug.k<0)return;w.classList.add('zieht');const a=Math.max(0,Math.min(1,-d*zug.d/(buch.clientWidth*1.1)))*180;zug.a=a;setz(zug.k,-(zug.d>0?a:180-a))};
+ raum.onpointerup=e=>{if(!zug)return;const q=zug,d=e.clientX-q.x;zug=null;w.classList.remove('zieht');void buch.offsetWidth;if(!q.d)return Math.hypot(d,e.clientY-q.y)<12&&geh(n&&e.clientX-w.getBoundingClientRect().left<w.clientWidth*.3?-1:1);const flott=d*q.d<-24&&Math.abs(d)/(e.timeStamp-q.t)>.15;flott||Math.abs(d)>buch.clientWidth*.18&&d*q.d<0?geh(q.d):setz()};
+ raum.onpointercancel=()=>{zug=null;w.classList.remove('zieht');setz()};
+ addEventListener('keydown',tast,true);addEventListener('resize',mass);mass();requestAnimationFrame(()=>{mass();lauf(0)});w.tabIndex=-1;w.style.outline='none';w.focus({preventScroll:true});return{geh,w}};
