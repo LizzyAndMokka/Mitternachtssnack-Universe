@@ -648,8 +648,23 @@ function lukeoffen(){const o=flaeche(34,27),{b}=o;b('#161c3f',7,3,20,22);b('#586
  b('#6d7dc6',6,22,22,2);b('#8f9ee0',6,22,22,1);b('#161c3f',7,24,20,1);
  b('#8a4a30',13,17,8,1);b('#c9693f',13,16,8,2);b('#e08a5c',13,16,8,1);b('#b85a35',14,18,6,4);b('#d9784a',14,18,2,4);
  b('#3b8250',17,10,1,6);b('#3b8250',14,12,1,4);b('#3b8250',20,12,1,4);b('#5fa656',15,14,2,1);b('#5fa656',18,13,2,1);b('#5fa656',12,14,2,1);for(const[X,Y,f,d]of[[17,8,'#f9a8c4','#e0708f'],[14,10,'#fffaf0','#d9d3e6'],[20,10,'#d3b4f5','#a583d4']]){b(f,X-1,Y,3,3);b(f,X-1,Y-1);b(f,X+1,Y-1);b(d,X,Y+2,2,1)}return o.c}
+/* Herbst: Moos in der Dachrinne, 168 Punkte breit und nahtlos */
+function dachmoos(){const o=flaeche(168,9),{b}=o,F=['#4a6334','#6b8740','#8ba552','#aac06a'];
+ for(let x=0;x<168;x++){const w=x/168*6.283,g=2.3+Math.sin(w*5)*1.3+Math.sin(w*11+2)*1+Math.sin(w*23+1)*.8,y=Math.max(1,Math.min(Math.abs(x-84)<40?1+(x%13<5):4,Math.round(g)));b(F[0],x,7-y,1,y);if(y>1)b(F[1],x,7-y,1,y-1);if(y>2)b(F[2],x,7-y,1,1+(x%7<3));if(y>3&&x%5<2)b(F[3],x,7-y);if(x%19===4)b(F[1],x,7-y-1)}
+ b('#6d7dc6',0,7,168,1);b('#2a3370',0,8,168,1);for(const[X,w]of[[13,3],[52,2],[88,4],[131,3]]){b(F[1],X,7,w,1);b(F[0],X+(w>>1),8)}return o.c}
+/* Dachfenster mit Kürbislaterne */
+function lukekuerbis(){const o=flaeche(20,19),{b}=o;b('#161c3f',0,1,20,18);b('#5868b0',1,0,18,2);b('#7484cc',2,0,14,1);b('#4d5ca2',1,2,18,15);b('#2a2350',4,5,12,10);b('#4a3158',4,9,12,6);b('#6d7dc6',1,17,18,1);b('#8f9ee0',2,15,16,1);
+ b('#b85a22',5,9,10,6);b('#d9702a',6,8,8,7);b('#ef9440',6,9,2,4);b('#ef9440',9,8,2,2);b('#b85a22',8,8,1,7);b('#b85a22',11,8,1,7);b('#7f9a45',9,6,2,2);b('#ffe58a',7,10,2,2);b('#ffe58a',11,10,2,2);b('#ffe58a',7,13,6,1);b('#ffc94a',8,14,4,1);b('#d9702a',9,13);return o.c}
+/* Drachen am Baumhaus, 4 Bilder: er steigt und sinkt, der Schwanz weht */
+function drachen(tief){const w=74,h=44,o=flaeche(w*4,h);for(let n=0;n<4;n++){const dy=[0,1,2,1][n],b=(f,X,Y,a=1,c=1)=>o.b(f,n*w+X,Y,a,c),cx=16,cy=(tief?21:12)+dy;
+ for(let X=cx+1;X<w-1;X++){const t=(X-cx)/(w-2-cx),Y=Math.round(cy+(35-cy)*t+Math.sin(t*3.14)*(6-dy));b('#8f9cc8',X,Y)}
+ for(let y=-8;y<=10;y++){const v=Math.round(y<0?(8+y)*.9:(10-y)*.72);for(let x=-v;x<=v;x++)b(x<0?(y<0?'#e8694a':'#f0b04c'):(y<0?'#f0b04c':'#e8694a'),cx+x,cy+y)}
+ b('#fff3d6',cx,cy-8,1,1);b('#4a2230',cx-3,cy-2,1,2);b('#4a2230',cx+3,cy-2,1,2);b('#4a2230',cx-1,cy+2,3,1);b('#4a2230',cx-2,cy+1);b('#4a2230',cx+2,cy+1);b('#ffb9a0',cx-5,cy+1,2,1);b('#ffb9a0',cx+4,cy+1,2,1);
+ for(let i=0;i<13;i++){const X=cx-Math.round(i*.55)+Math.round(Math.sin(i*.8+n*1.57)*1.4),Y=cy+11+i;if(Y>=h)break;b('#c9b8e8',X,Y);if(i%5===3){const f=['#7fd0c4','#f0b04c','#e8694a'][i/5|0];b(f,X-2,Y-1,2,1);b(f,X-2,Y,1,1);b(f,X+1,Y-1,2,1);b(f,X+2,Y,1,1)}}}return o.c}
+/* Bodennebel: weiche Schwaden, nahtlos in der Breite */
+function dunst(k){const w=240,h=34,o=flaeche(w,h),{b}=o,D=k?[[40,20,44],[130,13,38],[196,23,40]]:[[18,15,40],[92,22,52],[170,12,46],[226,24,34]];for(const[X,Y,L]of D)for(let j=-6;j<=6;j++){const g=Math.round(L*(1-Math.abs(j)/8)+Math.sin(j*2.3+X)*6);for(const[f,z]of[['rgba(196,208,236,.24)',0],['rgba(214,224,246,.22)',9]]){const l=g-z*1.6-(z?Math.abs(j)*3:0);if(l<4||z&&Math.abs(j)>3)continue;for(let x=-l;x<l;x++)b(f,((X+Math.round(x)+Math.round(Math.sin(j+X)*5))%w+w)%w,Y+j)}}return o.c}
 /* Feiner Efeu wie an der Monduhr, klettert an den Dachseiten hoch. s = andere Seite */
-function dachranke(s){const o=flaeche(64,72),{b}=o,H=['lg.lg','ggggg','dgggd','.dgd.','..d..'],R=['lg.','ggd','.dd'],blatt=(z,X,Y,F)=>{for(const n of[0,1])z.forEach((l,y)=>[...l].forEach((q,x)=>{if(!F[q])return;if(n)b(F[q],X+x,Y+y);else b('#14323a',X+x-1,Y+y,3,1),b('#14323a',X+x,Y+y-1,1,3)}))},HELL=SAISON.he?{l:'#f0a444',g:'#cf5a30',d:'#8f3424'}:{l:'#7cc06a',g:'#3f8f52',d:'#2a6b45'},DUNK=SAISON.he?{l:'#d9702a',g:'#a83c2a',d:'#702a22'}:{l:'#5fa656',g:'#37804a',d:'#28603f'};
+function dachranke(s){const o=flaeche(64,72),{b}=o,H=['lg.lg','ggggg','dgggd','.dgd.','..d..'],R=['lg.','ggd','.dd'],blatt=(z,X,Y,F)=>{for(const n of[0,1])z.forEach((l,y)=>[...l].forEach((q,x)=>{if(!F[q])return;if(n)b(F[q],X+x,Y+y);else b('#14323a',X+x-1,Y+y,3,1),b('#14323a',X+x,Y+y-1,1,3)}))},HELL={l:'#7cc06a',g:'#3f8f52',d:'#2a6b45'},DUNK={l:'#5fa656',g:'#37804a',d:'#28603f'};
  const L=s?[[58,0,64,-.05,1.3],[52,22,26,-.75,2],[36,0,17,-.3,.5]]:[[5,0,60,.06,.4],[12,14,30,.7,3],[25,0,13,.35,1]],lage=([X,u,h,n,p],k)=>[X+Math.round(n*k+Math.sin(k/6+p)*1.7),71-u-k];
  for(const l of L)for(let k=0;k<l[2];k++){const[X,Y]=lage(l,k);b('#2a6b45',X,Y)}
  L.forEach((l,j)=>{for(let k=3,i=0;k<l[2];k+=5+(i*3+j*2)%4,i++){const[X,Y]=lage(l,k),li=(i+j)%2,g=(i*5+j)%3;g?blatt(H,li?X-5:X+1,Y-2,i%2?DUNK:HELL):blatt(R,li?X-3:X+1,Y-1,HELL)}});
@@ -666,7 +681,7 @@ function nadelbluete(f,d,c,ohne){if(SAISON.he){const o=flaeche(19,23),{b}=o,Z=['
 function geschenk(n,f){const o=flaeche(24,24),{b}=o;if(n===1)for(let Y=0;Y<24;Y++)for(let X=0;X<24;X++){if((X+Y)%12<3)b(f,X,Y)}
  else for(const[X,Y]of[[6,6],[18,18]]){b(f,X-2,Y,5,1);b(f,X,Y-2,1,5);if(n)for(const[p,q]of[[-2,-2],[2,-2],[-2,2],[2,2]])b(f,X+p,Y+q);else b(f,X-1,Y-1,3,3)}return o.c}
 function schleife(h,m,d){const o=flaeche(22,12),{b}=o;for(const s of[0,1]){const r=(f,X,Y,w,H)=>b(f,s?22-X-w:X,Y,w,H);r(m,1,1,7,7);r(m,0,2,9,5);r(h,1,2,6,1);r(d,3,4,5,2);r(m,5,8,4,2);r(d,4,10,3,2);r(m,3,10,3,1)}b(d,8,2,6,6);b(m,9,2,4,5);b(h,9,2,3,1);return o.c}
-return{topfton(f){topfton=f},flocken,kupfermond,blaetter,schildblust,firstblust,nest,lukeoffen,dachranke,vogel,nadelbluete,schildschnee,dachschnee,geschenk,schleife,korb,sichelbild,lichtung,turmklein,waldrand,/* wo die Pilze unterm Baumhaus stehen */PILZE:[[117,112],[125,115],[133,112]],hand,PLATZ,BODEN,ARTEN,REGAL,TON,topfbild,blume,kannenbild,tuete,land,huegel,heimat,reihe,laden,zapfen,feuer,kekse,loeffel,film,DAUER,runde,RUNDE}})();
+return{topfton(f){topfton=f},flocken,kupfermond,blaetter,schildblust,firstblust,dachmoos,lukekuerbis,drachen,dunst,nest,lukeoffen,dachranke,vogel,nadelbluete,schildschnee,dachschnee,geschenk,schleife,korb,sichelbild,lichtung,turmklein,waldrand,/* wo die Pilze unterm Baumhaus stehen */PILZE:[[117,112],[125,115],[133,112]],hand,PLATZ,BODEN,ARTEN,REGAL,TON,topfbild,blume,kannenbild,tuete,land,huegel,heimat,reihe,laden,zapfen,feuer,kekse,loeffel,film,DAUER,runde,RUNDE}})();
 /* Bilder für das Märchenbuch, 84×78 Punkte. Alles liegt im selben Raster wie die Spielfiguren (nichts vergrößert), Verläufe sind gerastert */
 window.MALE = (Q => {
   const W = 84, H = 78, B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
