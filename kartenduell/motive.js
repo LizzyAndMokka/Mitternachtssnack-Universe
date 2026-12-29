@@ -469,4 +469,8 @@ function film(c,t,X,wald,katze,maus){const{x,b}=pinsel(c),R=X<20?X+1:X-9;let me=
 const RUNDE=950;function runde(c,t,l,katze,maus){const{x,b}=pinsel(c),i=Math.min(l.length-1,t/RUNDE|0),s=t-i*RUNDE,X=l[i];tier(x,katze,KAT[0],KAT[1]+sprung(L(s,0,300))*5,27);tier(x,maus,MAU[0],MAU[1]+sprung(L(s,300,560))*5,17,1);
  const letzt=i===l.length-1,weg=letzt?weich(L(s,720,RUNDE)):0;weg?giess(x,ueber(X),KANNA,weg,0):giess(x,i?ueber(l[i-1]):KANNA,ueber(X),weich(L(s,0,300)),weich(L(s,300,400))*(1-weich(L(s,640,720))));
  if(s>400&&s<680)tropfen(b,X,s)}
-return{PLATZ,BODEN,ARTEN,REGAL,TON,topfbild,blume,kannenbild,tuete,land,huegel,heimat,reihe,laden,film,DAUER,runde,RUNDE}})();
+/* Was man mit dem Finger hält. z: a 'kanne' oder 'tuete', w Waldsamen, x y Ort, k 0 bis 1 wie weit gekippt, s Richtung, r Rütteln, m = Mitte des Topfs darunter; l = fallende Körner oder Tropfen [x, y, Art] */
+function hand(c,z,l){const{x,b}=pinsel(c);for(const[X,Y,f]of l)z.a==='kanne'?b(f%3?'#a9dcf5':'#e2f6ff',Math.round(X),Math.round(Y),1,2):b(f%2?'#e9c07a':'#8a5a35',Math.round(X),Math.round(Y),2,2);
+ x.save();if(z.a==='kanne'){x.translate(z.x-z.s*17*z.k-z.s*5*(1-z.k),z.y);x.scale(z.s,1);x.rotate(.55*z.k);kanne({b:(f,a,b,w=1,h=1)=>{x.fillStyle=f;x.fillRect(a,b,w,h)}},0,0)}
+ else{const q=tuete(z.w);x.translate(z.x,z.y);x.rotate(-2.3*z.k+z.r);x.drawImage(q,0,z.k>.6?5:0,24,30,-12,z.k>.6?-10:-15,24,30)}x.restore()}
+return{hand,PLATZ,BODEN,ARTEN,REGAL,TON,topfbild,blume,kannenbild,tuete,land,huegel,heimat,reihe,laden,film,DAUER,runde,RUNDE}})();
