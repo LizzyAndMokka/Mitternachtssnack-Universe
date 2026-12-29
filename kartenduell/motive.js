@@ -551,7 +551,7 @@ function lichtung(W,H,L,D,k){const o=flaeche(W,H),{x,b}=o,G=D+313,M=L+100,zuf=k=
  const w2=W+1>>1,h2=H+1>>1,g2=G>>1,z=flaeche(w2,h2),B=z.b,m=M>>1;for(let i=0;i<w2*(h2-g2)/SAISON.f(75,190);i++){const X=zuf(i+5)*w2|0,Y=g2+7+zuf(i*1.7+40)*Math.max(1,h2-g2-8)|0,f=i%3?SAISON.f('#35734a','#6480b6'):SAISON.f('#255a3a','#47619a');B(f,X,Y,1,2);B(f,X+2,Y,1,2);B(f,X+1,Y+1)}
  for(const[X,Y,r]of[[0,6,5],[-3,11,6],[1,17,7],[-4,24,7]]){z.rund(SAISON.f('#255a3a','#47619a'),m+X,g2+Y+1,r+1,1);z.rund('#8c9c93',m+X,g2+Y,r,1);B('#aebdb5',m+X-r+2,g2+Y-1,r*2-4,1)}
  for(let i=0;i<(SAISON.winter?0:w2/11);i++){const X=zuf(i*3.1+7)*w2|0,Y=g2-46+zuf(i*1.3+19)*58|0;if(Math.abs(X-m)<50&&Y<g2+30)continue;z.rund('rgba(200,255,150,.12)',X,Y,3);z.rund('rgba(200,255,150,.2)',X,Y,1);B('#eaffb0',X,Y)}
- if(SAISON.winter){for(let i=0;i<w2*(h2-g2)/260;i++)B(i%4?'#8ba5d3':'#dbe7f8',zuf(i*2.9+13)*w2|0,g2+7+zuf(i*1.3+77)*Math.max(1,h2-g2-8)|0);/* steht zwischen Pfad und Pilzplätzen, damit sie nichts verdeckt */schneekatze(B,m-17,g2+4)}
+ if(SAISON.winter){for(let i=0;i<w2*(h2-g2)/260;i++)B(i%4?'#8ba5d3':'#dbe7f8',zuf(i*2.9+13)*w2|0,g2+7+zuf(i*1.3+77)*Math.max(1,h2-g2-8)|0);/* neben Krümel, der sie gerade gebaut hat: Rollspur, übrige Schneekugel, Pilzplätze bleiben frei */B('#47619a',m+42,g2+23,9,1);B('#47619a',m+45,g2+25,8,1);z.rund('#b4c9e8',m+49,g2+21,3,2);z.rund('#f1f6ff',m+48,g2+20,2,2);schneekatze(B,m+29,g2+24)}
  x.drawImage(z.c,0,0,w2*2,h2*2);
  if(SAISON.winter){const u=(f,X,Y,w=1,h=1)=>b(f,L+X,D+Y,w,h);UHRSCHNEE(u)}return o.c}
 /* Schneekatze, X = links, Y = unten */
