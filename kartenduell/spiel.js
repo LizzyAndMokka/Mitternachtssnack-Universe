@@ -13,7 +13,7 @@ let zug0=null;addEventListener('touchstart',e=>{const t=e.touches[0];zug0=e.touc
 addEventListener('touchmove',e=>{if(!zug0||!e.cancelable||!document.querySelector('.duel')||e.target.closest?.('.log'))return;const t=e.touches[0],x=t.clientX-zug0[0],y=t.clientY-zug0[1];if(y<=0||y<Math.abs(x))return;for(let n=e.target;n?.nodeType===1;n=n.parentNode)if(n.scrollTop>0)return;e.preventDefault()},{passive:false});
 addEventListener('contextmenu',e=>{if(e.pointerType!=='mouse'&&!e.target.closest?.('input,.stgross'))e.preventDefault()});
 // Bei jeder Änderung hochzählen
-const VERSION='1.62.1',STAND='29.12.2026';
+const VERSION='1.63.0',STAND='29.12.2026';
 const SAVE='mokka-karten';
 /* Freundschaft. Nach FREUND Duellen (egal ob gewonnen) gibt es je ein Herz: neuer Gruß, Nüsse, Foto fürs Poesiebuch, Booster und zuletzt ein Geschenk fürs Baumhaus. GABEN in der Reihenfolge der Kampagnen: n Geschenk, w was das Tier dazu sagt, g die Grüße ab dem ersten und ab dem fünften Herz. Bilder und Plätze: STUBE in motive.js */
 const FREUND=[1,3,6,10,15],HERZNUSS=15,GABEN={
@@ -372,9 +372,9 @@ const hilfe=(wo,frage,antwort)=>{RAT[wo]=[frage,antwort];return`<button class="f
 const rat=(...a)=>(hilfe(...a),''),SEITENRAT={packs:'packs',cards:'karten',riddles:'raetsel',trade:'tausch',duo:'zwei'},
  // Seiten, auf denen sonst keine Erklärung steht
  SEITENTEXT={haus:()=>[T`Wie füllt sich das Baumhaus?`,T`Duelle und Blumen lassen eure Freundschaften wachsen. Wer fünf Herzen hat, bringt ein Geschenk mit. Du kannst alles hinstellen, wo du magst.`],
-  beet:()=>[T`Wie wächst hier etwas?`,T`Schüttle ein Samentütchen über einem leeren Topf und gieß einmal am Tag. Nach drei Tagen blüht es. Die Blumen kannst du verschenken.`],
+  beet:()=>[T`Wie wächst hier etwas?`,T`Schüttle ein Samentütchen über einem leeren Topf und gieß einmal am Tag. Nach drei Tagen glitzert es: Zieh die Sichel darüber, um zu ernten. Die Blumen kannst du über den Korb verschenken.`],
   lichtung:()=>[T`Was macht die Monduhr?`,T`Du kannst sie einmal am Tag aufziehen. Der Mond, bei dem sie stehen bleibt, gilt für deine nächste Endlosnacht.`],
-  laden:()=>[T`Was gibt es im Lädchen?`,T`Jeden Montag liegt ein anderer Teppich da. Einmal pro Woche kann Nori dir auch etwas färben.`],
+  laden:()=>[T`Was gibt es im Lädchen?`,T`Jeden Montag gibt es andere Teppiche, Töpfe und Halstücher. Einmal pro Woche kann Nori dir auch etwas färben.`],
   goals:()=>[T`Wie gehen die Aufgaben?`,T`Jeden Tag kommt ein Brief mit drei Aufgaben. Jede bringt ${TASKPAY} Nüsse. Für alle drei gibt es eine Glitzerkarte.`],
   cabinet:()=>[T`Was steht in der Vitrine?`,T`Hier sammelst du Pokale aus deinen Duellen. Im Album siehst du, welche Karten dir noch fehlen. Für beides gibt es Belohnungen.`],
   pets:()=>[T`Wie bekommst du neue Farben?`,T`Die meisten kaufst du mit Nüssen, Geschwister immer der Reihe nach. Andere bekommst du nur als Belohnung.`]};
@@ -579,6 +579,9 @@ let polished={},cabi='cups';
 const NHY=t=>t.replace(/(Nacht|Glitzer|Sammel|Blitz|Mäuse|Kratzer|Wald|Collector|Haares)(?=[a-zäöü]{4})/,'$1&shy;');
 const isDue=k=>S.tp[k]&&!S.tg[k],cupPay=k=>CUPPAY[TIER[k]]?nuts(CUPPAY[TIER[k]]):T('Glitzerkarte');
 // Glanz auf gewonnenen Pokalen: Ein Lichtstreif zieht schräg über das Metall, danach blitzt am Rand ein kleiner Stern
+/* In der Vitrine blitzt immer nur ein Pokal, dann ist kurz Ruhe. Die Reihenfolge mischt sich, und nur gewonnene sind dran: So bleibt der Abstand bei wenigen Pokalen gleich */
+let glanzzug=[],glanzalt='';
+setInterval(()=>{if(tab!=='cabinet'||G||calm||document.hidden||$('dlg').open)return;const da=[...document.querySelectorAll('.glas button:not(.open)')],k=b=>b.dataset.a;if(!da.length)return;glanzzug=glanzzug.filter(a=>da.some(b=>k(b)===a));if(!glanzzug.length){glanzzug=K.mix(da.map(k));if(glanzzug.length>1&&glanzzug[0]===glanzalt)glanzzug.push(glanzzug.shift())}glanzalt=glanzzug.shift();document.querySelector('.glas .blinkt')?.classList.remove('blinkt');const b=da.find(b=>k(b)===glanzalt);void b.offsetWidth;b.classList.add('blinkt')},3600);
 const glanz=k=>`<span class="pglanz" style="--p:url(${pics['ic-'+['pokal1','pokal2','pokal'][TIER[k]]]})" aria-hidden="true"></span>`;
 function cabinetPage(){const ks=Object.keys(CUPS).sort((a,b)=>TIER[b]-TIER[a]),pg=PAGES.filter((p,i)=>pageDone(i)&&!S.ap[i]).length,rt=(k,n,c)=>`<button role="tab" aria-selected="${cabi===k}" data-a="cabi:${k}">${n}${c?` (${c})`:''}</button>`;
  return`${banner('vt',T('Pokale und Album'),T('Vitrine'))}<div class="reiter" role="tablist">${rt('cups',T('Pokale'),due().length)}${rt('album',T('Album'),pg)}</div><div class="boden b-${cabi}">${cabi==='cups'?`<p class="lead mitte">${T`${ks.filter(k=>S.tp[k]).length} von ${ks.length} Pokalen gewonnen`}</p>
