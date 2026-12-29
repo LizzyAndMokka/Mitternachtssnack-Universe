@@ -168,7 +168,7 @@ const zerfall=(st=0)=>{MOOS=MOOSE[st];const c=C(84,36),x=c.getContext('2d');nach
  if(k===0)pilz(x,12,18,20,9,10,7,'rot',{g:1,gy:0,e:1,p:[[-7,4,3,2],[-2,1,3,2],[3,4,3,2],[7,6,2,1],[-3,6,2,1]]});
  if(k===1)pilz(x,12,18,20,6,14,8,'braun',{g:1,gy:1,e:2});
  if(k===2)pilz(x,12,18,16,11,8,6,'lila',{spitz:1,g:1,gy:0,e:1,p:[[-3,6,2,1],[1,4,1,1],[2,8,2,1],[-1,8,1,1],[-6,9,1,1]]});
- /* Gras wie an den Rändern der Bereiche: dichte Halme mit hellen Spitzen, für jeden Pilz in eigener Farbe */if(frei){const[sp,g1,g2]=[['#ffc2b0','#a83248','#c4485a'],['#ffe08a','#8a6420','#a87c2c'],['#b6f5ec','#1f7f8c','#2b9aa3']][k],H=[3,5,2,6,4,3,7,4,2,5,3,6],b=[5,7,4][k];for(let i=0;i<24;i++){const m=Math.min(i,23-i),v=Math.max(2,Math.min(H[(i*5+k*4)%12],m<2?m+2:9,Math.abs(i-11.5)<b+.6?1+(i*7+k)%3:9));R(x,i%2?g1:g2,i,20-v,1,v);R(x,sp,i,20-v)}}return c};
+ /* Dasselbe Gras wie an den Rändern der Bereiche (--rasen), für jeden Pilz in eigener Farbe. Vor dem Fuß bleibt es niedrig */if(frei){const[hell,tief]=[['#e8636b','#8f2740'],['#d9a441','#7d5618'],['#4cc3c4','#1d6d7c']][k],b=[5,7,4][k];for(let i=0;i<24;i++){const j=i+[0,17,5][k],q=[3,5,2,6,4,3,7,4,2,5,3,6][(j*5+(j>>2))%12],v=Math.abs(i-11.5)<b+.6?[0,0,2,2,3,3,4,4][q]:q+(q>5);R(x,tief,i,20-v,1,v);R(x,hell,i,20-v,1,v>5?3:v>2?2:1)}}return c};
 const kopf=st=>{const f=feind({st}),c=C(38,38);c.getContext('2d').drawImage(f,23,0,38,36,0,1,38,36);return c};
 return{tanz:st=>Array.from({length:12},(_,t)=>feind({t,st}).toDataURL()),alle:()=>({...Object.fromEntries(['','-2','-3','-gl'].flatMap((n,st)=>[['pilz'+n,kopf(st)],['pilz-gross'+n,feind({st})],['pilz-fall'+n,zerfall(st)]])),'pilz-zu':zu(),'tuepfel-gl':klein(0,1),'stoepsel-gl':klein(1,1),'schirmchen-gl':klein(2,1),tuepfel:klein(0),stoepsel:klein(1),schirmchen:klein(2)})}})();
 
@@ -796,7 +796,7 @@ const LEBEN=(()=>{const W='#ffffff',zu=(q,Y,...X)=>X.map(x=>['='+q,x,Y,2,1]);
   g.forEach((o,i)=>{aus.push(...stueck('fcTL',[...z4(n++),...z4(q.width),...z4(q.height),...z4(0),...z4(0),...z2(l[i][0]),...z2(1000),0,0]),...i?stueck('fdAT',[...z4(n++),...o.IDAT]):stueck('IDAT',o.IDAT))});aus.push(...stueck('IEND',[]));let s='';for(const b of aus)s+=String.fromCharCode(b);return'data:image/png;base64,'+btoa(s)}
  return{B,film,bild}})();
 // Glas voller Glitzer, 24×25 Punkte, n = Bild 0 bis 5: Der Glitzer schwappt
-window.GLITZERGLAS=n=>{const N='#1b1520',W='#fffaf0';const c=document.createElement('canvas'),x=c.getContext('2d'),r=(f,X,Y,w=1,h=1)=>{x.fillStyle=f;x.fillRect(X,Y,w,h)};c.width=24;c.height=25;
+window.GLITZERGLAS=n=>{const N='#1b1520',W='#fffaf0';const c=document.createElement('canvas'),x=c.getContext('2d'),r=(f,X,Y,w=1,h=1)=>{x.fillStyle=f;x.fillRect(X,Y,w,h)};/* breiter Rand, damit das ganze Glas samt Boden auf die Karte passt */c.width=28;c.height=25;x.translate(2,0);
  r('#a8692e',6,1,12,4);r('#d9a066',6,1,12,2);r('#f0c896',7,1,5,1);r('#8a5224',6,4,12,1);
  r('#8fd0ea',5,5,14,1);r('#8fd0ea',3,7,18,16);r('#8fd0ea',4,6,16,18);r('#5fa8cc',5,24,14,1);r('#d6f2fb',4,7,16,16);
  const F=['#ffb3d6','#ffc9a0','#ffe08a','#b9efb0','#a9d8ff','#cdbcff'];for(let y=10;y<24;y++)for(let X=4;X<20;X++){const wl=Math.round(Math.sin((X+n*2)/2.6)*1.1),i=y-10-wl;if(i<0)continue;r(F[Math.min(5,Math.floor(i*6/14))],X,y)}
