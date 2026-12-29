@@ -432,13 +432,14 @@ function heimat(nur){const o=flaeche(54,34),{x,b,rund}=o;if(!nur){b('#2f6b45',0,
  b('#e9c58d',20,12,17,9);for(let X=20;X<37;X+=4)b('#d3aa70',X,12,1,9);for(let i=0;i<7;i++){const w=21-i*3;b(i%2?'#3f9aa3':'#2f7c85',28-(w>>1),12-i,w,1)}b('#a86f3e',17,21,22,1);b('#8a5a35',23,14,5,5);b('#ffe690',24,15,3,3);b('#5f9ea6',31,15,4,6);b('#ffd35c',33,18);
  b('#a86f3e',18,22,1,9);b('#a86f3e',22,22,1,9);for(let y=23;y<31;y+=2)b('#c98f57',19,y,3,1);
  for(const[X,Y]of[[14,11],[21,3],[37,4],[45,12],[41,8]]){b('#ff6b4a',X,Y,2,2);b('#ffb39e',X,Y)}return o.c}
-const REGAL={petrol:[25,52],eis:[58,52],mond:[25,86],tasse:[58,86]};
+/* vier Plätze: oben zwei Töpfe, unten die Halstücher */const REGAL=[[25,52],[58,52],[25,86],[58,86]];
 function laden(da,wahl,nori,tep){const o=flaeche(128,132),{x,b,rund}=o;b('#a9d8ee',0,0,128,132);for(let Y=0;Y<100;Y+=12)for(let X=0;X<128;X+=20){b('#bfe5f5',X+(Y%24?10:0),Y,19,11);b('#e4f6ff',X+(Y%24?10:0),Y,19,1);b('#94c8e2',X+(Y%24?10:0),Y+11,20,1)}
  for(let X=0;X<128;X+=5){const h=4+X*7%9;b('#f4fcff',X,0,4,h);b('#d3eefa',X+1,h,2,3)}b('#ffffff',0,0,128,4);
  // Regal
  b('#2f5a78',6,18,72,76);b('#3f7391',8,20,68,72);b('#28506c',8,20,68,2);
  for(const y of[52,86]){b('#28506c',8,y+4,68,3);b('#f4fcff',6,y,72,4);b('#94c8e2',6,y+3,72,1);for(let X=8;X<76;X+=6)b('#d3eefa',X,y+4,2,1+X%4)}
- for(const[k,[X,Y]]of Object.entries(REGAL)){if(!da.includes(k))continue;if(k===wahl){for(let q=0;q<27;q++)if(q%4<2){b('#fff6cf',X-13+q,Y-25);b('#fff6cf',X-13+q,Y-1);b('#fff6cf',X-13,Y-25+Math.min(q,24));b('#fff6cf',X+13,Y-25+Math.min(q,24))}b('#fff6cf2a',X-12,Y-24,25,23)}topf(o,X,Y-1,k)}
+  const rahmenum=(X,Y)=>{for(let q=0;q<27;q++)if(q%4<2){b('#fff6cf',X-13+q,Y-25);b('#fff6cf',X-13+q,Y-1);b('#fff6cf',X-13,Y-25+Math.min(q,24));b('#fff6cf',X+13,Y-25+Math.min(q,24))}b('#fff6cf2a',X-12,Y-24,25,23)};
+  da.forEach((k,i)=>{if(!k)return;const[X,Y]=REGAL[i];if(k===wahl)rahmenum(X,Y);topf(o,X,Y-1,k)});tep.tuch?.forEach((q,i)=>{if(!q)return;const[X,Y]=REGAL[i+2];if(wahl===(i?'tuchm':'tuchc'))rahmenum(X,Y);TUCH.staender(x,X,Y,q,i)});
  // Laterne, Schild
  b('#28506c',103,0,1,14);glanz(o,103,20,13);b('#b8693a',99,14,9,2);b('#ffe690',100,16,7,8);b('#fff6cf',101,17,3,5);b('#b8693a',99,24,9,2);
  // Nori und Theke
@@ -732,3 +733,14 @@ const WEB=(()=>{const zeichne=(name,q,W,H,fig)=>{const c=document.createElement(
   /* Rolle */for(let y=0;y<13;y++)x.drawImage(t,sx,y+4,46,1,4,y,46,1);b('#ffffff38',4,1,46,2);b('#ffffff1c',4,3,46,2);b('#10182022',4,9,46,2);b('#1018204a',4,11,46,2);
   for(let y=0;y<13;y++)for(let X=-5;X<=5;X++){const d=Math.hypot(X/.8,y+.5-R);if(d>6.7)continue;const v=(d-Math.atan2(y+.5-R,X/.8)/Math.PI*1.5+9)%3;b(d>5.7?q.c:v<1.05?naht:rueck,51+X,y)}return c};
  return{FARBEN,FRANSEN,bild,saum,stueck,paar,rolle,hell:c=>mix(c,'#fff0d8',.22),/* Topf in einem Farbpaar: der Bauch in der einen, das Muster in der anderen Farbe */topfton(f){const p=FARBEN[f%9],v=f>8?1:0,c=p[v?0:1],e=p[v?1:0];return[mix(c,'#fff0d8',.36),mix(c,'#fff0d8',.06),mix(c,'#101820',.3),mix(e,'#fff0d8',.42)]}}})();
+/* Halstücher. art ist das Muster, A und B die Farben. an malt eins auf eine Figur, staender eins auf den Holzkopf in Noris Regal */
+const TUCH=(()=>{const mo=(n,q)=>((n%q)+q)%q,
+ stoff=(art,A,B,x,y)=>art==='punkt'?mo(x,4)===mo(y>>1,2)*2&&y%2===0?B:A:art==='streif'?mo(y,4)===2?B:A:art==='stern'?mo(x+y*3,7)===0&&y%2===0?B:A:art==='karo'?(mo(x,4)<2)!==(mo(y,4)<2)?B:A:art==='schraeg'?mo(x+y,5)<2?B:A:A,
+ reihe=(art,A,B,i)=>art==='punkt'?i%4===1?B:A:art==='streif'?i%3===2?B:A:art==='stern'?i%5===2?B:A:art==='karo'?i%2?B:A:art==='schraeg'?i%4<2?A:B:A;
+ function an(q,maus,[art,A,B]){const c=document.createElement('canvas'),x=c.getContext('2d'),Y=maus?q.height>9?6:5:10;c.width=q.width;c.height=q.height;x.drawImage(q,0,0);const D=x.getImageData(0,0,c.width,c.height).data,f=(X,y)=>D.slice((y*c.width+X)*4,(y*c.width+X)*4+4).join(),t=f(7,Y);
+  for(let X=0;X<c.width;X++){if(f(X,Y)===t){x.fillStyle=reihe(art,A,B,X);x.fillRect(X,Y,1,1)}if(!maus&&X>4&&X<7&&f(X,Y+1)===t){x.fillStyle=A;x.fillRect(X,Y+1,1,1)}}return c}
+ function staender(x,X,Y,[art,A,B],maus){const b=(f,a,c,w=1,h=1)=>{x.fillStyle=f;x.fillRect(X+a,Y+c,w,h)},h='#d9a066',l='#f0c08a',s='#a9682a';b(s,-6,-1,12,1);b(h,-6,-2,12,1);
+  if(maus){b(h,-7,-22,5,5);b(h,2,-22,5,5);b(l,-6,-21,3,3);b(l,3,-21,3,3);b(h,-5,-19,10,8);b(l,-5,-19,10,1);b(s,4,-18,1,7)}else{b(h,-6,-23,2,5);b(h,4,-23,2,5);b(h,-5,-22,2,3);b(h,3,-22,2,3);b(h,-6,-19,12,8);b(l,-6,-19,12,1);b(s,5,-18,1,7)}
+  b(h,-4,-11,8,9);b(s,3,-11,1,9);for(let y=0;y<9;y++){const w=y<3?16:19-y*2;for(let i=0;i<w;i++){const a=i-(w>>1);b(stoff(art,A,B,a+40,y),a,-12+y)}}b('#00000022',-8,-10,16,1)}
+ /* kleine Farbtube */function tube(A,B){const c=document.createElement('canvas'),x=c.getContext('2d'),b=(f,X,Y,w=1,h=1)=>{x.fillStyle=f;x.fillRect(X,Y,w,h)};c.width=11;c.height=15;b('#2b2f45',4,0,3,3);b('#5d6588',4,0,1,3);b('#d8dde8',3,3,5,1);b('#f4f6fb',2,4,7,8);b('#c3cad9',8,4,1,8);b(A,2,6,7,4);b(B,2,8,7,1);b('#f4f6fb',1,12,9,2);b('#aab3c6',1,13,9,1);b(A,5,14,2,1);return c}
+ return{an,staender,tube}})();
