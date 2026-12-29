@@ -729,6 +729,27 @@ nav .schwamm{position:absolute;z-index:-1;bottom:calc(100% - 6px);width:44px;hei
 .funkel{position:absolute;left:4%;top:8%;width:calc(var(--q)*3);height:calc(var(--q)*3);background:linear-gradient(#fff3b0,#fff3b0) 50%/100% 34% no-repeat,linear-gradient(#fff3b0,#fff3b0) 50%/34% 100% no-repeat;pointer-events:none;animation:funkelt 3.6s ease-in-out infinite}.funkel.f2{left:80%;top:-6%;width:calc(var(--q)*5);height:calc(var(--q)*5);background-size:100% 20%,20% 100%;animation-delay:-1.2s}.funkel.f3{left:86%;top:38%;animation-delay:-2.4s}@keyframes funkelt{0%,to{opacity:.25}50%{opacity:1}}@media(prefers-reduced-motion:reduce){.funkel,.korb.voll img{animation:none}}
 #dlg #box .schenk .kpfl{height:46px!important;image-rendering:pixelated}@media(max-width:340px){.korb,.korb:hover{width:84px;height:60px}.mitkorb{gap:8px}.mitkorb .row{gap:8px}}@media(max-height:700px){.korb,.korb:hover{width:84px;height:60px}}
 #giesszeit{margin:-4px 0 0;color:#b9dcb4;font-size:.86em;text-align:center;line-height:1.15}nav .schwamm img{left:0;width:44px;height:61px}#dlg #box .blumenbild.klein{height:54px!important;object-fit:cover;object-position:50% 100%;margin-top:10px}
+.kreis{position:relative;width:min(326px,100%);aspect-ratio:326/270;margin:20px auto 0;container-type:inline-size;justify-self:center}
+.kreis img{image-rendering:pixelated;object-fit:contain;object-position:50% 100%;display:block;width:100%;height:100%}
+.kreis>.ring{position:absolute;left:0;top:0;width:100%;height:97%;object-fit:fill}
+.kreis>.kmond,.kreis>.kt,.kreis>.kriegel{position:absolute}
+.kreis .kt,.kreis .kriegel{padding:0;margin:0;min-height:0;min-width:0;background:none;border:0;box-shadow:none}
+.kreis .fern{filter:brightness(.72)}.kreis .nah{filter:brightness(.88)}
+.kreis .knr{position:absolute;left:35.3%;width:29.4%;top:20%;text-align:center;font:700 38px/1 "Pixelify Sans",monospace;color:#7a4c12}
+.hero.night .kreis .kname{position:absolute;left:0;right:0;bottom:0;margin:0;padding:0;background:none;box-shadow:none;text-align:center;line-height:1;pointer-events:none}
+.kname b{display:block;font:700 22px/1 "Pixelify Sans",monospace!important;color:var(--ink)!important}.kname small{font-size:16px;color:#9fd8d8}
+.kreis.zu{margin-top:2px;margin-bottom:-26px}.kreis.zu>.kmond,.kreis.zu>.kt{filter:brightness(.34) saturate(.5)}
+.kreis .kriegel{transform:rotate(-7deg)}.kreis .kriegel.ruck img{animation:schloss .46s;transform-origin:50% 20%}
+.hero.night h2{margin:0}
+.nachts .krit.rund{height:auto;display:flex;flex-direction:column-reverse}.nachts .krit.rund img{position:static!important;width:100%!important;max-width:290px!important;height:auto!important;margin:2px auto 8px}.nachts .krit.rund h3{position:static;max-width:none}
+#lehre{position:fixed;inset:0;z-index:30;pointer-events:none}
+#lehre canvas{position:absolute;inset:0;width:100%;height:100%}
+#lehre .ldun{position:absolute;left:14px;right:14px;top:30%;display:flex;align-items:center;gap:14px;width:fit-content;margin:0 auto}
+#lehre img{image-rendering:pixelated;width:70px;height:63px;flex:none}
+#lehre p{margin:0;background:#fffaf0;color:#3b2b6b;padding:12px 14px;font-size:19px;line-height:1.2;position:relative;max-width:250px}
+#lehre p::before{content:'';position:absolute;left:-10px;top:50%;margin-top:-10px;border:10px solid transparent;border-right-color:#fffaf0;border-left:0}
+#lehre small{display:block;text-align:right;color:#7a5cc0;font-size:17px;margin-top:4px}
+#lehre button{position:absolute;right:10px;top:58px;pointer-events:auto}
 </style>
 </head>
 <body>
@@ -736,11 +757,11 @@ nav .schwamm{position:absolute;z-index:-1;bottom:calc(100% - 6px);width:44px;hei
 <script>window.LADEN=performance.now();/* Eigene Katze und Maus statt der Grundfarben, vom letzten Besuch gemerkt */try{const[h,t]=JSON.parse(localStorage['mokka-laden']);document.querySelector('.mische').innerHTML=h;document.querySelector('.laden h2').textContent=t}catch(e){}</script>
 <div id="toast" popover="manual" role="status"></div>
 <dialog id="dlg" aria-live="polite"><div id="box"></div><button id="shut" data-a="shut">×</button></dialog>
-<script src="bilder.js?v=1.51.1"></script>
-<script src="wald.js?v=1.51.1"></script><script src="motive.js?v=1.51.1"></script>
-<script src="sprache.js?v=1.51.1"></script>
-<script src="karten.js?v=1.51.1"></script>
-<script src="musik.js?v=1.51.1"></script>
-<script src="spiel.js?v=1.51.1"></script>
+<script src="bilder.js?v=1.52.0"></script>
+<script src="wald.js?v=1.52.0"></script><script src="motive.js?v=1.52.0"></script>
+<script src="sprache.js?v=1.52.0"></script>
+<script src="karten.js?v=1.52.0"></script>
+<script src="musik.js?v=1.52.0"></script>
+<script src="spiel.js?v=1.52.0"></script>
 </body>
 </html>

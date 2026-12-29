@@ -265,7 +265,7 @@ function boss(i,q=0){
  return{...f,d,lv:q,foil:glow(d,i+q*5+(wood?2:0)),odds:q||wood?ODDS:0,life:f.life+q*3-(q?2:0),dizzy:f.dizzy*.75**q,win:Math.round(f.win*(1+q*.25)/5)*5,head:q>4?1:0};
 }
 // Endlosnacht: Gegner Nummer n; die ersten fünf der Reihe nach, danach gemischt und je fünf eine Runde stärker. Alle haben etwas weniger Leben als sonst
-const SNACK=5,night=(n,order)=>{const b=boss(n<5?n:order[n%5],Math.floor(n/5));return{...b,foil:glow(b.d,n),odds:n<5?0:ODDS,life:Math.round(b.life*.75),win:12+n*3}};
+const SNACK=5,night=(n,order)=>{const viele=order.length>5,i=viele?order[n%order.length]:n<5?n:order[n%5],/* Waldtiere sind von Haus aus stärker, dafür eine Stufe tiefer und mit weniger Leben */wald=i>4,b=boss(i,Math.max(0,Math.floor(n/5)-wald));return{...b,foil:glow(b.d,n),odds:n<5?0:ODDS,life:Math.round(b.life*(wald?.65:.75)),win:12+n*3}};
 // Duell gegen einen solchen Gegner beginnen
 function meet(deck,life,b,first){const s=duel(deck,b.d,life,b.life,Math.random()<b.odds?LAWS[Math.random()*LAWS.length|0]:'',first);s.p[1].quirk=b.k;redraw(s,1,unwanted(s.p[1]));if(b.head){s.p[1].max++;if(s.who===1)s.p[1].e++}return strew(s)}
 // Erzfeind: Du fängst an, er hat keine Karten
