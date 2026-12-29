@@ -595,6 +595,35 @@ function seefrosch(){const o=flaeche(102,20);for(let n=0;n<6;n++){const b=(f,X,Y
   if(n<4){[n===1?'.......':'.w...w.',n===1?'.ggggg.':'gkggkgg','ggggggg',n===2?'eeeeeeg':'.lllllg',n===2?'eeeeegg':'gllllgg',n===3?'g..g..g':'gg.g.gg'].forEach((l,j)=>[...l].forEach((q,i)=>q!=='.'&&b({g:'#6cb84f',l:'#cfe89a',e:'#e4f4b8',k:'#1b2350',w:'#8fd36b'}[q],5+i,y+j)));if(n===3){b('#6cb84f',4,y+6);b('#6cb84f',12,y+6)}}
   if(n>3){const q=n===4?3:5;b('#7fb3d8',14-q,13-(n-4),3,1);b('#7fb3d8',8-q,18+(n-4)*0,2,1);b('#7fb3d8',11,19,q,1);if(n===4)for(const[X,Y]of[[13,8],[15,10],[11,10]])b('#cfe6f7',X,Y,1,2)}}return o.c}
 function seeboot(){const o=flaeche(13,9);BOOT.forEach((l,j)=>[...l].forEach((q,i)=>BOF[q]&&o.b(BOF[q],1+i,j)));o.b('#123152',2,7,9,1);o.b('#86b9dc',0,8,5,1);o.b('#86b9dc',8,8,4,1);return o.c}
+/* Krümel baut die Schneekatze, 104×46 halbe Punkte neben der Uhr, t in Sekunden: unter 0 fällt die alte zusammen, dann rollen zwei Kugeln heran, zuletzt Ohren, Gesicht, Schal und Knöpfe.
+   Gibt zurück, wo Krümel ist: x, Hüpfer h, Richtung d */
+const BAUZEIT=10.6,BAUTEILE=[6.9,7.4,7.9,8.4,8.9];
+function schneebau(c,t){const x=c.getContext('2d'),X0=79,Y0=42,b=(f,X,Y,w=1,h=1)=>{x.fillStyle=f;x.fillRect(Math.round(X),Math.round(Y),w,h)},M=Math.min,R=Math.round,p=(a,e)=>Math.max(0,M(1,(t-a)/(e-a))),sanft=v=>v*v*(3-2*v),
+ kugel=(X,Y,r,dreh)=>{X=R(X);Y=R(Y);b('#47619a',X-r,Y+r,r*2+1,1);for(let j=-r;j<=r;j++){const w=R(Math.sqrt(Math.max(0,(r+.4)**2-j*j)));b('#f1f6ff',X-w,Y+j,w*2+1,1);if(r>1)b('#b4c9e8',X+w-(j>r*.4?1:0),Y+j,j>r*.4?2:1,1)}if(r>2)for(const a of[0,2.2,4.3])b('#cfdef3',X+Math.cos(dreh+a)*r*.55,Y+Math.sin(dreh+a)*r*.55,2,1)},hopf=(a,h=4)=>t>=a&&t<a+.36?R(Math.sin((t-a)/.36*Math.PI)*h):0;
+ x.clearRect(0,0,104,46);
+ /* Rollspur, sie verweht wieder */const spur=t<0?0:t<3.2?8+77*sanft(p(0,3.2)):85;for(let i=0;i<spur-3;i+=1)if(t<9||(i*37%23)/23>p(9,12)*1.1)b(i%5<3?'#47619a':'#8ba5d3',i,43);
+ if(t>3){kugel(98,39+1,2,0)}
+ if(t<0){const q=p(-2,-1.1);SKATZE.forEach((l,j)=>{if(j<q*8)return;[...l].forEach((f,i)=>SKF[f]&&b(j<9&&q>.2&&'pn'.includes(f)?SKF.w:SKF[f],X0+i+(i-6)*q*.35+(q>0&&q<.6?R(Math.sin(t*50)):0),Y0-15+j+(14-j)*q*.55,q>.3?2:1,1))})}
+ if(t<3.2&&t>-1.1){const v=1-p(2.6,3.2);b('#47619a',X0-3,Y0,18,1);for(let j=0;j<R(4*v);j++)b(j?'#f1f6ff':'#b4c9e8',X0-2+j*2,Y0-1-j,16-j*4,1)}
+ if(t>=0&&t<6.4){const q=sanft(p(0,3.2)),X=8+77*q,r=R(1+4.5*q);kugel(X,Y0-r,r,X/4)}
+ if(t>=3.9&&t<6.4){const q=sanft(p(3.9,5.6)),f=p(5.7,6.2),r=R(1+3*q),X=40+30*q+15*f;kugel(X,Y0-r-(f?f*10+Math.sin(f*Math.PI)*7:0),r,X/3)}
+ if(t>=6.4){b('#47619a',X0-1,Y0,15,1);const da=BAUTEILE.map(a=>t>=a);SKATZE.forEach((l,j)=>[...l].forEach((f,i)=>{if(!SKF[f])return;if(j<2&&!da[i<6?0:1])return;if((f==='k'||f==='n')&&!da[j<8?2:4]||f==='r'&&!da[3])f='w';b(SKF[f],X0+i,Y0-15+j)}));
+  for(const[n,a]of BAUTEILE.entries())if(t>=a&&t<a+.3)for(const k of[0,1,2,3])b('#ffffff',X0+[2,9,6,5,6][n]+(k-1.5)*(3+(t-a)*22),Y0-15+[0,0,4,8,12][n]-(k%2?1:3)*(t-a)*12)}
+ /* ein Herz, wenn sie fertig ist */if(t>9.3&&t<BAUZEIT){const y=Y0-22-R((t-9.3)*3);['r.r','rrr','.r.'].forEach((l,j)=>[...l].forEach((f,i)=>f==='r'&&b('#e8708a',72+i,y+j)))}
+ if(t<0)return{x:t<-1.1?62-0:62-90*p(-1.1,0),h:hopf(-1.9,5),d:t<-1.1?1:-1,l:t>-1.1};
+ if(t<3.2){const q=sanft(p(0,3.2));return{x:8+77*q-R(1+4.5*q)-16,h:0,d:1,l:1}}
+ if(t<3.9)return{x:64-42*p(3.2,3.9),h:0,d:-1,l:1};
+ if(t<5.6){const q=sanft(p(3.9,5.6));return{x:22+30*q,h:0,d:1,l:1}}
+ if(t<6.8)return{x:52+10*p(6.1,6.8),h:hopf(5.65,3),d:1,l:t>6.1};
+ return{x:62,h:Math.max(...BAUTEILE.map(a=>hopf(a-.18)),hopf(9.4,5),hopf(9.85,5)),d:1}}
+/* Krümels Drachen im Herbst, eine kleine Fledermaus an der Schnur, 100×183 halbe Punkte über der Uhr. weg = 0 bis 1 weicht der laufenden Uhr aus, rolle = 0 bis 1 Looping */
+const FLEDDER=[['w.............w','ww...k...k...ww','wvw..kk.kk..wvw','wvvw.kkkkk.wvvw','wvvvwkykykwvvvw','.wvwvkkkkkvwvw.','..w..wkkkw..w..','......k.k......'],['.....k...k.....','.....kk.kk.....','..wwwkkkkkwww..','.wvvvkykykvvvw.','wvvwvkkkkkvwvvw','wvw..wkkkw..wvw','ww....k.k....ww','w.............w']],FLF={w:'#e3d6ff',v:'#a68be6',k:'#3a2b66',y:'#ffd35c'};
+function fledder(c,t,weg,rolle){const x=c.getContext('2d'),S=Math.sin,R=Math.round,b=(f,X,Y,w=1,h=1)=>{x.fillStyle=f;x.fillRect(R(X),R(Y),w,h)};x.clearRect(0,0,100,183);
+ let X=42+27*S(t*.5)+4*S(t*1.3),Y=108+13*S(t*.83+1)+3*S(t*1.9);if(rolle){const a=rolle*6.2832;X+=S(a)*17;Y-=(1-Math.cos(a))*15}X+=(9-X)*weg;Y+=(140-Y)*weg;X=R(X);Y=R(Y);
+ const kx=60+R(3*S(t*.5-.5)),d=X<kx+8?-1:1,px=kx+(d<0?1:15),py=173,zug=S(t*1.3)>.93||rolle>.25&&rolle<.6?2:0,mx=(X+px)/2+d*4,my=(Y+py)/2+14;
+ /* Schnur, leicht durchgebogen */for(let i=0,l='';i<=160;i++){const q=i/160,a=R((1-q)**2*px+2*q*(1-q)*mx+q*q*X),e=R((1-q)**2*(py-zug)+2*q*(1-q)*my+q*q*(Y+3)),k=a+','+e;if(k!==l)b('rgba(240,232,214,.62)',a,e);l=k}
+ /* Schwanz mit Schleifchen */let sx=X,sy=Y+4;for(let i=1;i<=15;i++){const a=X+S(t*3.2-i*.5)*i*.22-S(t*.5+1.57)*i*.35,e=Y+4+i;b('#e3d6ff',a,e);if(i%5===0){b('#ff9fb8',a-2,e-1,1,3);b('#ff9fb8',a+2,e-1,1,3);b('#ff9fb8',a-1,e,3,1);b('#fff0f4',a,e)}}
+ const kopf=rolle>.3&&rolle<.7,bild=FLEDDER[Math.floor(t*4.4)%2],je=g=>bild.forEach((l,j)=>[...l].forEach((f,i)=>FLF[f]&&g(f,X-7+i,Y-4+(kopf?7-j:j))));/* dunkler Rand, damit sie sich vom Kupfer abhebt */je((f,a,e)=>{b('#161338',a-1,e,3,1);b('#161338',a,e-1,1,3)});je((f,a,e)=>b(FLF[f],a,e));return{X,Y,x:kx,h:zug,d}}
 /* Krümels Schwimmring mit Wellen, 2 Bilder zu 30×12, und die Kufen unter ihren Pfoten */
 function schwimmring(){const o=flaeche(60,12);for(let n=0;n<2;n++){const b=(f,X,Y,w=1,h=1)=>o.b(f,n*30+X,Y,w,h);b('#123152',4,8,22,2);for(let X=4;X<26;X++){const v=Math.round(2.2*Math.sqrt(1-((X-14.5)/11.5)**2)),q=(X-4)/22*5|0,F=q%2?['#fffaf0','#d9d3e6']:['#ff8f8f','#e5586b'];b(F[0],X,2+v,1,2);b(F[1],X,4+v,1,3)}b('#ffc2b8',5,3,2,1);b('#86b9dc',n?0:1,8,4,1);b('#86b9dc',n?26:25,8,4,1);b('#bfe0f5',n?6:8,10,6,1);b('#86b9dc',n?17:15,10,7,1)}return o.c}
 function kufen(){const o=flaeche(17,3),{b}=o;for(const X of[4,10]){b('#e5586b',X,0,3,1);b('#f4f8ff',X-1,2,5,1);b('#8fa3c4',X,1);b('#8fa3c4',X+2,1);b('#f4f8ff',X+4,1)}return o.c}
@@ -612,7 +641,7 @@ function lichtung(W,H,L,D,k){const o=flaeche(W,H),{x,b}=o,G=D+313,M=L+100,zuf=k=
    for(const q of[[-1,6,4,1],[5,9,2,1],[0,12,6,1],[6,16,3,1],[1,20,4,1],[9,25,6,1],[2,26,1,1],[20,28,3,1],[30,27,7,1],[41,29,2,1],[47,26,4,1],[58,27,6,2],[57,22,1,1]])stein(...q);
    for(let X=69,i=0;m+X<w2+8;i++){const r=[3,7,2,5,8,3,4,6,2,7,4][i%11],Y=25+Math.round(Math.sin(X*.045)*1.6+(zuf(i+401)-.5)*3.4);X+=r;stein(X,Math.min(28-(r>5),Y),r,r>5&&i%3?2:1);if(i%3===1)stein(X+r-1,Y>25?21:29,1,1);X+=r+2+Math.round(zuf(i*1.7+410)*4)}}
  for(let i=0;i<(SAISON.winter?0:w2/11);i++){const X=zuf(i*3.1+7)*w2|0,Y=g2-46+zuf(i*1.3+19)*58|0;if(Math.abs(X-m)<50&&Y<g2+30)continue;z.rund('rgba(200,255,150,.12)',X,Y,3);z.rund('rgba(200,255,150,.2)',X,Y,1);B('#eaffb0',X,Y)}
- if(SAISON.winter){for(let i=0;i<w2*(h2-g2)/260;i++)B(i%4?'#8ba5d3':'#dbe7f8',zuf(i*2.9+13)*w2|0,g2+7+zuf(i*1.3+77)*Math.max(1,h2-g2-8)|0);/* neben Krümel, der sie gerade gebaut hat: Rollspur, übrige Schneekugel, Pilzplätze bleiben frei */B('#47619a',m+42,g2+23,9,1);B('#47619a',m+45,g2+25,8,1);z.rund('#b4c9e8',m+49,g2+21,3,2);z.rund('#f1f6ff',m+48,g2+20,2,2);schneekatze(B,m+29,g2+24)}
+ if(SAISON.winter){for(let i=0;i<w2*(h2-g2)/260;i++)B(i%4?'#8ba5d3':'#dbe7f8',zuf(i*2.9+13)*w2|0,g2+7+zuf(i*1.3+77)*Math.max(1,h2-g2-8)|0);}
  if(SAISON.he){for(let i=0,n=0;n<34&&i<160;i++){const X=zuf(i*2.9+13)*w2|0,Y=g2+9+zuf(i*1.3+77)*Math.max(1,h2-g2-13)|0;if(Math.abs(X-m)<50&&Y>g2+4)continue;n++%4?SAISON.blatt(B,X,Y,n):SAISON.kirsch(B,X,Y,n&1)}z.rund('#3f4a26',m+39,g2+22,9,2);SAISON.kuerbis(B,z.rund,m+39,g2+16,1)}
   if(SAISON.fr||SAISON.so){for(let i=0,n=0;n<18&&i<120;i++){const X=zuf(i*2.9+13)*w2|0,Y=g2+9+zuf(i*1.3+77)*Math.max(1,h2-g2-13)|0;if(Math.abs(X-m)<50&&Y>g2+4)continue;B('#2e6c42',X,Y+2,1,2);SAISON.bluete(B,X,Y,...(SAISON.so?[['#e8503a','#4a1c2a'],['#fffaf0','#ffd35c'],['#7f9cf0','#dbe4ff']]:[['#c9a4f0','#ffd35c'],['#fffaf0','#ffd35c'],['#ffd35c','#e0962c']])[n++%3])}
    }
@@ -758,7 +787,7 @@ function nadelbluete(f,d,c,ohne){if(SAISON.so){const o=flaeche(19,23),{b,rund}=o
 function geschenk(n,f){const o=flaeche(24,24),{b}=o;if(n===1)for(let Y=0;Y<24;Y++)for(let X=0;X<24;X++){if((X+Y)%12<3)b(f,X,Y)}
  else for(const[X,Y]of[[6,6],[18,18]]){b(f,X-2,Y,5,1);b(f,X,Y-2,1,5);if(n)for(const[p,q]of[[-2,-2],[2,-2],[-2,2],[2,2]])b(f,X+p,Y+q);else b(f,X-1,Y-1,3,3)}return o.c}
 function schleife(h,m,d){const o=flaeche(22,12),{b}=o;for(const s of[0,1]){const r=(f,X,Y,w,H)=>b(f,s?22-X-w:X,Y,w,H);r(m,1,1,7,7);r(m,0,2,9,5);r(h,1,2,6,1);r(d,3,4,5,2);r(m,5,8,4,2);r(d,4,10,3,2);r(m,3,10,3,1)}b(d,8,2,6,6);b(m,9,2,4,5);b(h,9,2,3,1);return o.c}
-return{topfton(f){topfton=f},flocken,kupfermond,blaetter,schildblust,firstblust,dachmoos,lukekuerbis,lukefern,gluh,falter,lampions,sternschnuppe,kuekenflug,seemond,schwimmring,kufen,seefrosch,seeboot,seeglanz,drachen,dunst,nest,lukeoffen,dachranke,vogel,nadelbluete,schildschnee,dachschnee,geschenk,schleife,korb,sichelbild,lichtung,turmklein,waldrand,/* wo die Pilze unterm Baumhaus stehen */PILZE:[[117,112],[125,115],[133,112]],hand,PLATZ,BODEN,ARTEN,REGAL,TON,topfbild,blume,kannenbild,tuete,land,huegel,heimat,reihe,laden,zapfen,feuer,kekse,loeffel,film,DAUER,runde,RUNDE}})();
+return{topfton(f){topfton=f},flocken,kupfermond,blaetter,schildblust,firstblust,dachmoos,lukekuerbis,lukefern,gluh,falter,lampions,sternschnuppe,kuekenflug,seemond,BAUZEIT,BAUTEILE,schneebau,fledder,schwimmring,kufen,seefrosch,seeboot,seeglanz,drachen,dunst,nest,lukeoffen,dachranke,vogel,nadelbluete,schildschnee,dachschnee,geschenk,schleife,korb,sichelbild,lichtung,turmklein,waldrand,/* wo die Pilze unterm Baumhaus stehen */PILZE:[[117,112],[125,115],[133,112]],hand,PLATZ,BODEN,ARTEN,REGAL,TON,topfbild,blume,kannenbild,tuete,land,huegel,heimat,reihe,laden,zapfen,feuer,kekse,loeffel,film,DAUER,runde,RUNDE}})();
 /* Bilder für das Märchenbuch, 84×78 Punkte. Alles liegt im selben Raster wie die Spielfiguren (nichts vergrößert), Verläufe sind gerastert */
 window.MALE = (Q => {
   const W = 84, H = 78, B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
