@@ -616,11 +616,11 @@ function schneebau(c,t){const x=c.getContext('2d'),X0=79,Y0=42,b=(f,X,Y,w=1,h=1)
  if(t<5.6){const q=sanft(p(3.9,5.6));return{x:22+30*q,h:0,d:1,l:1}}
  if(t<6.8)return{x:52+10*p(6.1,6.8),h:hopf(5.65,3),d:1,l:t>6.1};
  return{x:62,h:Math.max(...BAUTEILE.map(a=>hopf(a-.18)),hopf(9.4,5),hopf(9.85,5)),d:1}}
-/* Krümels Drachen im Herbst, eine kleine Fledermaus an der Schnur, 100×183 halbe Punkte über der Uhr. weg = 0 bis 1 weicht der laufenden Uhr aus, rolle = 0 bis 1 Looping */
+/* Krümels Drachen im Herbst, eine kleine Fledermaus an der Schnur, links neben der Uhr: 80×183 halbe Punkte, bei x = 70 beginnt der Turm. raum = so viel Platz ist neben ihm, rolle = 0 bis 1 Looping */
 const FLEDDER=[['w.............w','ww...k...k...ww','wvw..kk.kk..wvw','wvvw.kkkkk.wvvw','wvvvwkykykwvvvw','.wvwvkkkkkvwvw.','..w..wkkkw..w..','......k.k......'],['.....k...k.....','.....kk.kk.....','..wwwkkkkkwww..','.wvvvkykykvvvw.','wvvwvkkkkkvwvvw','wvw..wkkkw..wvw','ww....k.k....ww','w.............w']],FLF={w:'#e3d6ff',v:'#a68be6',k:'#3a2b66',y:'#ffd35c'};
-function fledder(c,t,weg,rolle){const x=c.getContext('2d'),S=Math.sin,R=Math.round,b=(f,X,Y,w=1,h=1)=>{x.fillStyle=f;x.fillRect(R(X),R(Y),w,h)};x.clearRect(0,0,100,183);
- let X=42+27*S(t*.5)+4*S(t*1.3),Y=108+13*S(t*.83+1)+3*S(t*1.9);if(rolle){const a=rolle*6.2832;X+=S(a)*17;Y-=(1-Math.cos(a))*15}X+=(9-X)*weg;Y+=(140-Y)*weg;X=R(X);Y=R(Y);
- const kx=60+R(3*S(t*.5-.5)),d=X<kx+8?-1:1,px=kx+(d<0?1:15),py=173,zug=S(t*1.3)>.93||rolle>.25&&rolle<.6?2:0,mx=(X+px)/2+d*4,my=(Y+py)/2+14;
+function fledder(c,t,raum,rolle){const x=c.getContext('2d'),S=Math.sin,R=Math.round,b=(f,X,Y,w=1,h=1)=>{x.fillStyle=f;x.fillRect(R(X),R(Y),w,h)};x.clearRect(0,0,80,183);
+ const mitte=70-raum/2,frei=Math.max(0,raum/2-10);let X=mitte+frei*(.8*S(t*.5)+.2*S(t*1.3)),Y=66+13*S(t*.83+1)+3*S(t*1.9);if(rolle){const a=rolle*6.2832,q=S(rolle*3.1416);X+=(mitte-X)*q+S(a)*Math.min(17,frei+2);Y-=(1-Math.cos(a))*12}X=R(X);Y=R(Y);
+ const kx=R(mitte-8+Math.min(3,frei)*S(t*.5-.5)),d=X<kx+8?-1:1,px=kx+(d<0?1:15),py=173,zug=S(t*1.3)>.93||rolle>.25&&rolle<.6?2:0,mx=(X+px)/2+d*4,my=(Y+py)/2+14;
  /* Schnur, leicht durchgebogen */for(let i=0,l='';i<=160;i++){const q=i/160,a=R((1-q)**2*px+2*q*(1-q)*mx+q*q*X),e=R((1-q)**2*(py-zug)+2*q*(1-q)*my+q*q*(Y+3)),k=a+','+e;if(k!==l)b('rgba(240,232,214,.62)',a,e);l=k}
  /* Schwanz mit Schleifchen */let sx=X,sy=Y+4;for(let i=1;i<=15;i++){const a=X+S(t*3.2-i*.5)*i*.22-S(t*.5+1.57)*i*.35,e=Y+4+i;b('#e3d6ff',a,e);if(i%5===0){b('#ff9fb8',a-2,e-1,1,3);b('#ff9fb8',a+2,e-1,1,3);b('#ff9fb8',a-1,e,3,1);b('#fff0f4',a,e)}}
  const kopf=rolle>.3&&rolle<.7,bild=FLEDDER[Math.floor(t*4.4)%2],je=g=>bild.forEach((l,j)=>[...l].forEach((f,i)=>FLF[f]&&g(f,X-7+i,Y-4+(kopf?7-j:j))));/* dunkler Rand, damit sie sich vom Kupfer abhebt */je((f,a,e)=>{b('#161338',a-1,e,3,1);b('#161338',a,e-1,1,3)});je((f,a,e)=>b(FLF[f],a,e));return{X,Y,x:kx,h:zug,d}}
