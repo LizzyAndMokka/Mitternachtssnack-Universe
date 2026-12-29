@@ -421,7 +421,31 @@ Du:'You','Zug {0} · {1}':'Turn {0} · {1}','{0} greift an':'{0} attacks','{0} �
 "{0} vom Friedhof geholt":"{0} returned from the graveyard",
 "Du hast {0} Häppchen mehr!":"You have {0} more nibbles!",
 "{0} kommt vom Friedhof zurück auf deine Hand.":"{0} returns from the graveyard to your hand.",
-"Aufgedeckt: {0}.":"Revealed: {0}."
+"Aufgedeckt: {0}.":"Revealed: {0}.",
+"Die Brettchen sind noch leer":"The Boards Are Still Empty",
+"Besiege Nori in Durchgang II der Kampagne „Der Garten“, dann wird angerichtet.":"Beat Nori in round II of the campaign “The Garden”, then the food will be served.",
+"{0} von 2 Durchgängen geschafft":"{0} of 2 rounds complete",
+"Ab jetzt ist auch das Mitternachtsbuffet offen!":"The Midnight Buffet is open now, too!",
+"Buntglas":"Stained Glass",
+"Serviette":"Napkin",
+"Servietten":"Napkins",
+"Lange Tafel":"Long Table",
+"Kochmützen":"Chef’s Hats",
+"Kochmütze für {0}":"Chef’s hat for {0}",
+"Buffet":"Buffet",
+"Buffetschätze":"Buffet Treasures",
+"Wie bekommst du Buffetschätze?":"How do you get buffet treasures?",
+"Die Zahl sagt, wie viele Siege du dafür mit einem Deck brauchst.":"The number shows how many wins with one deck it takes.",
+"ab {0} Siegen mit einem Buffetdeck":"from {0} wins with one buffet deck",
+"Ein Buffetschatz für {0} Siege mit einem Deck.":"A buffet treasure for {0} wins with one deck.",
+"Neuer Buffetschatz: {0}":"New buffet treasure: {0}",
+"Buffetschatz gefunden: {0}":"Buffet treasure found: {0}",
+"… nach {0} Siegen mit einem Deck schreibe ich weiter.":"… after {0} wins with one deck I will write more.",
+"Heute sitzen alle an einer langen Tafel. Es gibt Reis und Brettchen, und wer dran ist, klappert mit den Stäbchen. Ich sitze unterm Tisch. Da fällt am meisten runter.":"Tonight everyone is sitting at one long table. There is rice on little boards, and whoever is next taps their chopsticks. I am sitting under the table. That is where most of it lands.",
+"Drei sind satt! Hinter dem Buffet ist ein buntes Fenster. Wenn der Mond durchscheint, wird @ lila und ich orange.":"Three are full! There is a colourful window behind the buffet. When the moon shines through, @ turns purple and I turn orange.",
+"Fünf! Es gab Suppe. @ wollte sie nur kurz anstupsen. Jetzt tragen wir Servietten, und das Zimmer hat Punkte.":"Five! There was soup. @ only wanted to give it a little nudge. Now we are wearing napkins, and the room has spots.",
+"Acht! @ hat am Tischtuch gezogen, um zu gucken, ob die Brettchen liegen bleiben. Eins nicht. Auf dem saß ich.":"Eight! @ pulled the tablecloth to see if the boards would stay put. One did not. I was sitting on it.",
+"Zwölf! Alle schlafen mit dem Kopf auf dem Brettchen. Wir haben die Kochmützen geerbt. Meine ist auch mein Zelt.":"Twelve! Everyone is asleep with their head on their board. We inherited the chef’s hats. Mine is also my tent."
 };
 // Sushi: Form und Sorte
 for(const f of['Nigiri','Temaki','Maki','Uramaki','Inari'])for(const[d,e]of[['Avocado','Avocado'],['Karotte','Carrot'],['Rettich','Radish'],['Paprika','Bell Pepper'],['Pilzen','Mushrooms']])EN[`${f} mit ${d}`]=`${f} with ${e}`;
