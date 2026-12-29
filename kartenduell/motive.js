@@ -327,7 +327,8 @@ const male=(k,x,X,Y)=>{const[f,z]=GABE[k];z.split('|').forEach((r,y)=>[...r].for
 const bild=k=>{const c=document.createElement('canvas');c.width=16;c.height=GABE[k][1].split('|').length;male(k,c.getContext('2d'),0,0);return c.toDataURL()};
 /* Plätze: an Haken und Schnur hängt ein Stück mit der Oberkante, sonst steht es unten auf. t1 bis t3 liegen auf dem Teppich, zum Abstellen */
 const HAENGT=new Set(['lynx','mole','hero2','hero1','eddi']),TEPPICH={t1:56,t2:37,t3:77};
-const platz=(p,k)=>TEPPICH[p]?[TEPPICH[p],146-hoch(k)]:HAENGT.has(p)?ORT[p]:[ORT[p][0],ORT[p][1]+hoch(p)-hoch(k)];
+/* Standhöhe je Platz (oberste Punktreihe der Fläche) und die Fußreihe jedes Stücks, damit nichts schwebt */const STAND={monduhr:145,hamster:58,uhu:84,wolf:106,hero3:72,friend2:111},fuss=k=>{const l=GABE[k][1].split('|');let n=l.length;while(n>1&&!/[^.]/.test(l[n-1]))n--;return n};
+const platz=(p,k)=>TEPPICH[p]?[TEPPICH[p],146-hoch(k)]:HAENGT.has(p)?ORT[p]:[ORT[p][0],STAND[p]-fuss(k)];
 /* wer(p) sagt, welches Stück am Platz p steht. Die Stücke selbst liegen als Knöpfe über dem Bild */
 function innen(wer){const c=document.createElement('canvas'),x=c.getContext('2d');c.width=128;c.height=148;const b=(f,X,Y,w=1,h=1)=>{x.fillStyle=f;x.fillRect(X,Y,w,h)},rund=(f,X,Y,rx,ry=rx)=>{for(let j=-ry;j<=ry;j++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(j/(ry+.5))**2)));b(f,X-w,Y+j,w*2,1)}},dach=X=>Math.round(5+Math.abs(X-64)*.5);
  // Nachthimmel und Blätter über dem Dach
@@ -363,3 +364,109 @@ function innen(wer){const c=document.createElement('canvas'),x=c.getContext('2d'
  for(const[X,Y]of[[78,45],[94,64],[114,55]]){b('#6b4a3a',X,Y,2,2);b('#fff3d6',X,Y)}b('#6b4a3a',77,12,1,wer('lynx')?6:4);b('#6b4a3a',96,21,1,wer('mole')?11:4);
  /* Mond- und Grubenlampe leuchten, wo immer sie stehen */for(const p in ORT)if(['wolf','mole'].includes(wer(p))){const[X,Y]=platz(p,wer(p));schein(X+8,Y+(wer(p)==='wolf'?8:11),20)}return c}
 return{ORT,TEPPICH,platz,GABE,bild,innen,paket,papier,hoch,karton}})();
+/* Der Blumengarten: Pflanzen, Töpfe, Landschaft, Pflanzfilm und Noris kaltes Lädchen. Alles in Punkten, der Platz ist 139×143 */
+window.BEET=(()=>{
+const F={s:'#5da348',g:'#6cbf4f',G:'#3f8a40',w:'#fff8ea',W:'#d9cfc4',y:'#ffd35c',Y:'#d99a2a',n:'#6b4226',N:'#8a5a35',r:'#e8543f',R:'#b33a30',k:'#33202c',v:'#a68be6',V:'#7558b8',b:'#8cb8f2',B:'#5a83cf',c:'#f3dfbd',C:'#cbb08a',l:'#dfe6ff',p:'#a86a3c',P:'#c98a55',q:'#7a4826',t:'#8ff0dc',T:'#4dbfb4',h:'#ffc4dc',m:'#ee8db4',d:'#b45c88'};
+const P={
+tulpe:['h..h..m','hm.m.md','hmmmmmd','hhmmmdd','hhmmmdd','.hmmdd.','..ddd..','...s...','...s...','g..s...','gg.s..g','.g.s.gg','.ggsgg.','..Gsg..'],
+sonne:['...y.y.y...','..yyyyyyy..','.yyYnnnYyy.','.yYnNnNnYy.','yyynnNnnyyy','.yYnNnNnYy.','.yyYnnnYyy.','..yyyyyyy..','...y.y.y...','.....s.....','.....s.gg..','.....sgGG..','.gg..sg....','.GGg.s.....','...ggs.....','.....s.....','.....s.....'],
+marg:['.w.w.......','wwwww......','.wyYw.w.w..','wwYyywwwww.','.www..wyYw.','.w.w.wwYyww','..s...wwww.','..s...w.w..','..s....s...','..sg...s...','.gs..g.s...','..Gs.Ggs...','...s.s.....'],
+lav:['..v.....v..','.vV..v..vV.','..vV.vV.vV.','.vV.vV..Vv.','..vV.vV.vV.','.vV.vV..Vv.','..s..vV.s..','..s.vV..s..','..s..s..s..','g..s.s.s..g','.g.s.s.s.g.','..Gs.s.sG..','...ssssss..'].map(z=>z.slice(0,11)),
+mohn:['..rrr.rrr..','.rrrrrrrrr.','rrrrkkkrrrr','rRrkkykkrRr','.RRrkkkrRR.','..RRRrRRR..','.....s.....','.....s.....','....s......','....s..g...','.g..s.g....','..g.sgG....','..GgsG.....','....s......'],
+glocke:['....sss....','..ss.s.ss..','.bb..s..bb.','bBbb.s.bBbb','bBbb.s.bBbb','b.b.bs..b.b','...bbbs....','..bBbbs....','..b.b.s....','......s.g..','.g....sgG..','.Gg..s.....','...ggs.....','.....s.....'],
+verg:['..bb...bb..','.byb..byb..','..bb.bbbb..','.bb.byb.bb.','byb..bb.byb','.bb.s.s.bb.','..s.s.s.s..','.gs..s..sg.','.Gg.gsg.gG.','..GgGsGgG..'],
+mond:['.....w.....','..w.www.w..','..wwlllww..','...lwywl...','.wwlyyylww.','...lwywl...','..wwlllww..','..w.www.w..','.....w.....','.....s.....','.gg..s.....','..Gg.s.gg..','....gsgG...','.....s.....','.....s.....'],
+knospe:['....g....','...ggG...','...gGG...','...ggG...','....G....','....s....','..g.s....','.gGgs.g..','..gGsgG..','....sG...','....s....'],
+keim:['..g...g..','.gGg.gG..','..gG.G...','...GsG...','....s....'],
+};
+const TON={gelb:{h:'#ffe9a0',m:'#f7c948',d:'#c98f2a'},weiss:{h:'#fffaf0',m:'#eadfd0',d:'#bfae98'},lila:{h:'#d3b8ff',m:'#a583e0',d:'#7355ad'},rot:{h:'#ff9a80',m:'#f0644c',d:'#b83f34'}};
+/* X-Mitte der fünf Tonteller, Standhöhe der Töpfe */const PLATZ=[10,27,45,62,79],BODEN=111,ARTEN=['ton','petrol','eis','mond','tasse'];
+const pf=(x,k,X,Y,ton)=>{const z=P[k],w=z[0].length,f={...F,...TON[ton]||{}};z.forEach((r,j)=>[...r].forEach((q,i)=>{if(f[q]){x.fillStyle=f[q];x.fillRect(X-(w>>1)+i,Y-z.length+j,1,1)}}))};
+const flaeche=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),b=(f,X,Y,w=1,h=1)=>{x.fillStyle=f;x.fillRect(X,Y,w,h)},rund=(f,X,Y,rx,ry=rx)=>{for(let j=-ry;j<=ry;j++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(j/(ry+.5))**2)));b(f,X-w,Y+j,w*2,1)}};return{c,x,b,rund}};
+const glanz=(o,X,Y,r,f='255,240,170')=>{for(const[q,a]of[[r,.1],[r*.7|0,.13],[r*.4|0,.16]])o.rund(`rgba(${f},${a})`,X,Y,q+1,q)};
+const kanne=(o,X,Y)=>{const{b}=o;b('#7fb4c4',X,Y,9,7);b('#a9d8e2',X,Y,2,7);b('#5a8fa0',X+7,Y,2,7);b('#7fb4c4',X+9,Y+2,2,2);b('#7fb4c4',X+11,Y,2,2);b('#a9d8e2',X+12,Y-1,3,1);b('#5a8fa0',X-3,Y+1,3,1);b('#5a8fa0',X-3,Y+1,1,4);b('#5a8fa0',X-3,Y+5,3,1)};
+function tuete(wald){const o=flaeche(24,30),{x,b}=o,[h,m,d,q]=wald?['#5b8f74','#3f7060','#2b5049','#cfe8c8']:['#fff6e0','#f3dfb8','#cfae7c','#ff7d5c'];b('#0003',4,28,18,2);b(m,3,4,18,24);b(h,3,4,2,24);b(d,19,4,2,24);b(d,3,27,18,1);
+ for(let X=3;X<21;X+=2)b(h,X,2,1,2);b(wald?'#e9d9b4':q,3,5,18,3);for(let X=4;X<20;X+=3)b(wald?'#b99f6d':'#ffd0b8',X,6,1,1);
+ b(wald?'#27463f':'#dff0e4',6,10,12,13);if(wald){pf(x,'glocke',12,23)}else pf(x,'marg',12,22);b(wald?'#e9d9b4':'#a86f3e',7,25,10,1);
+ return o.c}
+function topf(o,X,Y,art){const{b}=o,r=(f,x,y,w=1,h=1)=>b(f,X-8+x,Y-14+y,w,h),[h,m,d,g]={ton:['#e8946a','#c96f43','#a3562f','#f2c9a0'],petrol:['#7fc4bd','#4f9a9c','#336f74','#e6f5ef'],eis:['#e4f6ff','#a9d8ee','#78b0d0','#ffffff'],mond:['#5a6fae','#34478a','#222f66','#ffe08a'],tasse:['#ffffff','#fff6e8','#dccdb8','#4fa3a5']}[art];
+ b('#0003',X-7,Y,15,1);
+ if(art==='tasse'){r(d,15,4,2,1);r(m,16,5,2,1);r(m,17,6,1,3);r(d,15,9,2,1);r(m,0,1,16,3);r(h,0,1,16,1);r(m,1,4,14,5);r(m,2,9,12,3);r(h,1,3,2,6);r(d,12,4,3,5);r(d,11,9,3,3);r(g,1,5,14,1);r(g,1,7,14,1);r(d,3,12,10,1);r(m,0,13,16,1);r('#5b3a28',1,1,14,1);return}
+ r(d,0,1,17,4);r(m,0,1,17,3);r(h,0,1,15,1);r('#5b3a28',2,1,13,1);r(m,2,5,13,4);r(m,3,9,11,5);r(d,2,5,13,1);r(h,3,6,2,3);r(h,4,9,1,4);r(d,12,6,3,3);r(d,11,9,3,5);
+ if(art==='ton'){r(g,6,8);r(g,10,8);r(g,6,10);r(g,10,10);r(g,7,11,3,1)}
+ if(art==='petrol'){for(let i=1;i<16;i+=3)r(g,i,2,2,1);for(const[a,c]of[[8,7],[7,8],[9,8],[6,9],[10,9],[7,10],[9,10],[8,11]])r(g,a,c);r('#ffd35c',8,9)}
+ if(art==='eis'){for(const[a,c]of[[0,2],[3,4],[7,3],[11,4],[15,2]])r(g,a,4,2,c);for(const[a,c]of[[8,8],[8,12],[6,10],[10,10],[7,9],[9,9],[7,11],[9,11],[8,10]])r(g,a,c)}
+ if(art==='mond'){r(g,7,7,2,1);r(g,6,8,2,3);r(g,7,11,3,1);r(g,8,12,1,0);r(g,11,7);r(g,4,11);r(g,2,2);r(g,8,2);r(g,14,2)}}
+const baumgross=o=>{const{x,b,rund}=o;// Krone, Stamm
+ rund('#2c6a35',104,24,30,20);rund('#2c6a35',84,34,14,10);rund('#2c6a35',122,36,14,10);rund('#3f8a47',100,18,23,13);rund('#3f8a47',118,28,10,7);rund('#55a458',94,12,11,6);
+ for(let y=46;y<110;y++){const w=y>101?(y-101)>>1:0;b('#8a5a35',100-w,y,15+w*2,1);b('#a9743f',100-w,y,4,1);b('#6b4226',112+w,y,3,1)}for(let i=0;i<8;i++)b(i%2?'#6b4226':'#b5834e',103+i*5%9,72+i*11%34,1,4);
+ // Baumhaus
+ b('#8a5a35',88,68,3,6);b('#8a5a35',91,71,3,6);b('#8a5a35',94,74,6,4);b('#8a5a35',124,68,3,5);b('#8a5a35',119,72,5,4);b('#8a5a35',115,75,5,4);
+ b('#e9c58d',88,41,36,23);for(let X=88;X<124;X+=6){b('#d3aa70',X,41,1,23);b('#f3d6a5',X+1,41,1,23)}for(let i=0;i<14;i++){const w=44-Math.round(i*2.7);b(i%4===3?'#246670':i%2?'#3f9aa3':'#378c96',106-(w>>1),42-i,w,1)}b('#5fb8bf',104,28,4,1);
+ b('#a86f3e',82,64,46,3);b('#c98f57',82,64,46,1);for(let X=83;X<89;X+=4)b('#c98f57',X,56,1,8);b('#e3b57c',82,55,7,1);
+ glanz(o,98,51,9);rund('#a86f3e',98,51,6);rund('#ffe690',98,51,5,4);b('#a86f3e',97,46,1,10);b('#a86f3e',93,51,10,1);b('#8a5a35',110,47,10,17);b('#5f9ea6',111,48,8,16);b('#7fb8bd',111,48,2,16);b('#ffd35c',117,56);b('#fff6cf',113,50,4,3);
+ for(let y=67;y<108;y+=5)b('#c98f57',85,y,7,1);b('#a86f3e',84,64,1,45);b('#a86f3e',92,64,1,45);
+ for(const[X,Y]of[[80,30],[91,23],[116,14],[124,31],[103,9],[86,38]]){b('#ff6b4a',X,Y,4,4);b('#ffb39e',X,Y,2,1);b('#6b4226',X+2,Y-1)}
+ };
+function heimat(nur){const o=flaeche(54,34),{x,b,rund}=o;if(!nur){b('#2f6b45',0,29,54,5);b('#3f8050',0,29,54,1);for(let X=0;X<54;X+=4){b('#f1e4cc',X,25,2,6);b('#c9b796',X+1,26,1,5)}b('#fff6e4',0,27,54,1)}
+ rund('#2c6a35',29,8,17,8);rund('#2c6a35',16,12,7,5);rund('#2c6a35',43,12,8,5);rund('#3f8a47',27,6,12,5);rund('#55a458',23,4,5,2);
+ for(let y=12;y<32;y++){const w=y>28?1:0;b('#8a5a35',26-w,y,7+2*w,1);b('#a9743f',26-w,y,2,1);b('#6b4226',31+w,y)}
+ b('#8a5a35',36,15,13,2);for(const X of[40,46])b('#d9c79c',X,17,1,10);b('#c98f57',39,26,9,1);
+ b('#e9c58d',20,12,17,9);for(let X=20;X<37;X+=4)b('#d3aa70',X,12,1,9);for(let i=0;i<7;i++){const w=21-i*3;b(i%2?'#3f9aa3':'#2f7c85',28-(w>>1),12-i,w,1)}b('#a86f3e',17,21,22,1);b('#8a5a35',23,14,5,5);b('#ffe690',24,15,3,3);b('#5f9ea6',31,15,4,6);b('#ffd35c',33,18);
+ b('#a86f3e',18,22,1,9);b('#a86f3e',22,22,1,9);for(let y=23;y<31;y+=2)b('#c98f57',19,y,3,1);
+ for(const[X,Y]of[[14,11],[21,3],[37,4],[45,12],[41,8]]){b('#ff6b4a',X,Y,2,2);b('#ffb39e',X,Y)}return o.c}
+const REGAL={petrol:[25,52],eis:[58,52],mond:[25,86],tasse:[58,86]};
+function laden(da,wahl,nori){const o=flaeche(128,132),{x,b,rund}=o;b('#a9d8ee',0,0,128,132);for(let Y=0;Y<100;Y+=12)for(let X=0;X<128;X+=20){b('#bfe5f5',X+(Y%24?10:0),Y,19,11);b('#e4f6ff',X+(Y%24?10:0),Y,19,1);b('#94c8e2',X+(Y%24?10:0),Y+11,20,1)}
+ for(let X=0;X<128;X+=5){const h=4+X*7%9;b('#f4fcff',X,0,4,h);b('#d3eefa',X+1,h,2,3)}b('#ffffff',0,0,128,4);
+ // Regal
+ b('#2f5a78',6,18,72,76);b('#3f7391',8,20,68,72);b('#28506c',8,20,68,2);
+ for(const y of[52,86]){b('#28506c',8,y+4,68,3);b('#f4fcff',6,y,72,4);b('#94c8e2',6,y+3,72,1);for(let X=8;X<76;X+=6)b('#d3eefa',X,y+4,2,1+X%4)}
+ for(const[k,[X,Y]]of Object.entries(REGAL)){if(!da.includes(k))continue;if(k===wahl){for(let q=0;q<27;q++)if(q%4<2){b('#fff6cf',X-13+q,Y-25);b('#fff6cf',X-13+q,Y-1);b('#fff6cf',X-13,Y-25+Math.min(q,24));b('#fff6cf',X+13,Y-25+Math.min(q,24))}b('#fff6cf2a',X-12,Y-24,25,23)}topf(o,X,Y-1,k)}
+ // Laterne, Schild
+ b('#28506c',103,0,1,14);glanz(o,103,20,13);b('#b8693a',99,14,9,2);b('#ffe690',100,16,7,8);b('#fff6cf',101,17,3,5);b('#b8693a',99,24,9,2);
+ // Nori und Theke
+ x.imageSmoothingEnabled=false;x.drawImage(nori,86,101-Math.round(nori.height*34/nori.width),34,Math.round(nori.height*34/nori.width));b('#5f9ab8',0,98,128,34);b('#f4fcff',0,96,128,5);b('#c9e8f5',0,100,128,2);for(let X=0;X<128;X+=16){b('#75aec9',X+2,106,12,20);b('#8fc2d9',X+2,106,12,2);b('#5289a6',X+2,124,12,2)}
+ for(const[X,Y,k]of[[12,97],[20,97],[16,92]]){b('#d9a066',X,Y-4,6,4);b('#f0c08a',X+1,Y-4,2,1);b('#a9682a',X+3,Y-2,1,1)}
+ return o.c}
+
+/* Ein Topf mit allem, was darin steht, 21×32: p = Pflanze, s = 0 bis 3 (Keim, größerer Keim, Knospe, Blüte), wald = Farbe des Schilds */
+function topfbild(art,p,ton,s,wald){const o=flaeche(21,32);if(p){if(s<3){o.b('#c98f57',14,13,1,6);o.b('#8f5f36',14,18,1,1);o.b(wald?'#3f7060':'#fff6e0',12,10,5,4);o.b(wald?'#e9d9b4':'#ff7d5c',12,10,5,1)}if(s===1)o.b('#5da348',9,16,1,2);pf(o.x,s>2?p:s>1?'knospe':'keim',9,s===1?16:19,ton)}topf(o,9,31,art);return o.c}
+const blume=(p,ton)=>{const o=flaeche(13,18);pf(o.x,p,6,18,ton);return o.c};
+const kannenbild=()=>{const o=flaeche(19,10);kanne(o,3,2);return o.c};
+/* Himmel, Hügel, Wiese und Baum, W×H Punkte. L und D verschieben den Platz nach rechts und unten */
+function land(W,H,L,D){const o=flaeche(W,H),{x,b,rund}=o,G=102+D,zuf=k=>{const v=Math.sin(k*127.1+3.7)*43758.5;return v-Math.floor(v)};
+ ['#101a4c','#121e54','#15235d','#182965','#1b306c','#1e3872'].forEach((f,i)=>b(f,0,Math.round((G-6)*i/6),W,H));for(let i=0;i<W*G/420;i++)b(i%5?'#b9c6ee':'#fff6cf',zuf(i+1)*W|0,zuf(i*2.3+91)*(G-34)|0);b('#fff6cf',L+22,D+44,1,3);b('#fff6cf',L+21,D+45,3,1);
+ for(let X=0;X<W;X++){const h=G-24+Math.round(Math.sin(X/21+.6)*5+Math.sin(X/53)*3),q=G-12+Math.round(Math.sin(X/17+2.4)*4);b('#1f4660',X,h,1,G+1-h);b('#23564f',X,q,1,G+1-q)}
+ b('#2f6b45',0,G,W,H-G);b('#3f8050',0,G,W,1);for(let i=0;i<W*(H-G)/105;i++){const X=i*37%W,Y=G+4+i*53%Math.max(1,H-G-5),f=i%3?'#3a7a4c':'#28603c';b(f,X,Y,1,2);b(f,X+2,Y,1,2);b(f,X+1,Y+1)}
+ x.save();x.translate(L,D);x.save();x.translate(17,0);baumgross(o);x.restore();
+ for(const X of PLATZ){rund('#28603c',X,BODEN+1,9,2);rund('#a3562f',X,BODEN,8,2);rund('#d98a5c',X,BODEN-1,8,1);rund('#8f4a2b',X,BODEN-1,6,1);b('#b5683f',X-5,BODEN,10,1)}x.restore();return o.c}
+/* Kartenbild: Hügel als Kachel und die Töpfe im Kleinen, l[i] = [Topf, Stand, Blütenfarbe] */
+function huegel(){const o=flaeche(126,34),{b}=o,w=Math.PI*2/126;for(let X=0;X<126;X++){const h=18+Math.round(Math.sin(X*w*2+.6)*3),q=24+Math.round(Math.sin(X*w*3+2.4)*2);b('#1f4660',X,h,1,30-h);b('#23564f',X,q,1,30-q)}b('#2f6b45',0,29,126,5);b('#3f8050',0,29,126,1);for(let i=0;i<16;i++)b('#28603c',i*31%124,31+i%3,2,1);return o.c}
+const KLEIN={ton:['#c96f43','#a3562f'],petrol:['#4f9a9c','#336f74'],eis:['#a9d8ee','#78b0d0'],mond:['#4a5fa6','#2c3d7a'],tasse:['#fff6e8','#dccdb8']},FARBE={tulpe:['#ee8db4'],sonne:['#ffd35c','#6b4226'],marg:['#fff8ea','#ffd35c'],mohn:['#e8543f','#33202c'],lav:['#a68be6'],glocke:['#8cb8f2'],verg:['#5a83cf','#ffd35c'],mond:['#dfe6ff','#ffd35c']};
+function reihe(l){const o=flaeche(42,20),{b}=o;for(let i=0;i<5;i++){const X=2+i*8,t=l[i];if(t===0)continue;b('#a3562f',X-1,17,7,1);b('#d98a5c',X,16,5,1);if(!t)continue;const[m,d]=KLEIN[t[0]],[p,s,ton]=[t[1],t[2],t[3]];b(m,X-1,11,7,2);b(d,X,13,5,4);b(m,X,13,3,4);if(!p)continue;b('#5da348',X+2,s>1?5:8,1,s>1?6:3);b('#6cbf4f',X+1,9);b('#6cbf4f',X+3,8);if(s===2)b('#6cbf4f',X+1,4,3,2);if(s>2){const[f,g]=FARBE[p];b(TON[ton]?.m||f,X+1,2,3,3);if(g)b(g,X+2,3)}}return o.c}
+/* Tüte fliegt zum Topf, reißt auf, die Maus klopft die Erde fest, die Katze gießt. t in ms, X = Mitte des Topfs. Die Leinwand ist viermal so fein, damit die Tiere scharf bleiben */
+const L=(t,a,e)=>Math.max(0,Math.min(1,(t-a)/(e-a))),weich=k=>k*k*(3-2*k),sprung=k=>-Math.sin(k*Math.PI);
+const tier=(x,c,X,Y,w,sp)=>{const h=c.height*w/c.width;x.save();x.imageSmoothingEnabled=false;if(sp){x.translate(X+w,Y-h);x.scale(-1,1);x.drawImage(c,0,0,w,h)}else x.drawImage(c,X,Y-h,w,h);x.restore()};
+const KAT=[14,141],MAU=[68,141],KANN=[48,134],DAUER=5600;
+const pinsel=c=>{const x=c.getContext('2d');x.setTransform(4,0,0,4,0,0);x.clearRect(0,0,c.width,c.height);x.imageSmoothingEnabled=false;return{x,b:(f,X,Y,w=1,h=1)=>{x.fillStyle=f;x.fillRect(X,Y,w,h)}}};
+/* Kanne: von A nach B (jeweils [x, y, Richtung]), k = wie weit, g = wie weit gekippt. Beim ersten Topf gießt sie von rechts */
+const KANNA=[...KANN,1],ueber=X=>X<20?[X+17,68,-1]:[X-17,68,1];
+const giess=(x,A,B,k,g)=>{x.save();x.translate(A[0]+(B[0]-A[0])*k,A[1]+(B[1]-A[1])*k+sprung(k)*6);x.scale(k<.5?A[2]:B[2],1);x.rotate(.55*g);kanne({b:(f,a,b,w=1,h=1)=>{x.fillStyle=f;x.fillRect(a,b,w,h)}},0,0);x.restore()};
+const tropfen=(b,X,t)=>{for(let i=0;i<10;i++){const k=((t/330)+i*.37)%1;b(i%3?'#a9dcf5':'#e2f6ff',Math.round(X-3+i*5%8),Math.round(75+k*22),1,2)}};
+function film(c,t,X,wald,katze,maus){const{x,b}=pinsel(c),R=X<20?X+1:X-9;let me=[...KAT],pal=[...MAU],k=0,g=0;
+ if(t>=1400&&t<2500){const k=weich(L(t,1400,1800));pal=[MAU[0]+(R-MAU[0])*k,MAU[1]+(99-MAU[1])*k+sprung(L(t,1400,1800))*16];if(t>1850)pal[1]+=(t-1850)/110%2<1?0:-3}
+ if(t>=2500){const k=weich(L(t,2500,2900));pal=[R+(MAU[0]-R)*k,99+(MAU[1]-99)*k+sprung(k)*12];me[1]+=sprung(L(t,2500,2900))*8}
+ if(t>=2600){k=weich(L(t,2600,3100))*(1-weich(L(t,4200,4600)));g=weich(L(t,3050,3250))*(1-weich(L(t,4050,4200)))}
+ if(t>=4700){me[1]+=sprung(L(t,4700,5000))*6;pal[1]+=sprung(L(t,4900,5300))*8}
+ tier(x,katze,me[0],me[1],27);
+ if(t<2050){const k=weich(L(t,0,550)),weg=L(t,1800,2050),q=tuete(wald),px=40+(X-40)*k,py=150+(60-150)*k-weg*80,w=t<850?(t>550?Math.sin(t/25)*.12:0):-2.3*weich(L(t,850,1100));x.save();x.translate(px,py);x.rotate(w);if(t<800)x.drawImage(q,-12,-15);else x.drawImage(q,0,5,24,25,-12,-10,24,25);x.restore();
+  if(t>=800&&t<1300){const g=L(t,800,1300);x.save();x.translate(X+g*22,46-g*14+g*g*40);x.rotate(g*5);x.drawImage(q,0,2,24,4,-12,-2,24,4);x.restore()}}
+ for(let i=0;i<7;i++){const k=(t-1100-i*85)/330;if(k>0&&k<1)b(i%2?'#e9c07a':'#8a5a35',Math.round(X-5+i*.9+i%3*k*2+2*k),Math.round(68+k*k*28),2,2)}
+ if(t>1850&&t<2500)for(let i=0;i<6;i++){const k=((t-1850)/240+i/6)%1;b(i%2?'#7a5238':'#5b3a28',Math.round(X+(i-2.5)*3*(1+k)),Math.round(97-Math.sin(k*3.14)*8),2,1)}
+ giess(x,KANNA,ueber(X),k,g);if(t>3250&&t<4100)tropfen(b,X,t);tier(x,maus,pal[0],pal[1],17,1);
+ if(t>=4600)for(let i=0;i<5;i++){const k=L(t,4600,DAUER);if((t/110+i|0)%3){const u=Math.round(X+Math.cos(i*1.26)*(7+7*k)),v=Math.round(90+Math.sin(i*1.26)*(6+6*k));b('#fff3b0',u-1,v,3,1);b('#fff3b0',u,v-1,1,3)}}}
+/* Rundgang mit der Kanne: 900 ms je Topf. l = Mitten der Töpfe */
+const RUNDE=950;function runde(c,t,l,katze,maus){const{x,b}=pinsel(c),i=Math.min(l.length-1,t/RUNDE|0),s=t-i*RUNDE,X=l[i];tier(x,katze,KAT[0],KAT[1]+sprung(L(s,0,300))*5,27);tier(x,maus,MAU[0],MAU[1]+sprung(L(s,300,560))*5,17,1);
+ const letzt=i===l.length-1,weg=letzt?weich(L(s,720,RUNDE)):0;weg?giess(x,ueber(X),KANNA,weg,0):giess(x,i?ueber(l[i-1]):KANNA,ueber(X),weich(L(s,0,300)),weich(L(s,300,400))*(1-weich(L(s,640,720))));
+ if(s>400&&s<680)tropfen(b,X,s)}
+return{PLATZ,BODEN,ARTEN,REGAL,TON,topfbild,blume,kannenbild,tuete,land,huegel,heimat,reihe,laden,film,DAUER,runde,RUNDE}})();
