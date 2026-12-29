@@ -13,7 +13,7 @@ let zug0=null;addEventListener('touchstart',e=>{const t=e.touches[0];zug0=e.touc
 addEventListener('touchmove',e=>{if(!zug0||!e.cancelable||!document.querySelector('.duel')||e.target.closest?.('.log'))return;const t=e.touches[0],x=t.clientX-zug0[0],y=t.clientY-zug0[1];if(y<=0||y<Math.abs(x))return;for(let n=e.target;n?.nodeType===1;n=n.parentNode)if(n.scrollTop>0)return;e.preventDefault()},{passive:false});
 addEventListener('contextmenu',e=>{if(e.pointerType!=='mouse'&&!e.target.closest?.('input,.stgross'))e.preventDefault()});
 // Bei jeder Änderung hochzählen
-const VERSION='1.67.0',STAND='29.12.2026';
+const VERSION='1.67.1',STAND='29.12.2026';
 const SAVE='mokka-karten';
 /* Freundschaft. Nach FREUND Duellen (egal ob gewonnen) gibt es je ein Herz: neuer Gruß, Nüsse, Foto fürs Poesiebuch, Booster und zuletzt ein Geschenk fürs Baumhaus. GABEN in der Reihenfolge der Kampagnen: n Geschenk, w was das Tier dazu sagt, g die Grüße ab dem ersten und ab dem fünften Herz. Bilder und Plätze: STUBE in motive.js */
 const FREUND=[1,3,6,10,15],HERZNUSS=15,GABEN={
@@ -1342,7 +1342,7 @@ T.list(FINDERLOHN,DANKE,GABEN,RATEN,RANG,SNACKS,GROUP,TALE,NATURE,B,PAGES,RAR,KI
 function stats(){const z=S.sz,row=(i,n,v)=>`<li>${i}<span>${n}</span><b>${v}</b></li>`,teil=(t,l)=>`<h3>${t}</h3><ul>${l.join('')}</ul>`;
  dialog(`<h2>${T`Statistik`}</h2><div class="stat">${teil(T`Duelle`,[row(icon('crown'),T`Siege`,z.w),row(icon('broken'),T`Niederlagen`,z.l),row(icon('flag'),T`Aufgegeben`,z.a),row(icon('moon'),T`Rekord in der Endlosnacht`,S.nb),row(icon('pals'),T`Duelle zu zweit`,z.z)])}${teil(T`Gekaufte Booster`,[row(img('super'),T`Mitternachtssnack`,z.b),row(img('wolf'),T`Waldtierchen`,z.h)])}${teil(T`Gesammelt`,[row(icon('cards'),T`Verschiedene Karten`,`${got()}/${KEYS.length}`),row(icon('puzzle'),T`Gelöste Rätsel`,`${quizzed()+quizzed(1)}/${K.RIDDLES.length+K.GROVES.length}`),row(icon('pokal'),T`Gewonnene Pokale`,`${Object.keys(CUPS).filter(k=>S.tp[k]).length}/${Object.keys(CUPS).length}`)])}</div>${z.ab?`<p class="fl">${T`Deine Kampagnensiege und dein Rekord von früher sind schon dabei. Alles andere bei Duellen und Boostern zählt seit dem ${new Date(z.ab+'T12:00').toLocaleDateString(S.la==='en'?'en-GB':'de-DE')}.`}</p>`:''}<button data-a="options">${T`Zurück`}</button>`)}
 // Spielchronik hinter der Versionsnummer: neuester Tag oben, [Tag, Überschrift, Stichworte]. Bei jeder größeren Neuerung ergänzen, dabei keine Überraschungen verraten. PLAN steht ausgegraut darüber
-const PLAN=['Kampagne „Der Friedhof“','Dritter Erzfeind','Mehr Talente','Kurzvideos'],CHRONIK=[
+const PLAN=['Kampagne „Der Friedhof“','Dritter Erzfeind','Mehr Talente','Kurzvideos','Itch.io','Google Play'],CHRONIK=[
  ['29.12.2026','Post und Poesie',['Märchenbuch','Übungskampf','Blumengarten','Pilze','Monduhr','Noris kaltes Lädchen','Baumhaus','Freundschaft','Poesiebuch','Einzigartige Karten','Decks verschicken','Mitternachtsbuffet','Jahreszeiten','Spiegelsee']],
  ['27.12.2026','Feinschliff und Erzfeinde',['Erzfeinde','Rätsel','Vitrine und Album','Notizbuch','Statistik']],
  ['26.12.2026','Das Spiel wächst',['Der Wald','Endlosnacht','Talente','Glitzerkarten','Zu zweit','Musik']],
