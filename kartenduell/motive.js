@@ -314,7 +314,13 @@ mole:[{k:'#4a4f6a',l:'#737a9c',y:'#ffd35c',o:'#ff9f3c',w:'#fff6c8',g:'#a6b0cf'},
 wolf:[{y:'#ffe690',w:'#fffbe0',o:'#e8c050',b:'#5a6fae',c:'#3f4f85',s:'#8ea2dc'},'.....yyyyyy.....|...yywwwwyyyy...|..ywwwwyyyyyyo..|..ywwyyyyooyyo..|.ywwyyyyyooyyoo.|.ywyyyyyyyyyyoo.|.yyyyooyyyyyyoo.|.yyyyooyyyyyooo.|.yyyyyyyyoyyooo.|..yyyyyyyyyooo..|..yyyoyyyyoooo..|...yyyyoooooo...|.....oooooo.....|.....sbbbbc.....|....sbbbbbbc....|...sbbbbbbbbc...'],
 lynx:[{r:'#e05a7a',s:'#b03a5a',y:'#ffd35c',w:'#fff6c8',o:'#d99a2a',k:'#5a3a20'},'.rr..........rr.|.rrrr......rrrr.|.rssrrr..rrrssr.|..rssrrrrrrssr..|...rrrsrrsrrr...|......roor......|.....yyyyyy.....|....ywwyyyyo....|...ywwyyyyyyo...|...ywyyyyyyyo...|...yyyyyyyyyo...|...oooooooooo...|...yyyykkyyyo...|....yyykkyyo....|.....yykkoo.....'],
 uhu:[{v:'#8a5ac8',u:'#64409a',g:'#dff3f7',h:'#ffffff',b:'#c4503a',c:'#9a3828',p:'#fff3d6',q:'#dcc79a'},'.uvvvv....vvvvu.|uvghggv..vghggvu|vghggggvvghggggv|vgggggguugggggvv|vgggggv..vggggvv|.vggggv..vggggv.|..vvvv....vvvv..|................|.bbbbbbbbbbbbbb.|bbbbbbbbbbbbbbbc|bppppppppppppppc|bqqqqqqqqqqqqqqc|bppppppppppppppc|.cccccccccccccc.']};
-const ORT={hamster:[8,42],uhu:[8,68],wolf:[7,90],hero3:[42,56],lynx:[70,17],mole:[88,31],hero2:[70,46],hero1:[86,64],eddi:[107,56],friend2:[106,96]};
+/* kleine Monduhr nach zehnmal Aufziehen */GABE.monduhr=[{h:'#f0b27a',c:'#b8693a',d:'#7c4024',n:'#1b2350',w:'#fff3d0',y:'#ffe08a',b:'#2f5a78',B:'#24465f',g:'#6fae5a'},'.......hh.......|......hh........|......hh........|.......hh.......|.......cc.......|.....hhccdd.....|...hhcccccddd...|..hccnnnnnnccd..|..hcnnwwnnnncd..|.hcnnwwnnnnnncd.|.hcnnwwnnnynncd.|.hcnnwwnnnnnncd.|.hcnnwwwnnwnncd.|..hcnnwwwwnncd..|..hccnnnnnnccd..|...hcccccccdd...|...gbBbddbBbb...|...ggbddddBbg...|...bBbdhddbBg...|...gBbddddbbg...|..hccccccccccd..|..dddddddddddd..'];
+/* Päckchen in drei Papieren, dazu die Farben für die Fetzen */
+const PAPIER=[['#7fc4bd','#5aa39d','#a9ded8','#ff7d5c','#d85a3e'],['#f3c6a0','#d9a277','#ffe0c4','#4f8f9a','#386f7a'],['#b9b0e0','#958bc4','#d9d3f3','#ffd98a','#e0b050']];
+const PAKET='...rr......rr...|..rssr....rssr..|..rs.srrrrs.sr..|...rrrrssrrrr...|.hhhhhhrrhhhhhh.|hhhhhhhrrhhhhhhh|ddddddrrssdddddd|.ppppprrsspppdd.|.phpppprsppphdd.|.ppppphrsppppdd.|.rrrrrrrsrrrrss.|.pppphprspphpdd.|.phpppprsppppdd.|.pppppprshpppdd.|.ddddddssdddddd.';
+const papier=i=>PAPIER[i%3],paket=i=>{const[p,d,h,r,s]=papier(i),f={p,d,h,r,s},c=document.createElement('canvas'),x=c.getContext('2d');c.width=16;c.height=15;PAKET.split('|').forEach((l,y)=>[...l].forEach((z,X)=>{if(f[z]){x.fillStyle=f[z];x.fillRect(X,y,1,1)}}));return c.toDataURL()};
+const hoch=k=>GABE[k][1].split('|').length;
+const ORT={monduhr:[3,123],hamster:[8,42],uhu:[8,68],wolf:[7,90],hero3:[42,56],lynx:[70,17],mole:[88,31],hero2:[70,46],hero1:[86,64],eddi:[107,56],friend2:[106,96]};
 const male=(k,x,X,Y)=>{const[f,z]=GABE[k];z.split('|').forEach((r,y)=>[...r].forEach((p,i)=>{if(f[p]){x.fillStyle=f[p];x.fillRect(X+i,Y+y,1,1)}}))};
 const bild=k=>{const c=document.createElement('canvas');c.width=16;c.height=GABE[k][1].split('|').length;male(k,c.getContext('2d'),0,0);return c.toDataURL()};
 function innen(da){const c=document.createElement('canvas'),x=c.getContext('2d');c.width=128;c.height=148;const b=(f,X,Y,w=1,h=1)=>{x.fillStyle=f;x.fillRect(X,Y,w,h)},rund=(f,X,Y,rx,ry=rx)=>{for(let j=-ry;j<=ry;j++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(j/(ry+.5))**2)));b(f,X-w,Y+j,w*2,1)}},dach=X=>Math.round(5+Math.abs(X-64)*.5);
@@ -351,4 +357,4 @@ function innen(da){const c=document.createElement('canvas'),x=c.getContext('2d')
  for(const[X,Y]of[[78,45],[94,64],[114,55]]){b('#6b4a3a',X,Y,2,2);b('#fff3d6',X,Y)}b('#6b4a3a',77,12,1,da('lynx')?6:4);b('#6b4a3a',96,21,1,da('mole')?11:4);
  if(da('wolf'))schein(15,98,20);if(da('mole'))schein(96,42,20);
  for(const k in ORT)if(da(k))male(k,x,...ORT[k]);return c}
-return{ORT,GABE,bild,innen}})();
+return{ORT,GABE,bild,innen,paket,papier,hoch}})();
