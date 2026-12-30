@@ -4,6 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mitternachtssnack Kartenduell</title>
+<link rel="icon" type="image/png" sizes="16x16" href="../app/tab-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../app/tab-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../app/tab-192.png">
+<link rel="apple-touch-icon" href="../app/symbol-180.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mitternachtssnack Kartenduell">
+<meta property="og:description" content="Ein kleines Kartenspiel mit Katze und Maus, direkt im Browser.">
+<meta property="og:url" content="https://lizzyandmokka.github.io/Mitternachtssnack-Universe/kartenduell/">
+<meta property="og:image" content="https://lizzyandmokka.github.io/Mitternachtssnack-Universe/app/vorschau-karten.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Ein kleines Sammelkartenspiel (Trading Card Game) im Browser zum Katzenspiel Mitternachtssnack. Man öffnet Booster mit seltenen Glitzerkarten, sammelt 89 Pixelkarten mit Katzen, Mäusen, Sushi und rollenden Küchengeräten, wählt ein Talent für die Katze, baut ein Deck aus 20 bis 30 Karten, tauscht Doppelte und duelliert sich auf drei Teppichen gegen fünf Gegnerinnen und Gegner bis zu Pinguin Nori, mit immer stärkeren Runden und einer Endlosnacht mit Bestenliste. Petrolblaue Nachtküche, cremefarbene Karten, Pixelschrift.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=VT323&display=swap">
 <style>
@@ -847,6 +859,16 @@ nav .schwamm{position:absolute;z-index:-1;bottom:calc(100% - 6px);width:44px;hei
 /* Nachbarschaftshilfe: eigener Zettel unter dem Brief */.hilfz{box-sizing:border-box;width:min(330px,calc(100vw - 32px));margin:4px auto 0;padding:9px 12px 12px;display:grid;gap:7px;background:#dcebc8;color:#2f3f2a;box-shadow:0 5px 0 #0004;rotate:-.7deg}.hilfz p{display:flex;align-items:center;gap:9px;margin:0;line-height:1.05}.hilfz p img{width:36px;height:34px;object-fit:contain;image-rendering:pixelated}.hilfz .goal{background:#f3f8e6;color:#2f3f2a}.hilfz .bar{background:#cad8b0}.hilfz .bar i{background:#6a9e4c}.hilfz small{color:#5a6b4c}
 .schnueff{position:absolute;right:0;bottom:calc(100% + 64px);z-index:3;width:46px;height:44px;animation:schnueffda .4s steps(5) backwards}.schnueff img{display:block;width:46px;height:44px;image-rendering:pixelated;transform-origin:50% 100%;animation:schnueffeln 3.6s steps(3) infinite}.schnueff b{position:absolute;right:52px;top:0;width:170px;white-space:normal;padding:7px 10px 9px;background:#fffaf0;color:#3a2c3a;font:400 18px/1.05 VT323,monospace;text-align:left;box-shadow:0 4px 0 #0005}@keyframes schnueffda{from{transform:translateX(48px)}}@keyframes schnueffeln{0%,64%,76%,88%,100%{transform:none}70%,82%,94%{transform:translateY(3px) scaleY(.95)}}
 .tgit .tchance{grid-column:1/-1;min-height:46px}.tgit .tchance img{height:28px}
+/* Steg auf der Lichtung: am rechten Ufer, reicht bis zum Bildrand */.bl-platz>.seesteg{position:absolute;z-index:1;--b:calc(var(--q)*80);--x:min(50vw - var(--b),var(--q)*150);left:calc(50% + var(--x));top:calc(var(--q)*338);width:calc(50vw - var(--x));height:calc(var(--q)*55.8);background-repeat:no-repeat,repeat-x;background-size:var(--b) 100%,calc(var(--q)*43.6) 100%;background-position:0 0,var(--b) 0;image-rendering:pixelated}
+/* Unterwasserwelt */.bl.uwbl{padding:0;background:#112747!important}.uwbl.uwbl::before,.uwbl.uwbl::after{display:none!important}.uwbl .bl-platz{width:calc(var(--q)*195);height:calc(var(--q)*540);margin:0!important}.uwbl img{image-rendering:pixelated;display:block}.uwbl .bl-platz>button>img,.uw-geg>button>img{width:100%;height:100%}.uw-geg{position:absolute}.uw-geg>button:first-child{position:absolute;inset:0;min-width:0;min-height:0}.uw-geg .notiz{left:-22px;top:-34px;right:auto}.uw-geg .notiz.alt{left:-14px;top:-20px}.uw-geg.p1 .notiz{left:auto;right:-26px}.uw-geg.p1 .notiz.alt{right:-16px}
+.uw-geg.schwebt>button:first-child{animation:uwauf 3.6s steps(4) infinite alternate}.uw-geg.p1.schwebt>button:first-child{animation-delay:-1.4s}@keyframes uwauf{to{translate:0 calc(var(--q)*-4)}}
+.uwbl .bl-platz>.uw-taucher{width:calc(var(--q)*68);height:calc(var(--q)*54);translate:-50% -50%;z-index:2}.uw-taucher>img{position:absolute;width:calc(var(--q)*42)!important;height:calc(var(--q)*48)!important;top:0;animation:uwauf 2.8s steps(4) infinite alternate}.uw-taucher .me{left:0}.uw-taucher .pal{left:calc(var(--q)*27);top:calc(var(--q)*8);animation-delay:-1.1s}.uw-taucher.zieht>img{rotate:8deg}.uw-taucher.zieht.li>img{rotate:-8deg}
+.uw-spruch{position:absolute;z-index:5;right:-6px;top:calc(100% + 14px);width:190px;padding:8px 10px 10px;background:#fffaf0;color:#3a2c3a;font-size:18px;line-height:1.05;text-align:center;box-shadow:0 4px 0 #0005;pointer-events:none}.p1 .uw-spruch{right:auto;left:-6px}
+.uw-fische{animation:uwzug 19s steps(48) infinite alternate}@keyframes uwzug{to{translate:calc(var(--q)*-26) calc(var(--q)*6)}}.uw-fische.flitzt img{animation:uwflitz 2.6s ease-in-out}@keyframes uwflitz{30%,55%{translate:calc(var(--q)*-150) calc(var(--q)*-14);opacity:0}56%{translate:calc(var(--q)*120) 0;opacity:0}}
+.uw-qualle{animation:uwauf 4.4s steps(6) infinite alternate}.uw-qualle.glimmt img{filter:brightness(1.7) drop-shadow(0 0 12px #e9c8ff);transition:filter .3s}.uw-muschel.wippt{animation:uwwipp .4s steps(4)}@keyframes uwwipp{50%{rotate:-7deg}}
+.uwbl>.uw-unten{position:absolute!important;z-index:2;left:0;right:0;bottom:16px;display:grid;justify-items:center}
+.uw-welle{position:fixed;inset:0;z-index:60;background:#2f78a8;box-shadow:0 -10px 0 #8fd3ee;animation:uwhoch .48s steps(12) both;overflow:clip}.uw-welle.weg{animation:uwweg .55s steps(10) both}@keyframes uwhoch{from{translate:0 101%}}@keyframes uwweg{to{opacity:0}}.uw-welle i{position:absolute;bottom:-20px;width:14px;height:14px;box-shadow:inset 0 0 0 3px #c9f1ff;animation:uwblase 1s steps(16) both}@keyframes uwblase{to{translate:0 -90vh}}.uw-welle i:nth-child(1){left:9%;animation-delay:0.00s}.uw-welle i:nth-child(2){left:46%;animation-delay:0.14s}.uw-welle i:nth-child(3){left:83%;animation-delay:0.28s}.uw-welle i:nth-child(4){left:26%;animation-delay:0.07s}.uw-welle i:nth-child(5){left:63%;animation-delay:0.21s}.uw-welle i:nth-child(6){left:6%;animation-delay:0.00s}.uw-welle i:nth-child(7){left:43%;animation-delay:0.14s}.uw-welle i:nth-child(8){left:80%;animation-delay:0.28s}.uw-welle i:nth-child(9){left:23%;animation-delay:0.07s}
+.ruhig .uwbl *{animation:none!important}@media(prefers-reduced-motion:reduce){.uwbl *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -854,11 +876,11 @@ nav .schwamm{position:absolute;z-index:-1;bottom:calc(100% - 6px);width:44px;hei
 <script>window.LADEN=performance.now();/* Eigene Katze und Maus statt der Grundfarben, vom letzten Besuch gemerkt */try{const[h,t,still]=JSON.parse(localStorage['mokka-laden']);if(still)document.documentElement.classList.add('still');document.querySelector('.mische').innerHTML=h;document.querySelector('.laden h2').textContent=t}catch(e){}</script>
 <div id="toast" popover="manual" role="status"></div>
 <dialog id="dlg" aria-live="polite"><div id="box"></div><button id="shut" data-a="shut">×</button></dialog>
-<script src="bilder.js"></script>
-<script src="wald.js"></script><script src="motive.js"></script>
-<script src="sprache.js"></script>
-<script src="karten.js"></script>
-<script src="musik.js"></script>
-<script src="spiel.js"></script>
+<script src="bilder.js?v=1.69.0"></script>
+<script src="wald.js?v=1.69.0"></script><script src="motive.js?v=1.69.0"></script>
+<script src="sprache.js?v=1.69.0"></script>
+<script src="karten.js?v=1.69.0"></script>
+<script src="musik.js?v=1.69.0"></script>
+<script src="spiel.js?v=1.69.0"></script>
 </body>
 </html>

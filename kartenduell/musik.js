@@ -7,6 +7,10 @@ const SONGS={
  menu:{bpm:84,bar:8,lead:'flute',back:'soft',arp:'01232123',bass:[[0,0,3],[4,2,3]],drums:'........',
   a:{chords:'Cmaj7 Am7 Fmaj7 G7 Em7 Am7 Dm7 G7',tune:'E5:3 D5:1 C5:2 G4:2|A4:3 C5:1 E5:4|F5:3 E5:1 C5:2 A4:2|D5:6 r:2|G5:3 E5:1 B4:2 D5:2|C5:3 B4:1 A4:4|F4:2 A4:2 D5:2 F5:2|E5:2 D5:2 B4:4'},
   b:{chords:'Fmaj7 Em7 Dm7 Cmaj7 Fmaj7 Fm Cmaj7 G7',tune:'A5:4 G5:2 F5:2|G5:4 E5:2 B4:2|F5:3 E5:1 D5:2 A4:2|E5:6 r:2|C5:2 F5:2 A5:2 G5:2|G#5:3 F5:1 C5:4|E5:2 G5:2 C6:4|B5:2 G5:2 D5:4'}},
+ // Unterwasserwelt: schwebt und glitzert
+ see:{bpm:76,bar:8,lead:'bell',back:'soft',arp:'0.1.2.1.',bass:[[0,0,4],[4,2,3]],drums:'........',
+  a:{chords:'Dmaj7 Bm7 Gmaj7 A7 Dmaj7 F#m7 Em7 A7',tune:'F#5:4 A5:2 E5:2|D5:6 r:2|B4:2 D5:2 F#5:4|E5:6 r:2|F#5:4 A5:2 C#6:2|B5:3 A5:1 E5:4|G5:2 F#5:2 E5:2 B4:2|C#5:6 r:2'},
+  b:{chords:'Gmaj7 A7 F#m7 Bm7 Gmaj7 Em7 Dmaj7 A7',tune:'B5:4 A5:2 F#5:2|G5:2 E5:2 C#5:4|A5:4 E5:2 C#5:2|D5:6 r:2|B4:2 D5:2 G5:2 B5:2|A5:2 G5:2 E5:4|F#5:4 D5:4|E5:6 r:2'}},
  // Dotter: hüpft und piepst
  friend2:{bpm:126,gain:1.5,bar:8,lead:'pluck',back:'soft',arp:'.1.2.1.2',bass:[[0,0,1],[4,2,1]],drums:'k.h.k.hh',
   a:{chords:'G C G D G C D G',tune:'G5:1 r:1 B5:1 r:1 D5:1 r:1 B5:1 r:1|C6:1 r:1 B5:1 A5:1 G5:2 E5:2|D5:1 r:1 G5:1 r:1 B5:2 G5:2|A5:3 F#5:1 D5:2 r:2|G5:1 r:1 B5:1 r:1 D6:1 r:1 B5:1 r:1|C6:1 B5:1 C6:1 E6:1 C6:2 G5:2|A5:1 r:1 F#5:1 r:1 D5:1 E5:1 F#5:1 A5:1|G5:2 D5:1 D5:1 G5:2 r:2'},

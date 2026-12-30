@@ -75,6 +75,7 @@ const A=(m,pal,a,b,flip)=>m.split('|').forEach((r,j)=>[...r].forEach((q,i)=>{if(
 const rahmen=(e,p,q)=>{grund();P(e,0,0,W,H);P(p,1,1,30,44);P(q,3,3,26,40);P(p,4,4,24,38);M(e,3,3);M(e,3,42)};
 const innen=(f)=>P(f,4,4,24,38);
 const V={
+/* Rückseite der Seebewohner */see(){rahmen('#bfe9ff','#143a63','#8fd3ee');innen('#205687');for(let j=0;j<9;j++)for(let i=0;i<24;i++)P(j%2?'#2b6b9e':'#2f78a8',4+i,6+j*4+Math.round(Math.sin(i/3.8+j)*1.2));motiv();D('#c9f1ff',18,10);D('#1c4c7b',18,8);for(let i=-7;i<=7;i++){const h=Math.round(11-Math.abs(i)*.7);P(i%3?'#b797ee':'#8f6bd6',16+i,29-h,1,h)}P('#6b48b0',14,29,5,2);P('#fffaf0',15,24,3,3);P('#bfe9ff',8,12,2,2);P('#bfe9ff',22,32,2,2);P('#bfe9ff',10,33)},
 /* nur für das verschwommene Bild, sonst kommt BUNTGLAS in voller Größe */bunt(){grund();x.imageSmoothingEnabled=true;x.drawImage(BUNTGLAS(),0,0,W,H)},
 mokka(){rahmen('#e0b44c','#2d2354','#5a4a94');M('#8f7fd0',6,7);M('#8f7fd0',10,5);M('#8f7fd0',5,16);M('#8f7fd0',6,28);motiv();D('#ffe08a',20,11);D('#e9a83a',20,10);P('#c98a2a',9,16,2,2);P('#c98a2a',19,12,3,2);P('#c98a2a',22,17,2,2);P('#c98a2a',12,13,2,1);
  for(let j=0;j<11;j++){P('#40336f',4,31+j,24)}for(let r=0;r<4;r++)for(let i=0;i<7;i++){const a=2+i*4+(r%2)*2;for(let q=0;q<4;q++)if(a+q>3&&a+q<28)P(q===3?'#2d2354':'#5a4a94',a+q,32+r*3,1,2)}P('#8f7fd0',4,31,24);C('me',16)},
@@ -853,6 +854,79 @@ function altar(h){const o=flaeche(160,92),{b,rund}=o,z=(a,c)=>{const v=Math.sin(
  [36,80,124].forEach((X,i)=>{const l=h[i];if(l){for(const[R,f]of[[17,'#ffe9a016'],[13,'#ffe9a026'],[9,'#ffe9a038']])rund(f,X,44,R,R)}
   b('#7a4a22',X-10,50,21,1);b(l?'#ffd35c':'#c98f57',X-11,48,23,2);b(l?'#ffe9a0':'#e0b07a',X-11,48,23,1);b('#a5602a',X-9,51,19,2);b('#a5602a',X-7,53,15,1);b('#7a4a22',X-4,54,9,2);b('#7a4a22',X-6,56,13,1);if(l){b('#fff6cf',X-15,36,1,3);b('#fff6cf',X-16,37,3,1);b('#fff6cf',X+15,41,1,1);b('#ffd35c',X+12,31,1,1);b('#ffd35c',X-10,29,1,1)}});
  return o.c}
+/* ---------- Unterwasserwelt im Spiegelsee ---------- */
+const SEEF={p:'#f7a8bd',r:'#e5486d',k:'#2a1c20',w:'#fffaf0',m:'#b8486a',t:'#2f8f94',l:'#ffd9e2',v:'#8a5bb5',V:'#a97bd0',d:'#6a4194',o:'#ff9a5c',g:'#ffd35c',y:'#ffd35c',Y:'#e0a62e',c:'#fff3d2',h:'#f6f0e4',s:'#4a3f4a',b:'#a07850',B:'#7d5a3a',e:'#e9d3b0',q:'#e5484d'},
+ SEEG={axolotl:'.r..........r.|r.r.pppppp.r.r|.rrpppppppprr.|r.pppppppppp.r|.rpkppppppkpr.|r.pkppppppkp.r|..lppmmmmppl..|...pppppppp...|...tttttttt...|...pllllllp...|...pllllllpp..|...pp.pp.pppp.',
+  oktopus:'....vvvvvv....|...vVVvvvvv...|..vVVvvvvvvv..|..vvvvvvvvvv..|..vwkvvvvwkv..|..vkkvvvvkkv..|..vvvvddvvvv..|..gggggggggg..|.vvvvvvvvvvvv.|vv.vv.vv.vv.vv|v..v..vv..v..v|.v.dv.dd.vd.v.',
+  kugelf:'...Y..Y..Y....|....yyyyyy....|.Y.yyyyyyyy.Y.|..yywwyywwyy..|Y.yywkyykwyy.Y|.oyyyyyyyyyyo.|ooyyyymmyyyyoo|.oqqqqqqqqqqo.|..yccccccccy..|.Y.cccccccc.Y.|....cccccc....|...Y..Y..Y....',
+  kokos:'....hhhhhh....|..hhhhhhhhhh..|.hhhssssshhhh.|.shhsssssshhs.|.ssswksskwsss.|..hskkskksh...|..hhssssshh...|...hsmmssh....',
+  kakao:'....bbbbbb....|...bbbbbbbb...|..bbeeeeeebb..|..beBeeeeBeb..|..eBkkeekkBe..|..eBkkeekkBe..|..beeekkeeeb..|..bbeemmeebb..'};
+const seemal=(b,k,X,Y)=>SEEG[k].split('|').forEach((z,j)=>[...z].forEach((q,i)=>SEEF[q]&&b(SEEF[q],X+i,Y+j)));
+/* Wer nicht unter Wasser atmen kann, trägt eine Glaskugel und einen Taucheranzug. bild: Leinwand für Katze oder Maus. 28×32, kopf: nur die Glaskugel, 20×24 */
+function taucher(k,bild,kopf){const o=flaeche(28,32),{b,x}=o,R=k==='pal'?7:9,cy=R+2,u=cy+R+2,W=Math.round(R*.62),h={me:11,pal:5}[k]||8,[f,l,d]={me:['#2f8f94','#4fb3b3','#1f656c'],pal:['#d9a03c','#f3c465','#a5742a'],kokos:['#8a5bb5','#a97bd0','#6a4194'],kakao:['#c9474d','#e8747a','#96323a']}[k];
+ b(f,14-W,u,2*W+1,6);b(l,14-W,u,2,5);b(d,14-W,u+4,2*W+1,1);b('#ffd35c',13,u+4,3,1);for(const s of[14-W-2,14+W+1]){b(f,s,u+1,2,3);b('#fff0d8',s,u+3,2,1)}b('#6b4527',14-W,u+6,W-1,2);b('#6b4527',16,u+6,W-1,2);
+ if(bild)x.drawImage(bild,0,0,bild.width,h,14-(bild.width>>1),cy-(h>>1)+(k==='pal'?1:0),bild.width,h);else seemal(b,k,7,cy-3);
+ const X=14;for(let y=-R;y<=R;y++){const w=Math.round(R*Math.sqrt(1-y*y/((R+.4)*(R+.4)))),v=Math.abs(y)===R?w:Math.max(1,w-Math.round(R*Math.sqrt(Math.max(0,1-(Math.abs(y)+1)**2/((R+.4)**2)))));b('#cfeeff2e',X-w,cy+y,2*w+1);b('#d8f3ff',X-w,cy+y,v);b('#d8f3ff',X+w-v+1,cy+y,v)}
+ b('#fff',X-R+3,cy-3,1,3);b('#fff',X-R+4,cy-5,1,2);b('#ffffffb0',X-R+6,cy-6,2,1);b('#8a5a22',X-R+2,cy+R-1,2*R-3);b('#d99a45',X-R+1,cy+R,2*R-1,2);b('#ffd58a',X-R+1,cy+R,2*R-1);for(let i=X-R+3;i<X+R-1;i+=3)b('#8a5a22',i,cy+R+1);
+ if(!kopf)return o.c;const q=flaeche(20,24);q.x.drawImage(o.c,-4,0);return q.c}
+/* So stehen die Bewohner in der Unterwasserwelt, und so sehen sie im Duell aus */
+const seetier=k=>{if(!/^k[oa]k/.test(k)){const o=flaeche(14,12);seemal(o.b,k,0,0);return o.c}return taucher(k)},seegesicht=k=>/^k[oa]k/.test(k)?taucher(k,null,1):seetier(k);
+const seez=(a,c)=>{const v=Math.sin(a*12.9898+c*78.233)*43758.5453;return v-Math.floor(v)};
+/* Lichtpunkte von Stufe zu Stufe bis zum Altar */
+const SEEWEG=[[[84,148],[128,188]],[[128,190],[98,242],[74,286]],[[74,288],[106,330],[134,376]],[[134,380],[114,420],[98,446]]];
+/* Welt 195×540, W und H mit Rand, L der Rand links. frei: so viele Wegstücke leuchten schon */
+function unterwasser(W,H,L,frei){const o=flaeche(W,H),{b:B,rund}=o,b=(f,X,Y,w=1,h=1)=>B(f,X+L|0,Y|0,w|0,h|0),r=(f,X,Y,rx,ry=rx)=>rund(f,X+L,Y,rx,ry),z=seez,M=-L,E=W-L,OB=50;
+ /* Nachthimmel über dem Wasser */['#0f1638','#121b42','#15204c','#192657','#1d2c62'].forEach((f,i)=>b(f,M,i*10,W,11));for(let i=0;i<W/5;i++)b(i%4?'#8f9cc9':'#fff6cf',M+z(i,1)*W,z(i,2)*40);
+ const T=['#3f8fbd','#3784b3','#2f78a8','#296c9d','#246192','#205687','#1c4c7b','#19436f','#173b64','#15345a','#132d50','#112747'];
+ for(let n=0;n<12;n++)for(let X=M;X<E;X++){const s=Math.sin(X/21+n*.7)*4,y=n?OB+n*(H-OB)/12+s:OB;b(T[n],X,y,1,H-y)}
+ for(let X=M;X<E;X++){const y=OB+Math.round(Math.sin(X/9)*1.4+Math.sin(X/23)*1.5);b('#1d2c62',X,OB-3,1,y-OB+3);b('#c9f1ff',X,y);if(z(X>>2,3)>.55)b('#8fd3ee',X,y+2)}
+ r('#fff3c4',142,OB+1,9,2);for(const[a,w,l]of[[118,13,330],[143,9,420],[166,15,290],[96,6,240]])for(let y=OB+4;y<l;y++)b('#fff2c0'+Math.round(26*(1-y/l)).toString(16).padStart(2,'0'),a-(y-OB)*.23,y,w+(y-OB)*.05);
+ /* Reste eines versunkenen Turms */for(const[X,Y,h]of[[24,212,90],[150,264,126],[88,330,110],[-70,250,150],[262,220,170],[-150,330,130],[330,340,120]]){b('#1b4a76',X,Y,10,h);b('#215583',X,Y,3,h);b('#1b4a76',X-3,Y-4,16,4);b('#215583',X-3,Y-4,16);for(let i=Y+8;i<Y+h;i+=11)b('#174068',X,i,10)}
+ const sims=(a,e,Y,D,s,li)=>{for(let X=a;X<=e;X++){const t=Math.round(Y+Math.sin((X+s)/8)*1.6+Math.sin((X+s)/19)*2),h=li?Math.min(1,(e-X+4)/38):Math.min(1,(X-a+4)/38),h0=Math.max(3,D*Math.sqrt(h)+z(X>>1,s)*5);for(let y=t;y<t+h0;y++){const q=y-t;b(q<1?'#f3dfae':q<4?'#d9c08a':q<6?'#a8946f':z(X>>2,y>>2)>.72?'#3f5f80':z(X>>2,(y>>2)+9)>.8?'#2b4564':'#345270',X,y)}if(z(X,s+2)>.9)b('#fff3d0',X,t)}},
+  kelp=(X,Y,h,s=0,f='#2d7a63',g='#46a07a')=>{for(let i=0;i<h;i++){const w=Math.round(Math.sin((i+s)/7)*2.4*(i/h+.2));b(f,X+w,Y-i,2);if(i%6===2)b(g,X+w+(i%12<6?2:-3),Y-i,3,2);if(i%6===3)b(g,X+w+(i%12<6?3:-3),Y-i-2,2,2)}},
+  koralle=(X,Y,f,g)=>{for(const[a,c,w,h]of[[0,-12,3,12],[-6,-9,3,5],[-6,-5,6,2],[5,-14,3,7],[3,-8,5,2],[-9,-13,3,5],[-9,-9,4,2],[9,-10,2,4],[8,-7,3,2]]){b(f,X+a,Y+c,w,h);b(g,X+a,Y+c,1,h)}};
+ /* Steg von der Seite, mit Leiter */for(let X=M;X<84;X++)b(X%9?'#8a5c36':'#4a2f1b',X,42,1,5);b('#b98350',M,42,84+L);b('#4a2f1b',M,47,84+L);for(let X=72;X>M;X-=45){b('#33292f',X,47,5,64);b('#5a4537',X,47,2,64);for(let y=66;y<108;y+=9)b('#3f8a63',X+(y%2?0:3),y,3,3)}
+ for(const X of[45,59]){b('#6b4527',X,34,3,60);b('#a97a50',X,34,2,59)}for(let y=40;y<92;y+=8)b('#c08a55',47,y,12,2);
+ b('#4a2f1b',78,20,2,22);b('#4a2f1b',78,19,9,2);r('#ffe08a26',86,27,10);r('#ffe08a36',86,27,6);b('#a5602a',84,21,5);b('#ffd35c',84,22,5,7);b('#fff6cf',85,23,3,4);b('#a5602a',84,29,5);
+ kelp(184,204,44);kelp(175,205,30,5,'#256b5a','#3d9270');sims(108,E,200,40,3);koralle(122,200,'#e5678f','#ff9dba');
+ kelp(7,304,52,2);kelp(16,304,36,8,'#256b5a','#3d9270');sims(M,86,300,44,11,1);
+ sims(120,E,390,36,21);kelp(186,392,40,4);koralle(134,390,'#f0a04b','#ffcf86');for(const[X,Y]of[[230,196],[290,199],[250,388]])kelp(X,Y+4,38,X);for(const X of[-40,-95,-130])kelp(X,302,46,X);
+ for(let X=M;X<E;X++){const t=Math.round(480+Math.sin(X/17)*2.2+Math.sin(X/41)*3);for(let y=t;y<H;y++){const q=y-t;b(q<1?'#f3dfae':z(X,y)>.95?'#fff0c4':z(X>>1,y>>1)>.86?'#b89f6e':'#cfb680',X,y)}}
+ kelp(9,484,58,3);kelp(19,486,38,6,'#256b5a','#3d9270');kelp(183,485,62,1);koralle(166,484,'#e5678f','#ff9dba');koralle(33,487,'#8f6bd6','#c1a2f5');for(let X=225;X<E;X+=58){kelp(X,486,40+z(X,1)*24,X);koralle(X+24,486,...(X%4?['#8f6bd6','#c1a2f5']:['#e5678f','#ff9dba']))}for(let X=-35;X>M;X-=58){kelp(X,486,40+z(X,1)*24,X);koralle(X-24,486,...(X%4?['#f0a04b','#ffcf86']:['#8f6bd6','#c1a2f5']))}
+ /* versunkenes Zifferblatt als Bogen hinter dem Altar */const hell=frei>3-1;
+ for(let a=0;a<720;a++){const w=a*Math.PI/360,c=Math.cos(w),q=Math.sin(w);if(q>.55)continue;for(let R=36;R<43;R++)b(R===36||R===42?'#7a451f':R===41?'#f3c48a':'#c67a3c',Math.round(97+c*R),Math.round(458+q*R))}for(let i=0;i<8;i++){const w=i*Math.PI/4+Math.PI/8,q=Math.sin(w);if(q<.5)r(hell?'#ffe9a0':'#8a5a2c',Math.round(97+Math.cos(w)*39),Math.round(458+q*39),1)}
+ for(const[X,Y]of[[60,448],[62,441],[131,462],[128,436],[70,429]]){b('#2f7a5c',X,Y,4,3);b('#4fa57c',X+1,Y,2)}if(hell)for(const[R,A]of[[30,'14'],[22,'1c'],[14,'24']])r('#ffe9a0'+A,97,460,R);
+ const stein=(X,Y,w,h,n)=>{b('#33496a',X,Y,w,h);b(['#66809f','#5c7595','#7590ae'][n%3],X+1,Y,w-2,h-1);b('#9ab6cf',X+1,Y,w-2);for(let i=0;i<w*h/22;i++)b(i%2?'#4c6585':'#87a2bd',X+2+(z(i+n,3)*(w-4)|0),Y+2+(z(i+n,4)*(h-4)|0))};[[66,481,20,9],[87,482,22,8],[110,481,19,9],[70,473,18,9],[89,473,18,9],[108,473,18,9]].forEach((q,i)=>stein(...q,i));stein(62,466,35,8,1);stein(97,466,36,8,2);r(hell?'#ffeeb0':'#aab4d8',98,477,3);r('#7590ae',100,476,2);
+ for(const X of[74,97,121]){for(let i=-6;i<=6;i++){const h=Math.round(4-Math.abs(i)*.45);b(i%3?'#ffc9d6':'#e88aa2',X+i,465-h,1,h)}if(hell){b('#fff6e2',X-1,458,3,3);b('#fff',X-1,458)}}
+ r('#a5602a',150,488,8);r('#d98f4a',150,488,6);r('#cfb680',150,488,3);for(let i=0;i<8;i++)b('#a5602a',Math.round(149+Math.cos(i*Math.PI/4)*9),Math.round(487+Math.sin(i*Math.PI/4)*9),3,3);
+ for(let i=0;i<W/6;i++){const X=M+z(i,31)*W,Y=70+z(i,32)*390;if(i%3)b('#bfe9ff99',X,Y);else{b('#bfe9ff88',X+1,Y,2);b('#bfe9ff88',X,Y+1,1,2);b('#bfe9ff88',X+3,Y+1,1,2);b('#bfe9ff88',X+1,Y+3,2)}}
+ SEEWEG.forEach((l,n)=>{const an=n<=frei;l.slice(1).forEach(([ex,ey],k)=>{const[ax,ay]=l[k],m=Math.hypot(ex-ax,ey-ay)/8|0;for(let i=0;i<m;i++){const t=i/m,X=ax+(ex-ax)*t+Math.sin(t*Math.PI)*(n%2?-4:6),Y=ay+(ey-ay)*t;if(an){b('#ffe08a55',X-1,Y-1,4,4);b('#fff0b0',X,Y,2,2)}else b('#5f86ac',X,Y,2,1)}})});
+ return o.c}
+/* Muschel 17×20, n 1: offen mit Perle */
+function seemuschel(n){const o=flaeche(17,20),{b,rund}=o;for(let i=-8;i<=8;i++){const h=Math.round(7-Math.abs(i)*.6);b(i%4?'#8f6bd6':'#6b48b0',8+i,19-h,1,h);const y=n?8-h+Math.abs(i)*.3:12-h+Math.abs(i)*.3;b(i%4?'#b797ee':'#8f6bd6',8+i,Math.round(y),1,h)}if(n){b('#2a1c40',1,9,15,3);rund('#fffaf0',8,11,2);b('#fff',7,10)}return o.c}
+function seefische(){const o=flaeche(32,14),{b}=o;for(const[X,Y]of[[1,5],[9,1],[16,7],[8,10],[23,3]]){b('#ffb65c',X,Y,5,3);b('#ffd9a0',X,Y+2,4);b('#ff8f4a',X+5,Y-1,2,2);b('#ff8f4a',X+5,Y+2,2,2);b('#2a1c20',X+1,Y+1)}return o.c}
+function seequalle(){const o=flaeche(18,26),{b,rund}=o;rund('#d9a6ff66',9,6,8,6);rund('#e9c8ff99',9,5,6,4);b('#f6e6ff',6,2,4);for(const a of[-6,-3,0,3,6])for(let i=0;i<13;i++)b('#d9a6ff88',9+a+Math.round(Math.sin(i/2+a)),12+i);return o.c}
+/* Steg auf der Lichtung, 66×46, davor die Leiter ins Wasser. Im Winter ist dort ein Loch im Eis. planke: Verlängerung nach rechts, 18×46 */
+function steg(me,winter){const o=flaeche(66,46),{b,rund}=o,Y=31;
+ if(winter){rund('#e8f4ff',11,42,11,3);rund('#234d80',11,42,9,2);b('#7fb8de',4,42,6)}else{rund('#8fe0ff22',11,42,11,3);rund('#8fe0ff30',11,42,8,2);b('#d8f6ff',3,43,5);b('#d8f6ff',15,42,5)}
+ stegholz(b,16,66,Y);for(const X of[22,54]){b('#3b2617',X,Y+6,5,8);b('#6b4527',X,Y+6,4,8);b('#8a5c36',X,Y+6,1,8);b(winter?'#ffffffc0':'#9fd0ea90',X-2,Y+13,9)}
+ for(const X of[6,14]){b('#4a2f1b',X,Y-6,3,17);b('#c08a55',X,Y-6,2,16)}for(const y of[Y,Y+5])b('#c08a55',8,y,7,2);b('#a87244',14,Y,4,2);
+ b('#4a2f1b',56,8,2,Y-8);b('#8a5c36',56,8,1,Y-8);b('#4a2f1b',50,7,8,2);rund('#ffe08a26',50,14,8);rund('#ffe08a36',50,14,5);b('#a5602a',48,9,5);b('#ffd35c',48,10,5,6);b('#fff6cf',49,11,3,3);b('#a5602a',48,16,5);
+ if(winter){b('#f4fbff',16,Y-1,50,2);b('#dcecf8',16,Y+1,50);b('#f4fbff',50,6,8)}if(me)o.x.drawImage(taucher('me',me),17,Y-30);return o.c}
+const stegholz=(b,a,e,Y)=>{for(let X=a;X<e;X++){b('#b07a48',X,Y,1,2);b((X-16)%6?'#8f6038':'#5e3c22',X,Y+2,1,4)}b('#d0a06c',a,Y,e-a);b('#4a2f1b',a,Y+6,e-a)};
+function planke(winter){const o=flaeche(36,46),{b}=o;stegholz(b,0,36,31);b('#6b4527',16,37,4,8);b('#8a5c36',16,37,1,8);b(winter?'#ffffffc0':'#9fd0ea90',14,44,9);if(winter){b('#f4fbff',0,30,36,2);b('#dcecf8',0,32,36)}return o.c}
+/* Krümels Kritzeleien zu den Bewohnern, 96×54 wie die gedruckten */
+function seekritzel(k){const o=flaeche(96,54),{b}=o,a='#4a3c86',c='#fbf2dc',l='#cdc2e8',r='#e8624c',e='#a698d6',ring=(X,Y,R)=>{for(let i=0;i<90;i++)b(a,Math.round(X+Math.cos(i*.0698)*R),Math.round(Y+Math.sin(i*.0698)*R))};
+ '....a...........a...|....aa.........aa...|....a.a.......a.a...|....a..a.....a..a...|....a..aaaaaaa..a...|....a.abbbbbbba.a...|....aabbcccccbbaa...|....abbcccccccbba...|....abcacccccacba...|...abccacccccaccba..|...abcccccccccccba..|....abccccaccccba...|.....abccacaccba....|......aaaaaaaaa.....'.split('|').forEach((z,j)=>[...z].forEach((q,i)=>{const f={a,b:c,c:l}[q];if(f)b(f,3+i,15+j)}));ring(13,22,13);b(a,4,34,19,3);b(c,5,35,17);b(a,6,37,1,14);b(a,20,37,1,14);b(r,12,40,3,3);
+ const g=SEEG[k].split('|'),land=/^k[oa]k/.test(k),X0=50,Y0=land?17:20,w=g[0].length,v=(i,j)=>g[j]?.[i]&&g[j][i]!=='.';for(let j=-1;j<=g.length;j++)for(let i=-1;i<=w;i++)for(let n=0;n<4;n++){const X=X0+i*2+n%2,Y=Y0+j*2+(n>>1);if(v(i,j)){const q=g[j][i];b(q==='k'||q==='m'?a:'sdVBt'.includes(q)?l:'rqog'.includes(q)?r:c,X,Y)}else if([[-1,0],[1,0],[0,-1],[0,1]].some(([p,s])=>v((X+p-X0)/2>=0?Math.floor((X+p-X0)/2):-1,(Y+s-Y0)/2>=0?Math.floor((Y+s-Y0)/2):-1)))b(a,X,Y)}
+ if(land){ring(X0+14,Y0+8,15);b(a,X0+4,Y0+23,20,3);b(c,X0+5,Y0+24,18);b(a,X0+6,Y0+26,1,8);b(a,X0+21,Y0+26,1,8)}
+ const zz=(X,Y)=>{b(r,X,Y,5);b(r,X+3,Y+1);b(r,X+2,Y+2);b(r,X+1,Y+3);b(r,X,Y+4,5)},blub=(X,Y,R)=>ring(X,Y,R),karte=(X,Y,s)=>{b(a,X,Y,8,10);b(c,X+1,Y+1,6,8);b(s,X+3,Y+4,2,2)};
+ if(k==='axolotl'){blub(38,14,3);blub(43,6,2);blub(86,12,3);b(r,86,44,3,3);b(r,84,42,2,2);b(r,89,42,2,2);b(a,87,47,1,5)}
+ if(k==='oktopus'){karte(38,30,r);karte(82,28,r);karte(40,12,a);karte(81,10,a);karte(60,5,r)}
+ if(k==='kugelf'){for(const X of[36,41]){b(r,X,10,2,7);b(r,X,19,2,2)}b(e,84,24,7);b(e,86,30,8);b(e,84,36,7)}
+ if(k==='kokos'){zz(37,20);zz(34,10);zz(39,3)}
+ if(k==='kakao'){zz(84,14);zz(89,5);ring(38,42,5);b(a,38,39,1,4);b(a,38,42,3)}
+ b(e,0,52,96);for(let X=4;X<96;X+=14)b(e,X,50,3);return o.c}
 /* Bilder der Talente, 22×22 */
 function talentbild(k){const o=flaeche(22,22),{b,rund}=o,kopf=(X,Y,w,f,d,a)=>{b(f,X,Y+2,w,w-3);b(f,X+1,Y+w-1,w-2,1);b(f,X,Y,2,2);b(f,X+w-2,Y,2,2);b(d,X+1,Y+1);b(d,X+w-2,Y+1);b(a,X+2,Y+4,1,2);b(a,X+w-3,Y+4,1,2)},pfote=(X,Y,f)=>{b(f,X+2,Y+4,5,4);b(f,X+3,Y+3,3,1);b(f,X+3,Y+8,3,1);b(f,X,Y+3,2,2);b(f,X+7,Y+3,2,2);b(f,X+2,Y,2,2);b(f,X+5,Y,2,2)};
  if(k==='katze'){kopf(1,2,9,'#f0a04b','#ffd9a8','#2a1c20');kopf(12,2,9,'#d9d5e4','#f7b8c4','#2f6f86');kopf(5,8,12,'#4a3f63','#8a7bb0','#ffd35c');b('#ff9fb0',10,15,2,1);b('#58c8b4',6,19,10,2);b('#ffd35c',10,19,2,2)}
@@ -959,7 +1033,7 @@ function nadelbluete(f,d,c,ohne){if(SAISON.so){const o=flaeche(19,23),{b,rund}=o
 function geschenk(n,f){const o=flaeche(24,24),{b}=o;if(n===1)for(let Y=0;Y<24;Y++)for(let X=0;X<24;X++){if((X+Y)%12<3)b(f,X,Y)}
  else for(const[X,Y]of[[6,6],[18,18]]){b(f,X-2,Y,5,1);b(f,X,Y-2,1,5);if(n)for(const[p,q]of[[-2,-2],[2,-2],[-2,2],[2,2]])b(f,X+p,Y+q);else b(f,X-1,Y-1,3,3)}return o.c}
 function schleife(h,m,d){const o=flaeche(22,12),{b}=o;for(const s of[0,1]){const r=(f,X,Y,w,H)=>b(f,s?22-X-w:X,Y,w,H);r(m,1,1,7,7);r(m,0,2,9,5);r(h,1,2,6,1);r(d,3,4,5,2);r(m,5,8,4,2);r(d,4,10,3,2);r(m,3,10,3,1)}b(d,8,2,6,6);b(m,9,2,4,5);b(h,9,2,3,1);return o.c}
-return{topfton(f){topfton=f},flocken,kupfermond,blaetter,schildblust,firstblust,dachmoos,lukekuerbis,lukefern,gluh,falter,lampions,sternschnuppe,kuekenflug,seemond,BAUZEIT,BAUTEILE,schneebau,strauss,STRAUSSZEIT,PFLUCK,fledder,schwimmring,kufen,seefrosch,seeboot,seeglanz,drachen,dunst,nest,lukeoffen,dachranke,vogel,nadelbluete,schildschnee,dachschnee,geschenk,schleife,korb,sichelbild,lichtung,turmklein,waldrand,/* wo die Pilze unterm Baumhaus stehen */PILZE:[[117,112],[125,115],[133,112]],hand,PLATZ,BODEN,ARTEN,REGAL,TON,topfbild,blume,kannenbild,tuete,land,huegel,heimat,vorgarten,talentbild,altar,tropfenfall,regenwolken,pfuetze,seetropf,schirm,noriputz,verkauf,reihe,laden,zapfen,feuer,kekse,loeffel,film,DAUER,runde,RUNDE}})();
+return{topfton(f){topfton=f},flocken,kupfermond,blaetter,schildblust,firstblust,dachmoos,lukekuerbis,lukefern,gluh,falter,lampions,sternschnuppe,kuekenflug,seemond,BAUZEIT,BAUTEILE,schneebau,strauss,STRAUSSZEIT,PFLUCK,fledder,schwimmring,kufen,seefrosch,seeboot,seeglanz,drachen,dunst,nest,lukeoffen,dachranke,vogel,nadelbluete,schildschnee,dachschnee,geschenk,schleife,korb,sichelbild,lichtung,turmklein,waldrand,/* wo die Pilze unterm Baumhaus stehen */PILZE:[[117,112],[125,115],[133,112]],hand,PLATZ,BODEN,ARTEN,REGAL,TON,topfbild,blume,kannenbild,tuete,land,huegel,heimat,vorgarten,talentbild,altar,taucher,seetier,seegesicht,unterwasser,seemuschel,seefische,seequalle,steg,planke,seekritzel,SEETIERE:Object.keys(SEEG),tropfenfall,regenwolken,pfuetze,seetropf,schirm,noriputz,verkauf,reihe,laden,zapfen,feuer,kekse,loeffel,film,DAUER,runde,RUNDE}})();
 /* Bilder für das Märchenbuch, 84×78 Punkte. Alles liegt im selben Raster wie die Spielfiguren (nichts vergrößert), Verläufe sind gerastert */
 window.MALE = (Q => {
   const W = 84, H = 78, B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
