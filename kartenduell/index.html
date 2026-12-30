@@ -877,6 +877,17 @@ nav .schwamm{position:absolute;z-index:-1;bottom:calc(100% - 6px);width:44px;hei
 @keyframes uwperl{0%{opacity:0}4%{opacity:.9}25%{translate:calc(var(--q)*3) calc(var(--q)*var(--h)*-.25)}50%{translate:calc(var(--q)*-2) calc(var(--q)*var(--h)*-.5)}75%{translate:calc(var(--q)*3) calc(var(--q)*var(--h)*-.75)}96%{opacity:.8}100%{opacity:0;translate:0 calc(var(--q)*var(--h)*-1)}}
 .uw-atem{--g:3;--h:46;left:34%;top:4%;animation-duration:4.6s;animation-timing-function:ease-out}.uw-atem.b{left:72%;top:22%;--g:2;animation-delay:-2.1s;animation-duration:5.4s}
 .ruhig .uwbl *{animation:none!important}@media(prefers-reduced-motion:reduce){.uwbl *{animation:none!important}}
+/* Notizblatt: keine Blase mehr, nur das Blatt und eine Pfeilspitze zum Gegner. Schon gelesen: blasser. Die Fläche zum Antippen bleibt groß */
+#app .notiz,#app .notiz:hover{background:none;box-shadow:none}
+#app .notiz img,#app .notiz.alt img{width:26px;height:24px;opacity:1;filter:drop-shadow(0 2px 0 #0007)}
+#app .notiz.alt{opacity:.55}
+#app .notiz::after,#app .notiz.alt::after{left:calc(50% - 6px);top:calc(50% + 16px);width:9px;height:6px;border:0;background:linear-gradient(#fffaf0,#fffaf0) 0 0/9px 2px no-repeat,linear-gradient(#fffaf0,#fffaf0) 2px 2px/5px 2px no-repeat,linear-gradient(#fffaf0,#fffaf0) 4px 4px/1px 2px no-repeat}
+#app .notiz.chef::after,#app .notiz.chef.alt::after{left:calc(50% + 17px);top:calc(50% - 5px);width:6px;height:9px;background:linear-gradient(#fffaf0,#fffaf0) 0 0/2px 9px no-repeat,linear-gradient(#fffaf0,#fffaf0) 2px 2px/2px 5px no-repeat,linear-gradient(#fffaf0,#fffaf0) 4px 4px/2px 1px no-repeat}
+/* in der Kampagne über dem Rahmen, im See mittig über den Bewohnern */
+#app .notiz:not(.chef):not(.erz):not(.nb),#app .notiz.alt:not(.chef):not(.erz):not(.nb){width:43px;height:39px;top:-21px}
+#app .uw-geg .notiz,#app .uw-geg .notiz.alt{left:calc(50% - 21px)!important;right:auto!important;top:-46px!important}
+#app .notiz::after{filter:drop-shadow(0 1px 0 #0b1c2acc) drop-shadow(1px 0 0 #0b1c2a88)}
+/* Endlosnacht und Buffet: dort gibt es nicht den einen Gegner */#app .notiz.nb::after{display:none}
 </style>
 </head>
 <body>
