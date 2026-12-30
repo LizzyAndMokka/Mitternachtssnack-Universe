@@ -916,6 +916,13 @@ nav .schwamm{position:absolute;z-index:-1;bottom:calc(100% - 6px);width:44px;hei
 .quilt .wartet b{visibility:hidden}.quilt .angenaeht b{visibility:visible}.quilt .angenaeht{animation:annaehen .7s steps(7)}@keyframes annaehen{0%{box-shadow:inset 0 0 0 4px #ffe9a6;background:#fff6cf99}to{box-shadow:inset 0 0 0 0 #ffe9a600;background:#fff6cf00}}
 .qglanz{position:absolute;width:6px;height:6px;margin:-1px;pointer-events:none;opacity:0;background:linear-gradient(#fff,#fff) 50% 0/2px 100% no-repeat,linear-gradient(#fff,#fff) 0 50%/100% 2px no-repeat;animation:qglitzert 5.1s infinite steps(1)}@keyframes qglitzert{0%{opacity:0}2%{opacity:1}7%{opacity:0}}.ruhig .qglanz{display:none}@media(prefers-reduced-motion:reduce){.qglanz{display:none}.quilt .angenaeht{animation:none}}
 .quilt .sachen{position:absolute;pointer-events:none}.quilt .ding{pointer-events:auto;top:0;height:75%;display:flex;align-items:flex-end;justify-content:center}.quilt .ding img{object-fit:contain;object-position:50% 100%;image-rendering:pixelated;filter:drop-shadow(2px 0 0 #efe3c8) drop-shadow(-2px 0 0 #efe3c8) drop-shadow(0 2px 0 #efe3c8) drop-shadow(0 -2px 0 #efe3c8) drop-shadow(1px 3px 0 #0b1c2e66)}.quilt .ding em{left:50%;top:26%;transform:translateX(-50%);font-size:14px}.quilt .wartet .ding{visibility:hidden}.quilt .angenaeht .ding{visibility:visible}
+/* Menüs als Quilt: jede Kachel ein Flicken mit Steppnaht */.oben,.modes,.kacheln{gap:3px;background:#142f3a;padding:3px}
+:is(.oben,.modes,.kacheln)>button[data-a],:is(.oben,.modes,.kacheln)>button[data-a]:hover{--w:#d9e6d6;border-radius:0;color:#fff6df;box-shadow:inset 2px 2px 0 #ffffff1c,inset -2px -2px 0 #0000003a;image-rendering:pixelated;background:repeating-linear-gradient(90deg,var(--w) 0 6px,#0000 6px 10px) 5px 5px/calc(100% - 10px) 2px no-repeat,repeating-linear-gradient(90deg,var(--w) 0 6px,#0000 6px 10px) 5px calc(100% - 5px)/calc(100% - 10px) 2px no-repeat,repeating-linear-gradient(0deg,var(--w) 0 6px,#0000 6px 10px) 5px 5px/2px calc(100% - 10px) no-repeat,repeating-linear-gradient(0deg,var(--w) 0 6px,#0000 6px 10px) calc(100% - 5px) 5px/2px calc(100% - 10px) no-repeat,var(--stoff) 0 0/48px 48px}
+@media(hover:hover){:is(.oben,.modes,.kacheln)>button[data-a]:hover{filter:brightness(1.12)}}
+.oben>button:nth-child(1){--stoff:var(--s-nacht)}.oben>button:nth-child(2){--stoff:var(--s-moos)}.modes>button:nth-child(1){--stoff:var(--s-see)}.modes>button:nth-child(2){--stoff:var(--s-flieder)}.modes>button:nth-child(3){--stoff:var(--s-wiese)}.modes>button:nth-child(4){--stoff:var(--s-beere)}.kacheln>button:nth-child(1){--stoff:var(--s-nacht)}.kacheln>button:nth-child(2){--stoff:var(--s-beere)}.kacheln>button:nth-child(3){--stoff:var(--s-moos)}.kacheln>button:nth-child(4){--stoff:var(--s-see)}.kacheln>button:nth-child(5){--stoff:var(--s-flieder)}.kacheln>button:nth-child(6){--stoff:var(--s-petrol)}.kacheln>button:nth-child(7){--stoff:var(--s-wald)}.kacheln>button:nth-child(8){--stoff:var(--s-beere)}.oben+.modes{margin-top:-14px}.oben>button{padding-block:10px 11px}.modes>button{padding:10px 7px 12px}.kacheln>button{padding:12px 6px 13px}.kacheln>button>span{font-size:15px;letter-spacing:-.3px}.oben small{color:#d9e6d6}
+.kacheln>button[aria-pressed=true],.kacheln>button[aria-pressed=true]:hover{--w:#ffd35c;color:#ffd35c}.kacheln>button[aria-pressed=true] small{color:#ffd35c}
+/* gestickte Namen */.oben .optbar b,.oben .ext span,.modes>button>span{width:max-content;font:700 16px/1 "Pixelify Sans",monospace;color:transparent;background:repeating-linear-gradient(118deg,#fff8e4 0 1.6px,#f0dcae 1.6px 2.4px,#c79f5e 2.4px 3px);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(1px 0 0 #0b1c2e) drop-shadow(-1px 0 0 #0b1c2e) drop-shadow(0 1px 0 #0b1c2e) drop-shadow(0 -1px 0 #0b1c2e)}.oben .optbar b{font-size:21px}.oben .ext span{font-size:clamp(12px,3.7vw,15px)}@media(max-width:360px){.oben .optbar small{letter-spacing:-.4px}.kacheln>button[data-a]{padding-inline:3px}.kacheln>button>span{font-size:13px}}.modes>button>span{font-size:clamp(12px,3.6vw,16px)}
+/* Perlenschnur zwischen den Stationen */.sg-w path,.sg-w.gone path,.sg-w.gone path+path{stroke:none}.perlweg{position:absolute;z-index:0;pointer-events:none;image-rendering:pixelated}
 </style>
 </head>
 <body>
@@ -923,11 +930,11 @@ nav .schwamm{position:absolute;z-index:-1;bottom:calc(100% - 6px);width:44px;hei
 <script>window.LADEN=performance.now();/* Eigene Katze und Maus statt der Grundfarben, vom letzten Besuch gemerkt */try{const[h,t,still]=JSON.parse(localStorage['mokka-laden']);if(still)document.documentElement.classList.add('still');document.querySelector('.mische').innerHTML=h;document.querySelector('.laden h2').textContent=t}catch(e){}</script>
 <div id="toast" popover="manual" role="status"></div>
 <dialog id="dlg" aria-live="polite"><div id="box"></div><button id="shut" data-a="shut">×</button></dialog>
-<script src="bilder.js?v=1.70.0"></script>
-<script src="wald.js?v=1.70.0"></script><script src="motive.js?v=1.70.0"></script>
-<script src="sprache.js?v=1.70.0"></script>
-<script src="karten.js?v=1.70.0"></script>
-<script src="musik.js?v=1.70.0"></script>
-<script src="spiel.js?v=1.70.0"></script>
+<script src="bilder.js?v=1.70.1"></script>
+<script src="wald.js?v=1.70.1"></script><script src="motive.js?v=1.70.1"></script>
+<script src="sprache.js?v=1.70.1"></script>
+<script src="karten.js?v=1.70.1"></script>
+<script src="musik.js?v=1.70.1"></script>
+<script src="spiel.js?v=1.70.1"></script>
 </body>
 </html>

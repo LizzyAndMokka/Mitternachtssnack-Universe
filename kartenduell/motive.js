@@ -414,18 +414,18 @@ const papier=i=>PAPIER[i%3],paket=i=>{const[p,d,h,r,s]=papier(i),f={p,d,h,r,s},c
 /* Der leere Karton von vorn: Krümel sitzt darin */
 const karton=()=>{const c=document.createElement('canvas'),x=c.getContext('2d'),b=(f,X,Y,w=1,h=1)=>{x.fillStyle=f;x.fillRect(X,Y,w,h)};c.width=26;c.height=13;b('#8f5f36',3,0,20,13);b('#e3b57c',3,1,20,12);b('#c98f57',4,3,18,10);b('#e3b57c',0,3,4,2);b('#e3b57c',22,3,4,2);b('#b57e4a',0,5,4,1);b('#b57e4a',22,5,4,1);b('#b57e4a',21,3,2,10);b('#fffaf0',10,6,6,4);b('#ff6b4a',11,7,2,1);b('#ff6b4a',13,7,2,1);b('#ff6b4a',11,8,4,1);b('#ff6b4a',12,9,2,1);return c.toDataURL()};
 const hoch=k=>GABE[k][1].split('|').length;
-const ORT={monduhr:[3,123],hamster:[8,42],uhu:[8,68],wolf:[7,90],hero3:[42,56],lynx:[70,17],mole:[88,31],hero2:[70,46],hero1:[86,64],eddi:[107,56],friend2:[106,96]};
+const ORT={monduhr:[3,123],hamster:[8,42],uhu:[8,68],wolf:[89,75],hero3:[42,56],lynx:[70,17],mole:[88,31],hero2:[70,46],hero1:[86,62],eddi:[107,56],friend2:[106,96]};
 const male=(k,x,X,Y)=>{const[f,z]=GABE[k];z.split('|').forEach((r,y)=>[...r].forEach((p,i)=>{if(f[p]){x.fillStyle=f[p];x.fillRect(X+i,Y+y,1,1)}}))};
 const bild=k=>{const c=document.createElement('canvas');c.width=16;c.height=GABE[k][1].split('|').length;male(k,c.getContext('2d'),0,0);return c.toDataURL()};
 /* Plätze: an Haken und Schnur hängt ein Stück mit der Oberkante, sonst steht es unten auf. t1 bis t3 liegen auf dem Teppich, zum Abstellen */
 const HAENGT=new Set(['lynx','mole','hero2','hero1','eddi']),TEPPICH={t1:56,t2:37,t3:77};
-/* Standhöhe je Platz (oberste Punktreihe der Fläche) und die Fußreihe jedes Stücks, damit nichts schwebt */const STAND={monduhr:145,hamster:58,uhu:84,wolf:106,hero3:72,friend2:111},fuss=k=>{const l=GABE[k][1].split('|');let n=l.length;while(n>1&&!/[^.]/.test(l[n-1]))n--;return n};
+/* Standhöhe je Platz (oberste Punktreihe der Fläche) und die Fußreihe jedes Stücks, damit nichts schwebt */const STAND={monduhr:145,hamster:58,uhu:84,wolf:91,hero3:72,friend2:111},fuss=k=>{const l=GABE[k][1].split('|');let n=l.length;while(n>1&&!/[^.]/.test(l[n-1]))n--;return n};
 const platz=(p,k)=>TEPPICH[p]?[TEPPICH[p],146-hoch(k)]:HAENGT.has(p)?ORT[p]:[ORT[p][0],STAND[p]-fuss(k)];
 /* wer(p) sagt, welches Stück am Platz p steht. Die Stücke selbst liegen als Knöpfe über dem Bild */
 const jz=()=>SAISON.fr?0:SAISON.so?1:SAISON.he?2:3,DECKE=[[['#8fc9a4','#f9c3d2','#ffe9a8'],['#c7b6ea','#b9dfc0','#f7a8bb']],[['#7cc0d8','#fff3d6','#a9dbe8'],['#ffd98a','#8fcadf','#ffe9c2']],[['#c4623a','#f0b765','#8a6a4a'],['#a9784f','#d98a4a','#e8c98a']],[['#5f7fbc','#e8eefb','#b8506a'],['#8ea2dc','#c97a8e','#dfe8f6']]],
  SAUM=['#5f9c78','#4f93ad','#8f4a2c','#46619a'],MATTE=[['#8cc08a','#e6f3d8','#75ab76'],['#6db3c9','#e3f3f3','#569cb5'],['#d8743c','#ffe0b8','#bd5f2e'],['#a8475f','#f3d9dc','#8d3850']];
 /* kahl: Decke und Kissen sind gerade in der Kissenburg */
-function innen(wer,kahl){const c=document.createElement('canvas'),x=c.getContext('2d');c.width=128;c.height=148;const b=(f,X,Y,w=1,h=1)=>{x.fillStyle=f;x.fillRect(X,Y,w,h)},rund=(f,X,Y,rx,ry=rx)=>{for(let j=-ry;j<=ry;j++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(j/(ry+.5))**2)));b(f,X-w,Y+j,w*2,1)}},dach=X=>Math.round(5+Math.abs(X-64)*.5);
+function innen(wer,kahl,buch){const c=document.createElement('canvas'),x=c.getContext('2d');c.width=128;c.height=148;const b=(f,X,Y,w=1,h=1)=>{x.fillStyle=f;x.fillRect(X,Y,w,h)},rund=(f,X,Y,rx,ry=rx)=>{for(let j=-ry;j<=ry;j++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(j/(ry+.5))**2)));b(f,X-w,Y+j,w*2,1)}},dach=X=>Math.round(5+Math.abs(X-64)*.5);
  // Nachthimmel und Blätter über dem Dach
  b('#17265c',0,0,128,60);for(const[X,Y]of[[5,4],[17,9],[31,3],[92,4],[104,11],[119,3]])b('#fff6cf',X,Y);
  // Wand aus hellen Brettern
@@ -439,15 +439,17 @@ function innen(wer,kahl){const c=document.createElement('canvas'),x=c.getContext
  if(SAISON.winter){/* Eisblumen am Rand der Scheibe */for(let w=0;w<44;w++){const k=w/44*Math.PI*2,l=2+[1,3,0,2,4,1,0,3][w%8];if(Math.sin(k)<-.75)continue;for(let q=0;q<l;q++)b(q>2?'#a9cdec':'#dcedfb',Math.round(50+Math.cos(k)*(15.4-q)),Math.round(55+Math.sin(k)*(15.4-q)))}}
  else for(const[X,Y]of[[36,62],[38,65],[41,67],[63,64],[60,67]]){b('#2f7446',X,Y,4,3);b(SAISON.f('#55a458','#548b92'),X,Y,2,1)}b('#a86f3e',49,39,2,32);b('#c98f57',49,39,1,32);
  if(SAISON.fr)for(const[X,Y]of[[36,60],[41,66],[64,62],[61,67]])SAISON.bluete(b,X,Y);if(SAISON.fr||SAISON.so||SAISON.he)SAISON.blust(b,0,128,X=>dach(X)-6,3,21);b('#f7e2bd',30,72,40,3);if(SAISON.fr||SAISON.so||SAISON.he)SAISON.blust(b,31,69,()=>72,2,17);b('#a86f3e',30,75,40,1);b('#d3aa70',34,76,3,3);b('#d3aa70',63,76,3,3);
- // zwei Bretter an der Wand
- for(const y of[58,84]){b('#f7e2bd',3,y,27,2);b('#a86f3e',3,y+2,27,1);b('#b57e4a',6,y+3,2,3);b('#b57e4a',25,y+3,2,3)}
+ // das Poesiebuch lehnt auf der Fensterbank
+ if(buch){b('#0002',42,64,1,8);b('#6a4a8c',32,60,9,12);b('#8d6cb4',33,60,8,11);b('#4d3468',32,60,1,12);b('#fff3d6',41,61,1,10);b('#dcc79a',33,71,9,1);b('#ffd9e2',35,62,5,6);b('#ff6b7a',35,63,2,2);b('#ff6b7a',38,63,2,2);b('#ff6b7a',35,64,5,2);b('#ff6b7a',36,66,3,1);b('#ff6b7a',37,67);b('#ffd35c',36,71,2,2)}
+ // Bretter an der Wand: links oben ein langes, rechts über dem Bett ein kleines
+ for(const[X,y,w]of[[3,58,27],[88,91,18]]){b('#f7e2bd',X,y,w,2);b('#a86f3e',X,y+2,w,1);b('#b57e4a',X+3,y+3,2,3);b('#b57e4a',X+w-5,y+3,2,3)}
  // der Apfelbaum wächst mitten durch
  for(let y=30;y<114;y++){const w=y>104?(y-104)>>1:0;b('#8a5a35',110-w,y,14+w*2,1);b('#a9743f',110-w,y,4,1);b('#6b4226',121+w,y,3,1)}for(let i=0;i<13;i++)b(i%2?'#6b4226':'#b5834e',112+i*5%9,36+i*17%72,1,5);b('#8a5a35',102,50,9,4);b('#a9743f',102,50,9,1);b('#8a5a35',100,47,3,5);
  // Bett mit Flickendecke
  b('#a86f3e',32,86,3,26);b('#a86f3e',95,92,3,20);b('#c98f57',32,86,1,26);b('#b57e4a',35,102,60,7);b('#8f5f36',35,109,60,1);if(kahl){b('#f4ead8',35,97,60,6);b('#fffaf0',35,97,60,2);b('#d9cbb4',35,102,60,1);for(let X=41;X<94;X+=8)b('#d9cbb4',X,99,1,1)}else{b('#fffaf0',36,93,15,9);b('#e4d9ea',36,100,15,2);b('#fff',37,94,12,2);
  for(let i=0;i<9;i++)for(let j=0;j<3;j++)b(DECKE[jz()][(i+j)%2][(i*2+j)%3],49+i*5,94+j*5,5,5);b('#fff3d6',49,93,45,1);b(SAUM[jz()],49,109,45,1);for(let X=50;X<94;X+=5)b('#fff3d6',X+1,101,2,1)}
- // Baumstumpf links, Eierkorb rechts
- b('#8a5a35',5,107,20,13);b('#a9743f',5,107,5,13);b('#6b4226',21,107,4,13);rund('#e9c58d',15,107,10,2);rund('#c98f57',15,107,6,1);b('#6b4226',5,120,20,1);
+ // Kleiderschrank links, Eierkorb rechts
+ b('#0002',1,121,31,2);x.drawImage(TUCH.schrankzu(),1,84);
  b('#d9a05b',103,112,22,12);for(let y=112;y<124;y+=3)for(let X=103+(y%2);X<125;X+=4)b('#b57e4a',X,y,2,2);b('#f0c98d',102,110,24,3);b('#8f5f36',103,124,22,1);
  // Teppich
  rund('#0002',64,134,43,11);{const[a,e,i]=MATTE[jz()];rund(a,64,133,43,11);rund(e,64,133,38,9);rund(a,64,133,35,8);rund(i,64,133,20,4)}
@@ -457,7 +459,7 @@ function innen(wer,kahl){const c=document.createElement('canvas'),x=c.getContext
  for(const[X,Y,r]of[[118,26,11],[106,20,7],[125,42,8],[3,24,7]]){rund(SAISON.f('#2c6a35','#2b5663'),X,Y,r,r-2);rund(SAISON.f('#3f8a47','#39707a'),X-1,Y-2,r-3,r-5);b(SAISON.f('#55a458','#548b92'),X-4,Y-4,4,2);if(SAISON.winter)SAISON.haube(b,X-r,X+r+1,SAISON.kreis([X,Y,r,r-2]),2)}if(SAISON.fr)SAISON.bluehend(b,[[109,21],[116,17],[123,20],[112,29],[121,28],[101,17],[104,23],[120,41],[125,46],[2,20],[4,28]]);else if(SAISON.fest)[[110,28],[121,31],[103,22],[122,46],[4,29],[116,20]].forEach(([X,Y],i)=>SAISON.kugel(b,X,Y,i));else for(const[X,Y]of[[110,27],[122,32],[104,22],[124,47],[4,28]]){b('#ff6b4a',X,Y,4,4);b(SAISON.f('#ffb39e','#f1f6ff'),X,Y,SAISON.winter?4:2,1);b('#6b4226',X+2,Y-1)}
  // Haken und Schnüre, dann die Geschenke; Lampen leuchten
  const schein=(X,Y,r)=>{x.globalCompositeOperation='lighter';for(const[q,a]of[[r,.05],[r*.7|0,.07],[r*.45|0,.09]]){x.globalAlpha=a;rund('#ffb84a',X,Y,q)}x.globalAlpha=1;x.globalCompositeOperation='source-over'};
- for(const[X,Y]of[[78,45],[94,64],[114,55]]){b('#6b4a3a',X,Y,2,2);b('#fff3d6',X,Y)}b('#6b4a3a',77,12,1,wer('lynx')?6:4);b('#6b4a3a',96,21,1,wer('mole')?11:4);
+ for(const[X,Y]of[[78,45],[94,62],[114,55]]){b('#6b4a3a',X,Y,2,2);b('#fff3d6',X,Y)}b('#6b4a3a',77,12,1,wer('lynx')?6:4);b('#6b4a3a',96,21,1,wer('mole')?11:4);
  /* Mond- und Grubenlampe leuchten, wo immer sie stehen */for(const p in ORT)if(['wolf','mole'].includes(wer(p))){const[X,Y]=platz(p,wer(p));schein(X+8,Y+(wer(p)==='wolf'?8:11),20)}return c}
 /* Die beiden schlafen aneinandergekuschelt, wie im Märchenbuch, in den Farben der gewählten Tiere. t = 1 beim Einatmen */
 const kuschel=(kat,mau,t)=>{const c=document.createElement('canvas'),x=c.getContext('2d');c.width=33;c.height=24;const b=(f,X,Y,w=1,h=1)=>{x.fillStyle=f;x.fillRect(X,Y,w,h)},px=(q,X,Y)=>{const d=q.getContext('2d').getImageData(X,Y,1,1).data;return[d[0],d[1],d[2],d[3]]},rgb=a=>`rgb(${a[0]},${a[1]},${a[2]})`,mix=(a,f,n)=>a.map((v,i)=>i>2?v:Math.round(v+(f-v)*n)),hell=a=>(a[0]*2+a[1]*5+a[2])/8,oval=(f,X,Y,rx,ry)=>{for(let j=Math.ceil(-ry);j<=ry;j++){const w=rx*Math.sqrt(1-(j/ry)**2),l=Math.round(X-w);b(f,l,Math.round(Y+j),Math.max(1,Math.round(X+w)-l))}};
