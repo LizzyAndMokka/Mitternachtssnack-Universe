@@ -58,5 +58,6 @@ Oben auf „Code“ und dann „Download ZIP“ tippen, entpacken und im Ordner 
 **Website**
 
 - `index.html`: Startseite mit beiden Spielen
+- `werkzeuge/itch.py`: baut daraus das Paket für itch.io
 - `manifest.webmanifest` und `app/`: Name, Farben und Bilder der App
 - `sw.js`: speichert die Spiele zum Spielen ohne Internet; neue Spieldateien dort in die Liste eintragen

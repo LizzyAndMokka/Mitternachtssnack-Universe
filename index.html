@@ -93,7 +93,7 @@ button{justify-self:center;align-self:center;min-height:48px;padding:8px 20px;bo
 <div class="kopf"><h1 data-t="titel">Mitternachtssnack</h1><p class="by">by Lizzy</p><p class="wer" data-t="wer">Abenteuer mit Mokka und Krümel</p></div>
 <nav>
 <a class="gross" href="kartenduell/"><span class="faecher" aria-hidden="true"><img data-k="1" src="app/karte1-de.png" width="450" height="630" alt=""><img data-k="2" src="app/karte2-de.png" width="450" height="630" alt=""><img data-k="3" src="app/super-de.webp" width="450" height="630" alt=""></span><b><span data-t="duell">Kartenduell</span> <small>(TCG)</small></b><span class="satz" data-t="karten">Sammle Karten, bau dein Deck und besiege alle Gegnerinnen und Gegner.</span><span class="los" data-t="los">Jetzt spielen</span><span class="stand"><span data-t="stand">Aktualisiert:</span> <time id="d2">27.12.2026</time></span></a>
-<a class="klein" href="mitternachtssnack/"><img src="app/sushi.png" width="54" height="45" alt=""><span><span class="vor" data-t="vor">Womit alles begann</span><b><span data-t="titel">Mitternachtssnack</span> <small>(Frogger Clone)</small></b><span class="stand"><span data-t="stand">Aktualisiert:</span> <time id="d1">27.12.2026</time></span></span></a>
+<a class="klein" href="mitternachtssnack/"><img src="app/sushi.png" width="54" height="45" alt=""><span><span class="vor" data-t="vor">Womit alles begann</span><b><span data-t="titel">Mitternachtssnack</span> <small data-t="art">(Geschicklichkeitsspiel)</small></b><span class="stand"><span data-t="stand">Aktualisiert:</span> <time id="d1">27.12.2026</time></span></span></a>
 </nav>
 <button id="inst" data-t="inst" hidden>Als App installieren</button>
 <p class="tipp" id="ios" data-t="ios" hidden>Als App: Teilen → Zum Home-Bildschirm</p>
@@ -130,7 +130,7 @@ function ton(a,b,d,typ,v,w=0){const n=ac.currentTime+.02+w,o=ac.createOscillator
 const RUF={mokka:h=>{ton(620*h,900*h,.16,'sawtooth',.07);ton(900*h,430*h,.34,'sawtooth',.07,.16)},kruemel:h=>{ton(1500*h,2300*h,.1,'square',.05);ton(1700*h,2500*h,.12,'square',.05,.28)}};
 for(const i in RUF)$(i).onclick=async()=>{const e=$(i);e.classList.remove('hopp');void e.offsetWidth;e.classList.add('hopp');try{ac??=new(window.AudioContext||webkitAudioContext)();if(ac.state!=='running')await ac.resume();RUF[i](.92+Math.random()*.16)}catch(x){}};
 // Sprache: Deutsch steht im HTML, Englisch hier. Das Kartenduell liest und schreibt dieselbe Einstellung
-const EN={stand:'Updated:',titel:'Midnight Snack',maus:'Crumb',vor:'Where it all began',los:'Play now',wer:'Adventures with Mokka and Crumb',duell:'Card Duel',karten:'Collect cards, build your deck and beat every opponent.',inst:'Install as an app',ios:'As an app: Share → Add to Home Screen',alter:'Recommended for ages 8 and up'},DE={};
+const EN={stand:'Updated:',titel:'Midnight Snack',maus:'Crumb',vor:'Where it all began',art:'(Arcade Game)',los:'Play now',wer:'Adventures with Mokka and Crumb',duell:'Card Duel',karten:'Collect cards, build your deck and beat every opponent.',inst:'Install as an app',ios:'As an app: Share → Add to Home Screen',alter:'Recommended for ages 8 and up'},DE={};
 const teile=[...document.querySelectorAll('[data-t]')],setze=(e,t)=>e.alt!==undefined?e.alt=t:e.textContent=t;
 teile.forEach(e=>DE[e.dataset.t]=e.alt??e.textContent);
 // Datum der letzten Aktualisierung: steht in den Spielen selbst und wird von dort geholt, im HTML steht nur der Stand für den Notfall
