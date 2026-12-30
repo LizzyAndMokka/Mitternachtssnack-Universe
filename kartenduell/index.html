@@ -910,6 +910,12 @@ nav .schwamm{position:absolute;z-index:-1;bottom:calc(100% - 6px);width:44px;hei
 .marktbl .wer{z-index:272}.marktbl .mfund{position:absolute;translate:-50% -100%;width:calc(var(--q)*20);height:calc(var(--q)*20);padding:0;border:0;background:none;box-shadow:none;min-width:0;min-height:0}
 .mfund img{position:absolute;left:50%;bottom:0;translate:-50%;height:calc(var(--q)*15);width:auto;image-rendering:pixelated;pointer-events:none}.mfund.mtube img{height:calc(var(--q)*11)}
 .hsname.marktname{right:96px}
+/* Karte als Quilt */.quilt{position:relative;width:min(100%,430px);margin:2px auto 0}.quilt canvas{display:block;width:100%;height:auto;image-rendering:pixelated}.quilt button{position:absolute;padding:0;min-width:0;min-height:0;background:none;box-shadow:none}.quilt button:hover{background:#fff6cf1f}.quilt :is(button,.sachen)>b{position:absolute;left:0;right:0;bottom:8%;font:700 clamp(12.5px,4.1vw,18px)/1 "Pixelify Sans",monospace;color:#fff6df;text-align:center;white-space:nowrap;text-shadow:0 2px 0 #0b1c2e,2px 0 0 #0b1c2e,-2px 0 0 #0b1c2e,0 -2px 0 #0b1c2e}.quilt [data-a="reise:dorf"] b{bottom:11%}
+/* gestickte Namen: schräge Fäden füllen die Buchstaben */.quilt b{width:max-content;margin:0 auto;padding:0 3px;-webkit-text-stroke:0;font-size:clamp(13px,4.3vw,19px)!important;text-shadow:none!important;color:transparent!important;background:repeating-linear-gradient(118deg,#fff8e4 0 1.6px,#f0dcae 1.6px 2.4px,#c79f5e 2.4px 3px);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(1px 0 0 #0b1c2e) drop-shadow(-1px 0 0 #0b1c2e) drop-shadow(0 1px 0 #0b1c2e) drop-shadow(0 -1px 0 #0b1c2e)}
+.quilt em{position:absolute;left:6px;top:6px;background:var(--gold);color:#2b1a08;font-style:normal;padding:1px 6px 3px;line-height:1}
+.quilt .wartet b{visibility:hidden}.quilt .angenaeht b{visibility:visible}.quilt .angenaeht{animation:annaehen .7s steps(7)}@keyframes annaehen{0%{box-shadow:inset 0 0 0 4px #ffe9a6;background:#fff6cf99}to{box-shadow:inset 0 0 0 0 #ffe9a600;background:#fff6cf00}}
+.qglanz{position:absolute;width:6px;height:6px;margin:-1px;pointer-events:none;opacity:0;background:linear-gradient(#fff,#fff) 50% 0/2px 100% no-repeat,linear-gradient(#fff,#fff) 0 50%/100% 2px no-repeat;animation:qglitzert 5.1s infinite steps(1)}@keyframes qglitzert{0%{opacity:0}2%{opacity:1}7%{opacity:0}}.ruhig .qglanz{display:none}@media(prefers-reduced-motion:reduce){.qglanz{display:none}.quilt .angenaeht{animation:none}}
+.quilt .sachen{position:absolute;pointer-events:none}.quilt .ding{pointer-events:auto;top:0;height:75%;display:flex;align-items:flex-end;justify-content:center}.quilt .ding img{object-fit:contain;object-position:50% 100%;image-rendering:pixelated;filter:drop-shadow(2px 0 0 #efe3c8) drop-shadow(-2px 0 0 #efe3c8) drop-shadow(0 2px 0 #efe3c8) drop-shadow(0 -2px 0 #efe3c8) drop-shadow(1px 3px 0 #0b1c2e66)}.quilt .ding em{left:50%;top:26%;transform:translateX(-50%);font-size:14px}.quilt .wartet .ding{visibility:hidden}.quilt .angenaeht .ding{visibility:visible}
 </style>
 </head>
 <body>
@@ -917,11 +923,11 @@ nav .schwamm{position:absolute;z-index:-1;bottom:calc(100% - 6px);width:44px;hei
 <script>window.LADEN=performance.now();/* Eigene Katze und Maus statt der Grundfarben, vom letzten Besuch gemerkt */try{const[h,t,still]=JSON.parse(localStorage['mokka-laden']);if(still)document.documentElement.classList.add('still');document.querySelector('.mische').innerHTML=h;document.querySelector('.laden h2').textContent=t}catch(e){}</script>
 <div id="toast" popover="manual" role="status"></div>
 <dialog id="dlg" aria-live="polite"><div id="box"></div><button id="shut" data-a="shut">×</button></dialog>
-<script src="bilder.js?v=1.69.1"></script>
-<script src="wald.js?v=1.69.1"></script><script src="motive.js?v=1.69.1"></script>
-<script src="sprache.js?v=1.69.1"></script>
-<script src="karten.js?v=1.69.1"></script>
-<script src="musik.js?v=1.69.1"></script>
-<script src="spiel.js?v=1.69.1"></script>
+<script src="bilder.js?v=1.70.0"></script>
+<script src="wald.js?v=1.70.0"></script><script src="motive.js?v=1.70.0"></script>
+<script src="sprache.js?v=1.70.0"></script>
+<script src="karten.js?v=1.70.0"></script>
+<script src="musik.js?v=1.70.0"></script>
+<script src="spiel.js?v=1.70.0"></script>
 </body>
 </html>
