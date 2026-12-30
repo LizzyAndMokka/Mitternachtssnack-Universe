@@ -988,9 +988,10 @@ const glaskugel=(b,X,cy,R)=>{for(let y=-R;y<=R;y++){const w=Math.round(R*Math.sq
 /* Zusammengelegter Taucheranzug, obendrauf der Helm. X Mitte, Y Unterkante, wer 0 Katze, 1 Maus. baumelt: ein Ärmel hängt über die Kante */
 function anzug(b,X,Y,R,wer,baumelt,ohne){const[f,l,d]=wer?['#d9a03c','#f3c465','#a5742a']:['#2f8f94','#4fb3b3','#1f656c'],w=R+1;b(f,X-w,Y-6,2*w+1,6);b(l,X-w,Y-6,2*w+1);b(d,X-w,Y-3,2*w+1);b(l,X-w,Y-2,2*w+1);b(d,X+w,Y-6,1,6);b(wer?'#c9474d':'#ffd35c',X-1,Y-6,3,6);if(baumelt){const a=X-w+2;b(f,a,Y,4,5);b(l,a,Y,1,5);b(d,a+3,Y,1,5);b('#fff0d8',a,Y+5,4,2)}if(!ohne)glaskugel(b,X,Y-8-R,R)}
 /* Wer nicht unter Wasser atmen kann, trägt eine Glaskugel und einen Taucheranzug. bild: Leinwand für Katze oder Maus. 28×32, kopf: nur die Glaskugel, 20×24 */
-function taucher(k,bild,kopf){const o=flaeche(28,32),{b,x}=o,R=k==='pal'?7:9,cy=R+2,u=cy+R+2,W=Math.round(R*.62),h={me:11,pal:5}[k]||8,[f,l,d]={me:['#2f8f94','#4fb3b3','#1f656c'],pal:['#d9a03c','#f3c465','#a5742a'],kokos:['#8a5bb5','#a97bd0','#6a4194'],kakao:['#c9474d','#e8747a','#96323a']}[k];
- b(f,14-W,u,2*W+1,6);b(l,14-W,u,2,5);b(d,14-W,u+4,2*W+1,1);b('#ffd35c',13,u+4,3,1);for(const s of[14-W-2,14+W+1]){b(f,s,u+1,2,3);b('#fff0d8',s,u+3,2,1)}b('#6b4527',14-W,u+6,W-1,2);b('#6b4527',16,u+6,W-1,2);
- /* Halstuch zwischen Kopf und Helmrand, mit Knoten und Zipfel */const T=k==='pal'?cy+3:bild?cy+5:cy+5,[tu,th,td]={me:['#e8624c','#ff9a86','#a83a34'],pal:['#2f8f94','#6cc3c0','#1f656c'],kokos:['#ffd35c','#fff0b0','#c98a2e'],kakao:['#4fae80','#9fe0b4','#2d7a63']}[k];
+/* schick: der Anzug vom Mondaltar mit Sichelmond, bei der Katze auch mit Stern. tuch: Farben des umgebundenen Halstuchs */function taucher(k,bild,kopf,schick,tuch){const o=flaeche(28,32),{b,x}=o,R=k==='pal'?7:9,cy=R+2,u=cy+R+2,W=Math.round(R*.62),h={me:11,pal:5}[k]||8;let[f,l,d]={me:['#2f8f94','#4fb3b3','#1f656c'],pal:['#d9a03c','#f3c465','#a5742a'],kokos:['#8a5bb5','#a97bd0','#6a4194'],kakao:['#c9474d','#e8747a','#96323a']}[k];
+ const hoch=schick?7:6;if(schick){const[F,H,N]=k==='pal'?['#c96a3a','#f0a06a','#8f4427']:['#2b3f8a','#4a63bd','#1b2859'],X=k==='pal'?11:9;f=F;b(F,14-W,u,2*W+1,7);b(H,14-W,u,1,6);b(N,14-W,u+6,2*W+1);b(N,14+W,u,1,6);['..hh..','hhy...','hy....','hyy..y','.yyyy.'].forEach((z,q)=>[...z].forEach((c,n)=>{if(c!=='.')b(c==='h'?'#fff3b8':'#ffd35c',X+n,u+1+q)}));if(k!=='pal'){b('#fff3b8',17,u+1,1,3);b('#fff3b8',16,u+2,3)}}
+ else{b(f,14-W,u,2*W+1,6);b(l,14-W,u,2,5);b(d,14-W,u+4,2*W+1,1);b('#ffd35c',13,u+4,3,1);}for(const s of[14-W-2,14+W+1]){b(f,s,u+1,2,3);b('#fff0d8',s,u+3,2,1)}b('#6b4527',14-W,u+hoch,W-1,2);b('#6b4527',16,u+hoch,W-1,2);
+ /* Halstuch zwischen Kopf und Helmrand, mit Knoten und Zipfel */const T=k==='pal'?cy+3:bild?cy+5:cy+5,[tu,th,td]=tuch||{me:['#e8624c','#ff9a86','#a83a34'],pal:['#2f8f94','#6cc3c0','#1f656c'],kokos:['#ffd35c','#fff0b0','#c98a2e'],kakao:['#4fae80','#9fe0b4','#2d7a63']}[k];
  for(let y=T;y<cy+R;y++){const w=Math.min(k==='pal'?4:6,Math.floor(Math.sqrt(R*R-(y-cy)**2))-1);b(y===T||y===T+1&&!bild?th:tu,14-w,y,2*w+1);b(td,14+w,y);b(td,14-w,cy+R-2,2*w+1)}
  if(bild)x.drawImage(bild,0,0,bild.width,h,14-(bild.width>>1),cy-(h>>1)+(k==='pal'?1:0),bild.width,h);else seemal(b,k,7,cy-2);
  {const X=k==='pal'?15:16,y=cy+R-3;b(td,X,y,3,2);b(th,X,y,2);}
@@ -1423,7 +1424,7 @@ const TUCH=(()=>{const mo=(n,q)=>((n%q)+q)%q,
   /* Öffnung */const rand=(X,Y,w,h)=>{p('#c99a63',X-2,Y+3,w+4,h-6);p('#c99a63',X+3,Y-2,w-6,h+4);p('#c99a63',X,Y,w,h);p('#e2ba82',X-1,Y+3,1,h-8);p('#e2ba82',X+3,Y-1,w-8,1);
    for(let y=0;y<h;y++){const q=y<3?3-y:y>h-3?y-h+3:0;for(let i=q;i<w-q;i++){const t=mo(i,11);p(t===0?'#69482f':t===6&&wuerfel(i,y>>3)>.4?'#8a6243':'#7d583b',X+i,Y+y)}}
    for(let i=3;i<w-3;i++)p('#54371f',X+i,Y);for(let i=0;i<w;i++)p('#54371f88',X+i,Y+1,1,3);p('#a87a4a',X,Y+h-5,w,5);p('#c99a63',X,Y+h-5,w,1);p('#7d5636',X,Y+h-1,w,1);for(let i=4;i<w;i+=13)p('#8d6440',X+i,Y+h-3,6,1)};
-  rand(12,20,104,70);rand(12,97,104,70);
+  /* Krümel ist kleiner, darum auch ihr Fach */rand(12,20,104,80);rand(12,107,104,60);
   /* Baumkrone: abgebrochener Rand mit Ringen, Zweige mit Blättern */
   for(let X=3;X<125;X++){const d=Math.abs(X-64)/61,h=Math.round(5*Math.sqrt(1-Math.min(1,d*d)));p('#d8ae76',X,14-h,1,h*2);if(h>1){p('#b98a55',X,14-h,1,1);p('#a5763f',X,13+h,1,1)}}
   for(const q of[.72,.45,.2])for(let X=0;X<360;X+=2)p('#b98a55',Math.round(64+Math.cos(X/57.3)*61*q),Math.round(14+Math.sin(X/57.3)*5*q));
@@ -1469,6 +1470,7 @@ const LEBEN=(()=>{const W='#ffffff',zu=(q,Y,...X)=>X.map(x=>['='+q,x,Y,2,1]);
  const hut=[['V',2,2,20,9,0,-1,0],['=7,13',7,10,8,1],['=15,13',15,10,2,1]],hut2=[['V',2,4,20,6,0,-1,0],['=5,12',5,9,11,1],['=17,12',16,9,3,1]];
  const STICH=(a,b)=>[[W,a,b]],uhr=[['=10,16',13,8,1,1],['=10,16',13,10,1,1],['=10,16',12,9,1,1],['=10,16',14,9,1,1]];
  const B={
+  helmfisch:[0,1,2,3,4,5,6,7].map(n=>[230,()=>HELMFISCH(1,n)]),'helmfisch-auf':[0,1,2,3,4,5,6,7,8,9,8,9].map(n=>[n>7?260:115,()=>HELMFISCH(0,n)]),
   glitzer:[0,1,2,3,4,5].map(n=>[260,()=>GLITZERGLAS(n)]),
   stag:[[2200],[110,zu('6,8',8,4,10)],[1300],[90,[[W,4,0],[W,11,0]]],[90,[[W,4,2],[W,11,2]]],[90,[[W,3,3],[W,12,3]]],[90,[[W,5,4],[W,10,4]]],[900],[110,zu('6,8',8,4,10)],[140],[110,zu('6,8',8,4,10)]],
   licht:[[260],[200,[['=11,2',12,2],['#ff9a3d',13,3]]],[240,[['#ffb35c',12,2],['#ffe58a',13,5]]],[180,[['=11,2',12,2],['#ff9a3d',11,3],['=3,3',5,2]]],[260,[['#ffe58a',12,3],['=3,5',3,8]]],[200,[['=11,2',12,2,1,1],[W,12,6]]]],
@@ -1499,4 +1501,24 @@ window.GLITZERGLAS=n=>{const N='#1b1520',W='#fffaf0';const c=document.createElem
  r(W,5,8,1,7);r(W,5,16,1,2);
  {for(const X of[7,15]){r(N,X,14,2,3);r(W,X,14)}r('#ff8f8f',5,17,2,1);r('#ff8f8f',17,17,2,1);r(N,10,17);r(N,13,17);r(N,11,18,2,1)}
  for(const[X,Y,f]of[[1,5,W],[22,10,'#ffd35c'],[21,3,'#ffb3d6']])if((X+n)%3){r(f,X,Y);if((X+n)%3===1){r(f,X-1,Y);r(f,X+1,Y);r(f,X,Y-1);r(f,X,Y+1)}}return c};
+/* Karte: Fisch im umgedrehten Taucherhelm. n 0..7 Bewegung, zu: Helm noch heil */
+window.HELMFISCH=(zu,n=0)=>{const c=document.createElement('canvas'),x=c.getContext('2d'),r=(f,X,Y,w=1,h=1)=>{x.fillStyle=f;x.fillRect(X,Y,w,h)};c.width=28;c.height=25;
+ const fisch=(X,Y,s)=>{const O='#f57fae',L='#ffb6d3',D='#c24a82',W='#fffaf0',N='#1b1520';
+  /* Schwanz links, Körper, Bauch */r(D,X,Y+2+(n%2),2,3);r(O,X-1,Y+1+(n%2),2,2);r(O,X-1,Y+4+(n%2),2,2);
+  r(O,X+3,Y,9,7);r(O,X+2,Y+1,11,5);r(L,X+4,Y,6,1);r(L,X+3,Y+1,3,1);r(D,X+3,Y+6,8,1);r(W,X+2,Y+1,2,5);r(W,X+6,Y+5,6,1);r(W,X+7,Y+4,5,1);
+  r(D,X+5,Y-2,4,1);r(O,X+4,Y-1,6,1);/* Flosse */r(D,X+4,Y+3,2,2);r(L,X+4,Y+3,1,1);
+  r(N,X+7,Y+2,1,2);r(N,X+11,Y+2,1,2);if(s)r(N,X+9,Y+4);else{r(D,X+6,Y,2,1);r(D,X+7,Y+1,2,1);r(D,X+10,Y+1,2,1);r(D,X+11,Y,1,1);r(N,X+8,Y+4,3,1)}r('#ff5f7f',X+6,Y+4,1,1);r('#ff5f7f',X+12,Y+4,1,1)};
+ const K=['#4a2130','#7d3c2c','#b05c33','#cf7e48','#e8a266','#ffd0a0'],cx=14,cy=14;
+ const kugel=(ab)=>{for(let y=-9;y<=11;y++)for(let X=-12;X<=12;X++){const q=Math.hypot(X,y);if(q>11.6||ab&&!ab(X,y))continue;const l=(-X-y)/11.6;r(q>10.7?K[1]:l>.75?K[5]:l>.25?K[4]:l>-.35?K[3]:K[2],cx+X,cy+y)}};
+ if(zu){kugel();
+  /* Schulterkragen: Der Helm steht auf dem Kopf, das Wasser reicht bis oben */r(K[1],3,2,22,4);r(K[4],3,3,22,2);r(K[5],3,3,13,1);r(K[2],4,5,20,1);r('#8fd0ea',5,1,18,1);r('#e4f6fb',6,1,6,1);for(let i=5;i<24;i+=4)r('#ffe9a0',i,4);
+  /* rundes Fenster mit Schrauben */for(let y=-9;y<=9;y++)for(let X=-9;X<=9;X++){const q=Math.hypot(X,y);if(q>9.3)continue;r(q>8.4?K[1]:q>7.5?(X+y<0?K[5]:K[4]):y>4?'#69b4d8':y<-4?'#b8e4f4':'#8fd0ea',cx+X,15+y)}
+  r('#d9c08a',10,21,8,1);r('#4fa57c',8,17,1,4);r('#4fa57c',9,19);fisch(8,12+(n>1&&n<6?1:0),1);r('#fff',8,11,1,3);r('#fff',9,10,1,1);/* Bläschen steigen aus dem Maul nach oben, oben schwappt ein Tropfen über */for(const[X,d]of[[21,0],[19,3],[20,6]]){const y=18-(n+d)%8*1.3|0;if(y>8)r('#ffffff',X+(y&1),y,1,1)}r('#e4f6fb',6+n%4*3,1,5,1);r('#7fc4e2',25,4+n%8,1,2);r('#7fc4e2',2,6+(n+4)%8,1,1)}
+ else{/* hinten die halbe Kupferschale, vorn die Pfütze */kugel((X,y)=>y>-3+Math.abs((X+20)%6-3)&&(X<-5||X>4||y>3));for(let y=0;y<9;y++)for(let X=-5;X<5;X++)r('#7d3c2c',cx+X,cy+1+y);
+  r('#69b4d8',1,22,26,3);r('#8fd0ea',2,22,23,2);r('#e4f6fb',4,22,7,1);fisch(8,14,0);r('#8fd0ea',13,21,8,1);
+  for(const[X,Y,l]of[[2,19,3],[24,19,3]])for(let i=0;i<l;i++){r('#4f93b8',X-1,Y+i,i+2,1);r('#e4f6fb',X,Y+i,i+1,1)}
+  /* Tropfen spritzen im Bogen weg und landen in der Pfütze. n 0..7, ab 8 ist Ruhe */
+  for(const[v,h,g]of[[-2.1,5.2,2],[-1.5,6.6,1],[-1,4.4,2],[-.5,7,1],[.2,5.6,2],[.6,7.2,1],[1.1,4.8,2],[1.6,6.4,1],[2.1,5,2]]){const t=n+.6,X=Math.round(14+v*t*.95),Y=Math.round(15-h*t*.78+t*t*.62);if(n>7||Y<0||X<0||X>27)continue;if(Y>20){if(Y<25)r('#e4f6fb',X-1,22,3,1);continue}r('#5aa9cf',X,Y,g,g);r(t<3?'#e4f6fb':'#9fdcf2',X,Y,1,1)}}
+ return c};
+BILDER.helmfisch=['Landgänger','Geht spazieren und nimmt den See einfach mit.',5];
 BILDER.glitzer=['Glas voller Glitzer','Geht nie wieder ganz vom Teppich ab.',5];
