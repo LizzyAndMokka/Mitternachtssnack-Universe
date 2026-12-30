@@ -870,12 +870,12 @@ function seetropf(){const o=flaeche(120,60),{b}=o;for(const[X,Y,k]of[[14,8,2],[5
 function schirm(n){const o=flaeche(n?17:23,n?15:20),{b}=o,[A,H,D,S]=n?['#e5484d','#ff8a84','#a92f3a','#fff0e0']:['#2f8f94','#74c6c2','#1f656c','#fff0d8'],w=n?17:23,m=w>>1,l=n?[3,9,13,15,17]:[5,11,15,19,21,23],G=n?m+4:m+6;
  b('#7a5230',G,l.length,1,o.c.height-l.length-1);b('#c98f57',G-1,o.c.height-2,1,1);b('#7a5230',G-1,o.c.height-1,2,1);b('#fff6cf',m,0,1,1);
  l.forEach((q,y)=>{for(let i=0;i<q;i++){const X=m-(q>>1)+i,k=(i+.5)/q*5|0;b(k%2?S:i<q*.35?H:A,X,y+1)}});const q=l.at(-1),Y=l.length;for(let i=0;i<q;i++)if((i%((q+1)/(n?4:4)|0))<2)b(D,m-(q>>1)+i,Y+1-1+1,1,1);b(D,m+(q>>1)-1,Y,2,1);b(D,m+(l[1]>>1),2,1,1);return o.c}
-/* Mondaltar 160×124 am Seegrund: Ring der alten Monduhr mit der Mondperle, drei Schalen bei x 36, 80, 124, darunter drei blaue Kristalle. h: welche Gaben passen.
+/* Mondaltar 160×138 am Seegrund: Ring der alten Monduhr mit der Mondperle, drei Schalen bei x 36, 80, 124, darunter drei blaue Kristalle. h: welche Gaben passen.
    altarmaler(h) gibt eine Funktion (x, t) zurück, die ein Bild malt: hinten Wasser, dann Algen und Fische, vorn der Altar, zuletzt die Blasen */
 const altarmaler=(()=>{const PAL={eis:['#1d4a78','#3b83b8','#66b5e0','#98d8f2','#cdf1fb','#ffffff'],saphir:['#0f1c5c','#1c3aa0','#2f62d8','#5b95f5','#a5d0ff','#ffffff'],korn:['#2a2f78','#4a55b8','#7485e0','#a3b3f5','#d3dcff','#ffffff']};
 for(const k of Object.keys(PAL))PAL[k+'_']=PAL[k].map((f,i)=>'#'+[1,3,5].map(j=>Math.round(parseInt(f.slice(j,j+2),16)*.72+[28,44,66][j>>1]*.28).toString(16).padStart(2,'0')).join(''));
 const KUP=['#4a2130','#7d3c2c','#b05c33','#cf7e48','#e8a266','#ffd0a0'];
-const blatt=()=>{const c=document.createElement('canvas');c.width=160;c.height=124;return c};
+const blatt=()=>{const c=document.createElement('canvas');c.width=160;c.height=138;return c};
 const werk=x=>{
  const b=(f,X,Y,w=1,H=1)=>{x.fillStyle=f;x.fillRect(Math.round(X),Math.round(Y),w,H)},z=(a,q)=>{const v=Math.sin(a*12.9898+q*78.233)*43758.5453;return v-Math.floor(v)},cl=(v,a=0,e=5)=>Math.max(a,Math.min(e,Math.round(v)));
  const rund=(f,X,Y,r,ry=r)=>{for(let j=-ry;j<=ry;j++){const w=Math.round(r*Math.sqrt(Math.max(0,1-(j/(ry+.4))**2)));b(f,X-w,Y+j,w*2+1)}};
@@ -889,44 +889,50 @@ const werk=x=>{
  return{b,z,cl,rund,spitz,stein8,koralle,stern,glanz}};
 let hinten,vorn={};
 const malhinten=()=>{const c=blatt(),{b,cl}=werk(c.getContext('2d')),WA=['#2c74a4','#296b9b','#256191','#215786','#1e4d7a','#1b446e'];
- for(let y=0;y<124;y++)for(let X=0;X<160;X++)b(WA[cl(y/20+(((X+y)%2)?.12:-.12)-.5)],X,y);
+ for(let y=0;y<138;y++)for(let X=0;X<160;X++)b(WA[cl(y/20+(((X+y)%2)?.12:-.12)-.5)],X,y);
  for(const[a,w]of[[30,9],[62,14],[104,10],[138,6]])for(let y=0;y<100;y++)b('#ffffff10',a-y*.35+(80-a)*.1,y,w);return c};
 const malvorn=h=>{const c=blatt(),x=c.getContext('2d'),{b,z,cl,rund,spitz,stein8,koralle,stern,glanz}=werk(x),voll=h.every(Boolean);
  if(voll)glanz(80,38,42,'#fff4d0');
   // versunkener Uhrkranz
   for(let y=0;y<112;y++)for(let X=20;X<141;X++){const i=X-80,j=y-60,q=Math.hypot(i,j),l=(-i-j)/(q||1)/1.42,w=Math.atan2(i,-j);if(q>57||q<43)continue;const f=q>56||q<44?0:q>54?3+l*2:q<46?3-l*2:q>52.6||q<47.4?1:2.8+l*.8;b(z(X>>1,y>>1)>.93&&f>1?'#4f9484':KUP[cl(f)],X,y)}
-  for(let k=-3;k<=3;k++){if(!k)continue;const w=k*.42,X=80+Math.sin(w)*50,Y=60-Math.cos(w)*50,R=4,n=Math.abs(k);for(let j=-R;j<=R;j++)for(let i=-R;i<=R;i++)if(Math.hypot(i,j)<R+.4){const hell=n===1?true:n===2?(k<0?i<=0:i>=0):Math.hypot(i-(k<0?3:-3),j)>4.2;b(hell?voll?(i+j<-1?'#ffffff':'#ffe9a0'):(i+j<-1?'#ffd0a0':'#e8a266'):'#1b2a58',Math.round(X)+i,Math.round(Y)+j)}}
+  /* Gravur wie am Rand der Monduhr: Sterne, dazwischen Striche und Punkte. Sind alle Gaben richtig, leuchtet sie */
+  {const T=voll?'#fff3b8':'#6a2f27',H=voll?'#ffd35c':'#ffd0a0',P=(X,Y)=>{b(H,X,Y+1);},ritz=l=>{for(const[X,Y]of l)P(X,Y);for(const[X,Y]of l)b(T,X,Y)};
+   for(const w of[-1.32,-.66,0,.66,1.32]){const X=Math.round(80+Math.sin(w)*50),Y=Math.round(60-Math.cos(w)*50);ritz([[0,-3],[0,-2],[0,2],[0,3],[-3,0],[-2,0],[2,0],[3,0],[-1,-1],[1,-1],[-1,1],[1,1],[0,-1],[0,1],[-1,0],[1,0]].map(([u,v])=>[X+u,Y+v]));b(H,X,Y)}
+   for(const w of[-.99,-.33,.33,.99])for(const d of[-.13,-.07,-.05,.05,.07,.13])ritz([[Math.round(80+Math.sin(w+d)*(50+(Math.abs(d)<.1?0:0))),Math.round(60-Math.cos(w+d)*50)]])}
   // Mondperle mit Kratern: Licht von oben links, jeder Krater hat unten rechts einen hellen Rand
-  const F=voll?['#8f84a8','#b9abc6','#dccfda','#f3e8de','#fff8e4','#ffffff']:['#5f6590','#878fb6','#afb7d3','#d0d6e6','#ebeef4','#ffffff'],R=19;
+  const F=voll?['#8f84a8','#b9abc6','#dccfda','#f3e8de','#fff8e4','#ffffff']:['#5f6590','#878fb6','#afb7d3','#d0d6e6','#ebeef4','#ffffff'],R=18;
   for(let j=-R;j<=R;j++)for(let i=-R;i<=R;i++){const q=Math.hypot(i,j);if(q>R+.2)continue;const d=Math.hypot(i+6,j+7)+((i+j)%2?.5:-.5);let f=d<4?5:d<12?4:d<19?3:d<24?2:1;
    for(const[u,v,r]of[[5,-9,3.4],[-9,3,4],[3,4,5],[12,2,2.6],[-3,-5,2.2],[-4,13,2.6],[9,12,2.8],[-13,-5,1.8],[1,-15,1.6],[14,-6,1.5],[3,14,1.4],[-7,-12,1.3]]){const e=Math.hypot(i-u,j-v),l=(i-u+j-v)/(e||1);if(e<=r)f-=e>r-1.1?l<0?1.7:-.2:.9;else if(e<=r+1&&l>.5)f+=.8}
    if(q>R-1)f=Math.min(f-1,2);b(F[cl(f)],80+i,38+j)}
-  // vier dünne Stangen halten den Mond, am Ring ein Knopf, am Mond eine kleine Kralle
-  for(const[w,L]of[[-58,0],[58,0],[-112,0],[112,0]]){const c=Math.sin(w/57.3),q=-Math.cos(w/57.3);let R=18.5;for(;Math.hypot(80+c*R-80,38+q*R-60)<43.5;R+=.5){const X=Math.round(80+c*R),Y=Math.round(38+q*R);b(KUP[1],X,Y+2);b(KUP[3],X,Y+1);b(KUP[w<0?5:4],X,Y)}const X=80+c*R,Y=38+q*R;rund(KUP[1],X,Y+1,2);rund(KUP[3],X,Y,2);b(KUP[5],X-1,Y-1,2);const U=80+c*18,V=38+q*18;rund(KUP[1],U,V+1,2);rund(KUP[4],U,V,1);b(KUP[5],U-1,V-1)}
+  // schmale Fassung aus Kupfer, vier dünne Stangen zum Ring
+  for(let j=-21;j<=21;j++)for(let i=-21;i<=21;i++){const q=Math.hypot(i,j);if(q>18.2&&q<=19.5)b(KUP[cl(3-(i+j)/(q||1)*1.5,1)],80+i,38+j)}
+  for(const w of[-58,58,-112,112]){const c=Math.sin(w/57.3),q=-Math.cos(w/57.3);let R=19.5,X,Y;for(;Math.hypot(c*R,38+q*R-60)<43.4;R+=.5){X=Math.round(80+c*R);Y=Math.round(38+q*R);b(KUP[w<0?4:3],X,Y)}b(KUP[1],X-1,Y-1,3,3);b(KUP[5],X,Y);const U=Math.round(80+c*19),V=Math.round(38+q*19);b(KUP[1],U-1,V-1,3,3);b(KUP[4],U,V)}
   if(voll){stern(55,25,'#fff');stern(105,30,'#fff');stern(101,56,'#fff6cf')}
  // Sand
- {for(let X=0;X<160;X++){const t=Math.round(111+Math.sin(X/19)*1.8+Math.sin(X/7)*.7);for(let y=t;y<124;y++)b(y===t?'#f3dfae':z(X,y)>.95?'#fff0c4':z(X>>1,y)>.85?'#b89f6e':'#cfb680',X,y)}};
- // Altar: Stufe, Block mit drei Nischen, Deckplatte
- const ST=['#2a3f5e','#54708f','#6484a3','#7a9ab6','#9cbad0','#c6dde8'];
- const quader=(X,Y,w,H,n)=>{b(ST[0],X,Y,w,H);for(let j=0;j<H-1;j++)for(let i=1;i<w-1;i++){const r=z(X+i>>1,Y+j+n);b(ST[j===0?4:j===H-2?1:i===1?3:r>.93?3:r<.06?1:2],X+i,Y+j)}};
- for(let k=0;k<7;k++)quader(10+k*20,107,k<6?20:21,8,k);
- const wand=(X,w)=>{for(let j=0;j<20;j++)for(let i=0;i<w;i++)b(ST[j<2?0:i===0?4:i===w-1?0:z(X+i>>1,88+j)>.93?3:z(X+i>>1,j)<.05?1:2],X+i,88+j)};wand(18,125);
- for(const X of[17,53,97,133]){for(let j=0;j<18;j++){b(ST[0],X-1,89+j,12);b(ST[4],X,89+j,2);b(ST[3],X+2,89+j,3);b(ST[2],X+5,89+j,3);b(ST[1],X+8,89+j,2)}b(ST[4],X-1,89,12,2);b(ST[0],X-1,91,12);b(ST[4],X-1,104,12,2)}
- for(let i=0;i<140;i++){b(ST[0],10+i,79,1,10);b(ST[5],10+i,79);b(ST[4],10+i,80);for(let j=81;j<85;j++)b(ST[z(i>>1,j)>.93?4:3],10+i,j);b(ST[1],10+i,85)}for(let i=0;i<134;i++){b(ST[2],13+i,86,1,2);if(i%6<3)b(ST[4],13+i,86)}b(ST[0],10,79,1,8);b(ST[0],149,79,1,8);
- for(const[X,l]of[[33,3],[66,4],[113,3],[138,4]])for(let i=0;i<l;i++)b(ST[1],X+i,82+(i>>1));
+ {for(let X=0;X<160;X++){const t=Math.round(126+Math.sin(X/19)*1.8+Math.sin(X/7)*.7);for(let y=t;y<138;y++)b(y===t?'#f3dfae':z(X,y)>.95?'#fff0c4':z(X>>1,y)>.85?'#b89f6e':'#cfb680',X,y)}};
+ // Altar aus Ziegeln wie am Turm der Monduhr: Fuge, helle Ober- und Seitenkante, dunkler Bauch, runde Ecken, ein paar alte grüne Steine
+ const ST=['#1c3150','#3f5d80','#5f82a5','#7497b8','#9cbad0','#d0e4ee'];
+ const ziegel=(X,Y,w,H,n)=>{const t=z(n,7),f=t>.8?'#7d9fbd':t<.22?'#4f7093':t<.5?'#587a9d':ST[2],moos=z(n,23)>.84;b(ST[0],X,Y,w,H);b(f,X+1,Y+1,w-2,H-2);b(ST[1],X+1,Y+H-3,w-2,2);b(f,X+2,Y+H-3,w-4);b(ST[4],X+1,Y+1,w-3);b(ST[3],X+1,Y+2,1,H-5);b(ST[0],X+w-2,Y+H-2);b(ST[0],X+1,Y+H-2);b(ST[0],X+w-2,Y+1);if(w>9){b(ST[1],X+3+(t*(w-8)|0),Y+3,2);b(ST[3],X+2+(z(n,3)*(w-6)|0),Y+H-4,2)}if(moos){b('#4a8a8a',X+2,Y+2,w>>1,2);b('#6cb0a6',X+2,Y+1,w>>1)}};
+ const mauer=(X,Y,w,r,W,H,n)=>{for(let j=0;j<r;j++){let u=X-(j%2?W>>1:0),k=0;while(u<X+w){const l=Math.max(X,u),e=Math.min(X+w,u+W);if(e-l>2)ziegel(l,Y+j*H,e-l,H,n+j*17+k);u+=W;k++}}};
+ mauer(8,86,145,3,12,7,31);mauer(4,110,153,2,17,9,5);
+ // Absatz zwischen Wand und Sockel, Deckplatte aus fünf Steinen
+ b(ST[0],3,106,155,5);for(let k=0;k<5;k++){const X=4+k*31,w=k<4?30:29;b(ST[3],X,107,w,2);b(ST[5],X,107,w);b(ST[1],X,109,w)}
+ b(ST[0],5,77,151,10);for(let k=0;k<5;k++){const X=6+k*30,w=29;b(ST[2],X,79,w,5);b(ST[5],X,78,w);b(ST[4],X,79,w);b(ST[4],X,80,1,3);b(ST[1],X,83,w);for(let i=0;i<5;i++)b(z(i+k,9)>.5?ST[3]:ST[1],X+3+(z(k,i)*22|0),80+(z(i,k+4)*3|0),2)}for(let i=0;i<149;i+=6){b(ST[3],6+i,85,4);b(ST[1],6+i,86,4)}
+ // vier Säulen, alle gleich weit von den Kristallen
+ for(const X of[14,58,102,146]){b(ST[0],X-5,87,11,20);for(let j=0;j<15;j++){b(ST[4],X-3,90+j);b(ST[5],X-2,90+j);b(ST[3],X-1,90+j,2);b(ST[2],X+1,90+j);b(ST[1],X+2,90+j,2)}for(const Y of[87,103]){b(ST[0],X-6,Y,13,4);b(ST[3],X-5,Y+1,11,2);b(ST[5],X-5,Y+1,11);b(ST[1],X+3,Y+2,3)}}
  // Steine in den Nischen: leuchten einzeln auf
  [36,80,124].forEach((X,i)=>{const l=h[i];if(l)glanz(X,97,13,'#d8f6ff');stein8(X,97,5,['eis','saphir','korn'][i]+(l?'':'_'));if(l)stern(X+6,91,'#fff')});
  // Moos und Tang am Stein
- for(const[X,Y,l]of[[11,79,9],[27,79,5],[140,79,9],[96,79,4],[60,106,6],[104,106,5]])for(let i=0;i<l;i++){const H=1+Math.round(z(i,X)*2);b('#2f7a5c',X+i,Y-1,1,H+2);b('#5fb58a',X+i,Y-1)}
+ for(const[X,Y,l]of[[11,79,9],[27,79,5],[140,79,9],[96,79,4],[40,110,7],[114,119,6]])for(let i=0;i<l;i++){const H=1+Math.round(z(i,X)*2);b('#2f7a5c',X+i,Y-1,1,H+2);b('#5fb58a',X+i,Y-1)}
  // Muschelschalen
  [36,80,124].forEach((X,i)=>{const l=h[i];if(l)glanz(X,68,18,'#ffe9a0');for(let u=-13;u<=13;u++){const t=Math.round(71+Math.abs(u)**2/90*-1.2),d=Math.round(9-u*u/21),r=(u+13)%4;b('#8a4a72',X+u,t,1,d+1);b(l?(r===0?'#f0b45c':'#ffe3a0'):(r===0?'#d98aa8':'#ffc9d6'),X+u,t+1,1,Math.max(0,d-1));b(l?'#fffbe6':'#fff0f2',X+u,t,1,1)}b('#8a4a72',X-4,79,9,1);b(l?'#ffd35c':'#e88aa2',X-3,78,7,1);if(l){stern(X-14,62,'#fff6cf');stern(X+13,58,'#fff6cf')}});
- koralle(12,118,'#e5678f','#ff9dba');koralle(148,119,'#f0a04b','#ffcf86');
- for(const[X,Y,w,l,p,g]of[[23,118,5,14,'eis',-14],[28,119,4,9,'saphir',12],[136,118,5,13,'korn',12]])spitz(X,Y,w,l,p,g);
-{/* Kerbenring mit Stern, halb im Sand */const CX=58,CY=119;for(let y=-9;y<=4;y++)for(let X=-10;X<=10;X++){const q=Math.hypot(X,y);if(q>9.6)continue;const l=(-X-y)/(q||1)/1.42;b(q>8.8?KUP[0]:q>6.6?KUP[cl((Math.floor((Math.atan2(y,X)*57.3+360)/18)%2?3.6:2)+l*1.4)]:'#1b2a58',CX+X,CY+y)}
+ koralle(5,134,'#e5678f','#ff9dba',.8);koralle(153,134,'#f0a04b','#ffcf86',.8);
+ for(const[X,Y,w,l,p,g]of[[19,133,5,11,'eis',-14],[25,134,4,7,'saphir',12],[139,133,5,10,'korn',12]])spitz(X,Y,w,l,p,g);
+{/* Kerbenring mit Stern, halb im Sand */const CX=58,CY=133;for(let y=-9;y<=4;y++)for(let X=-10;X<=10;X++){const q=Math.hypot(X,y);if(q>9.6)continue;const l=(-X-y)/(q||1)/1.42;b(q>8.8?KUP[0]:q>6.6?KUP[cl((Math.floor((Math.atan2(y,X)*57.3+360)/18)%2?3.6:2)+l*1.4)]:'#1b2a58',CX+X,CY+y)}
  for(const[u,v,f]of[[0,-6,5],[0,-5,5],[-1,-4,5],[1,-4,4],[-1,-3,5],[1,-3,4],[-4,-4,5],[-3,-4,5],[-4,-3,5],[-2,-2,5],[-3,-2,5],[4,-4,4],[3,-4,4],[4,-3,4],[2,-2,4],[3,-2,4],[-6,0,5],[-5,0,5],[-4,-1,5],[-4,1,4],[6,0,3],[5,0,3],[4,-1,4],[4,1,3]])b(KUP[f],CX+u,CY+v);rund(KUP[1],CX,CY,2);rund(KUP[4],CX,CY,1);b(KUP[5],CX-1,CY-1);
  for(let X=-12;X<=12;X++)b(X%3?'#cfb680':'#b89f6e',CX+X,CY+2+(X%4===0?1:0),1,5);for(let X=-11;X<=11;X++)b('#f3dfae',CX+X,CY+2+(X%4===0?1:0));
- /* Ringstück, Steinbrocken, kupferner Mond */for(let a=200;a<262;a+=2)for(let u=0;u<6;u++)b(u===0||u===5?KUP[0]:u===4?KUP[5]:KUP[3],Math.round(94+Math.cos(a/57.3)*(11+u)),Math.round(133+Math.sin(a/57.3)*(11+u)));
- for(const[X,Y,w,H]of[[108,115,9,6],[40,117,6,4]]){b(ST[0],X,Y,w,H);b(ST[3],X+1,Y+1,w-2,H-2);b(ST[5],X+1,Y,w-2);b(ST[1],X+w-3,Y+3,2)}rund(KUP[0],125,119,4);rund(KUP[3],125,119,3);rund(KUP[4],124,118,2);b(KUP[5],123,117,2);for(const[X,Y,w]of[[79,122,18],[106,120,13],[38,120,10],[119,122,13]]){b('#cfb680',X,Y,w,3);b('#f3dfae',X+1,Y,w-2)}}
+ /* Ringstück, Steinbrocken, kupferner Mond */for(let a=200;a<262;a+=2)for(let u=0;u<6;u++)b(u===0||u===5?KUP[0]:u===4?KUP[5]:KUP[3],Math.round(94+Math.cos(a/57.3)*(11+u)),Math.round(147+Math.sin(a/57.3)*(11+u)));
+ for(const[X,Y,w,H]of[[108,129,9,6],[40,131,6,4]]){b(ST[0],X,Y,w,H);b(ST[3],X+1,Y+1,w-2,H-2);b(ST[5],X+1,Y,w-2);b(ST[1],X+w-3,Y+3,2)}rund(KUP[0],125,133,4);rund(KUP[3],125,133,3);rund(KUP[4],124,132,2);b(KUP[5],123,131,2);for(const[X,Y,w]of[[79,136,18],[106,134,13],[38,134,10],[119,136,13]]){b('#cfb680',X,Y,w,3);b('#f3dfae',X+1,Y,w-2)}}
  return c};
 /* Algen: unten fest, nach oben schwingen sie weiter aus. [x, Länge, Versatz, dunkel, hell] */
 const ALGEN=[[8,74,1],[17,50,4,1],[150,80,2],[141,46,6,1],[4,40,3,1],[156,44,5,1]],
@@ -936,10 +942,10 @@ FISCHE=[[52,4.2,10,'#ffb65c','#ffe0ad','#ff8f4a'],[58,4.2,24,'#ffb65c','#ffe0ad'
 PERLEN=[[13,5,0,2],[24,6.5,40,1],[30,4.4,85,1],[55,5.6,20,1],[104,5,64,2],[112,6.4,100,1],[137,4.6,30,1],[147,5.4,76,2],[152,6.8,12,1]];
 return h=>{hinten||=malhinten();const v=vorn[h.map(Number).join('')]||=malvorn(h);return(x,t)=>{const s=t/1000,b=(f,X,Y,w=1,H=1)=>{x.fillStyle=f;x.fillRect(Math.round(X),Math.round(Y),w,H)},mod=(a,n)=>((a%n)+n)%n;
  x.drawImage(hinten,0,0);
- for(const[X,l,o,k]of ALGEN){const d=k?'#1a5b56':'#1f6b5c',e=k?'#2c8071':'#37937a';for(let i=0;i<l;i++){const u=Math.round(Math.sin(i/9+o)*1.6+Math.sin(s*.75+o-i/26)*i/l*4);b(d,X+u,114-i,2);if(i%5===2)b(e,X+u-3,114-i,3,2);if(i%5===4)b(e,X+u+2,114-i,3,2)}}
+ for(const[X,l,o,k]of ALGEN){const d=k?'#1a5b56':'#1f6b5c',e=k?'#2c8071':'#37937a';for(let i=0;i<l;i++){const u=Math.round(Math.sin(i/9+o)*1.6+Math.sin(s*.75+o-i/26)*i/l*4);b(d,X+u,129-i,2);if(i%5===2)b(e,X+u-3,129-i,3,2);if(i%5===4)b(e,X+u+2,129-i,3,2)}}
  for(const[Y,v,o,f,bauch,fl]of FISCHE){const X=mod(o+s*v,190)-15,y=Math.round(Y+Math.sin(s*.6+o)*1.6),r=v>0?1:-1,p=(c,u,w,W,H)=>b(c,Math.round(X)+(r>0?u:-u-W+1),y+w,W,H),z=Math.floor(s*2+o)%2;p(f,0,0,6,3);p(f,1,-1,4,1);p(bauch,1,2,5,1);p(fl,-2,z-1,2,2);p(fl,-2,2-z,2,1);p(fl,2,-2,2,1);p('#1b2440',4,0,1,1)}
  x.drawImage(v,0,0);
- for(const[X,v,o,g]of PERLEN){const w=mod(o+s*v,122),Y=108-w,u=X+Math.sin(s*.8+o)*1.5;x.globalAlpha=Math.min(1,w/8,(122-w)/14)*.9;if(g>1){b('#c4ecfa',u,Y-1,2);b('#8fcfe8',u,Y+2,2);b('#c4ecfa',u-1,Y,1,2);b('#8fcfe8',u+2,Y,1,2);b('#ffffff',u,Y)}else{b('#c4ecfa',u,Y,2,2);b('#ffffff',u,Y)}}x.globalAlpha=1}}})();
+ for(const[X,v,o,g]of PERLEN){const w=mod(o+s*v,136),Y=122-w,u=X+Math.sin(s*.8+o)*1.5;x.globalAlpha=Math.min(1,w/8,(136-w)/14)*.9;if(g>1){b('#c4ecfa',u,Y-1,2);b('#8fcfe8',u,Y+2,2);b('#c4ecfa',u-1,Y,1,2);b('#8fcfe8',u+2,Y,1,2);b('#ffffff',u,Y)}else{b('#c4ecfa',u,Y,2,2);b('#ffffff',u,Y)}}x.globalAlpha=1}}})();
 /* ---------- Unterwasserwelt im Spiegelsee ---------- */
 const SEEF={p:'#f7a8bd',r:'#e5486d',k:'#2a1c20',w:'#fffaf0',m:'#b8486a',t:'#2f8f94',l:'#ffd9e2',v:'#8a5bb5',V:'#a97bd0',d:'#6a4194',o:'#ff9a5c',g:'#ffd35c',y:'#ffd35c',Y:'#e0a62e',c:'#fff3d2',h:'#f6f0e4',s:'#4a3f4a',b:'#a07850',B:'#7d5a3a',e:'#e9d3b0',q:'#e5484d'},
  SEEG={axolotl:'.r..........r.|r.r.pppppp.r.r|.rrpppppppprr.|r.pppppppppp.r|.rpkppppppkpr.|r.pkppppppkp.r|..lppmmmmppl..|...pppppppp...|...tttttttt...|...pllllllp...|...pllllllpp..|...pp.pp.pppp.',
@@ -986,12 +992,13 @@ function unterwasser(W,H,L,frei){const o=flaeche(W,H),{b:B,rund}=o,b=(f,X,Y,w=1,
  for(let X=M;X<E;X++){const t=Math.round(480+Math.sin(X/17)*2.2+Math.sin(X/41)*3);for(let y=t;y<H;y++){const q=y-t;b(q<1?'#f3dfae':z(X,y)>.95?'#fff0c4':z(X>>1,y>>1)>.86?'#b89f6e':'#cfb680',X,y)}}
  kelp(9,484,58,3);kelp(19,486,38,6,'#256b5a','#3d9270');kelp(183,485,62,1);koralle(166,484,'#e5678f','#ff9dba');koralle(33,487,'#8f6bd6','#c1a2f5');for(let X=225;X<E;X+=58){kelp(X,486,40+z(X,1)*24,X);koralle(X+24,486,...(X%4?['#8f6bd6','#c1a2f5']:['#e5678f','#ff9dba']))}for(let X=-35;X>M;X-=58){kelp(X,486,40+z(X,1)*24,X);koralle(X-24,486,...(X%4?['#f0a04b','#ffcf86']:['#8f6bd6','#c1a2f5']))}
  /* versunkenes Zifferblatt als Bogen hinter dem Altar */const hell=frei>3-1;
- for(let a=0;a<720;a++){const w=a*Math.PI/360,c=Math.cos(w),q=Math.sin(w);if(q>.55)continue;for(let R=36;R<43;R++)b(R===36||R===42?'#7a451f':R===41?'#f3c48a':'#c67a3c',Math.round(97+c*R),Math.round(458+q*R))}for(let i=0;i<8;i++){const w=i*Math.PI/4+Math.PI/8,q=Math.sin(w);if(q<.5)r(hell?'#ffe9a0':'#8a5a2c',Math.round(97+Math.cos(w)*39),Math.round(458+q*39),1)}
+ for(let a=0;a<720;a++){const w=a*Math.PI/360,c=Math.cos(w),q=Math.sin(w);if(q>.55)continue;for(let R=36;R<43;R++)b(R===36||R===42?'#7a451f':R===41?'#f3c48a':'#c67a3c',Math.round(97+c*R),Math.round(458+q*R))}for(let i=0;i<8;i++){const w=i*Math.PI/4+Math.PI/8,q=Math.sin(w);if(q<.5)for(const[u,v]of[[0,0],[1,0],[-1,0],[0,1],[0,-1]])b(hell?'#ffe9a0':'#7a451f',Math.round(97+Math.cos(w)*39)+u,Math.round(458+q*39)+v)}
  for(const[X,Y]of[[60,448],[62,441],[131,462],[128,436],[70,429]]){b('#2f7a5c',X,Y,4,3);b('#4fa57c',X+1,Y,2)}if(hell)for(const[R,A]of[[30,'14'],[22,'1c'],[14,'24']])r('#ffe9a0'+A,97,460,R);
- const stein=(X,Y,w,h,n)=>{b('#33496a',X,Y,w,h);b(['#66809f','#5c7595','#7590ae'][n%3],X+1,Y,w-2,h-1);b('#9ab6cf',X+1,Y,w-2);for(let i=0;i<w*h/22;i++)b(i%2?'#4c6585':'#87a2bd',X+2+(z(i+n,3)*(w-4)|0),Y+2+(z(i+n,4)*(h-4)|0))};[[66,481,20,9],[87,482,22,8],[110,481,19,9],[70,473,18,9],[89,473,18,9],[108,473,18,9]].forEach((q,i)=>stein(...q,i));stein(62,466,35,8,1);stein(97,466,36,8,2);for(const[X,f,g]of[[74,'#66b5e0','#cdf1fb'],[97,'#2f62d8','#a5d0ff'],[121,'#7485e0','#d3dcff']]){r('#7d3c2c',X,477,3);r(f,X,477,2);b(g,X-1,476,2)}
- /* vier dünne Stangen halten den Mond im Ring */for(const[w,L]of[[-58,0],[58,0],[-112,0],[112,0]]){const c=Math.sin(w/57.3),q=-Math.cos(w/57.3);let R=9;for(;Math.hypot(97+c*R-97,440+q*R-458)<36.5;R+=.5){const X=Math.round(97+c*R),Y=Math.round(440+q*R);b('#7d3c2c',X,Y+1);b(w<0?'#ffd0a0':'#e8a266',X,Y)}}
- r(hell?'#b9abc6':'#878fb6',97,440,11);r(hell?'#f3e8de':'#c3cadf',97,440,10);r(hell?'#fff8e4':'#e2e7f0',95,438,7);for(const[X,Y,R]of[[101,436,2],[93,443,2],[99,445,2],[92,434,1],[104,442,1]])r(hell?'#dccfda':'#a3abc9',X,Y,R);b('#ffffff',91,435,2,2);
- for(const X of[74,97,121]){for(let i=-6;i<=6;i++){const h=Math.round(4-Math.abs(i)*.45);b(i%3?'#ffc9d6':'#e88aa2',X+i,465-h,1,h)}if(hell){b('#fff6e2',X-1,458,3,3);b('#fff',X-1,458)}}
+ const stein=(X,Y,w,h,n)=>{b('#33496a',X,Y,w,h);b(['#66809f','#5c7595','#7590ae'][n%3],X+1,Y,w-2,h-1);b('#9ab6cf',X+1,Y,w-2);for(let i=0;i<w*h/22;i++)b(i%2?'#4c6585':'#87a2bd',X+2+(z(i+n,3)*(w-4)|0),Y+2+(z(i+n,4)*(h-4)|0))};{/* Ziegel und Säulen wie im großen Bild */const zg=(X,Y,w,h,n)=>{const t=z(n,7),alt=z(n,23)>.86;b('#1c3150',X,Y,w,h);b(t>.75?'#7d9fbd':t<.25?'#4f7093':'#5f82a5',X+1,Y+1,w-1,h-1);b(alt?'#6cb0a6':'#9cbad0',X+1,Y+1,w-1);b('#3f5d80',X+2,Y+h-1,w-2)};for(const[X,Y,w,W]of[[61,474,72,9],[61,478,72,9],[57,482,80,12],[57,487,80,12]]){const h=Y<482?4:5;let u=X-(Y===478||Y===487?W>>1:0),k=0;for(;u<X+w;u+=W,k++){const l=Math.max(X,u),e=Math.min(X+w,u+W);zg(l,Y,e-l,h,Y+k*3)}}b('#1c3150',57,492,81);for(const X of[62,85,108,131]){b('#1c3150',X-2,474,6,8);b('#7497b8',X-1,474,4,8);b('#d0e4ee',X-1,474,1,8);b('#3f5d80',X+2,474,1,8);b('#d0e4ee',X-2,474,6);b('#9cbad0',X-2,481,6)}}
+ stein(62,466,35,8,1);stein(97,466,36,8,2);for(const[X,f,g]of[[74,'#66b5e0','#cdf1fb'],[97,'#2f62d8','#a5d0ff'],[120,'#7485e0','#d3dcff']]){r('#7d3c2c',X,477,3);r(f,X,477,2);b(g,X-1,476,2)}
+ /* vier dünne Stangen halten den Mond im Ring */for(const[w,L]of[[-58,0],[58,0],[-112,0],[112,0]]){const c=Math.sin(w/57.3),q=-Math.cos(w/57.3);let R=9;for(;Math.hypot(97+c*R-97,440+q*R-458)<36.5;R+=.5){const X=Math.round(97+c*R),Y=Math.round(440+q*R);b(w<0?'#e8a266':'#cf7e48',X,Y)}}
+ r('#b05c33',97,440,12);r('#e8a266',96,439,11);r(hell?'#b9abc6':'#878fb6',97,440,11);r(hell?'#f3e8de':'#c3cadf',97,440,10);r(hell?'#fff8e4':'#e2e7f0',95,438,7);for(const[X,Y,R]of[[101,436,2],[93,443,2],[99,445,2],[92,434,1],[104,442,1]])r(hell?'#dccfda':'#a3abc9',X,Y,R);b('#ffffff',91,435,2,2);
+ for(const X of[74,97,120]){for(let i=-6;i<=6;i++){const h=Math.round(4-Math.abs(i)*.45);b(i%3?'#ffc9d6':'#e88aa2',X+i,465-h,1,h)}if(hell){b('#fff6e2',X-1,458,3,3);b('#fff',X-1,458)}}
  /* Aus der Uhr gefallen: Kerbenring mit dem achtzackigen Stern, halb im Sand. Dazu Stücke vom Ring, ein kupferner Mond und Steine vom Altar */
  {const K=['#4a2130','#7d3c2c','#b05c33','#cf7e48','#e8a266','#ffd0a0'],CX=156,CY=489,sand=(X,Y,w)=>{b('#b89f6e',X,Y,w);b('#f3dfae',X+1,Y+1,w-2);b('#cfb680',X,Y+2,w)};
   for(let y=-15;y<=15;y++)for(let X=-15;X<=15;X++){const q=Math.hypot(X,y);if(q>15.3||q<10.6)continue;const l=(-X-y)/q/1.42,w=Math.floor((Math.atan2(y,X)/Math.PI*180+360)/11.25);b(q>14.4||q<11.5?K[1]:w%2?K[Math.round(3.4+l*1.6)]:K[Math.round(2+l*1.2)],CX+X,CY+y)}
