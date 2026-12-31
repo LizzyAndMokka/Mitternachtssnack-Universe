@@ -1472,6 +1472,7 @@ const LEBEN=(()=>{const W='#ffffff',zu=(q,Y,...X)=>X.map(x=>['='+q,x,Y,2,1]);
  const hut=[['V',2,2,20,9,0,-1,0],['=7,13',7,10,8,1],['=15,13',15,10,2,1]],hut2=[['V',2,4,20,6,0,-1,0],['=5,12',5,9,11,1],['=17,12',16,9,3,1]];
  const STICH=(a,b)=>[[W,a,b]],uhr=[['=10,16',13,8,1,1],['=10,16',13,10,1,1],['=10,16',12,9,1,1],['=10,16',14,9,1,1]];
  const B={
+  riley:[[900,{}],[110,{nase:1}],[110,{}],[110,{nase:1}],[260,{}],[130,{zu:1}],[700,{}],[150,{dy:1,duft:[[6,20,1]]}],[130,{dy:1,nase:1,duft:[[5,18,1],[21,21,0]]}],[130,{dy:1,duft:[[5,16,0],[22,19,1]]}],[130,{dy:1,nase:1,duft:[[22,17,0]]}],[130,{dy:1}],[500,{}],[110,{ohr:1}],[110,{}],[110,{ohr:1}],[800,{}],[130,{zu:1}],[180,{}],[130,{zu:1}],[600,{}],[140,{leck:1}],[220,{leck:2}],[160,{leck:3}],[900,{}],[110,{nase:1}],[110,{}],[110,{nase:1}],[990,{}]].map(([t,o])=>[t,()=>RILEYKARTE(o)]),
   helmfisch:[0,1,2,3,4,5,6,7].map(n=>[230,()=>HELMFISCH(1,n)]),'helmfisch-auf':[0,1,2,3,4,5,6,7,8,9,8,9].map(n=>[n>7?260:115,()=>HELMFISCH(0,n)]),
   glitzer:[0,1,2,3,4,5].map(n=>[260,()=>GLITZERGLAS(n)]),
   stag:[[2200],[110,zu('6,8',8,4,10)],[1300],[90,[[W,4,0],[W,11,0]]],[90,[[W,4,2],[W,11,2]]],[90,[[W,3,3],[W,12,3]]],[90,[[W,5,4],[W,10,4]]],[900],[110,zu('6,8',8,4,10)],[140],[110,zu('6,8',8,4,10)]],
@@ -1522,5 +1523,16 @@ window.HELMFISCH=(zu,n=0)=>{const c=document.createElement('canvas'),x=c.getCont
   /* Tropfen spritzen im Bogen weg und landen in der Pfütze. n 0..7, ab 8 ist Ruhe */
   for(const[v,h,g]of[[-2.1,5.2,2],[-1.5,6.6,1],[-1,4.4,2],[-.5,7,1],[.2,5.6,2],[.6,7.2,1],[1.1,4.8,2],[1.6,6.4,1],[2.1,5,2]]){const t=n+.6,X=Math.round(14+v*t*.95),Y=Math.round(15-h*t*.78+t*t*.62);if(n>7||Y<0||X<0||X>27)continue;if(Y>20){if(Y<25)r('#e4f6fb',X-1,22,3,1);continue}r('#5aa9cf',X,Y,g,g);r(t<3?'#e4f6fb':'#9fdcf2',X,Y,1,1)}}
  return c};
+/* Karte: Riley liegt vor einem Häppchen. o = {dy Kopf hoch, zu Augen zu, nase, ohr, leck 1 bis 3, duft}. Den Schwanz hebt sie nie, wegen einer alten Verletzung */
+window.RILEYKARTE=(()=>{const mal=(f,z)=>{const c=document.createElement('canvas'),x=c.getContext('2d'),l=z.split('|');c.width=l[0].length;c.height=l.length;l.forEach((r,y)=>[...r].forEach((q,X)=>{if(f[q]){x.fillStyle=f[q];x.fillRect(X,y,1,1)}}));return c},KOPF=[{a:'#4d4559',b:'#3b3445',c:'#322c3a',d:'#211c28',e:'#b8682f',f:'#8e88a0',g:'#0c0a10',h:'#d5e8f0',i:'#9db9c9',j:'#120f16',k:'#6b6275',l:'#dc9150',m:'#5a2f1c'},'......aaaaaaa......|.bbbbacccccccabbbb.|bddddcccccccccddddb|bddddcccccccccddddb|ddddcceeccceeccdddd|ddddcccccccccccdddd|ddddcfgccccchhcdddd|ddddcggcccccihcdddd|.dddcccccccccccddd.|.dddceeccccceecddd.|..ddeeecjkjceeedd..|..d.eeljjjjjlee.d..|....eelljjjllee....|....eelllmlllee....'],SUSHI=[{a:'#6fae3f',b:'#c5e07a',c:'#16302a',d:'#fffaf0',e:'#d9cbb4'},'..aaaaaaaa..|.abbabbabba.|abbabccabbaa|aaaaaccaaaaa|addddccdddda|dddddccddddd|ddeddccddedd|dddddccddddd|.eeeecceeee.'];
+ return(o={})=>{const c=document.createElement('canvas'),x=c.getContext('2d');c.width=33;c.height=30;const r=(f,X,Y,X2,Y2)=>{x.fillStyle=f;x.fillRect(X+2,Y+4,X2-X+1,Y2-Y+1)},F='#3f394b',P='#b8682f',H='#dc9150';
+  if(o.dy)r('#322c3a',6,15,15,16);r('#5a5268',16,9,23,9);r(F,12,10,25,24);r(F,26,12,27,24);r(P,20,20,26,24);r(H,21,20,25,20);r(F,28,21,28,24);r(F,29,23,29,24);r(P,0,22,4,24);r(H,1,22,3,22);
+  for(let X=0;X<33;X++){x.fillStyle=X%5===0||X%5===3?'#7cc274':'#4f9a63';x.fillRect(X,29,1,1)}
+  const k=mal(...KOPF),h=k.getContext('2d'),p=(f,X,Y,w=1,b=1)=>{h.fillStyle=f;h.fillRect(X,Y,w,b)};
+  if(o.zu)for(const X of[5,12]){p('#322c3a',X,6,2,1);p('#211c28',X,7,2,1)}if(o.nase){p('#120f16',9,10);p('#6b6275',9,11)}
+  if(o.ohr){const e=document.createElement('canvas');e.width=5;e.height=7;e.getContext('2d').drawImage(k,14,7,5,7,0,0,5,7);const u=h.getImageData(14,13,1,1);h.clearRect(14,7,5,7);h.drawImage(e,14,6);h.putImageData(u,14,13)}
+  for(const[X,Y]of[[],[[9,13],[9,12]],[[9,13],[9,12],[10,12],[10,13]],[[10,12],[11,12]]][o.leck||0])p('#f08a93',X,Y);
+  x.drawImage(mal(...SUSHI),7,20);x.drawImage(k,3,7-(o.dy||0));for(const[X,Y,f]of o.duft||[]){x.fillStyle=f?'#d9f0a8':'#fffaf0';x.fillRect(X,Y,1,1)}return c}})();
+BILDER.riley=['Riley','Findet jeden Snack mit der Nase.',5];
 BILDER.helmfisch=['Landgänger','Geht spazieren und nimmt den See einfach mit.',5];
 BILDER.glitzer=['Glas voller Glitzer','Geht nie wieder ganz vom Teppich ab.',5];

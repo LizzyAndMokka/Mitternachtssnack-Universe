@@ -924,6 +924,7 @@ nav .schwamm{position:absolute;z-index:-1;bottom:calc(100% - 6px);width:44px;hei
 /* gestickte Namen */.oben .optbar b,.oben .ext span,.modes>button>span{width:max-content;font:700 16px/1 "Pixelify Sans",monospace;color:transparent;background:repeating-linear-gradient(118deg,#fff8e4 0 1.6px,#f0dcae 1.6px 2.4px,#c79f5e 2.4px 3px);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(1px 0 0 #0b1c2e) drop-shadow(-1px 0 0 #0b1c2e) drop-shadow(0 1px 0 #0b1c2e) drop-shadow(0 -1px 0 #0b1c2e)}.oben .optbar b{font-size:21px}.oben .ext span{font-size:clamp(12px,3.7vw,15px)}@media(max-width:360px){.oben .optbar small{letter-spacing:-.4px}.kacheln>button[data-a]{padding-inline:3px}.kacheln>button>span{font-size:13px}}.modes>button>span{font-size:clamp(12px,3.6vw,16px)}
 /* Perlenschnur zwischen den Stationen */.sg-w path,.sg-w.gone path,.sg-w.gone path+path{stroke:none}.perlweg{position:absolute;z-index:0;pointer-events:none;image-rendering:pixelated}
 /* Baumhaus und Laden: das ganze Zimmer passt auch auf breite und flache Bildschirme */.wiese>.stube:not(.regal){width:min(100%,440px,max(300px,(100dvh - 245px)*.865))}@media(max-height:480px){.stube.regal,.wiese>.stube.regal{width:min(100%,250px)}}
+.pet{position:relative}.pneu{position:absolute;right:-5px;top:-7px;z-index:2;background:var(--red);color:#2b0f08;font:400 18px/1.1 VT323,monospace;padding:0 6px 2px}
 </style>
 </head>
 <body>
@@ -931,11 +932,11 @@ nav .schwamm{position:absolute;z-index:-1;bottom:calc(100% - 6px);width:44px;hei
 <script>window.LADEN=performance.now();/* Eigene Katze und Maus statt der Grundfarben, vom letzten Besuch gemerkt */try{const[h,t,still]=JSON.parse(localStorage['mokka-laden']);if(still)document.documentElement.classList.add('still');document.querySelector('.mische').innerHTML=h;document.querySelector('.laden h2').textContent=t}catch(e){}</script>
 <div id="toast" popover="manual" role="status"></div>
 <dialog id="dlg" aria-live="polite"><div id="box"></div><button id="shut" data-a="shut">×</button></dialog>
-<script src="bilder.js?v=1.70.3"></script>
-<script src="wald.js?v=1.70.3"></script><script src="motive.js?v=1.70.3"></script>
-<script src="sprache.js?v=1.70.3"></script>
-<script src="karten.js?v=1.70.3"></script>
-<script src="musik.js?v=1.70.3"></script>
-<script src="spiel.js?v=1.70.3"></script>
+<script src="bilder.js?v=1.71.0"></script>
+<script src="wald.js?v=1.71.0"></script><script src="motive.js?v=1.71.0"></script>
+<script src="sprache.js?v=1.71.0"></script>
+<script src="karten.js?v=1.71.0"></script>
+<script src="musik.js?v=1.71.0"></script>
+<script src="spiel.js?v=1.71.0"></script>
 </body>
 </html>
